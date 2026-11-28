@@ -1,4 +1,5 @@
 import type { Post } from "@/lib/content"
+import { OG, OgLogo, ogRoot } from "./dark-og"
 
 /**
  * Smart-default-by-cluster OG card builder for blog posts (used by
@@ -11,8 +12,10 @@ import type { Post } from "@/lib/content"
  *   commercial  ("Best…/…tools")  → check-dot list  ("What's covered")
  *   default     (everything else) → section list, or title-only if <2 headings
  *
- * Styles are kept within the satori CSS subset (flexbox + linear-gradient +
- * boxShadow only) so this renders identically to the HTML design prototype.
+ * Styles are kept within the satori CSS subset (flexbox + gradients + boxShadow only). Look: the
+ * site's dark kit (near-black ground, white DM Sans headline, hairlines, DM Mono labels); lime only
+ * on the logo tile. The headline sizes below are tuned for DM Sans Bold (wider than the serif the
+ * card used before 2026-11-28).
  */
 
 export type Cluster = "comparison" | "concept" | "commercial" | "default"
@@ -27,19 +30,17 @@ export type CardData = {
   meta: string
 }
 
+// Dark share-card tokens (2026-11-28 redesign), shared with the other OG cards: see ./dark-og.
 const C = {
-  bg: "#fdfbf4",
-  ink: "#111827",
-  teal: "#0d9488",
-  teal2: "#14b8a6",
-  teal3: "#5eead4",
-  tealDark: "#0f766e",
-  body: "#1f2937",
-  sub: "#5b6470",
-  muted: "#9aa0a6",
-  panelBorder: "#e7e2d3",
-  pillBg: "#f0fdfa",
-  pillBorder: "#ccfbf1",
+  bg: OG.bg,
+  ink: OG.white,
+  body: OG.text,
+  sub: OG.muted,
+  muted: OG.subtle,
+  panel: OG.surface,
+  panelBorder: OG.lineStrong,
+  line: OG.line,
+  mark: OG.lineButton,
 }
 
 const KICKER: Record<Cluster, string> = {
@@ -130,16 +131,16 @@ export function deriveCardData(
 
 function headlineSize(headline: string): number {
   const L = headline.length
-  if (L <= 14) return 92
-  if (L <= 20) return 78
-  if (L <= 30) return 62
-  if (L <= 44) return 52
-  return 46
+  if (L <= 14) return 80
+  if (L <= 20) return 68
+  if (L <= 30) return 56
+  if (L <= 44) return 48
+  return 42
 }
+
 
 function PanelItems({ cluster, items }: { cluster: Cluster; items: string[] }) {
   if (cluster === "concept") {
-    const shades = [C.teal, C.teal2, C.teal3, C.teal]
     return (
       <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
         {items.map((t, i) => (
@@ -147,15 +148,18 @@ function PanelItems({ cluster, items }: { cluster: Cluster; items: string[] }) {
             <div
               style={{
                 display: "flex",
+                flexShrink: 0,
                 width: 36,
                 height: 36,
-                borderRadius: 18,
-                background: shades[i % shades.length],
-                color: i === 2 ? "#06403b" : "#ffffff",
+                borderRadius: 3,
+                border: `1px solid ${C.mark}`,
+                background: OG.surface2,
+                color: C.ink,
                 alignItems: "center",
                 justifyContent: "center",
-                fontSize: 16,
-                fontWeight: 700,
+                fontFamily: "DM Mono",
+                fontSize: 15,
+                fontWeight: 500,
               }}
             >
               {i + 1}
@@ -171,7 +175,7 @@ function PanelItems({ cluster, items }: { cluster: Cluster; items: string[] }) {
     <div style={{ display: "flex", flexDirection: "column", gap: filled ? 15 : 14 }}>
       {items.map((t, i) => (
         <div key={i} style={{ display: "flex", alignItems: "center", gap: 13 }}>
-          <div style={{ display: "flex", width: filled ? 9 : 8, height: filled ? 9 : 8, borderRadius: 6, background: C.teal2 }} />
+          <div style={{ display: "flex", flexShrink: 0, width: 8, height: 8, borderRadius: 1, background: filled ? C.body : C.muted }} />
           <div style={{ display: "flex", fontSize: 18, color: C.body, fontWeight: filled ? 600 : 500 }}>{t}</div>
         </div>
       ))}
@@ -182,33 +186,18 @@ function PanelItems({ cluster, items }: { cluster: Cluster; items: string[] }) {
 export function buildBlogCard(d: CardData) {
   const showPanel = d.items.length >= 2
   return (
-    <div
-      style={{
-        width: "100%",
-        height: "100%",
-        display: "flex",
-        flexDirection: "column",
-        background: C.bg,
-        fontFamily: "DM Sans",
-      }}
-    >
-      <div style={{ display: "flex", height: 8, width: "100%", background: `linear-gradient(90deg, ${C.teal} 0%, ${C.teal2} 50%, ${C.teal3} 100%)` }} />
-      <div style={{ display: "flex", flexDirection: "column", flex: 1, padding: "54px 80px" }}>
+    <div style={{ ...ogRoot, flexDirection: "column", fontFamily: "DM Sans" }}>
+      <div style={{ display: "flex", flexDirection: "column", flex: 1, padding: "54px 80px 48px" }}>
         {/* brand row */}
-        <div style={{ display: "flex", alignItems: "center", gap: 13 }}>
-          <div style={{ display: "flex", width: 44, height: 44, borderRadius: 11, background: C.teal, alignItems: "center", justifyContent: "center" }}>
-            <div style={{ display: "flex", color: "#fff", fontSize: 23, fontWeight: 700 }}>G</div>
-          </div>
-          <div style={{ display: "flex", fontSize: 23, fontWeight: 700, color: C.ink, letterSpacing: "-0.01em" }}>GEO Toolbox</div>
-        </div>
+        <OgLogo tile={44} name={23} />
 
         {/* main */}
         <div style={{ display: "flex", flex: 1, alignItems: "center", gap: 48 }}>
-          <div style={{ display: "flex", flexDirection: "column", flex: 1, justifyContent: "center", gap: 16 }}>
-            <div style={{ display: "flex", fontFamily: "DM Mono", fontSize: 15, fontWeight: 500, letterSpacing: "0.14em", color: C.tealDark }}>
+          <div style={{ display: "flex", flexDirection: "column", flex: 1, justifyContent: "center", gap: 18 }}>
+            <div style={{ display: "flex", fontFamily: "DM Mono", fontSize: 15, fontWeight: 500, letterSpacing: "0.14em", color: C.muted }}>
               {d.kicker.toUpperCase()}
             </div>
-            <div style={{ display: "flex", fontFamily: "Instrument Serif", fontSize: headlineSize(d.headline), color: C.ink, lineHeight: 1.0, letterSpacing: "-0.01em" }}>
+            <div style={{ display: "flex", fontFamily: "DM Sans", fontWeight: 700, fontSize: headlineSize(d.headline), color: C.ink, lineHeight: 1.04, letterSpacing: "-0.035em" }}>
               {d.headline}
             </div>
             {d.sub ? <div style={{ display: "flex", fontSize: 22, color: C.sub, lineHeight: 1.4, maxWidth: showPanel ? 430 : 760 }}>{d.sub}</div> : null}
@@ -221,11 +210,11 @@ export function buildBlogCard(d: CardData) {
                 flexDirection: "column",
                 width: 430,
                 gap: 16,
-                background: "#ffffff",
+                background: C.panel,
                 border: `1px solid ${C.panelBorder}`,
-                borderRadius: 24,
+                borderRadius: 12,
                 padding: 32,
-                boxShadow: "0 24px 70px -28px rgba(15,23,42,0.22)",
+                boxShadow: "0 30px 80px -30px rgba(0, 0, 0, 0.9)",
               }}
             >
               <div style={{ display: "flex", fontFamily: "DM Mono", fontSize: 12, fontWeight: 500, letterSpacing: "0.12em", color: C.muted }}>
@@ -237,9 +226,9 @@ export function buildBlogCard(d: CardData) {
         </div>
 
         {/* foot */}
-        <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
-          <div style={{ display: "flex", alignItems: "center", gap: 8, background: C.pillBg, border: `1px solid ${C.pillBorder}`, borderRadius: 100, padding: "7px 16px", fontSize: 15, fontWeight: 600, color: C.tealDark }}>
-            <div style={{ display: "flex", width: 7, height: 7, borderRadius: 4, background: C.teal2 }} />
+        <div style={{ display: "flex", alignItems: "center", gap: 20, paddingTop: 20, borderTop: `1px solid ${C.line}` }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 8, background: C.panel, border: `1px solid ${C.panelBorder}`, borderRadius: 3, padding: "6px 14px", fontFamily: "DM Mono", fontSize: 15, fontWeight: 500, color: C.body }}>
+            <div style={{ display: "flex", width: 7, height: 7, borderRadius: 1, background: C.body }} />
             geotoolbox.ai/blog
           </div>
           <div style={{ display: "flex", fontSize: 15, color: C.muted }}>{d.meta}</div>

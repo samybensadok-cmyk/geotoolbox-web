@@ -1,0 +1,83 @@
+/* Cookie consent bar, dark (2026-11-28 redesign). Mounted by the root shell, outside <DarkPage>, so the
+   kit's tokens are not in scope here: the values below are the kit's (components/brand/dark-kit.module.css),
+   written out. Refuse and Accept share ONE class on purpose: refusing must look exactly as easy as
+   accepting (equal size, style and hover), so never give either button its own styling. */
+.bar {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 50;
+  background: #0d0f0e;
+  border-top: 1px solid #2d332d;
+  box-shadow: 0 -8px 24px -16px rgba(0, 0, 0, 0.45);
+  color: #b5bbb0;
+  font-family: var(--font-body), system-ui, sans-serif;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+.inner {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.text {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: #b5bbb0;
+}
+.link {
+  color: #f4f6f2;
+  text-decoration: underline;
+  text-decoration-color: #5d655a;
+  text-underline-offset: 3px;
+  transition: color 0.16s ease, text-decoration-color 0.16s ease;
+}
+.link:hover { color: #cdff00; text-decoration-color: currentColor; }
+.actions {
+  display: flex;
+  flex-shrink: 0;
+  gap: 10px;
+}
+.btn {
+  flex: 1 1 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  min-width: 120px;
+  margin: 0;
+  padding: 0 20px;
+  border: 1px solid #3a4139;
+  border-radius: 3px;
+  background: transparent;
+  color: #f4f6f2;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.005em;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color 0.16s ease, color 0.16s ease, background-color 0.16s ease;
+}
+.btn:hover { border-color: #cdff00; color: #cdff00; background: rgba(205, 255, 0, 0.04); }
+.btn:focus-visible,
+.link:focus-visible { outline: 2px solid #cdff00; outline-offset: 2px; }
+/* Beat the global :focus-visible radius (app/globals.css) at equal specificity. */
+.btn:focus-visible { border-radius: 3px; }
+.link:focus-visible { border-radius: 2px; }
+
+@media (min-width: 640px) {
+  .inner { flex-direction: row; align-items: center; gap: 28px; padding: 14px 24px; }
+  .btn { flex: 0 0 auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn, .link { transition: none; }
+}

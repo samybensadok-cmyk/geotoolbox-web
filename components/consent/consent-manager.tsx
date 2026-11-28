@@ -45,6 +45,7 @@ import {
   persistAttribution,
   snapshotAttribution,
 } from "@/lib/attribution"
+import styles from "./consent-manager.module.css"
 
 const COPY = {
   en: {
@@ -162,28 +163,28 @@ export function ConsentManager({ locale = "en" }: { locale?: string }) {
           role="dialog"
           aria-live="polite"
           aria-label={copy.dialogLabel}
-          className="fixed inset-x-0 bottom-0 z-50 border-t border-gray-200 bg-white/95 px-4 py-3 shadow-[0_-4px_16px_rgba(0,0,0,0.06)] backdrop-blur sm:px-6"
+          className={styles.bar}
         >
-          <div className="mx-auto flex max-w-5xl flex-col gap-3 sm:flex-row sm:items-center">
-            <p className="flex-1 text-[13px] leading-snug text-gray-700">
+          <div className={styles.inner}>
+            <p className={styles.text}>
               {copy.text}{" "}
-              <a href={copy.policyHref} className="underline decoration-gray-400 underline-offset-2 hover:text-gray-900">
+              <a href={copy.policyHref} className={styles.link}>
                 {copy.policy}
               </a>
             </p>
-            {/* CNIL: refusing must be as easy as accepting — two equal buttons. */}
-            <div className="flex shrink-0 gap-2">
+            {/* CNIL: refusing must be as easy as accepting — two equal buttons (one shared class). */}
+            <div className={styles.actions}>
               <button
                 type="button"
                 onClick={refuse}
-                className="rounded-full border border-gray-300 px-4 py-1.5 text-[13px] font-semibold text-gray-700 hover:border-gray-400"
+                className={styles.btn}
               >
                 {copy.refuse}
               </button>
               <button
                 type="button"
                 onClick={accept}
-                className="rounded-full bg-gray-900 px-4 py-1.5 text-[13px] font-semibold text-white hover:bg-gray-700"
+                className={styles.btn}
               >
                 {copy.accept}
               </button>
