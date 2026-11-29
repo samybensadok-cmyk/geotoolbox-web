@@ -1,0 +1,304 @@
+/* In-article editorial Callout (light reading column #fefefe only; never dark-mode tinted). */
+.callout {
+  --callout-rail: #2b5c8f;
+  --callout-rule: #dde5ee;
+  --callout-wash-start: rgba(43, 92, 143, 0.048);
+  --callout-wash-mid: rgba(43, 92, 143, 0.012);
+  --callout-badge-bg: #edf3f9;
+  --callout-badge-border: #c8d9ea;
+  --callout-icon: #1d4b7a;
+  --callout-link-line: #7ba0c4;
+  --callout-accent-ink: #1d4b7a;
+
+  position: relative;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr);
+  column-gap: 0.875rem;
+  row-gap: 0.4375rem;
+  align-items: start;
+  padding: 1.125rem 1.25rem 1.125rem 1.125rem;
+  border-top: 1px solid var(--callout-rule);
+  border-bottom: 1px solid var(--callout-rule);
+  border-left: 0;
+  border-right: 0;
+  border-radius: 0;
+  background-color: transparent;
+  background-image: linear-gradient(
+    90deg,
+    var(--callout-wash-start) 0%,
+    var(--callout-wash-mid) 52%,
+    transparent 100%
+  );
+  font-family: var(--font-body), system-ui, -apple-system, sans-serif;
+  color: #2f352e;
+}
+
+/* Override .prose > * + * regardless of cascade layer order. */
+.callout[role="note"] {
+  margin-top: 1.875rem;
+  margin-bottom: 1.875rem;
+}
+
+/* Crisp 2px architectural left rail flush across the top/bottom hairlines (no corner miter). */
+.callout::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: -1px;
+  bottom: -1px;
+  width: 2px;
+  background-color: var(--callout-rail);
+  pointer-events: none;
+}
+
+/* Variants */
+.callout.note {
+  --callout-rail: #4b5248;
+  --callout-rule: #e3e6e0;
+  --callout-wash-start: rgba(17, 19, 17, 0.028);
+  --callout-wash-mid: rgba(17, 19, 17, 0.008);
+  --callout-badge-bg: #f1f2ef;
+  --callout-badge-border: #d8dcd4;
+  --callout-icon: #2b302a;
+  --callout-link-line: #8f978b;
+  --callout-accent-ink: #111311;
+}
+
+.callout.info {
+  --callout-rail: #2b5c8f;
+  --callout-rule: #dde5ee;
+  --callout-wash-start: rgba(43, 92, 143, 0.048);
+  --callout-wash-mid: rgba(43, 92, 143, 0.012);
+  --callout-badge-bg: #edf3f9;
+  --callout-badge-border: #c8d9ea;
+  --callout-icon: #1d4b7a;
+  --callout-link-line: #7ba0c4;
+  --callout-accent-ink: #1d4b7a;
+}
+
+.callout.tip {
+  --callout-rail: #4d7c0f;
+  --callout-rule: #dfe8cf;
+  --callout-wash-start: rgba(77, 124, 15, 0.052);
+  --callout-wash-mid: rgba(77, 124, 15, 0.014);
+  --callout-badge-bg: #f1f6e4;
+  --callout-badge-border: #cde0ae;
+  --callout-icon: #365314;
+  --callout-link-line: #88a852;
+  --callout-accent-ink: #365314;
+}
+
+.callout.warning {
+  --callout-rail: #b4690e;
+  --callout-rule: #ede2d0;
+  --callout-wash-start: rgba(180, 105, 14, 0.055);
+  --callout-wash-mid: rgba(180, 105, 14, 0.015);
+  --callout-badge-bg: #fbf3e4;
+  --callout-badge-border: #e7cfa4;
+  --callout-icon: #8a4b08;
+  --callout-link-line: #c79654;
+  --callout-accent-ink: #8a4b08;
+}
+
+.callout.danger {
+  --callout-rail: #b42318;
+  --callout-rule: #eedbda;
+  --callout-wash-start: rgba(180, 35, 24, 0.052);
+  --callout-wash-mid: rgba(180, 35, 24, 0.014);
+  --callout-badge-bg: #fcf0ef;
+  --callout-badge-border: #e9c4c0;
+  --callout-icon: #911b12;
+  --callout-link-line: #cc817b;
+  --callout-accent-ink: #911b12;
+}
+
+/* Desktop hanging-indent grid placement */
+.callout .header {
+  display: contents;
+}
+
+.callout .icon {
+  grid-column: 1;
+  grid-row: 1;
+  box-sizing: border-box;
+  width: 22px;
+  height: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border-radius: 3px;
+  border: 1px solid var(--callout-badge-border);
+  background-color: var(--callout-badge-bg);
+  color: var(--callout-icon);
+}
+
+/* Optically center the 22px badge on the first line of untitled 15.5px/1.65 DM Sans prose (~13px). */
+.callout:not(.hasTitle) .icon {
+  margin-top: 2px;
+}
+
+.callout.hasTitle .icon {
+  margin-top: 0;
+}
+
+.callout .svg {
+  display: block;
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+.callout .title {
+  grid-column: 2;
+  grid-row: 1;
+  min-width: 0;
+  margin: 0;
+  font-family: var(--font-body), system-ui, -apple-system, sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.375;
+  letter-spacing: -0.015em;
+  color: #111311;
+  text-wrap: pretty;
+}
+
+.callout .body {
+  grid-column: 2;
+  grid-row: 1;
+  min-width: 0;
+  font-size: 0.96875rem;
+  line-height: 1.65;
+  color: #2f352e;
+  overflow-wrap: break-word;
+}
+
+.callout.hasTitle .body {
+  grid-row: 2;
+}
+
+/* Children typography — explicitly overrides .prose descendant rules */
+.callout .body p {
+  margin-top: 0.75em;
+  margin-bottom: 0.75em;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.callout .body ul,
+.callout .body ol {
+  margin-top: 0.75em;
+  margin-bottom: 0.75em;
+  padding-left: 1.35em;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.callout .body ul {
+  list-style-type: disc;
+}
+
+.callout .body ol {
+  list-style-type: decimal;
+}
+
+.callout .body li {
+  margin-top: 0.35em;
+  margin-bottom: 0.35em;
+  padding-left: 0.15em;
+}
+
+.callout .body li::marker {
+  color: var(--callout-rail);
+}
+
+.callout .body li > p {
+  margin-top: 0.35em;
+  margin-bottom: 0.35em;
+}
+
+.callout .body li > p:first-child {
+  margin-top: 0;
+}
+
+.callout .body li > p:last-child {
+  margin-bottom: 0;
+}
+
+.callout .body > :first-child {
+  margin-top: 0;
+}
+
+.callout .body > :last-child {
+  margin-bottom: 0;
+}
+
+.callout .body strong {
+  font-weight: 600;
+  color: #111311;
+}
+
+.callout .body a {
+  color: #111311;
+  text-decoration: underline;
+  text-decoration-color: var(--callout-link-line);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  text-decoration-skip-ink: auto;
+  transition: color 0.15s ease, text-decoration-color 0.15s ease;
+}
+
+.callout .body a:hover {
+  color: var(--callout-accent-ink);
+  text-decoration-color: var(--callout-accent-ink);
+}
+
+.callout .body a:focus-visible {
+  outline: 2px solid var(--callout-rail);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+.callout .body :not(pre) > code {
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.85em;
+  background-color: rgba(17, 19, 17, 0.055);
+  border: 1px solid rgba(17, 19, 17, 0.08);
+  padding: 0.1em 0.36em;
+  border-radius: 3px;
+  color: #1c201b;
+  overflow-wrap: anywhere;
+}
+
+/* Mobile (<= 520px, including 390px phone): reclaim full reading width so icon never wastes a column. */
+@media (max-width: 520px) {
+  .callout {
+    display: flow-root;
+    padding: 1rem 0.875rem 1rem 1rem;
+  }
+
+  .callout.hasTitle .header {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.625rem;
+    margin-bottom: 0.4375rem;
+  }
+
+  .callout.hasTitle .icon {
+    margin-top: 0;
+  }
+
+  .callout:not(.hasTitle) .icon {
+    float: left;
+    /* 1.5px + 22px = 23.5px bottom < 25.575px line-1 height, guaranteeing line 2 runs full width. */
+    margin-top: 1.5px;
+    margin-right: 0.625rem;
+    margin-bottom: 0;
+  }
+
+  .callout:not(.hasTitle) .body > ul:first-child,
+  .callout:not(.hasTitle) .body > ol:first-child {
+    display: flow-root;
+  }
+}
