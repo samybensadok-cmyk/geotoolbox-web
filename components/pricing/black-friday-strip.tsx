@@ -1,7 +1,7 @@
 "use client"
 
 import { useSyncExternalStore } from "react"
-import { BF, BF_COPY, bfEndLabel, bfLocale, bfPhase, bfStartLabel, formatBfCountdown, type BfPhase } from "@/lib/black-friday"
+import { BF, bfCopy, bfEndLabel, bfLabel, bfLocale, bfPhase, bfStartLabel, formatBfCountdown, type BfPhase, bfLabelEndEpoch } from "@/lib/black-friday"
 import { useCountdown } from "@/components/promo/use-countdown"
 import { BfCountdown } from "@/components/promo/bf-countdown"
 import st from "./pricing-experience.module.css"
@@ -22,15 +22,16 @@ function subscribe(cb: () => void): () => void {
   const id = window.setInterval(cb, 30_000)
   return () => window.clearInterval(id)
 }
-const snapshot = (): string => bfPhase()
-const serverSnapshot = (): string => "off"
+// SG_BF2026_CYBER: the snapshot carries the label too, so the strip re-renders when the name changes at midnight PT.
+const snapshot = (): string => `${bfPhase()}|${bfLabel()}`
+const serverSnapshot = (): string => "off|bf"
 
 export function BlackFridayStrip({ locale = "en" }: { locale?: string }) {
-  const phase = useSyncExternalStore(subscribe, snapshot, serverSnapshot) as BfPhase
-  const msLeft = useCountdown(phase === "live" ? Math.floor(Date.parse(BF.endIso) / 1000) : null)
+  const phase = useSyncExternalStore(subscribe, snapshot, serverSnapshot).split("|")[0] as BfPhase
+  const msLeft = useCountdown(phase === "live" ? bfLabelEndEpoch() : null)
   if (phase === "off") return null
   const loc = bfLocale(locale)
-  const t = BF_COPY[loc]
+  const t = bfCopy(loc)
   const endLabel = bfEndLabel(loc)
   if (phase === "teaser") {
     return (

@@ -3,7 +3,7 @@
 import { useEffect, useState, useSyncExternalStore } from "react"
 import { usePathname } from "next/navigation"
 import { trackEvent } from "@/lib/analytics"
-import { BF, BF_COPY, bfCountdownEpoch, bfLocale, bfPhase, formatBfCountdown } from "@/lib/black-friday"
+import { BF, bfCopy, bfCountdownEpoch, bfLabel, bfLocale, bfPhase, formatBfCountdown } from "@/lib/black-friday"
 import { useCountdown } from "@/components/promo/use-countdown"
 import { BfCountdown } from "@/components/promo/bf-countdown"
 
@@ -34,7 +34,13 @@ function subscribeDismiss(cb: () => void): () => void {
 }
 function readDismissed(): string {
   try {
-    return [localStorage.getItem(dismissKey("teaser")) === "1" ? "t" : "", localStorage.getItem(dismissKey("live")) === "1" ? "l" : ""].join("")
+    // SG_BF2026_CYBER: "c" = dismissed under the Cyber Monday / last-chance label (its own key, so a visitor who
+    // closed the Black Friday bar sees the relabelled one once).
+    return [
+      localStorage.getItem(dismissKey("teaser")) === "1" ? "t" : "",
+      localStorage.getItem(dismissKey("live")) === "1" ? "l" : "",
+      localStorage.getItem(dismissKey("cyber")) === "1" ? "c" : "",
+    ].join("")
   } catch {
     return ""
   }
@@ -46,16 +52,19 @@ function isSuppressedPath(pathname: string | null): boolean {
 }
 
 export function BlackFridayBanner({ locale = "en" }: { locale?: string }) {
-  const stored = useSyncExternalStore(subscribeDismiss, readDismissed, () => "tl")
+  const stored = useSyncExternalStore(subscribeDismiss, readDismissed, () => "tlc")
   const [closedPhase, setClosedPhase] = useState<string | null>(null)
   const pathname = usePathname()
   const loc = bfLocale(locale)
-  const t = BF_COPY[loc]
+  const t = bfCopy(loc)
   const phase = bfPhase()
+  const label = bfLabel()
+  // The dismissal slot: teaser, live (Black Friday label) or cyber (Cyber Monday and last chance share one).
+  const slot = phase === "teaser" ? "teaser" : label === "bf" ? "live" : "cyber"
   const msLeft = useCountdown(bfCountdownEpoch())
-  const dismissed = closedPhase === phase || (phase === "teaser" ? stored.includes("t") : stored.includes("l"))
+  const dismissed = closedPhase === slot || stored.includes(slot === "teaser" ? "t" : slot === "live" ? "l" : "c")
   const visible = phase === "live" && (msLeft === null || msLeft > 0) && !dismissed && !isSuppressedPath(pathname)
-  const variant = `${BF.campaign}-${phase}`
+  const variant = label === "bf" ? `${BF.campaign}-${phase}` : `${BF.campaign}-${phase}-${label}`
 
   useEffect(() => {
     if (!visible) return
@@ -97,12 +106,12 @@ export function BlackFridayBanner({ locale = "en" }: { locale?: string }) {
         aria-label={t.dismiss}
         onClick={() => {
           try {
-            localStorage.setItem(dismissKey(phase), "1")
+            localStorage.setItem(dismissKey(slot), "1")
           } catch {
             /* ignore */
           }
           trackEvent("promo_banner_dismiss", { promo_variant: variant, locale: loc, page_path: pathname })
-          setClosedPhase(phase)
+          setClosedPhase(slot)
           window.dispatchEvent(new Event(DISMISS_EVENT))
         }}
         className="absolute right-2 top-1/2 -translate-y-1/2 rounded px-1.5 text-white/60 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70"

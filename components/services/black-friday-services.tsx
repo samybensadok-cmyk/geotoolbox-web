@@ -1,7 +1,7 @@
 "use client"
 
 import { useBfLive } from "@/components/promo/use-bf-live"
-import { BF, BF_CARD_COPY, BF_SERVICES, bfEndLabel, bfLocale, bfServicePrice, fmtUsd, formatBfCountdown, parseUsd } from "@/lib/black-friday"
+import { BF_CARD_COPY, BF_SERVICES, bfBadge, bfEndLabel, bfLocale, bfName, bfServicePrice, fmtUsd, formatBfCountdown, parseUsd, bfLabelEndEpoch } from "@/lib/black-friday"
 import { useCountdown } from "@/components/promo/use-countdown"
 import { BfCountdown } from "@/components/promo/bf-countdown"
 import b from "./black-friday-services.module.css"
@@ -48,7 +48,7 @@ export function BfRetainerNote({ href }: { href?: string }) {
   if (!live || isDirectBuy(href)) return null
   return (
     <span className={b.note}>
-      Black Friday: {BF_SERVICES.retainerMonth1PercentOff}% off month 1 if signed by Dec 2
+      {bfName("en")}: {BF_SERVICES.retainerMonth1PercentOff}% off month 1 if signed by Dec 2
     </span>
   )
 }
@@ -56,14 +56,14 @@ export function BfRetainerNote({ href }: { href?: string }) {
 /** Full-width band at the top of every services page while the offer is live. */
 export function BfServicesBand() {
   const live = useBfLive()
-  const msLeft = useCountdown(live ? Math.floor(Date.parse(BF.endIso) / 1000) : null)
+  const msLeft = useCountdown(live ? bfLabelEndEpoch() : null)
   if (!live) return null
   return (
-    <section aria-label="Black Friday offer on services" className={b.band}>
+    <section aria-label={`${bfName("en")} offer on services`} className={b.band}>
       <div className={b.bandInner}>
         <div className={b.bandCopy}>
           <p className={b.bandHead}>
-            <span className={b.chip}>BLACK FRIDAY</span>
+            <span className={b.chip}>{bfBadge("en")}</span>
             <strong className={b.bandTitle}>{BF_SERVICES.percentOff}% off our done-for-you services</strong>
           </p>
           <p className={b.bandPrices}>

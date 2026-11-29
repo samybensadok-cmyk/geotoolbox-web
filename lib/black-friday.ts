@@ -32,8 +32,24 @@ export const BF = {
   /** SITE DISPLAY end (banner, exit popup, pricing strip, services countdown + "Ends <date>" labels):
    *  = Sun 2026-11-29 23:59:59 America/Los_Angeles (PST, UTC-8). Operator 2026-11-26: the site timer ends this
    *  Sunday at midnight PT, copy unchanged; timer + banner get extended and relabelled for Cyber Monday next week.
-   *  The OFFER itself still runs to offerEndIso (backend + Stripe unchanged). */
-  endIso: "2026-11-30T07:59:59Z",
+   *  The OFFER itself still runs to offerEndIso (backend + Stripe unchanged).
+   *  SG_BF2026_CYBER (2026-11-29): that extension. The site display now runs to the real end of the offer
+   *  (= offerEndIso), and the label changes inside the live window (see bfLabel): Black Friday until Sunday night,
+   *  Cyber Monday on Monday and Tuesday (48 h), last chance on Wednesday. Each label counts down to its own end
+   *  (labelEndIso); no date or discount of the offer itself moves. */
+  endIso: "2026-12-03T07:59:59Z",
+  /** Mon 2026-11-30 00:00 PT: the label becomes Cyber Monday. */
+  cyberStartIso: "2026-11-30T08:00:00Z",
+  /** Wed 2026-12-02 00:00 PT: the label becomes last chance, to the end of the offer. Operator 2026-11-29: Cyber
+   *  Monday runs 48 h (Mon + Tue). To run it longer, move this AND labelEndIso.cyber together (never past endIso). */
+  lastChanceStartIso: "2026-12-02T08:00:00Z",
+  /** What the visible countdown and the "Ends <date>" line point to under each label: Sunday night (unchanged from
+   *  the 11-26 setting), Tuesday night (end of the 48 h Cyber Monday), then the end of the offer. */
+  labelEndIso: {
+    bf: "2026-11-30T07:59:59Z",
+    cyber: "2026-12-02T07:59:59Z",
+    last: "2026-12-03T07:59:59Z",
+  },
   /** OFFER end = Wed 2026-12-02 23:59:59 America/Los_Angeles (PST, UTC-8). Mirrors SG_BF2026['end'] (backend stops
    *  applying the code after it). Stripe redeem_by / expires_at = 2026-12-03T10:00:00Z, a 2 h tail so a session
    *  created just before the end can still be paid. The email countdown GIF stays on this date (sent emails say Dec 2). */
@@ -59,6 +75,15 @@ export function bfPhase(now: Date = new Date()): BfPhase {
   return "off"
 }
 
+/** SG_BF2026_CYBER: which name the live offer carries right now. Display only; the offer is the same throughout. */
+export type BfLabel = "bf" | "cyber" | "last"
+export function bfLabel(now: Date = new Date()): BfLabel {
+  const t = now.getTime()
+  if (t >= Date.parse(BF.lastChanceStartIso)) return "last"
+  if (t >= Date.parse(BF.cyberStartIso)) return "cyber"
+  return "bf"
+}
+
 export function isBfRush(now: Date = new Date()): boolean {
   return bfPhase(now) === "live" && now.getTime() >= Date.parse(BF.rushStartIso)
 }
@@ -67,8 +92,13 @@ export function isBfRush(now: Date = new Date()): boolean {
 export function bfCountdownEpoch(now: Date = new Date()): number | null {
   const p = bfPhase(now)
   if (p === "teaser") return Math.floor(Date.parse(BF.startIso) / 1000)
-  if (p === "live") return Math.floor(Date.parse(BF.endIso) / 1000)
+  if (p === "live") return bfLabelEndEpoch(now)
   return null
+}
+
+/** Unix SECONDS of the end of the current label (the date the countdown and the "Ends" line show). */
+export function bfLabelEndEpoch(now: Date = new Date()): number {
+  return Math.floor(Date.parse(BF.labelEndIso[bfLabel(now)]) / 1000)
 }
 
 export function bfLocale(locale: string | undefined): SaleLocale {
@@ -81,7 +111,7 @@ function label(iso: string, locale: SaleLocale): string {
   return new Intl.DateTimeFormat(loc, { weekday: "long", month: "long", day: "numeric", timeZone: "America/Los_Angeles" }).format(new Date(iso))
 }
 export const bfStartLabel = (l: SaleLocale) => label(BF.startIso, l)
-export const bfEndLabel = (l: SaleLocale) => label(BF.endIso, l)
+export const bfEndLabel = (l: SaleLocale, now: Date = new Date()) => label(BF.labelEndIso[bfLabel(now)], l)
 
 export { formatSaleCountdown as formatBfCountdown }
 
@@ -204,6 +234,34 @@ export const BF_COPY: Record<SaleLocale, Copy> = {
       `Black Friday von ${s}, 0:00 Uhr, bis ${e}, 23:59 Uhr (Pazifikzeit): 40 % Rabatt auf das erste Jahr jedes Jahrestarifs, 30 % auf die ersten 3 Monate jedes Monatstarifs, für neue Abos, beim Bezahlen automatisch abgezogen.`,
     stripLive: (e) => `Für neue Abos. Wird beim Bezahlen abgezogen, ohne Code. Endet am ${e} um 23:59 Uhr (Pazifikzeit).`,
   },
+}
+
+/** SG_BF2026_CYBER: the offer's name per label. `name` replaces the leading "Black Friday" of a sentence. */
+const BF_LABEL_NAMES: Record<SaleLocale, Record<Exclude<BfLabel, "bf">, { badge: string; name: string }>> = {
+  en: { cyber: { badge: "CYBER MONDAY", name: "Cyber Monday" }, last: { badge: "LAST CHANCE", name: "Last chance" } },
+  fr: { cyber: { badge: "CYBER MONDAY", name: "Cyber Monday" }, last: { badge: "DERNIER JOUR", name: "Dernier jour" } },
+  es: { cyber: { badge: "CYBER MONDAY", name: "Cyber Monday" }, last: { badge: "ÚLTIMO DÍA", name: "Último día" } },
+  de: { cyber: { badge: "CYBER MONDAY", name: "Cyber Monday" }, last: { badge: "LETZTER TAG", name: "Letzter Tag" } },
+}
+
+/** "Black Friday" / "Cyber Monday" / "Last chance" in the visitor's language, for the current label. */
+export function bfName(locale: SaleLocale, now: Date = new Date()): string {
+  const l = bfLabel(now)
+  return l === "bf" ? "Black Friday" : BF_LABEL_NAMES[locale][l].name
+}
+/** The badge text for the current label ("BLACK FRIDAY", "CYBER MONDAY", ...). */
+export function bfBadge(locale: SaleLocale, now: Date = new Date()): string {
+  const l = bfLabel(now)
+  return l === "bf" ? BF_COPY[locale].badge : BF_LABEL_NAMES[locale][l].badge
+}
+/** BF_COPY for the current label: same offer copy, with the badge and the leading name swapped. */
+export function bfCopy(locale: SaleLocale, now: Date = new Date()): Copy {
+  const base = BF_COPY[locale]
+  const l = bfLabel(now)
+  if (l === "bf") return base
+  const { badge, name } = BF_LABEL_NAMES[locale][l]
+  const swap = (s: string) => s.replace(/^Black Friday/, name)
+  return { ...base, badge, mobileHeadline: swap(base.mobileHeadline), teaserLead: swap(base.teaserLead), liveLead: swap(base.liveLead) }
 }
 
 /**

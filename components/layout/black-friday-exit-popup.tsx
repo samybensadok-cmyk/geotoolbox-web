@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react"
 import { usePathname } from "next/navigation"
 import { trackEvent } from "@/lib/analytics"
 import { PLANS } from "@/lib/plans"
-import { BF, bfEndLabel, bfLocale, bfPhase, formatBfCountdown, isBfRush } from "@/lib/black-friday"
+import { BF, bfEndLabel, bfLocale, bfName, bfPhase, formatBfCountdown, isBfRush, bfLabelEndEpoch } from "@/lib/black-friday"
 import { useCountdown } from "@/components/promo/use-countdown"
 import { BfCountdown } from "@/components/promo/bf-countdown"
 import type { SaleLocale } from "@/lib/sale"
@@ -100,7 +100,7 @@ export function BlackFridayExitPopup({ locale = "en" }: { locale?: string }) {
   const t = COPY[loc]
   const dialogRef = useRef<HTMLDivElement>(null)
   const ctaRef = useRef<HTMLAnchorElement>(null)
-  const msLeft = useCountdown(open ? Math.floor(Date.parse(BF.endIso) / 1000) : null)
+  const msLeft = useCountdown(open ? bfLabelEndEpoch() : null)
 
   const suppressed = isSuppressedPath(pathname)
   const suppressedRef = useRef(suppressed)
@@ -179,7 +179,7 @@ export function BlackFridayExitPopup({ locale = "en" }: { locale?: string }) {
       <div ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby="bf-exit-headline" className="relative w-full max-w-md animate-fade-up overflow-hidden rounded-3xl bg-neutral-950 text-white shadow-[0_32px_80px_-24px_rgba(0,0,0,0.6)]">
         <button type="button" aria-label={t.close} onClick={dismiss} className="absolute right-4 top-4 rounded-full p-1.5 text-white/50 hover:bg-white/10 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-yellow-300">✕</button>
         <div className="p-7 sm:p-8">
-          <span className="rounded-sm bg-yellow-400 px-2 py-0.5 text-[11px] font-extrabold uppercase tracking-[0.12em] text-neutral-950">{t.eyebrow}</span>
+          <span className="rounded-sm bg-yellow-400 px-2 py-0.5 text-[11px] font-extrabold uppercase tracking-[0.12em] text-neutral-950">{bfName(loc)}</span>
           <h2 id="bf-exit-headline" className="mt-4 text-[1.65rem] font-extrabold leading-tight tracking-tight">{t.headline}</h2>
           <p className="mt-4 flex items-baseline gap-2">
             <span className="text-[2.6rem] font-extrabold leading-none text-yellow-300">{money(BF_MO, loc)}</span>
