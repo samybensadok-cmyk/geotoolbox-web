@@ -123,7 +123,7 @@ export default async function PricingPage({
       {/* SG_BF2026_CM_TAKEOVER: 48 h Cyber Monday hero. Server HTML keeps it hidden; this inline script shows it
           before first paint while the window is open (no flash, no layout shift). H1, metadata and JSON-LD unchanged. */}
       <script dangerouslySetInnerHTML={{ __html: CM_TAKEOVER_SCRIPT }} />
-      <CyberTakeover locale={locale} money={cardsCopy.money} mostPopular={cardsCopy.badge.mostPopular} plansAnchor={PLANS_ANCHOR} />
+      <CyberTakeover locale={locale} money={cardsCopy.money} mostPopular={cardsCopy.badge.mostPopular} trialCta={cardsCopy.cta.startTrial ?? "Start 7-day free trial"} />
       <section className={`${k.heroGlow} ${styles.hero}`}>
         <div className={k.wrap}>
           <Index label={t("hero.eyebrow")} />

@@ -108,7 +108,9 @@ export function bfLocale(locale: string | undefined): SaleLocale {
 function label(iso: string, locale: SaleLocale): string {
   const loc = locale === "fr" ? "fr-FR" : locale === "es" ? "es-ES" : locale === "de" ? "de-DE" : "en-US"
   // "Monday, November 23" / "lundi 23 novembre" / "lunes, 23 de noviembre" / "Montag, 23. November"
-  return new Intl.DateTimeFormat(loc, { weekday: "long", month: "long", day: "numeric", timeZone: "America/Los_Angeles" }).format(new Date(iso))
+  const s = new Intl.DateTimeFormat(loc, { weekday: "long", month: "long", day: "numeric", timeZone: "America/Los_Angeles" }).format(new Date(iso))
+  // French writes the first of the month as "1er" ("mardi 1er décembre").
+  return locale === "fr" ? s.replace(/ 1 /, " 1er ") : s
 }
 export const bfStartLabel = (l: SaleLocale) => label(BF.startIso, l)
 export const bfEndLabel = (l: SaleLocale, now: Date = new Date()) => label(BF.labelEndIso[bfLabel(now)], l)
@@ -396,9 +398,9 @@ export function cmTakeoverOn(now: number = Date.now(), search = ""): boolean {
   return now >= CM_TAKEOVER.startMs && now <= CM_TAKEOVER.endMs
 }
 
-export const CM_TAKEOVER_COPY: Record<SaleLocale, { title: string; endsIn: string; perMo: string; billed: string; monthly: string; cta: string }> = {
-  en: { title: "Cyber Monday", endsIn: "Sale ends in", perMo: "/mo", billed: "billed yearly, year one", monthly: "Prefer monthly? 30% off your first 3 months.", cta: "Claim the offer" },
-  fr: { title: "Cyber Monday", endsIn: "L’offre se termine dans", perMo: "/mois", billed: "facturé à l’année, 1re année", monthly: "Plutôt au mois ? −30 % sur vos 3 premiers mois.", cta: "J’en profite" },
-  es: { title: "Cyber Monday", endsIn: "La oferta termina en", perMo: "/mes", billed: "facturado anualmente, primer año", monthly: "¿Prefieres pago mensual? 30 % de descuento en tus 3 primeros meses.", cta: "Aprovechar oferta" },
-  de: { title: "Cyber Monday", endsIn: "Angebot endet in", perMo: "/Monat", billed: "jährlich abgerechnet, 1. Jahr", monthly: "Lieber monatlich? 30 % Rabatt auf deine ersten 3 Monate.", cta: "Angebot sichern" },
+export const CM_TAKEOVER_COPY: Record<SaleLocale, { title: string; endsIn: string; perMo: string; yearOne: (total: string, full: string) => string; monthly: string }> = {
+  en: { title: "Cyber Monday", endsIn: "Sale ends in", perMo: "/mo", yearOne: (t, f) => `${t} for year one, then ${f}/yr`, monthly: "Prefer monthly? 30% off your first 3 months." },
+  fr: { title: "Cyber Monday", endsIn: "L’offre se termine dans", perMo: "/mois", yearOne: (t, f) => `${t} la 1re année, puis ${f}/an`, monthly: "Plutôt au mois ? −30 % sur vos 3 premiers mois." },
+  es: { title: "Cyber Monday", endsIn: "La oferta termina en", perMo: "/mes", yearOne: (t, f) => `${t} el primer año, luego ${f}/año`, monthly: "¿Prefieres pago mensual? 30 % de descuento en tus 3 primeros meses." },
+  de: { title: "Cyber Monday", endsIn: "Angebot endet in", perMo: "/Monat", yearOne: (t, f) => `${t} im 1. Jahr, danach ${f}/Jahr`, monthly: "Lieber monatlich? 30 % Rabatt auf deine ersten 3 Monate." },
 }

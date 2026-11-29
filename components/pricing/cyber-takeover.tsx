@@ -4,6 +4,7 @@ import { useEffect, useLayoutEffect, useState } from "react"
 import { trackEvent } from "@/lib/analytics"
 import { PLANS } from "@/lib/plans"
 import { fmtPromoAmount } from "@/lib/promo"
+import { currencyParam } from "@/lib/i18n/currency"
 import {
   CM_TAKEOVER,
   CM_TAKEOVER_COPY,
@@ -37,12 +38,13 @@ export function CyberTakeover({
   locale = "en",
   money,
   mostPopular,
-  plansAnchor,
+  trialCta,
 }: {
   locale?: string
   money: string
   mostPopular: string
-  plansAnchor: string
+  /** "Start 7-day free trial" in the page locale (pricing.cards.cta.startTrial). */
+  trialCta: string
 }) {
   const loc = bfLocale(locale)
   const [on, setOn] = useState(false)
@@ -109,10 +111,6 @@ export function CyberTakeover({
         </div>
         {msLeft !== null && <span className="sr-only">{formatBfCountdown(msLeft, loc)}</span>}
 
-        <a href={`#${plansAnchor}`} className={s.cta} onClick={() => click("button")}>
-          {t.cta} <span aria-hidden="true">→</span>
-        </a>
-
         <ul className={s.cards}>
           {cards.map((p) => {
             const isFeatured = p.id === featured
@@ -122,10 +120,12 @@ export function CyberTakeover({
             const yearOne = bfAnnualYear(p.priceYearly as number, pct)
             const perMo = Math.round((yearOne / 12) * 100) / 100
             const listMo = Math.round(((p.priceYearly as number) / 12) * 100) / 100
+            // Same signup deep link as the regular cards (pricing-cards.tsx), annual preselected.
+            const href = `${p.cta.href}&plan=${p.id}&interval=annual${currencyParam(locale)}`
             return (
               <li key={p.id} className={`${s.card} ${isFeatured ? s.cardFeatured : ""}`}>
-                <a href={`#${plansAnchor}`} className={s.cardLink} onClick={() => click(p.id)}>
-                  {isFeatured && <span className={s.pill}>{mostPopular}</span>}
+                {isFeatured && <span className={s.pill}>{mostPopular}</span>}
+                <div className={s.cardLink}>
                   <span className={s.planName}>{p.name}</span>
                   <span className={s.pct}>
                     <span className={s.minus}>−</span>
@@ -133,17 +133,14 @@ export function CyberTakeover({
                     <sup className={s.sup}>%</sup>
                   </span>
                   <span className={s.price}>
+                    <s className={s.wasInline}>{fmt(listMo)}</s>
                     {fmt(perMo)}
                     <span className={s.priceUnit}>{t.perMo}</span>
                   </span>
-                  <span className={s.per}>
-                    <s className={s.was}>
-                      {fmt(listMo)}
-                      {t.perMo}
-                    </s>{" "}
-                    · {t.billed}
-                  </span>
-                </a>
+                  <a href={href} className={`${s.cardCta} ${isFeatured ? s.cardCtaPrimary : ""}`} onClick={() => click(p.id)}>
+                    {trialCta} <span aria-hidden="true">→</span>
+                  </a>
+                </div>
               </li>
             )
           })}
@@ -160,7 +157,8 @@ export function CyberTakeover({
 /** "Tuesday, December 1": the takeover's own end, in the visitor's language (Pacific date). */
 function endLabel(loc: "en" | "fr" | "es" | "de"): string {
   const l = loc === "fr" ? "fr-FR" : loc === "es" ? "es-ES" : loc === "de" ? "de-DE" : "en-US"
-  return new Intl.DateTimeFormat(l, { weekday: "long", month: "long", day: "numeric", timeZone: "America/Los_Angeles" }).format(
+  const s = new Intl.DateTimeFormat(l, { weekday: "long", month: "long", day: "numeric", timeZone: "America/Los_Angeles" }).format(
     new Date(CM_TAKEOVER.endMs)
   )
+  return loc === "fr" ? s.replace(/ 1 /, " 1er ") : s
 }
