@@ -2,7 +2,7 @@
 title: "Claude Fable 5.2 : prix, benchmarks et coût réel"
 description: "Claude Fable 5.2 (9 novembre 2026) coûte 8 $ et 40 $ par million de tokens, 20 % de moins que Fable 5.1. Coût par tâche selon l'effort, accès en France."
 date: "2026-11-10"
-updated: "2026-11-18"
+updated: "2026-11-29"
 author: "Samy BEN SADOK"
 tags: ["claude-fable-5-2", "claude", "anthropic", "fable-5-2", "llm", "ai-news", "guide"]
 recheckBy: "2026-12-14"  # vérifié le 2026-11-16 : dates de l'offre de lancement face à l'article d'aide et à la page de lancement d'Anthropic (aucune prolongation annoncée), délai Enterprise, recalcul du classement Cognition (11/11), vitesse chez Artificial Analysis ; NON vérifié : autres classements, chiffres de la System Card, liste du mode rapide, prix des formules
@@ -79,11 +79,27 @@ Les chiffres de vitesse et de blocages viennent de [l'annonce d'Anthropic](https
 
 La baisse d'environ 55 % des blocages a été mesurée lors des premiers tests d'Anthropic sur claude.ai, Claude Code et Cowork : environ 60 % de blocages en moins en cybersécurité et 40 % en biologie.
 
-Les anciens modèles restent en service. La [page des retraits de modèles](https://platform.claude.com/docs/en/about-claude/model-deprecations) d'Anthropic indique que Fable 5.1 est actif et ne sera pas retiré avant le 1er septembre 2027, et que le Fable 5 d'origine l'est aussi, sans retrait avant le 9 juin 2027.
+### Fable 5.1 reste disponible
 
-Les 3 modèles restent accessibles avec une formule payante, sous réserve des réglages des administrateurs sur Team et Enterprise. Notre [analyse de Fable 5.1](https://geotoolbox.ai/blog/claude-fable-5-1) reste en ligne comme archive de ce lancement.
+La [page de Fable 5.1](https://platform.claude.com/docs/en/models/fable-5-1/overview) de la documentation d'Anthropic le range parmi les modèles actifs mais anciens (« legacy »), sans retrait avant le 1er septembre 2027, et recommande de passer à Fable 5.2. Situation au 29 novembre 2026 :
 
-Le 12 juin 2026, une directive américaine de contrôle des exportations a conduit Anthropic à [désactiver le Fable 5 d'origine](https://www.anthropic.com/news/fable-mythos-access) pour tous ses clients. Le modèle est [revenu le 1er juillet 2026](https://www.anthropic.com/news/redeploying-fable-5), une fois ces contrôles levés. Notre article sur [l'interdiction de Fable 5](https://geotoolbox.ai/blog/fable-5-ban) retrace cet épisode.
+<table>
+<thead>
+<tr><th>Question</th><th>Réponse</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>Combien coûte-t-il ?</strong></td><td>10 $ / 50 $ par million de tokens, soit 25 % de plus que les 8 $ / 40 $ de Fable 5.2</td></tr>
+<tr><td><strong>Quelle date de coupure des connaissances ?</strong></td><td>Juin 2026, comme Fable 5.2</td></tr>
+<tr><td><strong>Est-il gratuit ?</strong></td><td>Non. Il est absent de la formule Free. Dans les formules payantes, on le choisit par son nom (Claude Code 2.1.255 ou plus récent), sous réserve des réglages des administrateurs sur Team et Enterprise. Max, Ultra et les sièges premium l'incluent jusqu'à 50 % des limites d'usage hebdomadaires ; avec Pro et les sièges standard, il passe par des crédits d'usage</td></tr>
+<tr><td><strong>Que valent ses benchmarks ?</strong></td><td>Ils figurent dans la colonne Fable 5.1 du tableau de données fournisseur plus bas</td></tr>
+</tbody>
+</table>
+
+### Fable 5 et l'interdiction d'exportation de juin 2026
+
+Fable 5 est sorti le 9 juin 2026, et le 12 juin une directive américaine de contrôle des exportations a interdit à tout ressortissant étranger, aux États-Unis comme à l'étranger, l'accès à Fable 5 et à Mythos 5. Anthropic ne pouvait pas vérifier la nationalité en temps réel et a donc [désactivé les deux modèles pour tous ses clients](https://www.anthropic.com/news/fable-mythos-access) ; Mythos 5 est le même modèle avec moins de garde-fous.
+
+Selon Anthropic, la directive faisait suite à un rapport d'Amazon sur une requête qui avait amené Fable 5 à identifier des failles logicielles, que des modèles moins puissants comme Opus 4.8 et GPT-5.5 savent aussi trouver. Les contrôles ont été levés le 30 juin et Fable 5 est [revenu le 1er juillet 2026](https://www.anthropic.com/news/redeploying-fable-5), 19 jours après la coupure, avec un classificateur plus strict qui, d'après Anthropic, bloque cette technique dans plus de 99 % des cas et signale davantage de requêtes de code bénignes. Mythos 5 n'est revenu que pour un groupe d'organisations américaines, après l'approbation du gouvernement le 26 juin.
 
 ## Prix de Claude Fable 5.2 : tarifs de l'API, mode rapide, cache et Batch
 
@@ -225,12 +241,6 @@ Ce tableau se lit avec 5 réserves :
 3. **Fable n'est pas en tête sur toutes les lignes.** Gemini 4 Carbon est devant sur AutomationBench, 53,9 % contre 51,4 %. Dans ce tableau, Opus 5.5 est devant sur le score Elo d'AA-Briefcase, 1800 contre 1785, alors que Fable obtient la meilleure note sur la grille d'évaluation de ce test. Sur le classement en direct d'Artificial Analysis, Sonnet 5.5 (1816) et Opus 5.5 (1801) sont tous deux devant Fable (1785) au 10 novembre 2026.
 4. **Le contexte long ne lui donne pas l'avantage.** Sur ProgramBench, un test de code exécuté dans une seule fenêtre d'un million de tokens, la System Card place Fable 5.2 à 85,6 %, sous Fable 5.1 (87,6 %) et Opus 5.5 (91,2 %). Fable 5.2 a épuisé son contexte sur 68 % des tâches. Quand on lui indiquait le contexte restant, il atteignait 91,6 %.
 5. **RoboDojo est une simulation**, exécutée par Anthropic.
-
-L'annonce met aussi en avant des prouesses qu'aucun tableau ne résume, sans en chiffrer le coût :
-
-- Une équipe de 1 000 agents a formalisé la démonstration du dernier théorème de Fermat en 30 heures. La System Card précise que l'exercice a tourné sur une version antérieure du modèle et s'est appuyé sur les définitions d'une formalisation précédente.
-- Le modèle a résolu 2 problèmes ouverts de la physique des trous noirs.
-- Il a conçu 3 appareils électroniques fonctionnels avec Diode, une société spécialisée dans les circuits imprimés.
 
 Passons aux classements indépendants, tous relevés les 9 et 10 novembre 2026 :
 
@@ -403,7 +413,8 @@ Côté coût, selon la System Card d'Anthropic, Fable 5.2 en effort high obtient
 - Redéploiement de Fable 5 - Anthropic, 30 juin 2026 - `anthropic.com/news/redeploying-fable-5`
 - Tarifs - documentation de la Claude Platform, consultée le 10 novembre 2026 - `platform.claude.com/docs/en/about-claude/pricing`
 - Présentation des modèles - documentation de la Claude Platform, consultée le 10 novembre 2026 - `platform.claude.com/docs/en/models/overview`
-- Retraits de modèles - documentation de la Claude Platform, consultée le 10 novembre 2026 - `platform.claude.com/docs/en/about-claude/model-deprecations`
+- Retraits de modèles - documentation de la Claude Platform, consultée les 10 et 29 novembre 2026 - `platform.claude.com/docs/en/about-claude/model-deprecations`
+- Claude Fable 5.1 (présentation du modèle) - documentation de la Claude Platform, consultée le 29 novembre 2026 - `platform.claude.com/docs/en/models/fable-5-1/overview`
 - Nouveautés de Claude Fable 5.2 - documentation de la Claude Platform, consultée le 10 novembre 2026 - `platform.claude.com/docs/en/models/fable-5-2/whats-new-fable-5-2`
 - Guide de migration vers Claude Fable 5.2 - documentation de la Claude Platform, consulté le 10 novembre 2026 - `platform.claude.com/docs/en/models/fable-5-2/migration-guide`
 - Refus et repli - documentation de la Claude Platform, consultée le 10 novembre 2026 - `platform.claude.com/docs/en/build-with-claude/refusals-and-fallback`

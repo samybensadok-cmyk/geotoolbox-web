@@ -2,8 +2,8 @@
 title: "Qwen 4: Qwen4-Max Release, Specs, Benchmarks and Price"
 description: "Qwen 4 is out. Qwen4-Max specs, Alibaba's benchmarks next to independent tests, API pricing per token and per task, open weights and changes from Qwen3.8-Max."
 date: "2026-11-16"
-updated: "2026-11-18"
-recheckBy: "2026-11-26"
+updated: "2026-11-29"
+recheckBy: "2026-12-15"  # 2026-11-29: Qwen3.8-Max availability, price and free-quota paragraph checked against the Nov 27 Model Studio price list; next check: smaller Qwen 4 open releases, Singapore free quota, qwen4-max prices
 author: "Samy BEN SADOK"
 tags: ["qwen4", "qwen4-max", "qwen", "alibaba", "chinese-ai", "llm", "ai-news", "release-date"]
 draft: false
@@ -49,7 +49,7 @@ At its Apsara conference on September 22, Alibaba's [conference announcement](ht
   <figcaption className="mt-3 text-center text-sm text-gray-500">Qwen 4 milestones through November 16, 2026. The reported Plus, Flash and 27B names have no release date.</figcaption>
 </figure>
 
-A preview came first. The [qwen4-max-preview documentation](https://help.aliyun.com/en/model-studio/qwen4-max-preview) sets its window from 10:00 on November 11 to 24:00 on November 25 (UTC+8), through Token Plan only, and says the preview model "will be retired after the preview ends."
+A preview came first. The [qwen4-max-preview documentation](https://help.aliyun.com/en/model-studio/qwen4-max-preview) set its window from 10:00 on November 11 to 24:00 on November 25 (UTC+8), through Token Plan only. Alibaba's [qwen4-max page](https://help.aliyun.com/en/model-studio/qwen4-max) now says `qwen4-max-preview` is retired and routes to `qwen4-max` at the standard rate.
 
 Alibaba has not confirmed Plus, Flash or 27B by name. Its [Qwen4-Max press release](https://www.alibabacloud.com/en/press-room/alibaba-unveils-qwen4-max) says only that open-weight, smaller-scale Qwen4 models "will soon be released."
 
@@ -89,7 +89,7 @@ Work360, where Qwen4-Max scored 52.69 against 47.74 for Qwen3.8-Max, is a benchm
 
 **Qwen4-Max costs $1.50 per million input tokens and $4.50 per million output tokens on Alibaba Cloud's International endpoint, 25% less than Qwen3.8-Max's $2 and $6.**
 
-According to [Alibaba Cloud's official model pricing page](https://www.alibabacloud.com/help/en/model-studio/model-pricing), cached input reads cost $0.075 and cache writes $1.875 (5-minute) or $3 (1-hour). Model Studio accounts in Singapore get 1 million free tokens valid for 90 days. In the US (Virginia) region the model is listed only under a Global deployment scope, at $1.413 and $4.24.
+According to [Alibaba Cloud's official model pricing page](https://www.alibabacloud.com/help/en/model-studio/model-pricing), cached input reads cost $0.075 and cache writes $1.875 (5-minute) or $3 (1-hour). Model Studio accounts in Singapore get 1 million free tokens valid for 90 days. In the US (Virginia) region the model is listed under a Global deployment scope at $1.413 and $4.24, and under a Virginia scope at $1.50 and $4.50.
 
 <table>
 <thead><tr><th>Model</th><th>Input / output per 1M tokens</th><th>Cost per Intelligence Index task</th></tr></thead>
@@ -119,17 +119,17 @@ Models outside Alibaba's chart can be cheaper still: Artificial Analysis lists G
 Alibaba's release post says Qwen4-Max "is now available on QwenCloud. You can start building with either the Token Plan or the API."
 
 1. **Pay-as-you-go API.** Create a Model Studio key and set the model to `qwen4-max`. The endpoint accepts OpenAI and Anthropic request formats, so most clients need only a new base URL, key and model string.
-2. **Token Plan.** Alibaba's credit-based subscription, and the only way into the preview. Alibaba has not published how many tokens a credit buys.
+2. **Token Plan.** Alibaba's credit-based subscription, and was the only way into the preview. Alibaba has not published how many tokens a credit buys.
 3. **Alibaba's apps.** The post also lists QwenWork, Qoder and QwenStudio. Guests in Alibaba's chat app at chat.qwen.ai could not pick Qwen4-Max on launch day (see the FAQ).
 4. **OpenRouter.** [OpenRouter lists it](https://openrouter.ai/qwen/qwen4-max) as `qwen/qwen4-max`, served by Alibaba at $1.50 and $4.50 and, on November 16, also by Novita at $1.413 and $4.24.
 
 Thinking is on by default. The documented `reasoning_effort` values are `low`, `high` and `xhigh`, with `high` as the default. Output is billed as chain of thought plus answer, so the effort setting is a direct cost lever. `preserve_thinking` is also on by default, carrying earlier reasoning across turns.
 
-Alibaba's preview notes say `max_tokens` now covers thinking and the answer combined, so leave room for both. Keep the model string in configuration, since `qwen4-max-preview` is retired after November 25. And because cost per task depends on how many tokens a model reads and writes across turns, run a few dozen of your own prompts before moving production traffic.
+Alibaba's preview notes say `max_tokens` now covers thinking and the answer combined, so leave room for both. Keep the model string in configuration, since `qwen4-max-preview` is retired. And because cost per task depends on how many tokens a model reads and writes across turns, run a few dozen of your own prompts before moving production traffic.
 
 ## What Changed from Qwen3.8-Max
 
-Qwen4-Max keeps the 2.4-trillion-parameter scale of Qwen3.8-Max but activates fewer parameters per token: 71 billion instead of 95 billion. The [release post](https://qwen.ai/blog?id=qwen4-max) attributes the gains to the new Qwen4 architecture, and our [Qwen3.8-Max guide](https://geotoolbox.ai/blog/qwen3-8-max) covers the model it replaces.
+Qwen4-Max keeps the 2.4-trillion-parameter scale of Qwen3.8-Max but activates fewer parameters per token: 71 billion instead of 95 billion. The [release post](https://qwen.ai/blog?id=qwen4-max) attributes the gains to the new Qwen4 architecture.
 
 <figure>
   <BlogImage src="/blog/qwen-4/qwen3-8-max-vs-qwen4-max.png" alt="Side-by-side scorecard of Qwen3.8-Max and Qwen4-Max: active parameters, architecture, API price and Artificial Analysis index score" w="1200" h="818" sizes="(min-width: 768px) 768px, 100vw" className="w-full h-auto rounded-2xl border border-[var(--surface-warm-border)]" />
@@ -143,6 +143,12 @@ On Alibaba's in-house tests, the base model reaches about 5 to 13% lower bits pe
 Qwen4-Max also writes less than its predecessor, though it stays verbose next to rivals. Alibaba reports token use down about 48% on Terminal-Bench 4.0 at the highest effort, and Artificial Analysis counted 127 million output tokens against 150 million for Qwen3.8-Max (0902). On Last Secure Code Bench, Alibaba says the share of code that is both working and secure rose from 22.0% to 31.8%.
 
 Alibaba also says it removed training data for offensive cyber tasks and that the model answers risky chemical, biological and nuclear requests safely "without exhibiting over-refusal." We found no independent test of those guardrails yet.
+
+### Is Qwen3.8-Max Still Available, and Is It Free?
+
+It is still on sale. Alibaba's [Model Studio price list](https://www.alibabacloud.com/help/en/model-studio/model-pricing), last updated November 27, 2026, carries `qwen3.8-max` and the snapshot `qwen3.8-max-0902` next to `qwen4-max`. On the International (Singapore) endpoint the two 3.8 models cost $2 per million input tokens and $6 per million output, against $1.50 and $4.50 for Qwen4-Max.
+
+The API is free only through the starter quota. The list shows 1 million free tokens for `qwen3.8-max` in Singapore, valid for 90 days from activation, model release or approval, whichever is later. `qwen3.8-max-0902` has none, and Alibaba says no region outside Singapore gets a free quota. Text-only weights are also on Hugging Face without an access gate ([Qwen3.8-2.4T-A95B](https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B)), under a custom Qwen3.8-Max license rather than Apache 2.0, and at about 4.9 TB in BF16 they need datacenter hardware.
 
 ## Is Qwen 4 Open Source?
 
@@ -186,7 +192,7 @@ It depends on the task. [Vals ranks Qwen4-Max](https://www.vals.ai/models/alibab
 
 - Qwen4-Max: Your New Teammate Has Arrived (release post, specs, benchmark chart) - Qwen / Alibaba, November 16, 2026 - `qwen.ai/blog?id=qwen4-max`
 - Alibaba Unveils Qwen4-Max (press release) - Alibaba Cloud, November 16, 2026 - `alibabacloud.com/en/press-room/alibaba-unveils-qwen4-max`
-- Model Studio model pricing (qwen4-max and qwen3.8-max rates by region) - Alibaba Cloud - `alibabacloud.com/help/en/model-studio/model-pricing`
+- Model Studio model pricing (qwen4-max and qwen3.8-max rates and free quota by region) - Alibaba Cloud, updated November 27, 2026 - `alibabacloud.com/help/en/model-studio/model-pricing`
 - qwen4-max and qwen4-max-preview model documentation - Alibaba Cloud Model Studio - `help.aliyun.com/en/model-studio/qwen4-max`
 - Model Studio privacy notice and data retention policy - Alibaba Cloud - `alibabacloud.com/help/en/model-studio/privacy-notice`
 - Alibaba Unveils Roadmap on Full-Stack AI Strategy (Apsara 2026) - Alibaba Cloud, September 2026 - `alibabacloud.com/en/press-room/alibaba-unveils-roadmap-on-full-stack-ai-strategy`
@@ -194,7 +200,7 @@ It depends on the task. [Vals ranks Qwen4-Max](https://www.vals.ai/models/alibab
 - Qwen 4 Max model page and HLAB-Vals board - Vals AI - `vals.ai/models/alibaba_qwen4-max`
 - Qwen4 Max: Intelligence, Performance and Price Analysis - Artificial Analysis - `artificialanalysis.ai/models/qwen4-max`
 - Qwen: Qwen4 Max providers and throughput - OpenRouter - `openrouter.ai/qwen/qwen4-max`
-- Qwen organization model list and Qwen3.8-Flash-Next model card - Hugging Face - `huggingface.co/Qwen`
+- Qwen organization model list, Qwen3.8-Flash-Next and Qwen3.8-2.4T-A95B model cards - Hugging Face - `huggingface.co/Qwen`
 - GPT-6.2 Sol cost per task - Artificial Analysis, checked November 18, 2026 - `artificialanalysis.ai/models/gpt-6-2-astra`
 - GPT-6.1 Sol, Kimi K3.1 Pro and Claude Opus 5.5 pricing pages - OpenAI, Moonshot AI, Anthropic, checked November 16, 2026 - `developers.openai.com/api/docs/models/gpt-6.1-sol`, `platform.kimi.ai/docs/pricing/chat`, `platform.claude.com/docs/en/about-claude/pricing`
 - Qwen4-Max launch and comparison threads (user reports) - r/Qwen_AI and r/singularity, November 2026 - `reddit.com/r/Qwen_AI`

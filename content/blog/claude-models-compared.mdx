@@ -2,7 +2,7 @@
 title: "Claude Models Compared: Sonnet vs Opus vs Haiku vs Fable"
 description: "Claude models comparison as of November 9, 2026: Sonnet vs Opus vs Haiku vs Fable 5.2 on API prices, benchmarks, effort levels, cost per task and plan access."
 date: "2026-11-06"
-updated: "2026-11-16"
+updated: "2026-11-29"
 recheckBy: "2026-12-01"  # re-verified 2026-11-16: Fable 5.2 launch-offer dates and after-state (Claude Help Center + Anthropic launch page, no extension), Terminal-Bench Fable 5.2 run, Sonnet 4.5 retirement 11-30 incl. Foundry (deprecations page), fable alias on Ultra, GDPval-AA drift; NOT re-verified: other benchmark boards, plan prices, per-platform availability, Haiku 4.5 retirement date
 author: "Samy BEN SADOK"
 tags: ["claude-models-compared", "claude", "claude-models", "sonnet-vs-opus", "claude-opus", "claude-sonnet", "claude-haiku", "claude-fable", "comparison"]
@@ -132,7 +132,7 @@ The first independent scores, which arrived on launch day, are mixed. Artificial
 
 At the same effort level, the result depends on the setting. Fable 5.2 is far ahead at low (1546 against 1240) and level at medium (1591 against 1593) and high (1718 against 1714). It is clearly behind at xhigh (1751 against 1835, with margins of about ±21 and ±23 that do not overlap; the live board read 1836 for Opus 5.5 at xhigh on November 16, 2026, with margins of about ±24 and ±22, and moved its other Opus 5.5 scores by up to 5 points) and slightly behind at max (1831 against 1866), where the margins overlap. The [Terminal-Bench leaderboard](https://www.tbench.ai/) had no Fable 5.2 run when we checked on November 9, 2026; on November 16, 2026 it listed one (Claude Code, max effort) at 65.8%, level with Opus 5.5 at max (65.8%), at a listed run cost of about $16.5k against about $4.7k for Opus 5.5.
 
-For Fable 5.1 the independent data is fuller, and Opus 5.5 comes out ahead: on the Terminal-Bench 4.1 re-grade, Fable 5.1's best run scores 57.6% at xhigh against 65.8% for Opus 5.5 at max, and the Artificial Analysis board in the next section has Fable 5.1 under Opus 5.5 at every effort level from medium to max. Our [Fable 5.1 guide](https://geotoolbox.ai/blog/claude-fable-5-1) covers the previous model in depth.
+For Fable 5.1 the independent data is fuller, and Opus 5.5 comes out ahead: on the Terminal-Bench 4.1 re-grade, Fable 5.1's best run scores 57.6% at xhigh against 65.8% for Opus 5.5 at max, and the Artificial Analysis board in the next section has Fable 5.1 under Opus 5.5 at every effort level from medium to max.
 
 Anthropic's guide calls Fable 5.2 its most capable model open to all customers and points it at agent sessions that run for hours, multistep deep research, and analysis carried through to a finished document, spreadsheet or deck. The launch post also suggests using it as an advisor that Haiku, Sonnet or Opus models consult on harder problems.
 
@@ -266,21 +266,41 @@ Claude pages go stale within weeks, and most of the errors repeat. Run these thr
 2. **Is there one date, one benchmark version and one effort level per number?** Opus 5.5 scored 1846 on GDPval-AA v2.1 in [Anthropic's launch post](https://www.anthropic.com/claude-opus-5-5) and 1866 at max effort on [Artificial Analysis's board](https://artificialanalysis.ai/evaluations/gdpval-aa) on November 6, so a score only means something with its source and date.
 3. **What does it say about context?** Every current tier has a 1M-token window on the API. Google AI Overviews we captured on November 6 and November 9, 2026 listed Haiku 5.5 at 200K tokens, which the models overview contradicts.
 
-## Older Claude Models Still in Circulation
+## Older Claude Models Still Available: Opus 5, Sonnet 5 and Earlier
 
 The previous generation has not gone away. Anthropic's [deprecations page](https://platform.claude.com/docs/en/about-claude/model-deprecations) lists Fable 5.1, Opus 5, Sonnet 5 and Haiku 4.5 as active. Sonnet 4.5 is the exception: it was deprecated on September 30, 2026, and its retirement date is November 30, 2026 on the Claude API and Anthropic's other platforms, while Amazon Bedrock and the Google-managed Claude models on Google Cloud set their own dates.
 
-Opus 5 still costs $5 / $25 per MTok on the [pricing page](https://platform.claude.com/docs/en/about-claude/pricing), so Opus 5.5 at $4 / $20 is cheaper, while Sonnet 5 stays at $2 / $10, the same as Sonnet 5.5.
+Anthropic's model pages for Opus 5 and Sonnet 5 list both as active legacy models and recommend moving to their 5.5 successors, with these specs:
 
-That means Opus 5.5 still costs twice as much as Sonnet 5. Against the oldest models, list prices also understate the bill: the pricing page says Claude 4.7 and later models use a newer tokenizer that produces approximately 30% more tokens for the same text, while Sonnet 4.6 and earlier use the previous one. Moving a prompt from Haiku 4.5 or Sonnet 4.5 to a 5.5 model therefore bills more tokens for the same words. For the earlier models in depth, see our pages on [Claude Opus 5](https://geotoolbox.ai/blog/claude-opus-5) and [Claude Sonnet 5](https://geotoolbox.ai/blog/claude-sonnet-5).
+<table>
+<thead>
+<tr><th>&nbsp;</th><th>Opus 5</th><th>Sonnet 5</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>Launched</strong></td><td>July 24, 2026</td><td>June 30, 2026</td></tr>
+<tr><td><strong>API ID</strong></td><td><code>claude-opus-5</code> (Opus 5.5 is <code>claude-opus-5-5</code>)</td><td><code>claude-sonnet-5</code> (Sonnet 5.5 is <code>claude-sonnet-5-5</code>)</td></tr>
+<tr><td><strong>Input / output per MTok</strong></td><td>$5 / $25 (Opus 5.5: $4 / $20)</td><td>$2 / $10 (Sonnet 5.5: the same)</td></tr>
+<tr><td><strong>Context / max output</strong></td><td>1M / 128K tokens</td><td>1M / 128K tokens</td></tr>
+<tr><td><strong>Knowledge cutoff</strong></td><td>May 2026</td><td>January 2026 (the 5.5 models: June 2026)</td></tr>
+<tr><td><strong>Retirement</strong></td><td>Not before July 24, 2027</td><td>Not before June 30, 2027</td></tr>
+</tbody>
+</table>
 
-Aliases can also leave you on an older model than you expect. In Claude Code, `opus`, `sonnet` and `haiku` resolve to the 5.5 models on the Anthropic API, but elsewhere they can land on older ones: Sonnet 4.6 and Haiku 4.5 on Claude Platform on AWS, Sonnet 4.5 and Haiku 4.5 on Amazon Bedrock and Google Cloud's Agent Platform, and Opus 4.6, Sonnet 4.5 and Haiku 4.5 on Microsoft Foundry.
+On the API you call them by those IDs. In Claude Code, pin the full name (the aliases are covered below), and Anthropic's [Help Center page on the Claude apps' model menu](https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings) still lists both among the models with an effort selector.
+
+The successors are ahead on Anthropic's own launch tables. Opus 5.5 scores 1846 on GDPval-AA v2.1 against 1708 for Opus 5, and Anthropic says it costs 40% less on typical workloads at default settings. Sonnet 5.5 scores 1844 against Sonnet 5's 1449 on GDPval-AA v2.1 and 55.5% against 34.1% on CursorBench 4.0, at the same list price, and Anthropic says it costs up to 30% less per task.
+
+One naming trap: the identifier `claude-sonnet-5@20260203` and the codename "Fennec" circulated after a [Vertex AI log leak reported in early February 2026](https://dev.to/marc0dev/claude-sonnet-5-fennec-leak-what-the-vertex-ai-logs-actually-show-3ho5), months before Anthropic released Sonnet 5 on June 30, 2026. Anthropic's Sonnet release that February was Sonnet 4.6, on February 17.
+
+Against the oldest models, list prices also understate the bill: the pricing page says Claude 4.7 and later models use a newer tokenizer that produces approximately 30% more tokens for the same text, while Sonnet 4.6 and earlier use the previous one. Moving a prompt from Haiku 4.5 or Sonnet 4.5 to a 5.5 model therefore bills more tokens for the same words.
+
+Aliases can also leave you on an older model than you expect. In Claude Code, `opus` resolves to Opus 5.5 on every provider, and `sonnet` and `haiku` resolve to the 5.5 models on the Anthropic API, but elsewhere they can land on older ones. As of November 29, 2026, `sonnet` points to Sonnet 4.6 on Claude Platform on AWS and Sonnet 4.5 on Amazon Bedrock, and `haiku` points to Haiku 4.5 on every provider except the Anthropic API.
 
 The `fable` alias moved on launch day. It now resolves to Fable 5.2 everywhere except Claude apps gateway sessions, where it means Fable 5, and Fable 5.2 needs Claude Code v2.1.321 or later, per the [model configuration docs](https://code.claude.com/docs/en/model-config). A `claude-fable-5-1` setting saved in your user settings moves to the `fable` alias automatically on Pro, Max and Ultra; on Team and Enterprise the move waits for your organization's settings, and Console accounts, third-party providers and project, local or managed settings keep Fable 5.1.
 
 Fable 5.2 runs on the Claude API, Claude Platform on AWS, Amazon Bedrock, Google Cloud and Microsoft Foundry, per Anthropic's [release notes](https://platform.claude.com/docs/en/release-notes/overview). On Bedrock, AWS's [model card](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-anthropic-claude-fable-5-2.html) lists `anthropic.claude-fable-5-2` with US and global inference only and an opt-in to AWS review data retention.
 
-Pin the full model name, such as `claude-opus-5-5`, when the version matters, and check any setup where `sonnet` still points to Sonnet 4.5: on the Claude API and Anthropic's other platforms, Microsoft Foundry included, requests to a retired model fail, and Sonnet 4.5 retires on November 30, 2026. Some API changes also affect code written for older models: per Anthropic's [release notes](https://platform.claude.com/docs/en/release-notes/overview), thinking cannot be disabled on Opus 5.5 (Sonnet 5.5 uses a `between_tools` setting instead of `disabled`), and forced tool use (`tool_choice` of type `any` or `tool`) returns an error on Opus 5.5, Sonnet 5.5, Fable 5.1 and Fable 5.2.
+Pin the full model name, such as `claude-opus-5-5`, when the version matters, and check any setup where `sonnet` still points to Sonnet 4.5: on the Claude API and Anthropic's other platforms, Microsoft Foundry included, requests to a retired model fail. Some API changes also affect code written for older models: per Anthropic's [release notes](https://platform.claude.com/docs/en/release-notes/overview), thinking cannot be disabled on Opus 5.5 (Sonnet 5.5 uses a `between_tools` setting instead of `disabled`), and forced tool use (`tool_choice` of type `any` or `tool`) returns an error on Opus 5.5, Sonnet 5.5, Fable 5.1 and Fable 5.2.
 
 Fable 5.2 adds changes of its own, per the same notes and Anthropic's [What's new in Fable 5.2](https://platform.claude.com/docs/en/models/fable-5-2/whats-new-fable-5-2) page. It enforces the prompt prefix check on every account, and outside Amazon Bedrock it supports computer use only through the `computer_toolset_20260801` toolset. In the advisor tool, every executor model accepts Fable 5.2 as its advisor, but a Fable 5.2 executor accepts only Fable 5.2 or Mythos 5.2.
 
@@ -319,7 +339,11 @@ Run geotoolbox's free [AI Readiness check](https://geotoolbox.ai/tools/ai-readin
 - Pricing (cache multipliers, Haiku 5.5 prompt-length tiers, batch, fast mode) - Anthropic docs, captured November 9, 2026 - `platform.claude.com/docs/en/about-claude/pricing`
 - Effort (levels and per-model defaults) - Anthropic docs, captured November 9, 2026 - `platform.claude.com/docs/en/build-with-claude/effort`
 - Release notes (Fable 5.2 launch, platforms and API changes) - Anthropic docs, captured November 9, 2026 - `platform.claude.com/docs/en/release-notes/overview`
-- Model deprecations (Sonnet 4.5 retirement, active models) - Anthropic docs, captured November 9, 2026 - `platform.claude.com/docs/en/about-claude/model-deprecations`
+- Model deprecations (Sonnet 4.5 retirement, active models) - Anthropic docs, captured November 9 and 29, 2026 - `platform.claude.com/docs/en/about-claude/model-deprecations`
+- Claude Opus 5 and Claude Sonnet 5 model pages (specs, legacy status, retirement) - Anthropic docs, captured November 29, 2026 - `platform.claude.com/docs/en/models/opus-5/overview` and `platform.claude.com/docs/en/models/sonnet-5/overview`
+- Change the model, effort, and thinking settings - Claude Help Center, updated November 9, 2026 - `support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings`
+- Introducing Claude Sonnet 4.6 - Anthropic, February 17, 2026 - `anthropic.com/news/claude-sonnet-4-6`
+- Claude Sonnet 5 'Fennec' Leak: What's Real vs. Speculation - DEV Community, February 2, 2026 - `dev.to/marc0dev/claude-sonnet-5-fennec-leak-what-the-vertex-ai-logs-actually-show-3ho5`
 - Introducing Claude Sonnet 5.5 (benchmark table, footnotes) - Anthropic, September 28, 2026 - `anthropic.com/claude-sonnet-5-5`
 - Introducing Claude Opus 5.5 (benchmark table vs Fable 5.1, usage limits) - Anthropic, September 22, 2026 - `anthropic.com/claude-opus-5-5`
 - Introducing Claude Haiku 5.5 (positioning, benchmark table) - Anthropic, October 7, 2026 - `anthropic.com/claude-haiku-5-5`
