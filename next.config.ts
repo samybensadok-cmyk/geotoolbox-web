@@ -71,6 +71,34 @@ const nextConfig: NextConfig = {
       { source: "/blog/kimi-vs-claude.md", destination: "/blog/kimi-k3-vs-claude.md", permanent: true },
       { source: "/blog/kimi-k3-fable-coding-benchmark", destination: "/blog/kimi-k3-vs-claude", permanent: true },
       { source: "/blog/kimi-k3-fable-coding-benchmark.md", destination: "/blog/kimi-k3-vs-claude.md", permanent: true },
+      // Prune 2026-11-29: superseded model pages and duplicate comparisons fold into the page that now
+      // answers them (each target gained the old page's answers first). Keep these rules >= 1 year.
+      // FR/ES twins follow to their own-locale target; .md twins follow the HTML path (DE has no .md).
+      ...([
+        ["qwen3-8-max", "qwen-4"],
+        ["what-is-llmo", "what-is-geo"],
+        ["claude-fable-5-1", "claude-fable-5-2"],
+        ["fable-5-ban", "claude-fable-5-2"],
+        ["claude-sonnet-5", "claude-models-compared"],
+        ["claude-opus-5", "claude-models-compared"],
+        ["grok-4-5", "what-is-grok"],
+        ["grok-4-6", "what-is-grok"],
+        ["gpt-5-6", "chatgpt-pricing"],
+        ["geo-vs-seo", "geo-vs-aeo-vs-seo"],
+        ["aeo-vs-seo", "geo-vs-aeo-vs-seo"],
+        ["fr/blog/fable-5-ban", "fr/blog/claude-fable-5-2"],
+        ["fr/blog/grok-4-5", "fr/blog/cest-quoi-grok"],
+        ["fr/blog/grok-4-6", "fr/blog/cest-quoi-grok"],
+        ["es/blog/grok-4-6", "es/blog/que-es-grok"],
+        ["fr/blog/gpt-5-6", "fr/blog/prix-chatgpt"],
+      ] as const).flatMap(([from, to]) => {
+        const src = from.includes("/") ? `/${from}` : `/blog/${from}`
+        const dst = to.includes("/") ? `/${to}` : `/blog/${to}`
+        return [
+          { source: src, destination: dst, permanent: true },
+          { source: `${src}.md`, destination: `${dst}.md`, permanent: true },
+        ]
+      }),
       // DE comparisons renamed oder -> vs 2026-11-03: German searchers and most top German titles use
       // "vs." (DFS: claude vs chatgpt 5,400/mo vs oder 1,600). The old URLs earned 0 clicks in 90 days.
       // No .md rules: DE has no markdown mirror (middleware MD_TWIN covers fr/es only), so they would 404 anyway.

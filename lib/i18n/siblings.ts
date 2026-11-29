@@ -39,7 +39,9 @@ function siblingIndex(kind: Kind): Map<string, Record<string, string>> {
     for (const item of all(locale)) {
       const en = item.donorSlug
       if (!en) continue
-      const rec = idx.get(en) ?? { [routing.defaultLocale]: en }
+      // A twin whose EN donor no longer exists (the EN page was retired and 308s) gets no EN entry,
+      // so its hreflang never points at a redirect (prune 2026-11-29: fr claude-sonnet-5 / claude-opus-5).
+      const rec = idx.get(en) ?? {}
       rec[locale] = item.slug
       idx.set(en, rec)
     }
@@ -79,7 +81,9 @@ export function alternatesFor(
   for (const [loc, s] of Object.entries(rec)) {
     languages[bcp47[loc as Locale]] = urlFor(kind, s, loc)
   }
-  languages["x-default"] = urlFor(kind, rec[routing.defaultLocale] ?? en, routing.defaultLocale)
+  if (rec[routing.defaultLocale]) {
+    languages["x-default"] = urlFor(kind, rec[routing.defaultLocale], routing.defaultLocale)
+  }
   return { canonical, languages }
 }
 
