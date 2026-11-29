@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react"
 import { usePathname } from "next/navigation"
 import { trackEvent } from "@/lib/analytics"
 import { PLANS } from "@/lib/plans"
-import { BF, bfEndLabel, bfLocale, bfName, bfPhase, formatBfCountdown, isBfRush, bfLabelEndEpoch } from "@/lib/black-friday"
+import { BF, bfAnnualPct, bfEndLabel, bfLocale, bfName, bfPhase, bfTiersOn, formatBfCountdown, isBfRush, bfLabelEndEpoch } from "@/lib/black-friday"
 import { useCountdown } from "@/components/promo/use-countdown"
 import { BfCountdown } from "@/components/promo/bf-countdown"
 import type { SaleLocale } from "@/lib/sale"
@@ -24,7 +24,15 @@ const ARM_DELAY_MS = 8_000
 const STARTER = PLANS.find((p) => p.id === "starter")
 const YR = STARTER?.priceYearly ?? 948
 const LIST_MO = Math.round((YR / 12) * 100) / 100 // 79
-const BF_MO = Math.round(((YR * (100 - BF.annualPercentOff)) / 100 / 12) * 100) / 100 // 47.40
+/** Starter's year-one monthly equivalent: $47.40 at 40%; SG_BF2026_CM_TIERS: $55.30 from Mon 00:00 PT (Starter 30%). */
+const bfMo = () => Math.round(((YR * (100 - bfAnnualPct("starter"))) / 100 / 12) * 100) / 100
+/** SG_BF2026_CM_TIERS: headline + CTA once the annual tiers run (up to 50%, Starter shown at its own 30%). */
+const TIER_COPY: Record<SaleLocale, { headline: string; cta: string }> = {
+  en: { headline: "Up to 50% off GEO Toolbox", cta: "See the deals" },
+  fr: { headline: "Jusqu’à −50 % sur GEO Toolbox", cta: "Voir les offres" },
+  es: { headline: "Hasta un 50 % de descuento en GEO Toolbox", cta: "Ver las ofertas" },
+  de: { headline: "Bis zu 50 % Rabatt auf GEO Toolbox", cta: "Angebote ansehen" },
+}
 
 // FR/DE display and bill EUR at the same numeric amounts (lib/i18n/currency.ts); EN/ES are USD.
 const money = (n: number, loc: SaleLocale) => {
@@ -97,7 +105,7 @@ export function BlackFridayExitPopup({ locale = "en" }: { locale?: string }) {
   const [armed, setArmed] = useState(false)
   const pathname = usePathname()
   const loc = bfLocale(locale)
-  const t = COPY[loc]
+  const t = bfTiersOn() ? { ...COPY[loc], ...TIER_COPY[loc] } : COPY[loc]
   const dialogRef = useRef<HTMLDivElement>(null)
   const ctaRef = useRef<HTMLAnchorElement>(null)
   const msLeft = useCountdown(open ? bfLabelEndEpoch() : null)
@@ -182,7 +190,7 @@ export function BlackFridayExitPopup({ locale = "en" }: { locale?: string }) {
           <span className="rounded-sm bg-yellow-400 px-2 py-0.5 text-[11px] font-extrabold uppercase tracking-[0.12em] text-neutral-950">{bfName(loc)}</span>
           <h2 id="bf-exit-headline" className="mt-4 text-[1.65rem] font-extrabold leading-tight tracking-tight">{t.headline}</h2>
           <p className="mt-4 flex items-baseline gap-2">
-            <span className="text-[2.6rem] font-extrabold leading-none text-yellow-300">{money(BF_MO, loc)}</span>
+            <span className="text-[2.6rem] font-extrabold leading-none text-yellow-300">{money(bfMo(), loc)}</span>
             <span className="text-sm text-white/60">/{t.perMo}</span>
             <s className="text-lg text-white/40 decoration-white/40">{money(LIST_MO, loc)}</s>
           </p>

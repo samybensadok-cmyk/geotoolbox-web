@@ -22,7 +22,7 @@ import {
 import { useCountdown } from "@/components/promo/use-countdown"
 import { currencyParam } from "@/lib/i18n/currency"
 import { useBfLive } from "@/components/promo/use-bf-live"
-import { BF_CARD_COPY, bfAnnualYear, bfLocale, bfMonthly, isBfRush } from "@/lib/black-friday"
+import { BF_CARD_COPY, bfAnnualPct, bfAnnualYear, bfLocale, bfMaxAnnualPct, bfMonthly, bfPctLabel, isBfRush } from "@/lib/black-friday"
 import k from "@/components/brand/dark-kit.module.css"
 import st from "./pricing-experience.module.css"
 
@@ -166,13 +166,15 @@ function priceDisplay(plan: Plan, annual: boolean, copy: PricingCardsCopy, local
   if (bf && plan.priceMonthly > 0) {
     const t = BF_CARD_COPY[bfLocale(locale)]
     if (annual && plan.priceYearly) {
-      const year = bfAnnualYear(plan.priceYearly)
+      // SG_BF2026_CM_TIERS: per-plan annual % from Mon 00:00 PT (Starter 30, Plus 40, Pro 50, agency 40).
+      const pct = bfAnnualPct(plan.id)
+      const year = bfAnnualYear(plan.priceYearly, pct)
       return {
         big: money(Math.round((year / 12) * 100) / 100),
         strike: money(Math.round((plan.priceYearly / 12) * 100) / 100),
         sub: fill(t.subAnnual, { total: money(year), full: money(plan.priceYearly) }),
         save: null,
-        bfPill: t.pillAnnual,
+        bfPill: bfPctLabel(pct, bfLocale(locale)),
       }
     }
     const mo = bfMonthly(plan.priceMonthly)
@@ -387,7 +389,7 @@ export function PricingCards({ copy, locale, creditsLabel = "Monthly credits" }:
               {isAnnual && (
                 bfLive ? (
                   <span className={st.bfToggle}>
-                    {BF_CARD_COPY[bfLocale(locale)].toggle}
+                    {bfPctLabel(bfMaxAnnualPct(), bfLocale(locale))}
                   </span>
                 ) : (
                   <span className={st.saveBadge}>

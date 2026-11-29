@@ -1,7 +1,7 @@
 "use client"
 
 import { useBfLive } from "@/components/promo/use-bf-live"
-import { BF_CARD_COPY, BF_SERVICES, bfBadge, bfEndLabel, bfLocale, bfName, bfServicePrice, fmtUsd, formatBfCountdown, parseUsd, bfLabelEndEpoch } from "@/lib/black-friday"
+import { BF_SERVICES, bfBadge, bfMaxAnnualPct, bfPctLabel, bfEndLabel, bfLocale, bfName, bfServicePrice, fmtUsd, formatBfCountdown, parseUsd, bfLabelEndEpoch } from "@/lib/black-friday"
 import { useCountdown } from "@/components/promo/use-countdown"
 import { BfCountdown } from "@/components/promo/bf-countdown"
 import b from "./black-friday-services.module.css"
@@ -103,7 +103,7 @@ export function BfNavPill({ locale, className = "" }: { locale?: string; classNa
   if (!live) return null
   return (
     <span className={`ml-1.5 rounded-full bg-yellow-400 px-1.5 py-px text-[10px] font-extrabold leading-4 text-neutral-950 ${className}`}>
-      {BF_CARD_COPY[bfLocale(locale)].toggle}
+      {bfPctLabel(bfMaxAnnualPct(), bfLocale(locale))}
     </span>
   )
 }

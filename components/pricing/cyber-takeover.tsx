@@ -5,9 +5,9 @@ import { trackEvent } from "@/lib/analytics"
 import { PLANS } from "@/lib/plans"
 import { fmtPromoAmount } from "@/lib/promo"
 import {
-  BF,
   CM_TAKEOVER,
   CM_TAKEOVER_COPY,
+  bfAnnualPct,
   bfAnnualYear,
   bfCopy,
   bfLocale,
@@ -77,7 +77,6 @@ export function CyberTakeover({
     .filter((p): p is (typeof PLANS)[number] => !!p && !!p.priceYearly)
   const parts = msLeft !== null ? bfParts(msLeft) : null
   const units = LONG[loc]
-  const pct = BF.annualPercentOff
   const click = (where: string) => trackEvent("promo_banner_click", { promo_variant: CM_TAKEOVER.campaign, locale: loc, cta: where })
 
   return (
@@ -117,6 +116,12 @@ export function CyberTakeover({
         <ul className={s.cards}>
           {cards.map((p) => {
             const isFeatured = p.id === featured
+            // SG_BF2026_CM_TIERS: the plan's own % (TradingView escalation); price as the monthly equivalent of year one.
+            // The takeover only shows inside the tier window, so the tier % at its start is the % it shows.
+            const pct = bfAnnualPct(p.id, new Date(CM_TAKEOVER.startMs))
+            const yearOne = bfAnnualYear(p.priceYearly as number, pct)
+            const perMo = Math.round((yearOne / 12) * 100) / 100
+            const listMo = Math.round(((p.priceYearly as number) / 12) * 100) / 100
             return (
               <li key={p.id} className={`${s.card} ${isFeatured ? s.cardFeatured : ""}`}>
                 <a href={`#${plansAnchor}`} className={s.cardLink} onClick={() => click(p.id)}>
@@ -127,9 +132,16 @@ export function CyberTakeover({
                     {pct}
                     <sup className={s.sup}>%</sup>
                   </span>
-                  <span className={s.price}>{fmt(bfAnnualYear(p.priceYearly as number))}</span>
+                  <span className={s.price}>
+                    {fmt(perMo)}
+                    <span className={s.priceUnit}>{t.perMo}</span>
+                  </span>
                   <span className={s.per}>
-                    <s className={s.was}>{fmt(p.priceYearly as number)}</s> {t.perYear}
+                    <s className={s.was}>
+                      {fmt(listMo)}
+                      {t.perMo}
+                    </s>{" "}
+                    · {t.billed}
                   </span>
                 </a>
               </li>

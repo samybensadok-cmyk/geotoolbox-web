@@ -115,6 +115,34 @@ export const bfEndLabel = (l: SaleLocale, now: Date = new Date()) => label(BF.la
 
 export { formatSaleCountdown as formatBfCountdown }
 
+/**
+ * SG_BF2026_CM_TIERS (2026-11-29, operator): TradingView-style escalation on ANNUAL plans from Mon 00:00 PT to the end
+ * of the offer: Starter 30%, Plus 40%, Pro 50%. Agency plans (Growth, Scale) and every monthly plan are unchanged.
+ * Mirrors SG_BF2026_CM_TIERS in the backend (inc/plan_limits.php): codes BFY30-GT26 (coupon BF30Y-2026, Starter
+ * product only) and BFY50-GT26 (coupon BF50-2026, Pro product only); Plus stays on BFY40-GT26. Display only.
+ */
+export const BF_CM_TIERS = {
+  startIso: "2026-11-30T08:00:00Z",
+  annualPct: { starter: 30, consultant: 40, pro: 50 } as Record<string, number>,
+  maxPct: 50,
+} as const
+
+export function bfTiersOn(now: Date = new Date()): boolean {
+  return now.getTime() >= Date.parse(BF_CM_TIERS.startIso)
+}
+/** The annual first-year % for a plan id right now (tier % from Mon 00:00 PT, else the flat annual %). */
+export function bfAnnualPct(planId: string, now: Date = new Date()): number {
+  return bfTiersOn(now) ? (BF_CM_TIERS.annualPct[planId] ?? BF.annualPercentOff) : BF.annualPercentOff
+}
+/** Highest annual % on offer right now ("up to"). */
+export function bfMaxAnnualPct(now: Date = new Date()): number {
+  return bfTiersOn(now) ? BF_CM_TIERS.maxPct : BF.annualPercentOff
+}
+/** "−40%" (en) / "−40 %" (fr, es, de). */
+export function bfPctLabel(pct: number, locale: SaleLocale): string {
+  return locale === "en" ? `−${pct}%` : `−${pct} %`
+}
+
 type Copy = {
   /** Banner (one line on desktop): badge, punchy headline, short qualifier, CTA, countdown prefix. */
   badge: string
@@ -244,6 +272,39 @@ const BF_LABEL_NAMES: Record<SaleLocale, Record<Exclude<BfLabel, "bf">, { badge:
   de: { cyber: { badge: "CYBER MONDAY", name: "Cyber Monday" }, last: { badge: "LETZTER TAG", name: "Letzter Tag" } },
 }
 
+/** SG_BF2026_CM_TIERS: the lines that state the annual % once tiers are on ("Black Friday" prefixes are swapped for the
+ *  current label by bfCopy, like the base copy). */
+const BF_TIER_COPY: Record<SaleLocale, Pick<Copy, "headline" | "sub" | "subRush" | "mobileHeadline" | "liveLead">> = {
+  en: {
+    headline: "Up to 50% off every plan",
+    sub: "30–50% off year one (annual) · 30% off 3 months (monthly) · no code needed",
+    subRush: "30–50% off year one + free GEO audit & strategy call (annual) · 30% off 3 months (monthly)",
+    mobileHeadline: "Black Friday: up to 50% off",
+    liveLead: "Black Friday: 30% to 50% off your first year on annual plans (Starter 30%, Plus 40%, Pro 50%, agency plans 40%), 30% off your first 3 months on monthly.",
+  },
+  fr: {
+    headline: "Jusqu’à −50 % sur toutes les formules",
+    sub: "−30 à −50 % la 1re année (annuel) · −30 % pendant 3 mois (mensuel) · sans code",
+    subRush: "−30 à −50 % la 1re année + audit GEO et appel stratégie offerts (annuel) · −30 % pendant 3 mois (mensuel)",
+    mobileHeadline: "Black Friday : jusqu’à −50 %",
+    liveLead: "Black Friday : −30 à −50 % sur votre première année en annuel (Starter −30 %, Plus −40 %, Pro −50 %, formules agence −40 %), −30 % sur vos 3 premiers mois en mensuel.",
+  },
+  es: {
+    headline: "Hasta un 50 % de descuento en todos los planes",
+    sub: "−30 a −50 % el primer año (anual) · −30 % durante 3 meses (mensual) · sin código",
+    subRush: "−30 a −50 % el primer año + auditoría GEO y llamada de estrategia gratis (anual) · −30 % durante 3 meses (mensual)",
+    mobileHeadline: "Black Friday: hasta −50 %",
+    liveLead: "Black Friday: del 30 % al 50 % de descuento en tu primer año con plan anual (Starter 30 %, Plus 40 %, Pro 50 %, planes de agencia 40 %), 30 % en tus 3 primeros meses con plan mensual.",
+  },
+  de: {
+    headline: "Bis zu 50 % Rabatt auf alle Tarife",
+    sub: "−30 bis −50 % im ersten Jahr (jährlich) · −30 % für 3 Monate (monatlich) · ohne Code",
+    subRush: "−30 bis −50 % im 1. Jahr + kostenloses GEO-Audit und Strategiegespräch (jährlich) · −30 % für 3 Monate (monatlich)",
+    mobileHeadline: "Black Friday: bis zu −50 %",
+    liveLead: "Black Friday: 30 bis 50 % Rabatt auf dein erstes Jahr im Jahrestarif (Starter 30 %, Plus 40 %, Pro 50 %, Agentur-Tarife 40 %), 30 % auf deine ersten 3 Monate im Monatstarif.",
+  },
+}
+
 /** "Black Friday" / "Cyber Monday" / "Last chance" in the visitor's language, for the current label. */
 export function bfName(locale: SaleLocale, now: Date = new Date()): string {
   const l = bfLabel(now)
@@ -256,7 +317,7 @@ export function bfBadge(locale: SaleLocale, now: Date = new Date()): string {
 }
 /** BF_COPY for the current label: same offer copy, with the badge and the leading name swapped. */
 export function bfCopy(locale: SaleLocale, now: Date = new Date()): Copy {
-  const base = BF_COPY[locale]
+  const base: Copy = bfTiersOn(now) ? { ...BF_COPY[locale], ...BF_TIER_COPY[locale] } : BF_COPY[locale]
   const l = bfLabel(now)
   if (l === "bf") return base
   const { badge, name } = BF_LABEL_NAMES[locale][l]
@@ -306,7 +367,7 @@ export const BF_CARD_COPY: Record<SaleLocale, { pillAnnual: string; pillMonthly:
 }
 
 /** Exact-to-the-cent BF prices (Stripe charges the exact percentage). */
-export const bfAnnualYear = (yearly: number) => Math.round(yearly * (100 - BF.annualPercentOff)) / 100
+export const bfAnnualYear = (yearly: number, pct: number = BF.annualPercentOff) => Math.round(yearly * (100 - pct)) / 100
 export const bfMonthly = (monthly: number) => Math.round(monthly * (100 - BF.monthlyPercentOff)) / 100
 
 /**
@@ -335,9 +396,9 @@ export function cmTakeoverOn(now: number = Date.now(), search = ""): boolean {
   return now >= CM_TAKEOVER.startMs && now <= CM_TAKEOVER.endMs
 }
 
-export const CM_TAKEOVER_COPY: Record<SaleLocale, { title: string; endsIn: string; perYear: string; monthly: string; cta: string }> = {
-  en: { title: "Cyber Monday", endsIn: "Sale ends in", perYear: "for year one", monthly: "Prefer monthly? 30% off your first 3 months.", cta: "Claim the offer" },
-  fr: { title: "Cyber Monday", endsIn: "L’offre se termine dans", perYear: "la 1re année", monthly: "Plutôt au mois ? −30 % sur vos 3 premiers mois.", cta: "J’en profite" },
-  es: { title: "Cyber Monday", endsIn: "La oferta termina en", perYear: "el primer año", monthly: "¿Prefieres pago mensual? 30 % de descuento en tus 3 primeros meses.", cta: "Aprovechar oferta" },
-  de: { title: "Cyber Monday", endsIn: "Angebot endet in", perYear: "im 1. Jahr", monthly: "Lieber monatlich? 30 % Rabatt auf deine ersten 3 Monate.", cta: "Angebot sichern" },
+export const CM_TAKEOVER_COPY: Record<SaleLocale, { title: string; endsIn: string; perMo: string; billed: string; monthly: string; cta: string }> = {
+  en: { title: "Cyber Monday", endsIn: "Sale ends in", perMo: "/mo", billed: "billed yearly, year one", monthly: "Prefer monthly? 30% off your first 3 months.", cta: "Claim the offer" },
+  fr: { title: "Cyber Monday", endsIn: "L’offre se termine dans", perMo: "/mois", billed: "facturé à l’année, 1re année", monthly: "Plutôt au mois ? −30 % sur vos 3 premiers mois.", cta: "J’en profite" },
+  es: { title: "Cyber Monday", endsIn: "La oferta termina en", perMo: "/mes", billed: "facturado anualmente, primer año", monthly: "¿Prefieres pago mensual? 30 % de descuento en tus 3 primeros meses.", cta: "Aprovechar oferta" },
+  de: { title: "Cyber Monday", endsIn: "Angebot endet in", perMo: "/Monat", billed: "jährlich abgerechnet, 1. Jahr", monthly: "Lieber monatlich? 30 % Rabatt auf deine ersten 3 Monate.", cta: "Angebot sichern" },
 }
