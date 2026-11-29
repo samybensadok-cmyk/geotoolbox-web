@@ -20,6 +20,9 @@ export function Header({ nav, locale = "en" }: { nav?: Record<string, string>; l
   // next-intl rewrites the default homepage internally to /en. Treat both
   // forms identically so its prerendered and hydrated header agree.
   const isHomepage = pathname === `/${locale}` || (locale === "en" && pathname === "/")
+  // 2026-11-29 (operator): "Book a call" only on /pricing and /services pages (any locale), so "Start free trial"
+  // stays the one focus everywhere else.
+  const showBookCall = /^(\/(en|fr|es|de))?\/(pricing|services)(\/|$)/.test(pathname ?? "")
   // SG_SIGNUP_STREAMLINE (2026-09-30): the header CTA is the "Start free trial" door — the one-screen
   // signup (website + account, Plus preselected) that goes straight to checkout, with the first
   // AI-visibility scan running meanwhile. The no-card free score stays reachable from the banner and
@@ -193,15 +196,17 @@ export function Header({ nav, locale = "en" }: { nav?: Record<string, string>; l
             </Link>
             {/* 2026-11-28 menu: "Services" left the menu (Pricing shows all three ways to work);
                 done-with-you / done-for-you are promoted by this call button instead. */}
-            <a
-              href={siteConfig.bookCallUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              data-cta-placement="header"
-              className="hidden lg:flex min-h-[40px] items-center rounded-full border border-gray-200 px-3 lg:px-3.5 text-[13px] font-medium text-gray-700 transition-colors hover:border-gray-400 hover:text-gray-900"
-            >
-              {nav?.bookCall ?? "Book a call"}
-            </a>
+            {showBookCall && (
+              <a
+                href={siteConfig.bookCallUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-cta-placement="header"
+                className="hidden lg:flex min-h-[40px] items-center rounded-full border border-gray-200 px-3 lg:px-3.5 text-[13px] font-medium text-gray-700 transition-colors hover:border-gray-400 hover:text-gray-900"
+              >
+                {nav?.bookCall ?? "Book a call"}
+              </a>
+            )}
             {/* Primary CTA: "Start free trial" → the one-screen trial signup (card required,
                 $0 today). The no-card free score is reachable from the scan banner. */}
             <Link
@@ -316,16 +321,18 @@ export function Header({ nav, locale = "en" }: { nav?: Record<string, string>; l
               >
                 {nav?.login ?? "Log in"}
               </Link>
-              <a
-                href={siteConfig.bookCallUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                data-cta-placement="header_mobile"
-                onClick={() => setMobileOpen(false)}
-                className="rounded-full border border-gray-200 py-3 text-center text-sm font-medium text-gray-700"
-              >
-                {nav?.bookCall ?? "Book a call"}
-              </a>
+              {showBookCall && (
+                <a
+                  href={siteConfig.bookCallUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-cta-placement="header_mobile"
+                  onClick={() => setMobileOpen(false)}
+                  className="rounded-full border border-gray-200 py-3 text-center text-sm font-medium text-gray-700"
+                >
+                  {nav?.bookCall ?? "Book a call"}
+                </a>
+              )}
               <Link
                 href={startHref}
                 prefetch={false}

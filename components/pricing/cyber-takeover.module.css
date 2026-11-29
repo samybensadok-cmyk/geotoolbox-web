@@ -1,0 +1,99 @@
+/* SG_BF2026_CM_TAKEOVER (2026-11-29): 48 h Cyber Monday hero on /pricing. Hidden unless <html data-cm-takeover>
+   (set before first paint by CM_TAKEOVER_SCRIPT). Tokens (--bg, --accent, --display, --mono ...) come from <DarkPage>.
+   Concept: our own "radar" (orbit rings + a slow sweep, AI visibility), in an electric cyan -> lime gradient. */
+
+.takeover { display: none; position: relative; overflow: hidden; isolation: isolate; background: var(--bg-deep, #050606); border-bottom: 1px solid var(--line, #1e221e); }
+:global(html[data-cm-takeover]) .takeover { display: block; min-height: 1080px; }
+@media (max-width: 1100px) { :global(html[data-cm-takeover]) .takeover { min-height: 930px; } }
+@media (max-width: 900px) { :global(html[data-cm-takeover]) .takeover { min-height: 1000px; } }
+@media (max-width: 520px) { :global(html[data-cm-takeover]) .takeover { min-height: 980px; } }
+
+/* ---------- Sky ---------- */
+.sky { position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(1px 1px at 12% 18%, rgba(255,255,255,0.55) 50%, transparent 51%),
+    radial-gradient(1px 1px at 78% 12%, rgba(255,255,255,0.45) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 88% 46%, rgba(255,255,255,0.4) 50%, transparent 51%),
+    radial-gradient(1px 1px at 6% 62%, rgba(255,255,255,0.4) 50%, transparent 51%),
+    radial-gradient(1px 1px at 34% 8%, rgba(255,255,255,0.35) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 64% 30%, rgba(255,255,255,0.3) 50%, transparent 51%),
+    radial-gradient(1px 1px at 22% 44%, rgba(255,255,255,0.3) 50%, transparent 51%),
+    radial-gradient(1px 1px at 94% 80%, rgba(255,255,255,0.35) 50%, transparent 51%);
+}
+.orbit { position: absolute; left: 50%; top: 58%; width: 1500px; height: 1500px; margin: -750px 0 0 -750px; border-radius: 50%; border: 1px solid rgba(34, 211, 238, 0.10); }
+.orbit2 { width: 1060px; height: 1060px; margin: -530px 0 0 -530px; border-color: rgba(var(--accent-rgb, 205, 255, 0), 0.12); }
+.orbit3 { width: 640px; height: 640px; margin: -320px 0 0 -320px; border-color: rgba(34, 211, 238, 0.14); }
+.sweep { position: absolute; left: 50%; top: 58%; width: 1500px; height: 1500px; margin: -750px 0 0 -750px; border-radius: 50%;
+  background: conic-gradient(from 0deg, transparent 0deg, rgba(34, 211, 238, 0.0) 300deg, rgba(34, 211, 238, 0.06) 335deg, rgba(var(--accent-rgb, 205, 255, 0), 0.12) 359deg, transparent 360deg);
+  -webkit-mask: radial-gradient(circle, #000 0 49.8%, transparent 50%); mask: radial-gradient(circle, #000 0 49.8%, transparent 50%);
+  animation: cmSweep 9s linear infinite; }
+.glow { position: absolute; left: 50%; bottom: -260px; width: 1300px; height: 620px; margin-left: -650px; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(34, 211, 238, 0.28), rgba(var(--accent-rgb, 205, 255, 0), 0.10) 55%, transparent 100%); filter: blur(20px); }
+@keyframes cmSweep { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .sweep { animation: none; opacity: 0.6; } }
+
+/* ---------- Content ---------- */
+.inner { position: relative; max-width: 1240px; margin: 0 auto; padding: clamp(40px, 5vw, 64px) 24px clamp(44px, 5vw, 64px); text-align: center; }
+.title { margin: 0; font-family: var(--display); font-weight: 700; font-size: clamp(3.3rem, 11vw, 8.6rem); line-height: 0.95; letter-spacing: -0.055em; padding-bottom: 0.08em;
+  background: linear-gradient(90deg, #4f8bff 0%, #22d3ee 34%, #5ef0c0 64%, var(--accent, #cdff00) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.headline { margin: clamp(14px, 2vw, 26px) 0 0; font-family: var(--display); font-weight: 700; font-size: clamp(1.75rem, 4.2vw, 3.4rem); line-height: 1.05; letter-spacing: -0.04em; color: var(--white, #fff); text-wrap: balance; }
+.bonus { margin: 12px auto 0; max-width: 760px; font-family: var(--display); font-weight: 600; font-size: clamp(1.05rem, 2vw, 1.6rem); line-height: 1.25; letter-spacing: -0.02em; color: #5ef0c0; text-wrap: balance; }
+
+.endsIn { margin: clamp(22px, 2.8vw, 32px) 0 10px; font-size: 15px; font-weight: 600; color: var(--text, #f4f6f2); }
+.timer { display: inline-flex; gap: clamp(8px, 1.4vw, 14px); }
+.tile { display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: clamp(66px, 8vw, 92px); padding: clamp(10px, 1.4vw, 14px) 8px; border-radius: 10px; background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.12); backdrop-filter: blur(6px); }
+.num { font-family: var(--display); font-size: clamp(1.75rem, 3.2vw, 2.6rem); font-weight: 700; line-height: 1; letter-spacing: -0.02em; color: var(--white, #fff); font-variant-numeric: tabular-nums; }
+.unit { margin-top: 6px; font-size: 10.5px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255, 255, 255, 0.62); }
+
+.cta { display: flex; width: fit-content; align-items: center; gap: 10px; margin: clamp(22px, 3vw, 32px) auto 0; padding: 15px 30px; border-radius: 6px; font-family: var(--display); font-size: 16px; font-weight: 700; color: #050606; text-decoration: none;
+  background: linear-gradient(90deg, #22d3ee, var(--accent, #cdff00)); box-shadow: 0 0 40px -10px rgba(34, 211, 238, 0.6); transition: transform 0.18s var(--ease), box-shadow 0.18s var(--ease); }
+.cta:hover { transform: translateY(-1px); box-shadow: 0 0 52px -8px rgba(var(--accent-rgb, 205, 255, 0), 0.6); }
+.cta:focus-visible { outline: 2px solid var(--white, #fff); outline-offset: 3px; }
+
+/* ---------- Deal cards ---------- */
+.cards { list-style: none; margin: clamp(36px, 4.4vw, 52px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: end; max-width: 1000px; margin-left: auto; margin-right: auto; gap: 0; border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 18px; background: linear-gradient(180deg, rgba(20, 26, 34, 0.72), rgba(8, 10, 12, 0.88)); backdrop-filter: blur(10px); }
+.card { min-width: 0; border-left: 1px solid rgba(255, 255, 255, 0.10); }
+.card:first-child { border-left: 0; }
+.cardFeatured { position: relative; z-index: 1; margin: -18px -1px 0; border: 1px solid rgba(var(--accent-rgb, 205, 255, 0), 0.55); border-radius: 18px; background: radial-gradient(circle at 50% 0%, rgba(34, 211, 238, 0.18), rgba(14, 18, 22, 0.96) 62%); box-shadow: 0 24px 60px -30px rgba(34, 211, 238, 0.55); }
+.cardFeatured + .card { border-left: 0; }
+.cardLink { position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: clamp(24px, 3vw, 36px) 12px clamp(22px, 2.6vw, 30px); color: inherit; text-decoration: none; border-radius: inherit; }
+.cardFeatured .cardLink { padding-top: calc(clamp(24px, 3vw, 36px) + 18px); }
+.cardLink:focus-visible { outline: 2px solid var(--accent, #cdff00); outline-offset: -3px; }
+.pill { position: absolute; top: 14px; right: 14px; font-family: var(--mono); font-size: 10.5px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #050606; background: linear-gradient(90deg, #22d3ee, var(--accent, #cdff00)); border-radius: 99px; padding: 4px 10px; white-space: nowrap; }
+.planName { font-family: var(--display); font-size: clamp(1.05rem, 1.6vw, 1.4rem); font-weight: 600; color: var(--white, #fff); }
+.pct { display: inline-flex; align-items: flex-start; margin-top: clamp(8px, 1.4vw, 16px); font-family: var(--display); font-weight: 700; font-size: clamp(3rem, 6.6vw, 5.6rem); line-height: 0.9; letter-spacing: -0.05em; color: var(--white, #fff); font-variant-numeric: tabular-nums; }
+.minus { margin-right: 0.04em; }
+.sup { margin-left: 0.04em; font-size: 0.34em; line-height: 1; position: relative; top: 0.08em; vertical-align: baseline; }
+.price { margin-top: clamp(14px, 2vw, 24px); font-family: var(--display); font-weight: 700; font-size: clamp(1.45rem, 2.7vw, 2.3rem); line-height: 1; letter-spacing: -0.03em; white-space: nowrap; font-variant-numeric: tabular-nums;
+  background: linear-gradient(90deg, #22d3ee, #5ef0c0 60%, var(--accent, #cdff00)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.per { margin-top: 8px; font-size: 14px; color: var(--muted, #b5bbb0); }
+.was { color: var(--subtle, #959c91); }
+.card:hover .pct, .cardLink:focus-visible .pct { color: #e9ffb0; }
+
+.monthly { margin: clamp(22px, 3vw, 30px) 0 0; font-size: 16px; font-weight: 600; color: var(--text, #f4f6f2); }
+.terms { margin: 8px auto 0; max-width: 720px; font-size: 13px; line-height: 1.5; color: var(--muted, #b5bbb0); }
+
+@media (max-width: 900px) {
+  .cardFeatured { margin-top: -12px; }
+  /* every card reserves the pill row so plan names, numbers and prices sit on the same lines */
+  .cardLink, .cardFeatured .cardLink { padding-top: 46px; }
+  .pill { left: 50%; right: auto; transform: translateX(-50%); top: 12px; }
+}
+/* Phones: one card per row, name + price left, the big number right. */
+@media (max-width: 600px) {
+  .inner { padding: 36px 16px 40px; }
+  .timer { gap: 6px; }
+  .tile { min-width: 64px; }
+  .cards { grid-template-columns: 1fr; }
+  .card { border-left: 0; border-top: 1px solid rgba(255, 255, 255, 0.10); }
+  .card:first-child { border-top: 0; }
+  .cardFeatured { margin: 0 -1px; }
+  .cardFeatured + .card { border-top: 0; }
+  .cardLink, .cardFeatured .cardLink { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "name pct" "price pct" "per pct"; align-items: center; justify-items: start; gap: 2px 12px; text-align: left; padding: 18px 18px; }
+  .cardFeatured .cardLink { padding-top: 42px; }
+  .pill { left: 18px; transform: none; top: 12px; }
+  .planName { grid-area: name; }
+  .pct { grid-area: pct; margin: 0; font-size: 3.4rem; }
+  .price { grid-area: price; margin-top: 4px; font-size: 1.6rem; }
+  .per { grid-area: per; margin-top: 2px; font-size: 13px; }
+}

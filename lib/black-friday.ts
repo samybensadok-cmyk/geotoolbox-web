@@ -308,3 +308,36 @@ export const BF_CARD_COPY: Record<SaleLocale, { pillAnnual: string; pillMonthly:
 /** Exact-to-the-cent BF prices (Stripe charges the exact percentage). */
 export const bfAnnualYear = (yearly: number) => Math.round(yearly * (100 - BF.annualPercentOff)) / 100
 export const bfMonthly = (monthly: number) => Math.round(monthly * (100 - BF.monthlyPercentOff)) / 100
+
+/**
+ * SG_BF2026_CM_TAKEOVER (2026-11-29, operator): full-width Cyber Monday hero on top of /pricing (TradingView
+ * pattern: giant title, centred countdown, deal cards), shown ONLY while the Cyber Monday label runs
+ * (BF.cyberStartIso -> BF.labelEndIso.cyber = Mon 00:00 PT -> Tue 23:59:59 PT, 48 h). It reverts by itself; to run it
+ * longer, move lastChanceStartIso + labelEndIso.cyber (never past endIso). Display only: prices come from
+ * bfAnnualYear (the same 40% the backend + Stripe apply). `?cm-preview=1` shows it outside the window (for review).
+ */
+export const CM_TAKEOVER = {
+  startMs: Date.parse(BF.cyberStartIso),
+  endMs: Math.min(Date.parse(BF.labelEndIso.cyber), Date.parse(BF.endIso)),
+  /** <html> attribute set before first paint by the inline script on /pricing (no flash, no layout shift). */
+  attr: "data-cm-takeover",
+  previewParam: "cm-preview",
+  /** Cards shown in the hero (ids from lib/plans.ts): the brand tab, which is where #plans opens. */
+  planIds: ["starter", "consultant", "pro"] as const,
+  campaign: "bf-2026-cyber-takeover",
+} as const
+
+/** Inline, pre-paint: sets the attribute when the takeover window is open (or on ?cm-preview=1). */
+export const CM_TAKEOVER_SCRIPT = `(function(){try{var n=Date.now();if(/[?&]${CM_TAKEOVER.previewParam}=1(&|$)/.test(location.search)||(n>=${CM_TAKEOVER.startMs}&&n<=${CM_TAKEOVER.endMs}))document.documentElement.setAttribute("${CM_TAKEOVER.attr}","1")}catch(e){}})()`
+
+export function cmTakeoverOn(now: number = Date.now(), search = ""): boolean {
+  if (new RegExp(`[?&]${CM_TAKEOVER.previewParam}=1(&|$)`).test(search)) return true
+  return now >= CM_TAKEOVER.startMs && now <= CM_TAKEOVER.endMs
+}
+
+export const CM_TAKEOVER_COPY: Record<SaleLocale, { title: string; endsIn: string; perYear: string; monthly: string; cta: string }> = {
+  en: { title: "Cyber Monday", endsIn: "Sale ends in", perYear: "for year one", monthly: "Prefer monthly? 30% off your first 3 months.", cta: "Claim the offer" },
+  fr: { title: "Cyber Monday", endsIn: "L’offre se termine dans", perYear: "la 1re année", monthly: "Plutôt au mois ? −30 % sur vos 3 premiers mois.", cta: "J’en profite" },
+  es: { title: "Cyber Monday", endsIn: "La oferta termina en", perYear: "el primer año", monthly: "¿Prefieres pago mensual? 30 % de descuento en tus 3 primeros meses.", cta: "Aprovechar oferta" },
+  de: { title: "Cyber Monday", endsIn: "Angebot endet in", perYear: "im 1. Jahr", monthly: "Lieber monatlich? 30 % Rabatt auf deine ersten 3 Monate.", cta: "Angebot sichern" },
+}

@@ -86,6 +86,9 @@ export function RootShell({
   return (
     <html
       lang={lang}
+      // SG_BF2026_CM_TAKEOVER: a pre-paint inline script on /pricing may set data-cm-takeover on <html>; this
+      // silences only that one-level attribute difference at hydration (React keeps the attribute).
+      suppressHydrationWarning
       className={`${dmSans.variable} ${dmSansExt.variable} ${dmMono.variable} ${dmMonoExt.variable} h-full`}
     >
       <body className="min-h-full flex flex-col antialiased">
