@@ -88,7 +88,8 @@ function isProxiedToOrigin(pathname: string): boolean {
     pathname === "/router.php" ||
     pathname === "/assets.php" ||
     pathname.startsWith("/agent-readiness/r/") ||
-    pathname.startsWith("/agent-readiness/badge/")
+    pathname.startsWith("/agent-readiness/badge/") ||
+    pathname === "/cbd-check"
   )
 }
 
@@ -310,6 +311,7 @@ export const config = {
     "/assets.php",
     "/agent-readiness/r/:token*",
     "/agent-readiness/badge/:token*",
+    "/cbd-check",
     "/features/:path*",
     "/pricing",
     "/blog/:path*",
@@ -321,6 +323,6 @@ export const config = {
     // untouched (see the I18N_ROUTES guard), so routing behaviour is unchanged.
     // The exclusions are the paths that must never enter middleware at all:
     // framework internals and the Replit-proxied app.
-    "/((?!_next/|_vercel/|api/|app/|index\\.php|router\\.php|assets\\.php).*)",
+    "/((?!_next/|_vercel/|api/|app/|index\\.php|router\\.php|assets\\.php|cbd-check$).*)",
   ],
 }

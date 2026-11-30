@@ -153,6 +153,11 @@ const nextConfig: NextConfig = {
         source: "/agent-readiness/badge/:token",
         destination: "https://sg-geo-tool.replit.app/index.php?action=ar_badge&token=:token",
       },
+      // Internal team tool (password-protected on the PHP side, noindex, not linked).
+      {
+        source: "/cbd-check",
+        destination: "https://sg-geo-tool.replit.app/index.php?action=cbd_check",
+      },
     ]
   },
 }
