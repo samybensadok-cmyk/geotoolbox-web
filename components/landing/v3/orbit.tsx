@@ -1,15 +1,19 @@
 import { realQuery } from "./query-data"
+import { EngineAutoplay } from "./engine-autoplay"
 import s from "./home-v3.module.css"
 
 // The citation orbit: one real buyer question in the middle, the engines around it, and every
 // domain each engine cited on the outer ring. Server-rendered SVG; the engine filter is CSS-only
-// (radio inputs + :has()), so the section ships no JavaScript.
+// (radio inputs + :has()). Visible cues (2026-11-30): a "Filter by engine" label, radio rings, and the engine
+// boxes / phone cards as click targets (labels for the same radios). EngineAutoplay only logs clicks and runs
+// the slideshow arm of the A/B test.
 
 type EngineId = (typeof realQuery.engines)[number]["id"]
 type Copy = {
   filter: string; all: string; question: string; winner: string
   legendWinner: string; legendShared: string; legendNone: string; stamp: string
   engineCount: Record<EngineId, string>; engineBox: Record<EngineId, string>
+  hint: string; pause: string; play: string
 }
 
 const W = 1160, H = 720, CX = 580, CY = 370, RX = 410, RY = 290
@@ -17,6 +21,16 @@ const ENGINE_POS: Record<EngineId, { x: number; y: number }> = {
   chatgpt: { x: 790, y: CY }, claude: { x: 370, y: CY }, aimode: { x: CX, y: 225 }, gemini: { x: CX, y: 515 },
 }
 const WINNER = "clickup.com" // ChatGPT names ClickUp first and cites clickup.com (query-data.ts)
+
+/** Filter glyph for the visible "Filter by engine" cue (shared with the sources workbench). */
+export function FilterHint({ text }: { text: string }) {
+  return (
+    <span className={s.filterHint} aria-hidden="true">
+      <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M1.5 3.5h11M3.5 7h7M5.5 10.5h3" strokeLinecap="round" /></svg>
+      {text}
+    </span>
+  )
+}
 
 function domainsOf(id: EngineId) {
   return realQuery.engines.find(e => e.id === id)!.sources.map(x => x.domain)
@@ -68,19 +82,23 @@ export function Orbit({ copy }: { copy: Copy }) {
   const engines = realQuery.engines
   const q = wrap(`“${realQuery.prompt}”`, 27)
   return (
-    <div className={s.orbitShell} data-reveal="">
+    <div className={s.orbitShell} data-reveal="" data-engine-screen="">
       <div className={s.orbitBar}>
-        <span className={s.stampChip}><span className={s.stampDot} aria-hidden="true" />{copy.stamp}</span>
-        <fieldset className={s.pills}>
-          <legend className={s.srOnly}>{copy.filter}</legend>
-          <label className={s.pill}><input type="radio" name="orbit-engine" value="all" defaultChecked /><span>{copy.all}</span></label>
-          {engines.map(e => (
-            <label key={e.id} className={s.pill}>
-              <input type="radio" name="orbit-engine" value={e.id} />
-              <span>{e.name} ({e.sources.length})</span>
-            </label>
-          ))}
-        </fieldset>
+        <div className={s.ctl} data-pause-zone="">
+          <FilterHint text={copy.hint} />
+          <fieldset className={s.pills}>
+            <legend className={s.srOnly}>{copy.filter}</legend>
+            <label className={s.pill} style={{ ["--pi" as string]: 0 }}><input type="radio" id="orbit-engine-all" name="orbit-engine" value="all" defaultChecked /><span>{copy.all}</span></label>
+            {engines.map((e, i) => (
+              <label key={e.id} className={s.pill} style={{ ["--pi" as string]: i + 1 }}>
+                <input type="radio" id={`orbit-engine-${e.id}`} name="orbit-engine" value={e.id} />
+                <span>{e.name} ({e.sources.length})</span>
+              </label>
+            ))}
+          </fieldset>
+          <EngineAutoplay screen="orbit" radioName="orbit-engine" startDelayMs={1900} dwellMs={3000}
+            pauseLabel={copy.pause} playLabel={copy.play} className={s.apBtn} />
+        </div>
       </div>
 
       <div className={s.orbitStage}>
@@ -127,11 +145,12 @@ export function Orbit({ copy }: { copy: Copy }) {
             {q.map((line, i) => <text key={i} x={CX} y={CY - 2 + i * 19} textAnchor="middle" className={s.qText}>{line}</text>)}
           </g>
 
-          {engines.map(e => {
+          {engines.map((e, i) => {
             const p = ENGINE_POS[e.id], none = e.sources.length === 0
             return (
-              <g key={e.id} data-e={e.id} className={s.engineNode}>
+              <g key={e.id} data-e={e.id} className={s.engineNode} style={{ ["--pi" as string]: i + 1 }}>
                 <rect x={p.x - 75} y={p.y - 25} width={150} height={50} rx={5} className={none ? s.engineBoxNone : s.engineBox} />
+                <circle cx={p.x + 63} cy={p.y - 13} r={3.4} className={s.pip} />
                 <text x={p.x} y={p.y - 3} textAnchor="middle" className={s.engineName}>{e.name}</text>
                 <text x={p.x} y={p.y + 15} textAnchor="middle" className={s.engineCount}>{copy.engineBox[e.id]}</text>
               </g>
@@ -139,11 +158,20 @@ export function Orbit({ copy }: { copy: Copy }) {
           })}
         </svg>
 
-        {/* The same data as text: visible on phones, read by screen readers everywhere. */}
+        {/* The engine boxes as click targets: labels for the same radios, laid over the SVG (desktop only). */}
+        <div className={s.hits} aria-hidden="true">
+          {engines.map(e => {
+            const p = ENGINE_POS[e.id]
+            return <label key={e.id} htmlFor={`orbit-engine-${e.id}`} className={s.hit} data-hit={e.id} data-pause-zone=""
+              style={{ left: `${((p.x - 75) / W) * 100}%`, top: `${((p.y - 25) / H) * 100}%`, width: `${(150 / W) * 100}%`, height: `${(50 / H) * 100}%` }} />
+          })}
+        </div>
+
+        {/* The same data as text: visible on phones (each card is a click target), read by screen readers everywhere. */}
         <ul className={s.orbitList}>
-          {engines.map(e => (
+          {engines.map((e, i) => (
             <li key={e.id} data-e={e.id} className={s.orbitGroup}>
-              <p className={s.orbitGroupHead}><strong>{e.name}</strong><span>{copy.engineCount[e.id]}</span></p>
+              <p className={s.orbitGroupHead}><strong><span className={s.pickName} style={{ ["--pi" as string]: i + 1 }}>{e.name}</span></strong><span>{copy.engineCount[e.id]}</span></p>
               {e.sources.length ? (
                 <ul className={s.chips}>
                   {[...new Set(e.sources.map(x => x.domain))].map(d => (
@@ -153,6 +181,7 @@ export function Orbit({ copy }: { copy: Copy }) {
                   ))}
                 </ul>
               ) : null}
+              <label htmlFor={`orbit-engine-${e.id}`} className={s.cardHit} aria-hidden="true" />
             </li>
           ))}
         </ul>
@@ -162,6 +191,7 @@ export function Orbit({ copy }: { copy: Copy }) {
         <span><i className={s.swWin} aria-hidden="true" />{copy.legendWinner}</span>
         <span><i className={s.swShared} aria-hidden="true" />{copy.legendShared}</span>
         <span><i className={s.swNone} aria-hidden="true" />{copy.legendNone}</span>
+        <span className={`${s.stampChip} ${s.legendStamp}`}><span className={s.stampDot} aria-hidden="true" />{copy.stamp}</span>
       </div>
     </div>
   )

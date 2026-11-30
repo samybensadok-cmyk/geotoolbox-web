@@ -12,7 +12,8 @@ import { HomeAction } from "../home-action"
 import { Playbook } from "../playbook"
 import { LatestPosts } from "../latest-posts"
 import { realQuery } from "./query-data"
-import { Orbit } from "./orbit"
+import { Orbit, FilterHint } from "./orbit"
+import { EngineAutoplay } from "./engine-autoplay"
 import { geist } from "./geist"
 import { RevealOnScroll } from "@/components/brand/reveal"
 import s from "./home-v3.module.css"
@@ -159,6 +160,7 @@ export async function HomeV3() {
             filter: t("orbit.filter"), all: t("orbit.all", { engines: engines.length }), question: t("orbit.question"), winner: t("orbit.winner"),
             legendWinner: t("orbit.legendWinner"), legendShared: t("orbit.legendShared"), legendNone: t("orbit.legendNone"),
             stamp: t("orbit.stamp", { date: queryDate }), engineCount, engineBox,
+            hint: t("sources.filter"), pause: t("sources.pause"), play: t("sources.play"),
           }} />
           <p className={s.method}>{t("orbit.method")}{locale !== "en" && <> {t("orbit.capture")}</>}</p>
         </div>
@@ -175,14 +177,19 @@ export async function HomeV3() {
             <p className={s.sectionLead}>{t("sources.lead", { roundups: realQuery.totals.roundups, entries: realQuery.totals.entries, homepages: realQuery.totals.homepages })}</p>
           </div>
 
-          <div className={s.workbench} data-reveal="">
+          <div className={s.workbench} data-reveal="" data-engine-screen="">
             <div className={s.wbTop}>
               <span className={s.stampChip}><span className={s.stampDot} aria-hidden="true" />{t("orbit.stamp", { date: queryDate })}</span>
-              <fieldset className={s.tabs}>
-                <legend className={s.srOnly}>{t("sources.filter")}</legend>
-                <label className={s.tab}><input type="radio" name="wb-engine" value="all" defaultChecked /><span>{t("sources.all")}</span></label>
-                {engines.map(e => <label key={e.id} className={s.tab}><input type="radio" name="wb-engine" value={e.id} /><span>{e.name}</span></label>)}
-              </fieldset>
+              <div className={s.ctl} data-pause-zone="">
+                <FilterHint text={t("sources.filter")} />
+                <fieldset className={s.tabs}>
+                  <legend className={s.srOnly}>{t("sources.filter")}</legend>
+                  <label className={s.tab} style={{ ["--pi" as string]: 0 }}><input type="radio" id="wb-engine-all" name="wb-engine" value="all" defaultChecked /><span>{t("sources.all")}</span></label>
+                  {engines.map((e, i) => <label key={e.id} className={s.tab} style={{ ["--pi" as string]: i + 1 }}><input type="radio" id={`wb-engine-${e.id}`} name="wb-engine" value={e.id} /><span>{e.name}</span></label>)}
+                </fieldset>
+                <EngineAutoplay screen="workbench" radioName="wb-engine" startDelayMs={900} dwellMs={3400}
+                  pauseLabel={t("sources.pause")} playLabel={t("sources.play")} className={s.apBtn} />
+              </div>
             </div>
             <div className={s.wbPrompt}>
               <p className={s.wbPromptText}><span className={s.wbPromptLabel}>{t("orbit.question")}</span>“{realQuery.prompt}”</p>
@@ -191,12 +198,13 @@ export async function HomeV3() {
             <div className={s.wbSplit}>
               <div className={s.wbAnswers}>
                 <h3 className={s.paneTitle}>{t("sources.answers")}</h3>
-                <ul className={s.engineList}>
-                  {engines.map(e => (
+                <ul className={s.engineList} data-pause-zone="">
+                  {engines.map((e, i) => (
                     <li key={e.id} data-e={e.id} className={s.engineRow}>
                       <div className={s.engineCol}>
-                        <strong>{e.name}</strong>
+                        <strong><span className={s.pickName} style={{ ["--pi" as string]: i + 1 }}>{e.name}</span></strong>
                         <span>{engineCount[e.id].split(" · ").map(part => <span key={part} className={s.countLine}>{part}</span>)}</span>
+                        <label htmlFor={`wb-engine-${e.id}`} className={s.rowHit} aria-hidden="true" />
                       </div>
                       <div>
                         <p className={s.pickRow}>

@@ -102,22 +102,26 @@
 .sectionTitle { margin: 14px 0 0; font-family: var(--display); font-size: clamp(2.05rem, 4.6vw, 3.6rem); line-height: 1; letter-spacing: -0.045em; font-weight: 600; color: var(--white); max-width: 800px; text-wrap: balance; }
 .sectionLead { margin: 0; font-size: 16px; line-height: 1.56; color: var(--muted); max-width: 420px; text-wrap: pretty; }
 .method { margin: 14px 0 0; font-family: var(--mono); font-size: 11.5px; line-height: 1.6; color: var(--subtle); max-width: 900px; }
-.stampChip { display: inline-flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 12px; font-weight: 600; background: #11150e; color: var(--accent); border: 1px solid var(--line-lime); padding: 5px 11px; border-radius: 3px; }
-.stampDot { width: 6px; height: 6px; border-radius: 99px; background: var(--accent); box-shadow: 0 0 8px rgba(205, 255, 0, 0.9); }
+.stampChip { display: inline-flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 12px; font-weight: 500; background: #0c0e0d; color: var(--muted); border: 1px solid var(--line-strong); padding: 5px 11px; border-radius: 3px; }
+.stampDot { width: 6px; height: 6px; border-radius: 99px; background: var(--accent); }
 
 /* Radio pills and tabs (CSS-only filters) */
 .pills, .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; border: 0; min-width: 0; }
 .pill, .tab { position: relative; cursor: pointer; }
 .pill input, .tab input { position: absolute; opacity: 0; width: 1px; height: 1px; }
-.pill span { display: inline-flex; align-items: center; gap: 7px; background: var(--surface-2); border: 1px solid var(--line-strong); border-radius: 999px; padding: 7px 12px; font-family: var(--mono); font-size: 11.5px; font-weight: 500; color: var(--muted); transition: border-color 0.16s var(--ease), color 0.16s var(--ease), background-color 0.16s var(--ease); }
-.pill span::before { content: ""; width: 6px; height: 6px; border-radius: 99px; background: #4a5248; }
+.pill span { display: inline-flex; align-items: center; gap: 7px; background: var(--surface-2); border: 1px solid #3c443b; border-radius: 999px; padding: 7px 12px; font-family: var(--mono); font-size: 11.5px; font-weight: 500; color: #d6dbd2; transition: border-color 0.16s var(--ease), color 0.16s var(--ease), background-color 0.16s var(--ease); }
+.pill span::before { content: ""; width: 7px; height: 7px; border-radius: 99px; border: 1.5px solid #6b7468; box-sizing: border-box; flex-shrink: 0; transition: background-color 0.16s var(--ease), border-color 0.16s var(--ease); }
 .pill:hover span { border-color: #545e52; color: var(--white); }
+.pill:hover span::before { border-color: var(--accent); }
 .pill input:checked + span { background: rgba(205, 255, 0, 0.11); border-color: var(--accent); color: var(--white); }
-.pill input:checked + span::before { background: var(--accent); box-shadow: 0 0 8px rgba(205, 255, 0, 0.9); }
+.pill input:checked + span::before { border-color: var(--accent); background: var(--accent); box-shadow: 0 0 8px rgba(205, 255, 0, 0.9); }
 .pill input:focus-visible + span, .tab input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
-.tab span { display: inline-block; border-top: 2px solid transparent; padding: 13px 12px 12px; font-family: var(--mono); font-size: 12px; font-weight: 500; color: var(--subtle); transition: color 0.16s var(--ease), background-color 0.16s var(--ease); }
+.tab span { display: inline-flex; align-items: center; gap: 7px; border-top: 2px solid transparent; padding: 13px 12px 12px; font-family: var(--mono); font-size: 12px; font-weight: 500; color: #b4bab0; transition: color 0.16s var(--ease), background-color 0.16s var(--ease); }
+.tab span::before { content: ""; width: 7px; height: 7px; border-radius: 99px; border: 1.5px solid #6b7468; box-sizing: border-box; flex-shrink: 0; transition: background-color 0.16s var(--ease), border-color 0.16s var(--ease); }
 .tab:hover span { color: var(--white); background: rgba(255, 255, 255, 0.03); }
+.tab:hover span::before { border-color: var(--accent); }
 .tab input:checked + span { color: var(--accent); border-top-color: var(--accent); background: rgba(205, 255, 0, 0.05); }
+.tab input:checked + span::before { border-color: var(--accent); background: var(--accent); box-shadow: 0 0 8px rgba(205, 255, 0, 0.8); }
 
 /* ---------------- 01 Orbit ---------------- */
 .orbitShell { position: relative; background: radial-gradient(circle at 50% 52%, rgba(205, 255, 0, 0.05) 0%, rgba(13, 15, 14, 0.96) 54%, #090b0a 100%); border: 1px solid var(--line-strong); border-radius: 12px; overflow: hidden; }
@@ -181,6 +185,112 @@
 .workbench:has(input[value="claude"]:checked) [data-e]:not([data-e~="claude"]),
 .workbench:has(input[value="aimode"]:checked) [data-e]:not([data-e~="aimode"]),
 .workbench:has(input[value="gemini"]:checked) [data-e]:not([data-e~="gemini"]) { opacity: 0.15; }
+
+/* ---------------- Engine filter cues + slideshow A/B (2026-11-30; Vlad: "some way people know to click") ---------------- */
+.ctl { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; min-width: 0; }
+.filterHint { display: inline-flex; align-items: center; gap: 7px; font-family: var(--mono); font-size: 11px; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; color: var(--text); white-space: nowrap; }
+.filterHint svg { width: 13px; height: 13px; color: var(--accent); flex-shrink: 0; }
+.wbTop .filterHint { padding-top: 2px; }
+.legendStamp { margin-left: auto; }
+
+/* Orbit: the engine boxes are click targets (labels over the SVG), with a radio ring in the corner */
+.orbitStage { position: relative; }
+.hits { position: absolute; left: 14px; right: 14px; top: 14px; aspect-ratio: 1160 / 720; pointer-events: none; }
+.hit { position: absolute; pointer-events: auto; cursor: pointer; border-radius: 5px; -webkit-tap-highlight-color: transparent; }
+.pip { fill: transparent; stroke: #6b7468; stroke-width: 1.4; transition: fill 0.16s var(--ease), stroke 0.16s var(--ease); }
+.engineBox, .engineBoxNone { transition: stroke 0.16s var(--ease), fill 0.16s var(--ease); }
+/* hovering a box previews its sources (lighter dim than a choice) */
+.orbitShell:has(.hit[data-hit="chatgpt"]:hover) .orbitSvg [data-e]:not([data-e~="chatgpt"]),
+.orbitShell:has(.hit[data-hit="claude"]:hover) .orbitSvg [data-e]:not([data-e~="claude"]),
+.orbitShell:has(.hit[data-hit="aimode"]:hover) .orbitSvg [data-e]:not([data-e~="aimode"]),
+.orbitShell:has(.hit[data-hit="gemini"]:hover) .orbitSvg [data-e]:not([data-e~="gemini"]) { opacity: 0.3; }
+.orbitShell:has(.hit[data-hit="chatgpt"]:hover) .orbitSvg [data-e~="chatgpt"],
+.orbitShell:has(.hit[data-hit="claude"]:hover) .orbitSvg [data-e~="claude"],
+.orbitShell:has(.hit[data-hit="aimode"]:hover) .orbitSvg [data-e~="aimode"],
+.orbitShell:has(.hit[data-hit="gemini"]:hover) .orbitSvg [data-e~="gemini"] { opacity: 1; }
+/* lime frame + ring: box hovered, its pill hovered, or engine chosen */
+.orbitShell:has(.hit[data-hit="chatgpt"]:hover) .engineNode[data-e="chatgpt"] rect, .orbitShell:has(.pill:hover input[value="chatgpt"]) .engineNode[data-e="chatgpt"] rect,
+.orbitShell:has(.hit[data-hit="claude"]:hover) .engineNode[data-e="claude"] rect, .orbitShell:has(.pill:hover input[value="claude"]) .engineNode[data-e="claude"] rect,
+.orbitShell:has(.hit[data-hit="aimode"]:hover) .engineNode[data-e="aimode"] rect, .orbitShell:has(.pill:hover input[value="aimode"]) .engineNode[data-e="aimode"] rect,
+.orbitShell:has(.hit[data-hit="gemini"]:hover) .engineNode[data-e="gemini"] rect, .orbitShell:has(.pill:hover input[value="gemini"]) .engineNode[data-e="gemini"] rect,
+.orbitShell:has(.hit[data-hit="chatgpt"]:hover) .engineNode[data-e="chatgpt"] .pip, .orbitShell:has(.pill:hover input[value="chatgpt"]) .engineNode[data-e="chatgpt"] .pip,
+.orbitShell:has(.hit[data-hit="claude"]:hover) .engineNode[data-e="claude"] .pip, .orbitShell:has(.pill:hover input[value="claude"]) .engineNode[data-e="claude"] .pip,
+.orbitShell:has(.hit[data-hit="aimode"]:hover) .engineNode[data-e="aimode"] .pip, .orbitShell:has(.pill:hover input[value="aimode"]) .engineNode[data-e="aimode"] .pip,
+.orbitShell:has(.hit[data-hit="gemini"]:hover) .engineNode[data-e="gemini"] .pip, .orbitShell:has(.pill:hover input[value="gemini"]) .engineNode[data-e="gemini"] .pip { stroke: var(--accent); }
+.orbitShell:has(input[value="chatgpt"]:checked) .engineNode[data-e="chatgpt"] rect,
+.orbitShell:has(input[value="claude"]:checked) .engineNode[data-e="claude"] rect,
+.orbitShell:has(input[value="aimode"]:checked) .engineNode[data-e="aimode"] rect,
+.orbitShell:has(input[value="gemini"]:checked) .engineNode[data-e="gemini"] rect { stroke: var(--accent); stroke-width: 1.6; fill: #11150e; }
+.orbitShell:has(input[value="chatgpt"]:checked) .engineNode[data-e="chatgpt"] .pip,
+.orbitShell:has(input[value="claude"]:checked) .engineNode[data-e="claude"] .pip,
+.orbitShell:has(input[value="aimode"]:checked) .engineNode[data-e="aimode"] .pip,
+.orbitShell:has(input[value="gemini"]:checked) .engineNode[data-e="gemini"] .pip { fill: var(--accent); stroke: var(--accent); }
+
+/* Ring before every engine name (workbench rows, phone cards) */
+.pickName { display: inline-flex; align-items: center; gap: 8px; }
+.pickName::before { content: ""; width: 8px; height: 8px; border-radius: 99px; border: 1.5px solid #6b7468; box-sizing: border-box; flex-shrink: 0; transition: background-color 0.16s var(--ease), border-color 0.16s var(--ease); }
+.orbitGroupHead .pickName { font: inherit; color: inherit; }
+.workbench:has(input[value="chatgpt"]:checked) .engineRow[data-e="chatgpt"] .pickName::before,
+.workbench:has(input[value="claude"]:checked) .engineRow[data-e="claude"] .pickName::before,
+.workbench:has(input[value="aimode"]:checked) .engineRow[data-e="aimode"] .pickName::before,
+.workbench:has(input[value="gemini"]:checked) .engineRow[data-e="gemini"] .pickName::before,
+.orbitShell:has(input[value="chatgpt"]:checked) .orbitGroup[data-e="chatgpt"] .pickName::before,
+.orbitShell:has(input[value="claude"]:checked) .orbitGroup[data-e="claude"] .pickName::before,
+.orbitShell:has(input[value="aimode"]:checked) .orbitGroup[data-e="aimode"] .pickName::before,
+.orbitShell:has(input[value="gemini"]:checked) .orbitGroup[data-e="gemini"] .pickName::before { border-color: var(--accent); background: var(--accent); box-shadow: 0 0 8px rgba(205, 255, 0, 0.8); }
+
+/* Workbench: the engine name column is a click target */
+.engineCol { position: relative; }
+.rowHit { position: absolute; inset: -16px -12px; cursor: pointer; z-index: 1; -webkit-tap-highlight-color: transparent; }
+.engineRow:has(.rowHit:hover) { opacity: 1 !important; }
+.engineRow:has(.rowHit:hover) strong { color: var(--accent); }
+.engineRow:has(.rowHit:hover) .pickName::before { border-color: var(--accent); }
+.workbench:has(input[value="chatgpt"]:checked) .engineRow[data-e="chatgpt"] strong,
+.workbench:has(input[value="claude"]:checked) .engineRow[data-e="claude"] strong,
+.workbench:has(input[value="aimode"]:checked) .engineRow[data-e="aimode"] strong,
+.workbench:has(input[value="gemini"]:checked) .engineRow[data-e="gemini"] strong { color: var(--accent); }
+
+/* Phones: each orbit card is a click target; the chosen card moves to the top (not while the slideshow runs) */
+.orbitGroup { position: relative; }
+.cardHit { position: absolute; inset: 0; cursor: pointer; border-radius: 8px; -webkit-tap-highlight-color: transparent; }
+.orbitShell:has(input[value="chatgpt"]:checked) .orbitGroup[data-e="chatgpt"],
+.orbitShell:has(input[value="claude"]:checked) .orbitGroup[data-e="claude"],
+.orbitShell:has(input[value="aimode"]:checked) .orbitGroup[data-e="aimode"],
+.orbitShell:has(input[value="gemini"]:checked) .orbitGroup[data-e="gemini"] { border-color: var(--line-lime); }
+@media (max-width: 780px) {
+  .hits { display: none; }
+  .filterHint { flex-basis: 100%; }
+  .orbitShell:not([data-autoplay]):has(input[value="chatgpt"]:checked) .orbitGroup[data-e="chatgpt"],
+  .orbitShell:not([data-autoplay]):has(input[value="claude"]:checked) .orbitGroup[data-e="claude"],
+  .orbitShell:not([data-autoplay]):has(input[value="aimode"]:checked) .orbitGroup[data-e="aimode"],
+  .orbitShell:not([data-autoplay]):has(input[value="gemini"]:checked) .orbitGroup[data-e="gemini"] { order: -1; }
+}
+@media (max-width: 640px) { .legendStamp { margin-left: 0; } }
+
+/* One-time nudge once each screen has drawn in: pills/tabs, rings and engine boxes light up in turn */
+@media (prefers-reduced-motion: no-preference) {
+  .orbitShell[data-reveal="in"] .pill span { animation: nudgePill 1s var(--ease); animation-delay: calc(1.9s + var(--pi, 0) * 150ms); }
+  .orbitShell[data-reveal="in"] .pill span::before, .orbitShell[data-reveal="in"] .pip { animation: nudgeRing 1s var(--ease); animation-delay: calc(1.9s + var(--pi, 0) * 150ms); }
+  .orbitShell[data-reveal="in"] .engineNode rect { animation: nudgeBox 1s var(--ease); animation-delay: calc(1.9s + var(--pi, 0) * 150ms); }
+  .workbench[data-reveal="in"] .tab span::before, .workbench[data-reveal="in"] .pickName::before { animation: nudgeRing 1s var(--ease); animation-delay: calc(0.9s + var(--pi, 0) * 150ms); }
+  .workbench[data-reveal="in"] .tab span { animation: nudgeTab 1s var(--ease); animation-delay: calc(0.9s + var(--pi, 0) * 150ms); }
+}
+@keyframes nudgePill { 40% { border-color: var(--accent); color: var(--white); } }
+@keyframes nudgeTab { 40% { color: var(--white); } }
+@keyframes nudgeRing { 40% { border-color: var(--accent); stroke: var(--accent); background: rgba(205, 255, 0, 0.5); } }
+@keyframes nudgeBox { 40% { stroke: var(--accent); } }
+
+/* Slideshow arm (engine-autoplay.tsx): Pause/Play button + a lime line that fills on the chosen pill / tab */
+.apBtn { display: inline-flex; align-items: center; gap: 7px; min-height: 31px; padding: 5px 11px; border: 1px solid #3c443b; border-radius: 999px; background: var(--surface-2); color: var(--muted); font-family: var(--mono); font-size: 11px; font-weight: 500; line-height: 1; white-space: nowrap; cursor: pointer; transition: color 0.16s var(--ease), border-color 0.16s var(--ease); }
+.apBtn:hover { color: var(--white); border-color: var(--accent); }
+.apBtn svg { width: 9px; height: 9px; color: var(--accent); flex-shrink: 0; }
+.wbTop .apBtn { border-radius: 3px; }
+[data-autoplay] .pill input:checked + span { position: relative; overflow: hidden; }
+[data-autoplay] .pill input:checked + span::after { content: ""; position: absolute; left: 12px; right: 12px; bottom: 0; height: 2px; background: var(--accent); transform-origin: left; transform: scaleX(0); animation: apFill var(--ap-ms, 3000ms) linear forwards; }
+[data-autoplay] .tab input:checked + span { position: relative; border-top-color: rgba(205, 255, 0, 0.22); }
+[data-autoplay] .tab input:checked + span::after { content: ""; position: absolute; left: 0; right: 0; top: -2px; height: 2px; background: var(--accent); transform-origin: left; transform: scaleX(0); animation: apFill var(--ap-ms, 3000ms) linear forwards; }
+[data-autoplay="pause"] .pill input:checked + span::after, [data-autoplay="pause"] .tab input:checked + span::after { animation-play-state: paused; }
+@keyframes apFill { to { transform: scaleX(1); } }
 
 /* ---------------- 02 Sources workbench ---------------- */
 .workbench { background: var(--surface); border: 1px solid var(--line-strong); border-radius: 12px; overflow: hidden; box-shadow: 0 32px 80px -44px rgba(0, 0, 0, 0.9); }

@@ -78,6 +78,15 @@ export type AnalyticsEvent =
   // path is the same for all three.
   | "book_call_click"
   | "service_buy_click"
+  // SG_HOME_FILTER_AB_V1 (2026-11-30): the homepage's two engine filters (orbit + sources workbench). NOT key events.
+  // A/B test: half of page views get a one-pass slideshow on top of the static hints (components/landing/v3/
+  // engine-autoplay.tsx; assignment per page view, nothing stored on the device).
+  //   home_filter_view  — a screen came into view once on this page view. Params: screen ("orbit" | "workbench"),
+  //                       ab_variant ("hints" | "slideshow"), reduced_motion (bool), design_version.
+  //   home_filter_click — the visitor chose an engine. Params: screen, engine, source ("control" | "target" |
+  //                       "keyboard"), ab_variant, autoplay_state, design_version.
+  | "home_filter_view"
+  | "home_filter_click"
 
 export function trackEvent(name: AnalyticsEvent, params: GtagParams = {}): void {
   try {
