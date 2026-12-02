@@ -39,6 +39,7 @@ export const COMMERCIAL_INTENT_SLUGS = new Set<string>([
   "best-aeo-tools",
   "profound-alternatives",
   "profound-pricing",
+  "profound-review",
   "what-is-peec-ai",
   "scrunch-ai-review",
   "best-perplexity-rank-tracker",
