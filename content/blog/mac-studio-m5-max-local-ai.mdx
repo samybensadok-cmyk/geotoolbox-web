@@ -1,0 +1,212 @@
+---
+title: "Mac Studio M5 Max for Local AI: What Runs in 128GB"
+description: "The 128GB Mac Studio M5 Max runs 70B and 120B models locally. US prices, measured speeds, and how it compares with the M5 Ultra, DGX Spark and RTX 5090."
+date: "2026-12-03"
+recheckBy: "2026-12-17"  # re-read Apple US configurator prices (M5 Max 48/64/128GB, M5 Ultra), NVIDIA marketplace DGX Spark + RTX 5090 prices, llama.cpp #4167 M5 rows, tbreak review
+author: "Samy BEN SADOK"
+tags: ["local-llm", "mac-studio", "apple-silicon", "local-llm-hardware", "dgx-spark", "rtx-5090"]
+draft: false
+---
+
+If you are pricing a Mac Studio M5 Max to run AI models at home, the decision comes down to how much unified memory you buy and how fast the chip reads it. Memory decides which models load. Bandwidth decides how fast they answer.
+
+The short answer: a 128GB M5 Max runs 70B dense models and 120B-class mixture-of-experts models at 4-bit, and nothing in the trillion-parameter class. We own a 16GB M1 Pro MacBook Pro rather than a Studio, so every Studio number here comes from the reviewers and owners we link.
+
+## What Does the Mac Studio M5 Max Offer for Local AI?
+
+For local AI, the number that matters is 128GB, and you only get it on the 40-core GPU version of the M5 Max. The $2,499 base Mac Studio uses a 32-core GPU with 36GB of memory and 460GB/s of memory bandwidth. Step up to the 40-core chip and bandwidth rises to 614GB/s, and the 48GB, 64GB and 128GB options become available, according to <a href="https://www.apple.com/mac-studio/specs/" rel="nofollow noopener noreferrer" target="_blank">Apple's Mac Studio tech specs</a>.
+
+Here is what Apple's US store charged on December 3, 2026:
+
+<table>
+<thead>
+<tr><th>Configuration</th><th>GPU</th><th>Memory bandwidth</th><th>Unified memory</th><th>US price (Dec 3, 2026)</th></tr>
+</thead>
+<tbody>
+<tr><td>M5 Max base</td><td>32-core</td><td>460GB/s</td><td>36GB</td><td>$2,499</td></tr>
+<tr><td>M5 Max, 40-core</td><td>40-core</td><td>614GB/s</td><td>48GB</td><td>$3,099</td></tr>
+<tr><td>M5 Max, 40-core</td><td>40-core</td><td>614GB/s</td><td>64GB</td><td>$3,099 + $400</td></tr>
+<tr><td>M5 Max, 40-core</td><td>40-core</td><td>614GB/s</td><td>128GB</td><td>$5,099</td></tr>
+<tr><td>M5 Ultra base</td><td>64-core</td><td>1.2TB/s</td><td>96GB</td><td>$5,499</td></tr>
+</tbody>
+</table>
+
+Prices are for the 512GB SSD (1TB on the Ultra) and were read on Apple's US configurator.
+
+Apple's configurator states that choosing the 40-core GPU "requires an upgrade to 48GB memory," and the 128GB build costs $5,099 against $3,099 for 48GB. The 96GB, 256GB and 512GB options appear only after a "change to your chip," meaning the M5 Ultra.
+
+<figure className="not-prose my-6">
+  <BlogImage src="/blog/mac-studio-m5-max-local-ai/apple-mac-studio-m5-max-128gb-configurator.png" alt="Apple's US Mac Studio configurator with the M5 Max 18-core CPU and 40-core GPU selected, a note that this chip requires at least 48GB of memory, the 128GB option selected at a total of $5,099, and 96GB shown as available only with a change of chip (256GB and 512GB sit below the crop). Captured logged out from a US connection on December 3, 2026." w="680" h="1887" sizes="(min-width: 768px) 680px, 100vw" className="mx-auto w-full max-w-[680px] h-auto rounded-2xl border border-[var(--surface-warm-border)]" />
+  <figcaption className="mt-3 text-center text-sm text-gray-500">Apple Store US configurator, logged out, US connection, captured December 3, 2026.</figcaption>
+</figure>
+
+The chip also puts Neural Accelerators inside each GPU core. <a href="https://www.apple.com/newsroom/2026/08/apple-introduces-new-mac-studio-with-m5-max-and-m5-ultra/" rel="nofollow noopener noreferrer" target="_blank">Apple's launch announcement</a> claims up to "3.9x faster" LLM prompt processing in LM Studio than the M4 Max, a vendor figure we check against independent benchmarks below.
+
+Unified memory cannot be upgraded later, so choose it when you order.
+
+## Which Models Fit in 128GB of Unified Memory?
+
+A 128GB M5 Max holds a 70B dense model at 4-bit and a 120B-class mixture-of-experts (MoE) model at 4-bit, with room left for a long context. It does not hold the trillion-parameter open models.
+
+Owners report that macOS lets the GPU claim only about 75% of unified memory by default, which is roughly 96GB on a 128GB machine. A Mac Studio M5 Max owner in [an r/LocalLLM thread on the 128GB Studio](https://www.reddit.com/r/LocalLLM/comments/1xsccnx/does_the_m5_max_mac_studio_with_128gb_ram/) noted that on a 96GB M5 Ultra the same default would leave about 72 GB, too little for their 140,000-token session unless you raise the `iogpu.wired_limit_mb` setting. Check the value on your own machine before you size a model, and leave headroom for macOS.
+
+Raise that limit first on a dedicated LLM box, then budget for context: every token of context needs memory for the KV cache on top of the model weights.
+
+<figure className="not-prose my-6">
+  <BlogImage src="/blog/mac-studio-m5-max-local-ai/m5-max-128gb-memory-budget.png" alt="Bar chart of a 128GB M5 Max memory budget: about 96GB usable by the GPU under the macOS default, with the reported sizes of Llama 3.3 70B at 4-bit (41.2GB peak), GPT-OSS 120B (65GB model) and Qwen3.5-122B-A10B at 4-bit (69.6GB model) drawn against it." w="1100" h="555" sizes="(min-width: 768px) 768px, 100vw" className="w-full h-auto rounded-2xl border border-[var(--surface-warm-border)]" />
+  <figcaption className="mt-3 text-center text-sm text-gray-500">Model sizes from tbreak and a Reddit owner's test reported by Hardware Corner; the 96GB default GPU limit is what owners report. Figure by geotoolbox.</figcaption>
+</figure>
+
+Reviewers and owners measured these speeds on the M5 Max (not tested by us):
+
+<table>
+<thead>
+<tr><th>Model</th><th>Quantization and size</th><th>Measured speed</th><th>Machine and source</th></tr>
+</thead>
+<tbody>
+<tr><td>Llama 3.3 70B (dense)</td><td>4-bit, 41.2GB peak</td><td>13.1 tokens/s</td><td>Mac Studio M5 Max 128GB, tbreak</td></tr>
+<tr><td>GPT-OSS 120B (MoE)</td><td>65GB model</td><td>75.65 tokens/s (Ollama)</td><td>Mac Studio M5 Max 128GB, tbreak</td></tr>
+<tr><td>Qwen3.5-122B-A10B (MoE)</td><td>4-bit, 69.6 GB</td><td>65.9 tokens/s at 4K context, 54.9 at 32K</td><td>MacBook Pro M5 Max 128GB, Reddit owner via Hardware Corner</td></tr>
+<tr><td>Qwen3 30B-A3B (MoE)</td><td>Not stated</td><td>131 tokens/s in MLX (113.74 in Ollama)</td><td>Mac Studio M5 Max 128GB, tbreak</td></tr>
+</tbody>
+</table>
+
+The 70B dense model reads all of its weights for every token, so it manages only 13.1 tokens per second. The 120B MoE models only activate a slice of their parameters per token (10 billion for Qwen3.5-122B-A10B), so they run several times faster despite being bigger.
+
+[tbreak's Mac Studio M5 Max review](https://tbreak.com/mac-studio-m5-max-review-local-ai/) measured the three Studio rows on a 128GB unit Apple supplied. The Qwen3.5-122B row is a Reddit owner's March 2026 MLX test on a 14-inch MacBook Pro with the same 40-core chip, [reported by Hardware Corner](https://www.hardware-corner.net/m5-max-local-llm-benchmarks-20261233/): 881 tokens per second of prefill at 4K context, with memory use peaking around 72-76GB.
+
+Our list of [the best open-source LLMs](https://geotoolbox.ai/blog/best-open-source-llms) covers the current field. On a 128GB Mac, the sweet spot is 30B-class MoE models at up to 8-bit and 100B to 120B MoE models at 4-bit.
+
+### What Does Not Fit in 128GB
+
+Kimi K3's official weights are far larger than any single Mac Studio's memory, which is why [running Kimi K3 locally](https://geotoolbox.ai/blog/how-to-run-kimi-k3-locally) means a cluster or heavy quantization. The same goes for any open model whose 4-bit weights outgrow the roughly 96GB the GPU gets by default.
+
+## How Fast Is the M5 Max at Running LLMs?
+
+The M5 Max reads prompts several times faster than the M4 Max, and writes faster by a smaller margin. Those two speeds behave differently, and the difference decides how the machine feels.
+
+**Prefill** (reading your prompt) is compute-bound. **Decode** (writing the answer, one token at a time) is limited by memory bandwidth. The M5 generation's GPU Neural Accelerators target the first; the bandwidth bump from 546 GB/s to 614GB/s helps the second.
+
+The closest like-for-like comparison is [llama.cpp's Apple Silicon benchmark table](https://github.com/ggml-org/llama.cpp/discussions/4167), which runs Llama 2 7B on every chip, though the M4 Max and M5 Max rows come from different llama.cpp builds. On the 4-bit (Q4_0) model, the 40-core M5 Max processes prompts at 3219.99 tokens per second against 885.68 on the 40-core M4 Max. Generation rises from 83.06 to 119.92 tokens per second.
+
+<figure className="not-prose my-6">
+  <BlogImage src="/blog/mac-studio-m5-max-local-ai/llama-cpp-m4-max-m5-max-m5-ultra-prefill-decode.png" alt="Bar chart from llama.cpp's Apple Silicon benchmark table, Llama 2 7B Q4_0: prompt processing of 885.68 tokens per second on the 40-core M4 Max, 3219.99 on the 40-core M5 Max and 4944.66 on the 80-core M5 Ultra; generation of 83.06, 119.92 and 179.10 tokens per second." w="1100" h="805" sizes="(min-width: 768px) 768px, 100vw" className="w-full h-auto rounded-2xl border border-[var(--surface-warm-border)]" />
+  <figcaption className="mt-3 text-center text-sm text-gray-500">Data: llama.cpp Apple Silicon benchmark table (Llama 2 7B, llama-bench), read December 3, 2026. Figure by geotoolbox.</figcaption>
+</figure>
+
+Apple's own machine learning team reports the same split on the base M5: up to 4 times faster time to first token than the M4 under MLX, but only 19% to 27% faster generation. Apple also notes that MLX needs macOS 26.2 or later to use the accelerators.
+
+Prefill matters because agents and coding tools send long prompts. A model that writes at 60 tokens per second still feels slow if it spends a minute reading your codebase first.
+
+On the 16GB M1 Pro MacBook Pro we use at geotoolbox, Qwen3.5 9B at 4-bit (MLX, in LM Studio) wrote at about 33 tokens per second, but a 3,886-token prompt took 20 seconds before the first word appeared. Asking again on the same prompt took 0.65 seconds, because LM Studio had cached it.
+
+The same Mac Studio owner, running a 27B model at 8-bit in MLX, reported 538 tokens per second of prefill and 15 tokens per second of decode at a 140,000-token context, with about 4.5 minutes for the first read and 6.4 seconds for a cached follow-up.
+
+Apple measured its accelerator gains with MLX; results in llama.cpp, Ollama and LM Studio vary by version, so test your model in more than one engine. Our guide on [how to run an LLM locally](https://geotoolbox.ai/blog/run-llm-locally) covers the setup.
+
+## Mac Studio M5 Max vs M5 Ultra for LLMs
+
+Buy the M5 Ultra only if your models need more than 128GB, or if faster decode on mid-size models is worth paying $5,499 to $6,799 for a 96GB Ultra instead of $5,099. 256GB costs extra on either Ultra chip. For most single-user local AI, the 128GB M5 Max is the better value.
+
+<table>
+<thead>
+<tr><th>Chip</th><th>GPU</th><th>Memory</th><th>Bandwidth</th><th>US price from</th></tr>
+</thead>
+<tbody>
+<tr><td>M5 Max</td><td>40-core</td><td>48GB to 128GB</td><td>614GB/s</td><td>$3,099</td></tr>
+<tr><td>M5 Ultra</td><td>64-core</td><td>96GB or 256GB</td><td>1.2TB/s</td><td>$5,499</td></tr>
+<tr><td>M5 Ultra</td><td>80-core</td><td>96GB, 256GB or 512GB</td><td>1.2TB/s</td><td>$6,799</td></tr>
+</tbody>
+</table>
+
+The Ultra's lead grows with the size of the model file. In the llama.cpp table, the 80-core M5 Ultra generates 179.10 tokens per second on Llama 2 7B Q4_0 against 119.92 on the M5 Max, and 73.60 against 37.11 on the 16-bit version. Prefill rises from 3219.99 tokens per second to 4944.66 tokens per second. The table has no result for the 64-core Ultra yet.
+
+At nearly the same price, the choice is awkward. The $5,099 M5 Max holds 128GB; the $5,499 M5 Ultra holds 96GB. In the MacRumors and Reddit threads we read, buyers weighing the Max and the Ultra reduce it to one rule: if your model plus its context fits in about 72 GB (more once you raise the GPU memory limit), the Ultra should decode faster; if it does not, the Max is the one that runs it.
+
+## Mac Studio M5 Max vs DGX Spark vs RTX 5090
+
+The RTX 5090 is fastest on models that fit in its 32GB. In the one same-model test we found, the DGX Spark kept its prompt-processing speed on long prompts, and it runs the CUDA software stack. Between the Mac and the Spark, the Mac Studio M5 Max decodes faster and costs less per gigabyte of model memory.
+
+<table>
+<thead>
+<tr><th>Machine</th><th>Memory</th><th>Memory bandwidth</th><th>Best at</th><th>Weak spot</th><th>US price (Dec 3, 2026)</th></tr>
+</thead>
+<tbody>
+<tr><td>Mac Studio M5 Max</td><td>128GB unified</td><td>614GB/s</td><td>Decode on 70B-120B models, quiet desk box</td><td>Slower prefill at a 65,536-token context in one test, no CUDA</td><td>$5,099 with a 512GB SSD (Apple)</td></tr>
+<tr><td>NVIDIA DGX Spark</td><td>128GB unified LPDDR5x</td><td>273 GB/s</td><td>Long-prompt prefill (one test), CUDA tools, fine-tuning</td><td>Slower decode</td><td>$6,950 with a 4TB SSD (NVIDIA marketplace)</td></tr>
+<tr><td>RTX 5090 (card)</td><td>32GB GDDR7</td><td>1,792 GB/s</td><td>Raw speed on models up to about 32B</td><td>Cannot hold 70B at 4-bit or 120B MoE; needs a whole PC around it</td><td>$6399.99 for an ASUS ProArt card on NVIDIA's marketplace; Newegg's new cards cost more</td></tr>
+</tbody>
+</table>
+
+Specs come from <a href="https://docs.nvidia.com/dgx/dgx-spark/hardware.html" rel="nofollow noopener noreferrer" target="_blank">NVIDIA's DGX Spark hardware documentation</a> and <a href="https://www.nvidia.com/en-us/geforce/graphics-cards/compare/" rel="nofollow noopener noreferrer" target="_blank">NVIDIA's GeForce comparison page</a>.
+
+Decode roughly tracks bandwidth. The Mac moves weights at 614GB/s against the Spark's 273 GB/s, so it writes faster on the same model. The 5090 moves them at 1,792 GB/s, but only for what fits in 32GB.
+
+<figure className="not-prose my-6">
+  <BlogImage src="/blog/mac-studio-m5-max-local-ai/mac-studio-vs-dgx-spark-vs-rtx-5090-memory-bandwidth.png" alt="Chart comparing three machines for local LLMs: Mac Studio M5 Max with 128GB at 614GB/s for $5,099, NVIDIA DGX Spark with 128GB at 273GB/s for $6,950, and an RTX 5090 with 32GB at 1,792GB/s for $6399.99 for the card alone, US prices on December 3, 2026." w="1100" h="814" sizes="(min-width: 768px) 768px, 100vw" className="w-full h-auto rounded-2xl border border-[var(--surface-warm-border)]" />
+  <figcaption className="mt-3 text-center text-sm text-gray-500">Specs from Apple and NVIDIA; US prices read December 3, 2026. Figure by geotoolbox.</figcaption>
+</figure>
+
+tbreak's review shows it with the same Ollama models. GPT-OSS 120B ran at 75.65 tokens per second on the Mac Studio and 44.06 on an ASUS GX10 (a DGX Spark-based box), while the RTX 5090 "could not load that model at all." On Qwen3 30B-A3B, the 5090 hit 296.62 tokens per second against 113.74 on the Mac. The GX10 and 5090 figures are the reviewer's earlier results, and the GX10 ran on a June 2026 DGX OS build.
+
+Prefill depends on prompt length. [antirez's ds4 benchmark](https://raw.githubusercontent.com/antirez/ds4/main/docs/PERFORMANCE.md) runs the same engine and model (DeepSeek V4 Flash at 2-bit) on a 128GB M5 Max and a DGX Spark. At a 2,048-token context the Mac prefilled 790.18 tokens per second against 825.76 on the Spark, and generated 39.35 against 18.05.
+
+At 65,536 tokens the Spark still prefilled 822.98 tokens per second while the Mac fell to 398.50, though the Mac kept the faster decode (27.64 against 13.84).
+
+### Power Draw
+
+Measured at the wall on GPT-OSS 120B, the two 128GB boxes are close. tbreak saw the Studio settle around 106W and peak at 115W over twenty GPT-OSS 120B runs, against 109-114W sustained and a 122W peak in its earlier GX10 test. An agentic OpenClaw workflow pushed the Studio to 174W. The RTX 5090 card alone is rated at 575W of total graphics power, before the rest of the PC.
+
+Very long prompts (on the ds4 evidence) and CUDA-only tools point to the Spark; small fast models point to a 5090; big models in a quiet box point to the Mac.
+
+## Which Mac Studio M5 Max Should You Buy?
+
+For local LLMs, the 40-core M5 Max with 128GB is the safe choice; 64GB runs a 4-bit 70B model only with short contexts:
+
+1. **The $2,499 base model suits models up to about 30B at 4-bit.** It stops at 36GB and 460GB/s.
+2. **The 64GB model ($400 more than 48GB) suits 27B to 32B models and 30B-class MoE models.** A 4-bit 70B model peaks at 41.2GB, and the owner-reported 75% default leaves the GPU roughly 48GB, which leaves little room for context.
+3. **The 128GB model ($5,099) is the local AI configuration.** It runs 70B dense and 120B MoE models with long contexts.
+
+If your models stay small, Apple's M5 Pro Mac mini also offers 48GB or 64GB, but at 307GB/s, half the 40-core M5 Max's bandwidth, so the same models write more slowly. Budget storage as well: GPT-OSS 120B alone is a 65GB model, and the base Studio ships with a 512GB SSD.
+
+Before you spend $5,099, test your target models' quality on a hosted API for a week.
+
+<AffiliateDisclosure>
+  The Amazon and B&H links below are affiliate links; we may earn a commission. We have not tested a Mac Studio.
+</AffiliateDisclosure>
+
+Configure carefully wherever you buy: if a listing at <a href="/go/amazon-mac-studio?ref=mac-studio-m5-max-local-ai" target="_blank" rel="sponsored nofollow noopener noreferrer">Amazon</a> or <a href="/go/bh-mac-studio?ref=mac-studio-m5-max-local-ai" target="_blank" rel="sponsored nofollow noopener noreferrer">B&H</a> does not name the 40-core GPU and 128GB of unified memory, it is a different configuration.
+
+If you run local models to draft or analyze your own content, the other question is whether AI answer engines can read that site, which is what geotoolbox measures. Our free [AI readiness checker](https://geotoolbox.ai/tools/ai-readiness) tests your domain's robots.txt, AI crawler access, sitemap and content signals.
+
+## Frequently Asked Questions
+
+### Is the M5 Max worth buying for local AI?
+Yes, in the 40-core, 128GB configuration, if you want to run 70B dense or 120B mixture-of-experts models privately on one quiet machine. At $5,099 it costs less per gigabyte of model memory than a DGX Spark, though the Spark's price includes a 4TB SSD. If you need CUDA or feed it very long prompts with short answers, the Spark fits better; if your models fit in 32GB, an RTX 5090 PC is faster.
+
+### Should I buy a Mac Studio now or wait?
+If you need 128GB now, waiting for an M6 Max may be a long wait. Bloomberg's Mark Gurman reported that Apple will skip M6 Pro and M6 Max chips, with M7 Pro and M7 Max expected in late 2027, according to [MacRumors' summary of his report](https://www.macrumors.com/2026/07/12/why-apple-is-skipping-m6-pro-m6-max-chips/). Treat it as a report; Apple has not announced a roadmap.
+
+### When was the Mac Studio M5 Max released?
+Apple announced the Mac Studio with M5 Max and M5 Ultra on August 25, 2026, opened pre-orders the same day, and said machines would begin arriving on September 22. Apple said the 512GB-memory M5 Ultra would come in late October.
+
+## Sources
+
+- Mac Studio - Technical Specifications - Apple, read December 3, 2026 - `apple.com/mac-studio/specs`
+- Buy Mac Studio (US configurator and prices) - Apple Store, read December 3, 2026 from a US connection - `apple.com/shop/buy-mac/mac-studio`
+- Apple introduces new Mac Studio with M5 Max and M5 Ultra - Apple Newsroom, August 25, 2026 - `apple.com/newsroom/2026/08/apple-introduces-new-mac-studio-with-m5-max-and-m5-ultra`
+- Exploring LLMs with MLX and the Neural Accelerators in the M5 GPU - Apple Machine Learning Research, November 19, 2025 - `machinelearning.apple.com/research/exploring-llms-mlx-m5`
+- Performance of llama.cpp on Apple Silicon M-series - ggml-org, GitHub discussion #4167, read December 3, 2026 - `github.com/ggml-org/llama.cpp/discussions/4167`
+- Mac Studio M5 Max Review: The Best Reason to Run AI Locally - tbreak, September 21, 2026 - `tbreak.com/mac-studio-m5-max-review-local-ai`
+- Apple M5 Max for Local LLMs: First Benchmarks vs RTX Pro 6000 and RTX 5090 - Hardware Corner, March 11, 2026, updated August 26, 2026 - `hardware-corner.net/m5-max-local-llm-benchmarks-20261233`
+- ds4 performance baselines (M5 Max 128GB and DGX Spark) - antirez, GitHub - `raw.githubusercontent.com/antirez/ds4/main/docs/PERFORMANCE.md`
+- Mac mini - Technical Specifications - Apple - `apple.com/mac-mini/specs`
+- DGX Spark hardware overview - NVIDIA documentation - `docs.nvidia.com/dgx/dgx-spark/hardware.html`
+- NVIDIA DGX Spark (US price) - NVIDIA Marketplace, read December 3, 2026 - `marketplace.nvidia.com/en-us/enterprise/personal-ai-supercomputers/dgx-spark`
+- GeForce graphics cards comparison (RTX 5090 memory and bandwidth) - NVIDIA - `nvidia.com/en-us/geforce/graphics-cards/compare`
+- GeForce graphics cards (ASUS ProArt RTX 5090 listing) - NVIDIA Marketplace, read December 3, 2026 - `marketplace.nvidia.com/en-us/consumer/graphics-cards`
+- GeForce RTX 5090 listings sorted by price - Newegg, read December 3, 2026 from a US connection - `newegg.com/p/pl?d=rtx+5090`
+- Here's Why Apple is Reportedly Skipping M6 Pro and M6 Max Chips - MacRumors, July 12, 2026 - `macrumors.com/2026/07/12/why-apple-is-skipping-m6-pro-m6-max-chips`
+- Does the M5 Max Mac Studio with 128GB RAM actually get you closer to frontier-level AI? - r/LocalLLM, November 10, 2026 - `reddit.com/r/LocalLLM/comments/1xsccnx/does_the_m5_max_mac_studio_with_128gb_ram`
+- M5 Max 128GB vs M5 Ultra 96GB for agentic AI use? - MacRumors Forums, 2026 - `forums.macrumors.com/threads/m5-max-128gb-vs-m5-ultra-96gb-for-agentic-ai-use.2490582`
+- Kimi K3 model repository (1.56TB of weights) - Moonshot AI on Hugging Face - `huggingface.co/moonshotai/Kimi-K3`

@@ -22,6 +22,7 @@ export type AffiliateCluster =
   | "c5-hosting"
   | "c6-entity"
   | "c7-reputation"
+  | "c8-hardware"
 
 export type AffiliateLink = {
   /** Destination. Affiliate tracking URL once approved; plain homepage until then. */
@@ -49,6 +50,9 @@ export type AffiliateLink = {
 // All entries seeded `pending` — replace `url` with the network tracking link as
 // each account is approved, then remove `pending`. Homepages are the safe fallback.
 export const AFFILIATE_LINKS: Record<string, AffiliateLink> = {
+  // --- C8 · Local-AI hardware (retailers; no account yet, operator 2026-12-03) --
+  "amazon-mac-studio": { url: "https://www.amazon.com/s?k=mac+studio+m5+max+128gb+40-core", program: "Amazon (Mac Studio)", cluster: "c8-hardware", pending: true },
+  "bh-mac-studio": { url: "https://www.bhphotovideo.com/c/search?q=mac%20studio%20m5%20max%20128gb", program: "B&H Photo (Mac Studio)", cluster: "c8-hardware", pending: true },
   // --- C1 · Content optimization / AI writing ------------------------------
   surfer: { url: "https://get.surferseo.com/geotoolbox", program: "Surfer SEO", cluster: "c1-content" },
   "surfer-editor": { url: "https://get.surferseo.com/geotoolbox2", program: "Surfer SEO (Content Editor)", cluster: "c1-content" },
