@@ -34,10 +34,13 @@ export function PrivacyContent({ localeNote }: { localeNote?: ReactNode } = {}) 
             <li>To send you occasional emails about GEO Toolbox features and offers (see below; you can unsubscribe at any time)</li>
           </ul>
           <p className="mt-3">
-            <strong>Google user data use is strictly limited to the purposes listed above.</strong> We do not use Google user data to develop, improve, or train generalized AI or machine-learning models. We do not transfer Google user data to third parties except as necessary to provide or improve the Service, or as required by law. Our handling of Google user data conforms to the <a href="https://developers.google.com/terms/api-services-user-data-policy" className="text-accent-700 underline hover:text-accent-800">Google API Services User Data Policy</a>, including the Limited Use requirements.
+            <strong>Search Console and Google Analytics data is used only to provide the features listed above (your dashboard and in-app tools, the AI features you start and your weekly summary), never for product and offer emails, advertising, lending decisions or sale to data brokers.</strong> We do not use Google user data to develop, improve, or train generalized AI or machine-learning models. We do not transfer Google user data to third parties except as necessary to provide or improve the Service, or as required by law. Our handling of Google user data conforms to the <a href="https://developers.google.com/terms/api-services-user-data-policy" className="text-accent-700 underline hover:text-accent-800">Google API Services User Data Policy</a>, including the Limited Use requirements.
           </p>
           <p className="mt-3">
-            <strong>AI features that use Search Console data.</strong> Two features that you start yourself send Search Console data to our AI provider, Anthropic (Claude API), to produce the result you asked for: &ldquo;Refine with AI&rdquo; in the Clusters report sends your search queries so they can be grouped, and a content brief for one of your pages includes that page&apos;s Search Console metrics (position, clicks, impressions and their trend). The result is shown only in your account. Anthropic processes this data on our behalf, and its commercial terms do not allow Anthropic to train models on it. Google Analytics 4 data is never sent to an AI provider.
+            <strong>AI features that use Search Console data.</strong> Two features that you start yourself send Search Console data to our AI provider, Anthropic (Claude API), to produce the result you asked for: &ldquo;Refine with AI&rdquo; in the Clusters report sends your search queries so they can be grouped, and a content brief for one of your pages includes that page&apos;s Search Console metrics (position, clicks, impressions, their trend and up to 10 related search queries). The result is shown only in your account. Anthropic processes this data on our behalf, and its commercial terms do not allow Anthropic to train models on it. Google Analytics 4 data is never sent to an AI provider.
+          </p>
+          <p className="mt-3">
+            <strong>Search intent labels.</strong> When the Keywords report loads, the text of your Search Console queries with at least 10 impressions is sent to DataForSEO, which returns a search-intent label for each query. Only the query text is sent, without your account details.
           </p>
           <p className="mt-3">
             <strong>Product and offer emails.</strong> If you created an account or ran a free scan, we may occasionally email you about GEO Toolbox features and offers, based on our legitimate interest in telling existing users about a similar service. We only use your email address and name for this, never your Search Console or Analytics data. Every one of these emails has a one-click unsubscribe link, and you can object at any time by replying to it or writing to <a href="mailto:samy@geotoolbox.ai" className="text-accent-700 underline hover:text-accent-800">samy@geotoolbox.ai</a>.
@@ -54,9 +57,9 @@ export function PrivacyContent({ localeNote }: { localeNote?: ReactNode } = {}) 
           </p>
           <ul className="mt-2 list-disc pl-5 space-y-1">
             <li>Your OAuth tokens (access and refresh), encrypted at rest, retained until you disconnect</li>
-            <li>Your connected GSC property and GA4 property identifiers</li>
-            <li>Temporary copies of GA4 API responses, kept in files on our application server so pages load fast: a copy is reused for 15 minutes to 6 hours, then the next request for that report fetches fresh data from Google and overwrites it. A copy can stay on the server until it is overwritten, and these files are not deleted when you disconnect.</li>
-            <li>Search query text from Search Console with a search-intent label, in a cache we use to label search intent. It is not linked to your account and is kept indefinitely, so it is not removed when you disconnect or delete your account.</li>
+            <li>Your connected GSC property and GA4 property identifiers, deleted when you disconnect</li>
+            <li>Temporary copies of GA4 API responses, kept in files on our application server so pages load fast: a copy is reused for 15 minutes to 6 hours. Copies older than 6 hours are deleted automatically whenever GA4 reports are used, and all copies are deleted when you disconnect Google Analytics or Search Console.</li>
+            <li>Search query text from Search Console with a search-intent label, in a cache we use to label search intent. It is not linked to your account, and entries older than 30 days are deleted automatically when the Keywords report runs.</li>
             <li>The figures in your weekly email summary (including Search Console clicks, impressions and top pages), deleted with your account</li>
             <li>Authentication logs (sign-in attempts, session cookies) — purged automatically within 7 days of inactivity</li>
             <li>Page-fetch cache (rendered HTML we fetched on your behalf to analyze) — held up to 24 hours, then superseded on the next fetch</li>
@@ -66,8 +69,11 @@ export function PrivacyContent({ localeNote }: { localeNote?: ReactNode } = {}) 
             <li>Billing and contract records &mdash; your acceptance of the <a href="/terms" className="text-accent-700 underline hover:text-accent-800">Terms of Service</a> (version, timestamp, IP address, plan and price disclosed at checkout), Stripe customer/subscription identifiers, and copies of billing communications we send you (trial confirmation, reminders, cancellation confirmations). Kept for the life of the account plus 5 years (limitation period for contractual claims); invoices are kept 10 years as required by French commercial law. These records are used to answer billing questions and payment disputes.</li>
           </ul>
           <p className="mt-3">
-            <strong>Right to deletion.</strong> You can delete all of your data at any time by deleting your account or emailing{" "}
-            <a href="mailto:samy@geotoolbox.ai" className="text-accent-700 underline hover:text-accent-800">samy@geotoolbox.ai</a>. We action account-wide deletion within 14 days. Removing a tracked brand from your dashboard immediately soft-deletes it and its watchlist.
+            <strong>How we protect Google data.</strong> Our website and app are served only over HTTPS, and our server connects to our database over TLS. OAuth tokens are encrypted with AES-256-GCM before they are stored, are decrypted only on our server and are never sent to your browser. Our database host (Neon) encrypts stored data with AES-256. The temporary GA4 files are stored outside the folder our web server serves.
+          </p>
+          <p className="mt-3">
+            <strong>Right to deletion.</strong> You can delete your data at any time by deleting your account or emailing{" "}
+            <a href="mailto:samy@geotoolbox.ai" className="text-accent-700 underline hover:text-accent-800">samy@geotoolbox.ai</a>. We action account-wide deletion within 14 days. Account deletion removes everything linked to your account except the billing and contract records described above; the search-intent cache (not linked to any account) and the temporary GA4 files follow the deletion rules described above. Removing a tracked brand from your dashboard immediately soft-deletes it and its watchlist.
           </p>
         </section>
 
@@ -82,6 +88,7 @@ export function PrivacyContent({ localeNote }: { localeNote?: ReactNode } = {}) 
             <li>Google Analytics Data API: AI traffic data</li>
             <li>Google Analytics 4: aggregated usage analytics for our website</li>
             <li>Microsoft Clarity: aggregated usage analytics for our website (heatmaps and session replay with sensitive text and inputs masked)</li>
+            <li>DataForSEO: search-intent labels for Search Console queries in the Keywords report (query text only)</li>
             <li>Anthropic: AI processing (Claude API) for features you start, including the two Search Console features described in Section 2</li>
             <li>Stripe: payment processing (we never store card numbers ourselves)</li>
             <li>Resend: email delivery (verification, magic links, digests, and occasional product and offer emails)</li>
@@ -98,7 +105,7 @@ export function PrivacyContent({ localeNote }: { localeNote?: ReactNode } = {}) 
           <ul className="mt-2 list-disc pl-5 space-y-1">
             <li>Revoke GEO Toolbox&apos;s access to your Google account at any time at <a href="https://myaccount.google.com/permissions" className="text-accent-700 underline hover:text-accent-800">https://myaccount.google.com/permissions</a></li>
             <li>Disconnect GSC or GA4 from within the app&apos;s Analytics tab (the &ldquo;disconnect&rdquo; link under the connected-account badge)</li>
-            <li>Request deletion of all server-side data by emailing <a href="mailto:samy@geotoolbox.ai" className="text-accent-700 underline hover:text-accent-800">samy@geotoolbox.ai</a>; we respond within 14 days</li>
+            <li>Request deletion of all server-side data linked to your account (except the billing and contract records described in Section 3) by emailing <a href="mailto:samy@geotoolbox.ai" className="text-accent-700 underline hover:text-accent-800">samy@geotoolbox.ai</a>; we respond within 14 days</li>
             <li>Clear locally cached data by clearing your browser storage</li>
           </ul>
           <p className="mt-3">
