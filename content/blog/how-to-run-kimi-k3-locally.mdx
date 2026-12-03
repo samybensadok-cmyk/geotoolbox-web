@@ -2,7 +2,7 @@
 title: "How to Run Kimi K3 Locally: What It Actually Takes (2026)"
 description: "How to run Kimi K3 locally: the real hardware for a 1.56TB model, five routes ranked by cost and speed, and an honest verdict on self-hosting."
 date: "2026-07-28"
-updated: "2026-11-08"
+updated: "2026-12-03"
 recheckBy: "2026-11-20"  # 2026-10-24: added the K3.1 Pro note and its API price. K3.1 Pro weights are on Hugging Face (checked 2026-11-06); this guide still covers K3 only. Last full re-verification 2026-10-18 (llama.cpp PRs #26185/#28466 merged 08-15/09-08, Unsloth repo sizes, Ollama cloud-only, Mac Studio M5 Max/Ultra, provider speeds/prices from Artificial Analysis + OpenRouter, rental prices from RunPod + Lambda). NOT re-verified: practitioner estimates (ktransformers-class decode speed, electricity $/Mtok, rig cost bands, RAMageddon), Mac-cluster analogy figures
 author: "Samy BEN SADOK"
 tags: ["kimi-k3", "run-llm-locally", "self-host-llm", "open-weights", "moonshot-ai", "vllm", "local-llm", "guide"]
@@ -113,11 +113,11 @@ A couple more numbers set expectations. Unsloth's 2-bit build runs about 861GB, 
 
 ## Route 4: Can a Mac Studio Cluster Do It?
 
-Apple Silicon is the obvious candidate for a memory-hungry model, because a Mac Studio with 512GB of unified memory holds far more than any single GPU. Apple sells the Mac Studio with an M5 Max or M5 Ultra, and on November 1, 2026 its US store lets you configure a 512GB M5 Ultra: the 512GB option switches the chip to the 36-core CPU and 80-core GPU M5 Ultra and prices that configuration at $22,299 (Apple US list price). One machine is not enough anyway. To reach the roughly 2TB of aggregate memory K3 needs, you are looking at four or five 512GB Mac Studios wired together, about $89,000 to $111,000 at that list price, before tax, cables and networking.
+Apple Silicon is the obvious candidate for a memory-hungry model, because a Mac Studio with 512GB of unified memory holds far more than any single GPU. Apple sells the Mac Studio with an M5 Max or M5 Ultra, and on November 1, 2026 its US store lets you configure a 512GB M5 Ultra: the 512GB option switches the chip to the 36-core CPU and 80-core GPU M5 Ultra and prices that configuration at $22,299 (Apple US list price). To reach the roughly 2TB of aggregate memory K3 needs, you are looking at four or five 512GB Mac Studios wired together, about $89,000 to $111,000 at that list price, before tax, cables and networking.
 
 That is where the plan meets physics, and the physics is latency, not weight bandwidth. Cluster tooling like EXO or mlx.distributed shards the model layer-wise, so each machine holds its own layers and their experts resident; what crosses the link is a small activation vector at each pipeline boundary, on every token. Thunderbolt is far slower than each machine's local memory bandwidth, and the round trips serialize across four or five hops. The cost is the stalls between machines, not moving the weights themselves.
 
-Can it load? Probably, above about 2TB of usable aggregate memory. Is it a practical coding assistant? Nobody has published a K3 run on a Mac cluster yet. The closest datapoint is a prior-generation two-Mac rig with 1TB combined that reported about 15 tokens per second on other large models, plus an owner's own projection of a heavily-quantized K3 at a similar rate with, in their words, "abysmal" prefill. Treat 15 tokens per second as an analogy, not a measurement. For most people, a Mac cluster is a fascinating experiment, not a workstation.
+Can it load? Probably, above about 2TB of usable aggregate memory. Is it a practical coding assistant? Nobody has published a K3 run on a Mac cluster yet. The closest datapoint is a prior-generation two-Mac rig with 1TB combined that reported about 15 tokens per second on other large models, plus an owner's own projection of a heavily-quantized K3 at a similar rate with, in their words, "abysmal" prefill. Treat 15 tokens per second as an analogy, not a measurement. A cluster is an experiment, not a workstation; for smaller models, see [what a 128GB Mac Studio runs](https://geotoolbox.ai/blog/mac-studio-m5-max-local-ai).
 
 ## Route 5: Just Use a Provider
 
