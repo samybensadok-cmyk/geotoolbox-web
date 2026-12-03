@@ -4,7 +4,7 @@ export function PrivacyEs() {
   return (
     <div className="mx-auto max-w-3xl px-6 py-16 sm:py-24">
       <h1 className="text-3xl font-bold tracking-tight text-gray-900">Política de privacidad</h1>
-      <p className="mt-2 text-sm text-gray-600">Última actualización: 19 de noviembre de 2026</p>
+      <p className="mt-2 text-sm text-gray-600">Última actualización: 3 de diciembre de 2026</p>
       <p className="mt-2 text-xs text-gray-500">
         Esta traducción se facilita únicamente a título informativo. En caso de divergencia, prevalece la{" "}
         <a href="/privacy" className="underline">versión en inglés</a>.
@@ -29,11 +29,16 @@ export function PrivacyEs() {
           <ul className="mt-2 list-disc pl-5 space-y-1">
             <li>Para autenticar al usuario y mostrar la información de su cuenta</li>
             <li>Para mostrar sus datos de Google Search Console y Google Analytics 4 en el panel de GEO Toolbox</li>
+            <li>Para ejecutar las funciones de IA que inicia el propio usuario: agrupar sus consultas de búsqueda y redactar briefs de contenido (véase más abajo)</li>
+            <li>Para enviarle por correo electrónico un resumen semanal de sus resultados, incluidos los clics, las impresiones y las páginas principales de Search Console de los últimos 7 días</li>
             <li>Para generar informes de visibilidad en IA de sus dominios</li>
             <li>Para enviarle ocasionalmente correos electrónicos sobre las funciones y ofertas de GEO Toolbox (véase más abajo; el usuario puede darse de baja en cualquier momento)</li>
           </ul>
           <p className="mt-3">
             <strong>El uso de los datos de usuario de Google se limita estrictamente a las finalidades indicadas arriba.</strong> No utilizamos los datos de usuario de Google para desarrollar, mejorar ni entrenar modelos generalizados de inteligencia artificial o de aprendizaje automático. No transferimos datos de usuario de Google a terceros, salvo cuando sea necesario para prestar o mejorar el Servicio o cuando lo exija la ley. Nuestro tratamiento de los datos de usuario de Google se ajusta a la <a href="https://developers.google.com/terms/api-services-user-data-policy" className="text-accent-700 underline hover:text-accent-800">Google API Services User Data Policy</a>, incluidos sus requisitos de uso limitado (Limited Use).
+          </p>
+          <p className="mt-3">
+            <strong>Funciones de IA que usan datos de Search Console.</strong> Dos funciones que inicia el propio usuario envían datos de Search Console a nuestro proveedor de IA, Anthropic (API de Claude), para generar el resultado solicitado: &laquo;Refine with AI&raquo; en el informe Clusters envía las consultas de búsqueda del usuario para agruparlas, y un brief de contenido para una de sus páginas incluye las métricas de Search Console de esa página (posición, clics, impresiones y su evolución). El resultado solo se muestra en la cuenta del usuario. Anthropic trata estos datos por cuenta nuestra, y sus condiciones comerciales no le permiten usarlos para entrenar modelos. Los datos de Google Analytics 4 nunca se envían a un proveedor de IA.
           </p>
           <p className="mt-3">
             <strong>Correos electrónicos sobre el producto y las ofertas.</strong> Si el usuario ha creado una cuenta o ha realizado un escaneo gratuito, podemos enviarle ocasionalmente correos electrónicos sobre las funciones y ofertas de GEO Toolbox, sobre la base de nuestro interés legítimo en informar a los usuarios existentes de un servicio similar. Para ello solo utilizamos su dirección de correo electrónico y su nombre, nunca sus datos de Search Console o de Analytics. Cada uno de estos correos incluye un enlace para darse de baja con un solo clic, y el usuario puede oponerse en cualquier momento respondiendo al correo o escribiendo a <a href="mailto:samy@geotoolbox.ai" className="text-accent-700 underline hover:text-accent-800">samy@geotoolbox.ai</a>.
@@ -43,7 +48,7 @@ export function PrivacyEs() {
         <section>
           <h2 className="text-lg font-semibold text-gray-900">3. Almacenamiento y conservación de los datos</h2>
           <p className="mt-2">
-            <strong>No almacenamos en nuestros servidores los datos sin procesar de Google Search Console ni de Google Analytics 4 del usuario.</strong>{" "}Todas las respuestas de las API de GSC y GA4 se guardan en caché en el localStorage del navegador del usuario durante un máximo de 6 horas y después se borran automáticamente. Al borrar el almacenamiento del navegador, se eliminan de inmediato.
+            <strong>Salvo lo indicado en la lista siguiente, no almacenamos en nuestros servidores los datos sin procesar de Google Search Console ni de Google Analytics 4 del usuario.</strong>{" "}Las respuestas de la API de Search Console se guardan en caché en el localStorage del navegador del usuario durante un máximo de 6 horas; las copias caducadas se eliminan la próxima vez que el usuario abre la aplicación y, al borrar el almacenamiento del navegador, se eliminan de inmediato.
           </p>
           <p className="mt-3">
             El almacenamiento en el servidor se limita a:
@@ -51,6 +56,9 @@ export function PrivacyEs() {
           <ul className="mt-2 list-disc pl-5 space-y-1">
             <li>Los tokens OAuth del usuario (de acceso y de actualización), cifrados en reposo, que se conservan hasta que el usuario desconecte la integración</li>
             <li>Los identificadores de las propiedades de GSC y GA4 conectadas</li>
+            <li>Copias temporales de las respuestas de la API de GA4, guardadas en archivos en nuestro servidor de aplicaciones para que las páginas carguen rápido: cada copia se reutiliza durante entre 15 minutos y 6 horas; después, la siguiente solicitud de ese informe obtiene datos actualizados de Google y la sobrescribe. Una copia puede permanecer en el servidor hasta que se sobrescribe, y estos archivos no se eliminan cuando el usuario desconecta la integración.</li>
+            <li>El texto de las consultas de búsqueda procedentes de Search Console, con una etiqueta de intención de búsqueda, en una caché que usamos para clasificar la intención de búsqueda. No está vinculado a la cuenta del usuario y se conserva indefinidamente, por lo que no se elimina cuando el usuario desconecta la integración o elimina su cuenta.</li>
+            <li>Las cifras del resumen semanal por correo electrónico (incluidos los clics, las impresiones y las páginas principales de Search Console), que se eliminan junto con la cuenta</li>
             <li>Los registros de autenticación (intentos de inicio de sesión, cookies de sesión) — se eliminan automáticamente tras un máximo de 7 días de inactividad</li>
             <li>La caché de páginas descargadas (HTML renderizado que descargamos en nombre del usuario para analizarlo) — se conserva hasta 24 horas y después se sustituye en la siguiente descarga</li>
             <li>Los resultados de análisis que genera el usuario (informes de escaneo, resúmenes de dominio, comprobaciones de agent-readiness, briefs de contenido, análisis de citabilidad, escaneos de radar de competidores, transformaciones de exportación AI-ready, seguimiento de la visibilidad en IA) — <strong>se conservan indefinidamente</strong> para que el usuario y su equipo puedan comparar el rendimiento a lo largo del tiempo. El plan contratado determina qué parte de ese historial se muestra en el panel: los planes inferiores muestran un periodo limitado del historial de escaneos (por ejemplo, 180 días en <strong>Starter</strong>), mientras que los superiores muestran el historial completo. Los datos más antiguos que quedan fuera del periodo del plan no se muestran, pero nunca se modifican ni se eliminan mientras la cuenta esté activa.</li>
@@ -75,6 +83,7 @@ export function PrivacyEs() {
             <li>API de datos de Google Analytics: datos de tráfico procedente de IA</li>
             <li>Google Analytics 4: analítica de uso agregada de nuestro sitio web</li>
             <li>Microsoft Clarity: analítica de uso agregada de nuestro sitio web (mapas de calor y grabaciones de sesión con el texto sensible y los campos de entrada enmascarados)</li>
+            <li>Anthropic: procesamiento con IA (API de Claude) para las funciones que inicia el usuario, incluidas las dos funciones de Search Console descritas en la sección 2</li>
             <li>Stripe: procesamiento de pagos (nunca almacenamos nosotros los números de tarjeta)</li>
             <li>Resend: envío de correo electrónico (verificación, enlaces mágicos, resúmenes periódicos y correos ocasionales sobre el producto y las ofertas)</li>
             <li>Vercel: alojamiento de la aplicación</li>
@@ -115,7 +124,7 @@ export function PrivacyEs() {
         <section>
           <h2 className="text-lg font-semibold text-gray-900">7. Transferencias internacionales de datos</h2>
           <p className="mt-2">
-            Estamos establecidos en la Unión Europea, y varios de los encargados del tratamiento enumerados en la sección 4 (entre ellos Google, Microsoft, Vercel, Neon, Stripe y Sentry) tratan datos en los Estados Unidos. Cuando se transfieren a los Estados Unidos datos personales de personas que se encuentran en el EEE, el Reino Unido o Suiza, nos basamos en el <strong>Marco de Privacidad de Datos UE&ndash;EE.&nbsp;UU.</strong> (EU&ndash;U.S. Data Privacy Framework, y sus extensiones para el Reino Unido y Suiza) cuando el proveedor cuenta con una certificación activa y, en caso contrario, en las <strong>cláusulas contractuales tipo</strong>{" "}de la Comisión Europea incorporadas al contrato de encargo del tratamiento del proveedor. Los datos de analítica (Google Analytics, Microsoft Clarity) solo se tratan, en el caso de los visitantes del EEE, el Reino Unido y Suiza, tras su consentimiento explícito (véase la sección 6).
+            Estamos establecidos en la Unión Europea, y varios de los encargados del tratamiento enumerados en la sección 4 (entre ellos Google, Microsoft, Anthropic, Vercel, Neon, Stripe y Sentry) tratan datos en los Estados Unidos. Cuando se transfieren a los Estados Unidos datos personales de personas que se encuentran en el EEE, el Reino Unido o Suiza, nos basamos en el <strong>Marco de Privacidad de Datos UE&ndash;EE.&nbsp;UU.</strong> (EU&ndash;U.S. Data Privacy Framework, y sus extensiones para el Reino Unido y Suiza) cuando el proveedor cuenta con una certificación activa y, en caso contrario, en las <strong>cláusulas contractuales tipo</strong>{" "}de la Comisión Europea incorporadas al contrato de encargo del tratamiento del proveedor. Los datos de analítica (Google Analytics, Microsoft Clarity) solo se tratan, en el caso de los visitantes del EEE, el Reino Unido y Suiza, tras su consentimiento explícito (véase la sección 6).
           </p>
         </section>
 

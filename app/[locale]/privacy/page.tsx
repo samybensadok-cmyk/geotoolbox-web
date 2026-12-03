@@ -63,7 +63,7 @@ export default async function PrivacyPageFr({ params }: { params: Promise<{ loca
   return (
     <LegalFrame><div className="mx-auto max-w-3xl px-6 py-16 sm:py-24">
       <h1 className="text-3xl font-bold tracking-tight text-gray-900">Politique de confidentialité</h1>
-      <p className="mt-2 text-sm text-gray-600">Dernière mise à jour : 19 novembre 2026</p>
+      <p className="mt-2 text-sm text-gray-600">Dernière mise à jour : 3 décembre 2026</p>
       <p className="mt-2 text-xs text-gray-500">
         Cette traduction est fournie à titre de commodité. En cas de divergence, la{" "}
         <a href="/privacy" className="underline">version anglaise</a> prévaut.
@@ -88,11 +88,16 @@ export default async function PrivacyPageFr({ params }: { params: Promise<{ loca
           <ul className="mt-2 list-disc pl-5 space-y-1">
             <li>Pour vous authentifier et afficher les informations de votre compte</li>
             <li>Pour afficher vos données Google Search Console et Google Analytics 4 dans le tableau de bord GEO Toolbox</li>
+            <li>Pour exécuter les fonctionnalités d&rsquo;IA que vous lancez vous-même : regroupement de vos requêtes de recherche et rédaction de briefs de contenu (voir ci-dessous)</li>
+            <li>Pour vous envoyer un récapitulatif hebdomadaire de vos résultats par e-mail, y compris les clics, impressions et meilleures pages Search Console des 7 derniers jours</li>
             <li>Pour générer des rapports de visibilité IA pour vos domaines</li>
             <li>Pour vous envoyer de temps en temps des e-mails sur les fonctionnalités et les offres de GEO Toolbox (voir ci-dessous ; désinscription possible à tout moment)</li>
           </ul>
           <p className="mt-3">
             <strong>L&rsquo;utilisation des données utilisateur Google est strictement limitée aux finalités listées ci-dessus.</strong> Nous n&rsquo;utilisons pas les données utilisateur Google pour développer, améliorer ou entraîner des modèles d&rsquo;IA ou d&rsquo;apprentissage automatique généralisés. Nous ne transférons pas les données utilisateur Google à des tiers, sauf lorsque cela est nécessaire pour fournir ou améliorer le Service, ou lorsque la loi l&rsquo;exige. Notre traitement des données utilisateur Google est conforme à la <a href="https://developers.google.com/terms/api-services-user-data-policy" className="text-accent-700 underline hover:text-accent-800">Google API Services User Data Policy</a>, y compris ses exigences d&rsquo;utilisation limitée (Limited Use).
+          </p>
+          <p className="mt-3">
+            <strong>Fonctionnalités d&rsquo;IA qui utilisent les données Search Console.</strong> Deux fonctionnalités que vous lancez vous-même envoient des données Search Console à notre fournisseur d&rsquo;IA, Anthropic (API Claude), pour produire le résultat demandé : &laquo;&nbsp;Refine with AI&nbsp;&raquo; dans le rapport Clusters envoie vos requêtes de recherche pour les regrouper, et un brief de contenu pour l&rsquo;une de vos pages inclut les indicateurs Search Console de cette page (position, clics, impressions et leur évolution). Le résultat n&rsquo;apparaît que dans votre compte. Anthropic traite ces données pour notre compte, et ses conditions commerciales lui interdisent de les utiliser pour entraîner des modèles. Les données Google Analytics 4 ne sont jamais envoyées à un fournisseur d&rsquo;IA.
           </p>
           <p className="mt-3">
             <strong>E-mails sur le produit et les offres.</strong> Si vous avez créé un compte ou lancé un scan gratuit, nous pouvons vous écrire de temps en temps au sujet des fonctionnalités et des offres de GEO Toolbox, sur la base de notre intérêt légitime à informer nos utilisateurs d&rsquo;un service similaire. Nous n&rsquo;utilisons pour cela que votre adresse e-mail et votre nom, jamais vos données Search Console ou Analytics. Chacun de ces e-mails contient un lien de désinscription en un clic, et vous pouvez vous y opposer à tout moment en y répondant ou en écrivant à <a href="mailto:samy@geotoolbox.ai" className="text-accent-700 underline hover:text-accent-800">samy@geotoolbox.ai</a>.
@@ -102,12 +107,15 @@ export default async function PrivacyPageFr({ params }: { params: Promise<{ loca
         <section>
           <h2 className="text-lg font-semibold text-gray-900">3. Stockage et conservation des données</h2>
           <p className="mt-2">
-            <strong>Nous ne stockons pas vos données brutes Google Search Console ou Google Analytics 4 sur nos serveurs.</strong> Toutes les réponses des API GSC et GA4 sont mises en cache dans le localStorage de votre navigateur pendant 6 heures au maximum, puis automatiquement effacées. Vider le stockage de votre navigateur les supprime immédiatement.
+            <strong>En dehors des éléments listés ci-dessous, nous ne stockons pas vos données brutes Google Search Console ou Google Analytics 4 sur nos serveurs.</strong> Les réponses de l&rsquo;API Search Console sont mises en cache dans le localStorage de votre navigateur pendant 6 heures au maximum ; les copies expirées sont supprimées la prochaine fois que vous ouvrez l&rsquo;application, et vider le stockage de votre navigateur les supprime immédiatement.
           </p>
           <p className="mt-3">Le stockage côté serveur se limite à :</p>
           <ul className="mt-2 list-disc pl-5 space-y-1">
-            <li>Vos jetons OAuth (accès et rafraîchissement), chiffrés au repos, conservés jusqu&rsquo;à ce que vous déconnectiez l&rsquo;intégration concernée ou révoquiez l&rsquo;accès Google</li>
+            <li>Vos jetons OAuth (accès et rafraîchissement), chiffrés au repos, conservés jusqu&rsquo;à ce que vous déconnectiez l&rsquo;intégration concernée</li>
             <li>Les identifiants de vos propriétés GSC et GA4 connectées</li>
+            <li>Des copies temporaires des réponses de l&rsquo;API GA4, conservées dans des fichiers sur notre serveur d&rsquo;application pour accélérer l&rsquo;affichage : une copie est réutilisée pendant 15 minutes à 6 heures, puis la requête suivante pour ce rapport récupère des données à jour auprès de Google et l&rsquo;écrase. Une copie peut rester sur le serveur jusqu&rsquo;à ce qu&rsquo;elle soit écrasée, et ces fichiers ne sont pas supprimés lorsque vous vous déconnectez.</li>
+            <li>Le texte des requêtes de recherche issues de Search Console, avec une étiquette d&rsquo;intention de recherche, dans un cache qui sert à classer l&rsquo;intention de recherche. Il n&rsquo;est pas lié à votre compte et il est conservé sans limite de durée ; il n&rsquo;est donc pas supprimé lorsque vous vous déconnectez ou supprimez votre compte.</li>
+            <li>Les chiffres de votre récapitulatif hebdomadaire par e-mail (dont les clics, impressions et meilleures pages Search Console), supprimés avec votre compte</li>
             <li>Les journaux d&rsquo;authentification (tentatives de connexion, cookies de session) — purgés automatiquement sous 7 jours d&rsquo;inactivité</li>
             <li>Le cache de récupération de pages (HTML rendu que nous récupérons pour analyse en votre nom) — conservé jusqu&rsquo;à 24 heures, puis remplacé à la récupération suivante</li>
             <li>Les résultats d&rsquo;analyse que vous générez (rapports de scan, aperçus de domaine, vérifications agent-readiness, briefs de contenu, analyses de citabilité, scans concurrents, exports AI-ready, suivi de visibilité IA) — <strong>conservés sans limite de durée</strong> afin que vous et votre équipe puissiez comparer les performances dans le temps. Votre forfait détermine la fenêtre d&rsquo;historique visible dans le tableau de bord (par exemple 180 jours pour <strong>Starter</strong>) : les formules inférieures affichent une fenêtre limitée, tandis que les formules supérieures affichent l&rsquo;intégralité de votre historique. Les données plus anciennes ne sont pas affichées mais ne sont ni modifiées ni supprimées tant que votre compte est actif.</li>
@@ -132,6 +140,7 @@ export default async function PrivacyPageFr({ params }: { params: Promise<{ loca
             <li>API Google Analytics Data : données de trafic IA</li>
             <li>Google Analytics 4 : statistiques d&rsquo;usage agrégées de notre site</li>
             <li>Microsoft Clarity : statistiques d&rsquo;usage agrégées de notre site (cartes de chaleur et relecture de session avec masquage des textes sensibles et des champs)</li>
+            <li>Anthropic : traitement par IA (API Claude) pour les fonctionnalités que vous lancez, dont les deux fonctionnalités Search Console décrites à la section 2</li>
             <li>Stripe : traitement des paiements (nous ne stockons jamais les numéros de carte)</li>
             <li>Resend : envoi d&rsquo;e-mails (vérification, liens magiques, récapitulatifs, et e-mails occasionnels sur le produit et les offres)</li>
             <li>Vercel : hébergement de l&rsquo;application</li>
@@ -172,7 +181,7 @@ export default async function PrivacyPageFr({ params }: { params: Promise<{ loca
         <section>
           <h2 className="text-lg font-semibold text-gray-900">7. Transferts internationaux de données</h2>
           <p className="mt-2">
-            Nous sommes établis dans l&rsquo;Union européenne, et plusieurs des sous-traitants listés à la section 4 (dont Google, Microsoft, Vercel, Neon, Stripe et Sentry) traitent des données aux États-Unis. Lorsque des données personnelles de résidents de l&rsquo;EEE, du Royaume-Uni ou de la Suisse sont transférées vers les États-Unis, nous nous appuyons sur le <strong>cadre de protection des données UE&ndash;États-Unis</strong> (EU&ndash;U.S. Data Privacy Framework, et ses extensions britannique et suisse) lorsque le prestataire dispose d&rsquo;une certification active, et sur les <strong>clauses contractuelles types</strong>{" "}de la Commission européenne intégrées à l&rsquo;accord de traitement des données du prestataire dans les autres cas. Les données de mesure d&rsquo;audience (Google Analytics, Microsoft Clarity) ne sont traitées, pour les visiteurs de l&rsquo;EEE, du Royaume-Uni et de la Suisse, qu&rsquo;après consentement explicite (voir la section 6).
+            Nous sommes établis dans l&rsquo;Union européenne, et plusieurs des sous-traitants listés à la section 4 (dont Google, Microsoft, Anthropic, Vercel, Neon, Stripe et Sentry) traitent des données aux États-Unis. Lorsque des données personnelles de résidents de l&rsquo;EEE, du Royaume-Uni ou de la Suisse sont transférées vers les États-Unis, nous nous appuyons sur le <strong>cadre de protection des données UE&ndash;États-Unis</strong> (EU&ndash;U.S. Data Privacy Framework, et ses extensions britannique et suisse) lorsque le prestataire dispose d&rsquo;une certification active, et sur les <strong>clauses contractuelles types</strong>{" "}de la Commission européenne intégrées à l&rsquo;accord de traitement des données du prestataire dans les autres cas. Les données de mesure d&rsquo;audience (Google Analytics, Microsoft Clarity) ne sont traitées, pour les visiteurs de l&rsquo;EEE, du Royaume-Uni et de la Suisse, qu&rsquo;après consentement explicite (voir la section 6).
           </p>
         </section>
 

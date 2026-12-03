@@ -5,7 +5,7 @@ export function PrivacyDe() {
   return (
     <div className="mx-auto max-w-3xl px-6 py-16 sm:py-24">
       <h1 className="text-3xl font-bold tracking-tight text-gray-900">Datenschutzerklärung</h1>
-      <p className="mt-2 text-sm text-gray-600">Zuletzt aktualisiert: 19. November 2026</p>
+      <p className="mt-2 text-sm text-gray-600">Zuletzt aktualisiert: 3. Dezember 2026</p>
       <p className="mt-2 text-xs text-gray-500">
         Diese Übersetzung dient ausschließlich der Information. Bei Abweichungen ist die{" "}
         <a href="/privacy" className="underline">englische Fassung</a> maßgeblich.
@@ -30,11 +30,16 @@ export function PrivacyDe() {
           <ul className="mt-2 list-disc pl-5 space-y-1">
             <li>Um Sie zu authentifizieren und Ihre Kontoinformationen anzuzeigen</li>
             <li>Um Ihre Daten aus Google Search Console und Google Analytics 4 im GEO-Toolbox-Dashboard anzuzeigen</li>
+            <li>Um KI-Funktionen auszuführen, die Sie selbst starten: das Gruppieren Ihrer Suchanfragen und das Erstellen von Content-Briefs (siehe unten)</li>
+            <li>Um Ihnen eine wöchentliche E-Mail-Zusammenfassung Ihrer Ergebnisse zu senden, einschließlich der Klicks, Impressionen und Top-Seiten aus der Search Console der letzten 7 Tage</li>
             <li>Um Berichte zur KI-Sichtbarkeit Ihrer Domains zu erstellen</li>
             <li>Um Ihnen gelegentlich E-Mails zu Funktionen und Angeboten von GEO Toolbox zu senden (siehe unten; Sie können diese E-Mails jederzeit abbestellen)</li>
           </ul>
           <p className="mt-3">
             <strong>Die Nutzung von Google-Nutzerdaten ist strikt auf die oben genannten Zwecke beschränkt.</strong> Wir verwenden Google-Nutzerdaten nicht, um allgemeine KI- oder Machine-Learning-Modelle zu entwickeln, zu verbessern oder zu trainieren. Wir geben Google-Nutzerdaten nicht an Dritte weiter, es sei denn, dies ist für die Bereitstellung oder Verbesserung des Dienstes erforderlich oder gesetzlich vorgeschrieben. Unser Umgang mit Google-Nutzerdaten entspricht der <a href="https://developers.google.com/terms/api-services-user-data-policy" className="text-accent-700 underline hover:text-accent-800">Google API Services User Data Policy</a>, einschließlich der Anforderungen zur eingeschränkten Nutzung (Limited Use).
+          </p>
+          <p className="mt-3">
+            <strong>KI-Funktionen, die Search-Console-Daten nutzen.</strong> Zwei Funktionen, die Sie selbst starten, senden Search-Console-Daten an unseren KI-Anbieter Anthropic (Claude API), um das angeforderte Ergebnis zu erzeugen: &bdquo;Refine with AI&ldquo; im Clusters-Bericht sendet Ihre Suchanfragen, damit sie gruppiert werden können, und ein Content-Brief für eine Ihrer Seiten enthält die Search-Console-Kennzahlen dieser Seite (Position, Klicks, Impressionen und deren Entwicklung). Das Ergebnis wird nur in Ihrem Konto angezeigt. Anthropic verarbeitet diese Daten in unserem Auftrag, und seine kommerziellen Nutzungsbedingungen untersagen Anthropic, diese Daten zum Training von Modellen zu verwenden. Daten aus Google Analytics 4 werden nie an einen KI-Anbieter gesendet.
           </p>
           <p className="mt-3">
             <strong>E-Mails zu Produkt und Angeboten.</strong> Wenn Sie ein Konto erstellt oder einen kostenlosen Scan durchgeführt haben, können wir Ihnen gelegentlich E-Mails zu Funktionen und Angeboten von GEO Toolbox senden. Rechtsgrundlage ist unser berechtigtes Interesse, bestehende Nutzer über eine ähnliche Dienstleistung zu informieren. Dafür verwenden wir ausschließlich Ihre E-Mail-Adresse und Ihren Namen, niemals Ihre Search-Console- oder Analytics-Daten. Jede dieser E-Mails enthält einen Link, über den Sie sich mit einem Klick abmelden können, und Sie können jederzeit Widerspruch einlegen, indem Sie auf eine solche E-Mail antworten oder an <a href="mailto:samy@geotoolbox.ai" className="text-accent-700 underline hover:text-accent-800">samy@geotoolbox.ai</a> schreiben.
@@ -44,7 +49,7 @@ export function PrivacyDe() {
         <section>
           <h2 className="text-lg font-semibold text-gray-900">3. Speicherung und Aufbewahrung der Daten</h2>
           <p className="mt-2">
-            <strong>Wir speichern Ihre Rohdaten aus Google Search Console oder Google Analytics 4 nicht auf unseren Servern.</strong>{" "}Alle Antworten der GSC- und GA4-API werden bis zu 6 Stunden im localStorage Ihres Browsers zwischengespeichert und danach automatisch gelöscht. Wenn Sie den Browserspeicher leeren, werden sie sofort entfernt.
+            <strong>Abgesehen von den unten aufgeführten Punkten speichern wir Ihre Rohdaten aus Google Search Console oder Google Analytics 4 nicht auf unseren Servern.</strong>{" "}Antworten der Search-Console-API werden bis zu 6 Stunden im localStorage Ihres Browsers zwischengespeichert; abgelaufene Kopien werden beim nächsten Öffnen der Anwendung gelöscht, und wenn Sie den Browserspeicher leeren, werden sie sofort entfernt.
           </p>
           <p className="mt-3">
             Die serverseitige Speicherung beschränkt sich auf:
@@ -52,6 +57,9 @@ export function PrivacyDe() {
           <ul className="mt-2 list-disc pl-5 space-y-1">
             <li>Ihre OAuth-Tokens (Access- und Refresh-Token), verschlüsselt gespeichert und aufbewahrt, bis Sie die Verbindung trennen</li>
             <li>Die Kennungen Ihrer verbundenen GSC- und GA4-Properties</li>
+            <li>Temporäre Kopien von Antworten der GA4-API, die in Dateien auf unserem Anwendungsserver abgelegt werden, damit Seiten schnell laden: Eine Kopie wird 15 Minuten bis 6 Stunden lang wiederverwendet; danach ruft die nächste Anfrage für diesen Bericht aktuelle Daten bei Google ab und überschreibt sie. Eine Kopie kann auf dem Server bleiben, bis sie überschrieben wird, und diese Dateien werden nicht gelöscht, wenn Sie die Verbindung trennen.</li>
+            <li>Den Text von Suchanfragen aus der Search Console mit einer Kennzeichnung der Suchintention, in einem Cache, mit dem wir die Suchintention einordnen. Er ist Ihrem Konto nicht zugeordnet und wird unbefristet aufbewahrt; er wird daher nicht gelöscht, wenn Sie die Verbindung trennen oder Ihr Konto löschen.</li>
+            <li>Die Zahlen Ihrer wöchentlichen E-Mail-Zusammenfassung (einschließlich Klicks, Impressionen und Top-Seiten aus der Search Console), die mit Ihrem Konto gelöscht werden</li>
             <li>Authentifizierungsprotokolle (Anmeldeversuche, Sitzungscookies) &ndash; werden nach spätestens 7 Tagen Inaktivität automatisch gelöscht</li>
             <li>Den Seitenabruf-Cache (gerendertes HTML, das wir in Ihrem Auftrag zur Analyse abgerufen haben) &ndash; bis zu 24 Stunden vorgehalten und beim nächsten Abruf ersetzt</li>
             <li>Von Ihnen erzeugte Analyseergebnisse (Scan-Berichte, Domain-Übersichten, Agent-Readiness-Prüfungen, Content-Briefs, Zitierfähigkeitsanalysen, Wettbewerber-Radar-Scans, Umwandlungen für KI-taugliche Exporte, Tracking der KI-Sichtbarkeit) &ndash; <strong>werden unbefristet aufbewahrt</strong>, damit Sie und Ihr Team die Entwicklung über die Zeit vergleichen können. Ihr Tarif bestimmt, wie viel von diesem Verlauf im Dashboard sichtbar ist: Niedrigere Tarife zeigen nur einen begrenzten Zeitraum des Scan-Verlaufs (zum Beispiel 180 Tage bei <strong>Starter</strong>), höhere Tarife Ihren vollständigen Verlauf. Ältere Daten außerhalb des Zeitraums Ihres Tarifs werden nicht angezeigt, aber niemals verändert oder gelöscht, solange Ihr Konto aktiv ist.</li>
@@ -76,6 +84,7 @@ export function PrivacyDe() {
             <li>Google Analytics Data API: Daten zum KI-Traffic</li>
             <li>Google Analytics 4: aggregierte Nutzungsstatistiken für unsere Website</li>
             <li>Microsoft Clarity: aggregierte Nutzungsstatistiken für unsere Website (Heatmaps und Sitzungsaufzeichnungen, bei denen sensible Texte und Eingaben maskiert werden)</li>
+            <li>Anthropic: KI-Verarbeitung (Claude API) für Funktionen, die Sie starten, einschließlich der beiden in Abschnitt 2 beschriebenen Search-Console-Funktionen</li>
             <li>Stripe: Zahlungsabwicklung (Kartennummern speichern wir selbst niemals)</li>
             <li>Resend: E-Mail-Versand (Verifizierung, Magic Links, Zusammenfassungen sowie gelegentliche E-Mails zu Produkt und Angeboten)</li>
             <li>Vercel: Hosting der Anwendung</li>
@@ -116,7 +125,7 @@ export function PrivacyDe() {
         <section>
           <h2 className="text-lg font-semibold text-gray-900">7. Internationale Datenübermittlungen</h2>
           <p className="mt-2">
-            Wir haben unseren Sitz in der Europäischen Union, und mehrere der in Abschnitt 4 genannten Auftragsverarbeiter (darunter Google, Microsoft, Vercel, Neon, Stripe und Sentry) verarbeiten Daten in den Vereinigten Staaten. Werden personenbezogene Daten von Personen im EWR, im Vereinigten Königreich oder in der Schweiz in die Vereinigten Staaten übermittelt, stützen wir uns auf das <strong>EU&ndash;U.S. Data Privacy Framework</strong> (einschließlich seiner Erweiterungen für das Vereinigte Königreich und die Schweiz), sofern der Anbieter über eine aktive Zertifizierung verfügt, und andernfalls auf die <strong>Standardvertragsklauseln</strong>{" "}der Europäischen Kommission, die in den Auftragsverarbeitungsvertrag des Anbieters aufgenommen sind. Analysedaten (Google Analytics, Microsoft Clarity) werden für Besucher aus dem EWR, dem Vereinigten Königreich und der Schweiz überhaupt erst nach ausdrücklicher Einwilligung verarbeitet (siehe Abschnitt 6).
+            Wir haben unseren Sitz in der Europäischen Union, und mehrere der in Abschnitt 4 genannten Auftragsverarbeiter (darunter Google, Microsoft, Anthropic, Vercel, Neon, Stripe und Sentry) verarbeiten Daten in den Vereinigten Staaten. Werden personenbezogene Daten von Personen im EWR, im Vereinigten Königreich oder in der Schweiz in die Vereinigten Staaten übermittelt, stützen wir uns auf das <strong>EU&ndash;U.S. Data Privacy Framework</strong> (einschließlich seiner Erweiterungen für das Vereinigte Königreich und die Schweiz), sofern der Anbieter über eine aktive Zertifizierung verfügt, und andernfalls auf die <strong>Standardvertragsklauseln</strong>{" "}der Europäischen Kommission, die in den Auftragsverarbeitungsvertrag des Anbieters aufgenommen sind. Analysedaten (Google Analytics, Microsoft Clarity) werden für Besucher aus dem EWR, dem Vereinigten Königreich und der Schweiz überhaupt erst nach ausdrücklicher Einwilligung verarbeitet (siehe Abschnitt 6).
           </p>
         </section>
 

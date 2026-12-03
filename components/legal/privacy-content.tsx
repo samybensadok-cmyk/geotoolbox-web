@@ -6,7 +6,7 @@ export function PrivacyContent({ localeNote }: { localeNote?: ReactNode } = {}) 
   return (
     <div className="mx-auto max-w-3xl px-6 py-16 sm:py-24">
       <h1 className="text-3xl font-bold tracking-tight text-gray-900">Privacy Policy</h1>
-      <p className="mt-2 text-sm text-gray-600">Last updated: November 19, 2026</p>
+      <p className="mt-2 text-sm text-gray-600">Last updated: December 3, 2026</p>
       {localeNote}
 
       <div className="mt-10 space-y-8 text-[15px] leading-relaxed text-gray-600">
@@ -28,11 +28,16 @@ export function PrivacyContent({ localeNote }: { localeNote?: ReactNode } = {}) 
           <ul className="mt-2 list-disc pl-5 space-y-1">
             <li>To authenticate you and display your account information</li>
             <li>To show your Google Search Console and Google Analytics 4 data within the GEO Toolbox dashboard</li>
+            <li>To run AI features that you start yourself: grouping your search queries and writing content briefs (see below)</li>
+            <li>To send you a weekly email summary of your results, including your Search Console clicks, impressions and top pages for the last 7 days</li>
             <li>To generate AI visibility reports for your domains</li>
             <li>To send you occasional emails about GEO Toolbox features and offers (see below; you can unsubscribe at any time)</li>
           </ul>
           <p className="mt-3">
             <strong>Google user data use is strictly limited to the purposes listed above.</strong> We do not use Google user data to develop, improve, or train generalized AI or machine-learning models. We do not transfer Google user data to third parties except as necessary to provide or improve the Service, or as required by law. Our handling of Google user data conforms to the <a href="https://developers.google.com/terms/api-services-user-data-policy" className="text-accent-700 underline hover:text-accent-800">Google API Services User Data Policy</a>, including the Limited Use requirements.
+          </p>
+          <p className="mt-3">
+            <strong>AI features that use Search Console data.</strong> Two features that you start yourself send Search Console data to our AI provider, Anthropic (Claude API), to produce the result you asked for: &ldquo;Refine with AI&rdquo; in the Clusters report sends your search queries so they can be grouped, and a content brief for one of your pages includes that page&apos;s Search Console metrics (position, clicks, impressions and their trend). The result is shown only in your account. Anthropic processes this data on our behalf, and its commercial terms do not allow Anthropic to train models on it. Google Analytics 4 data is never sent to an AI provider.
           </p>
           <p className="mt-3">
             <strong>Product and offer emails.</strong> If you created an account or ran a free scan, we may occasionally email you about GEO Toolbox features and offers, based on our legitimate interest in telling existing users about a similar service. We only use your email address and name for this, never your Search Console or Analytics data. Every one of these emails has a one-click unsubscribe link, and you can object at any time by replying to it or writing to <a href="mailto:samy@geotoolbox.ai" className="text-accent-700 underline hover:text-accent-800">samy@geotoolbox.ai</a>.
@@ -42,7 +47,7 @@ export function PrivacyContent({ localeNote }: { localeNote?: ReactNode } = {}) 
         <section>
           <h2 className="text-lg font-semibold text-gray-900">3. Data Storage and Retention</h2>
           <p className="mt-2">
-            <strong>We do not store your raw Google Search Console or Google Analytics 4 data on our servers.</strong>{" "}All GSC and GA4 API responses are cached in your browser&apos;s localStorage for up to 6 hours and then automatically cleared. Clearing browser storage removes them immediately.
+            <strong>Apart from the items listed below, we do not store your raw Google Search Console or Google Analytics 4 data on our servers.</strong>{" "}Search Console API responses are cached in your browser&apos;s localStorage for up to 6 hours; expired copies are deleted the next time you open the app, and clearing browser storage removes them immediately.
           </p>
           <p className="mt-3">
             Server-side storage is limited to:
@@ -50,6 +55,9 @@ export function PrivacyContent({ localeNote }: { localeNote?: ReactNode } = {}) 
           <ul className="mt-2 list-disc pl-5 space-y-1">
             <li>Your OAuth tokens (access and refresh), encrypted at rest, retained until you disconnect</li>
             <li>Your connected GSC property and GA4 property identifiers</li>
+            <li>Temporary copies of GA4 API responses, kept in files on our application server so pages load fast: a copy is reused for 15 minutes to 6 hours, then the next request for that report fetches fresh data from Google and overwrites it. A copy can stay on the server until it is overwritten, and these files are not deleted when you disconnect.</li>
+            <li>Search query text from Search Console with a search-intent label, in a cache we use to label search intent. It is not linked to your account and is kept indefinitely, so it is not removed when you disconnect or delete your account.</li>
+            <li>The figures in your weekly email summary (including Search Console clicks, impressions and top pages), deleted with your account</li>
             <li>Authentication logs (sign-in attempts, session cookies) — purged automatically within 7 days of inactivity</li>
             <li>Page-fetch cache (rendered HTML we fetched on your behalf to analyze) — held up to 24 hours, then superseded on the next fetch</li>
             <li>Analysis outputs you generate (scan reports, domain overviews, agent-readiness checks, content briefs, citability analyses, competitor radar scans, AI-ready export transforms, AI visibility tracking) — <strong>retained indefinitely</strong> so you and your team can compare performance over time. Your plan controls how much of that history is visible in the dashboard: lower tiers show a limited window of scan history (for example 180 days on <strong>Starter</strong>) while higher tiers show your complete history. Older data outside your plan&apos;s window is not displayed, but it is never modified or deleted while your account is active.</li>
@@ -74,6 +82,7 @@ export function PrivacyContent({ localeNote }: { localeNote?: ReactNode } = {}) 
             <li>Google Analytics Data API: AI traffic data</li>
             <li>Google Analytics 4: aggregated usage analytics for our website</li>
             <li>Microsoft Clarity: aggregated usage analytics for our website (heatmaps and session replay with sensitive text and inputs masked)</li>
+            <li>Anthropic: AI processing (Claude API) for features you start, including the two Search Console features described in Section 2</li>
             <li>Stripe: payment processing (we never store card numbers ourselves)</li>
             <li>Resend: email delivery (verification, magic links, digests, and occasional product and offer emails)</li>
             <li>Vercel: application hosting</li>
@@ -114,7 +123,7 @@ export function PrivacyContent({ localeNote }: { localeNote?: ReactNode } = {}) 
         <section>
           <h2 className="text-lg font-semibold text-gray-900">7. International Data Transfers</h2>
           <p className="mt-2">
-            We are based in the European Union, and several of the subprocessors listed in Section 4 (including Google, Microsoft, Vercel, Neon, Stripe, and Sentry) process data in the United States. Where personal data of individuals in the EEA, the United Kingdom, or Switzerland is transferred to the United States, we rely on the <strong>EU&ndash;U.S. Data Privacy Framework</strong> (and its UK and Swiss extensions) where the provider holds an active certification, and on the European Commission&apos;s <strong>Standard Contractual Clauses</strong>{" "}incorporated into the provider&apos;s data processing agreement otherwise. Analytics data (Google Analytics, Microsoft Clarity) is only processed at all for EEA/UK/Swiss visitors after explicit consent (see Section 6).
+            We are based in the European Union, and several of the subprocessors listed in Section 4 (including Google, Microsoft, Anthropic, Vercel, Neon, Stripe, and Sentry) process data in the United States. Where personal data of individuals in the EEA, the United Kingdom, or Switzerland is transferred to the United States, we rely on the <strong>EU&ndash;U.S. Data Privacy Framework</strong> (and its UK and Swiss extensions) where the provider holds an active certification, and on the European Commission&apos;s <strong>Standard Contractual Clauses</strong>{" "}incorporated into the provider&apos;s data processing agreement otherwise. Analytics data (Google Analytics, Microsoft Clarity) is only processed at all for EEA/UK/Swiss visitors after explicit consent (see Section 6).
           </p>
         </section>
 
