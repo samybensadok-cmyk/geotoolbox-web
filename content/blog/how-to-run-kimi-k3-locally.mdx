@@ -3,7 +3,7 @@ title: "How to Run Kimi K3 Locally: What It Actually Takes (2026)"
 description: "How to run Kimi K3 locally: the real hardware for a 1.56TB model, five routes ranked by cost and speed, and an honest verdict on self-hosting."
 date: "2026-07-28"
 updated: "2026-12-03"
-recheckBy: "2026-11-20"  # 2026-10-24: added the K3.1 Pro note and its API price. K3.1 Pro weights are on Hugging Face (checked 2026-11-06); this guide still covers K3 only. Last full re-verification 2026-10-18 (llama.cpp PRs #26185/#28466 merged 08-15/09-08, Unsloth repo sizes, Ollama cloud-only, Mac Studio M5 Max/Ultra, provider speeds/prices from Artificial Analysis + OpenRouter, rental prices from RunPod + Lambda). NOT re-verified: practitioner estimates (ktransformers-class decode speed, electricity $/Mtok, rig cost bands, RAMageddon), Mac-cluster analogy figures
+recheckBy: "2026-12-17"  # 2026-12-03: re-verified Moonshot prices, AA providers/speeds (now end-to-end), OpenRouter endpoints, RunPod/Lambda, Unsloth sizes, llama.cpp PRs, Ollama, K3.1 Pro weights, Apple 512GB price; added EXO owner runs. 2026-10-24: added the K3.1 Pro note and its API price. K3.1 Pro weights are on Hugging Face (checked 2026-11-06); this guide still covers K3 only. Last full re-verification 2026-10-18 (llama.cpp PRs #26185/#28466 merged 08-15/09-08, Unsloth repo sizes, Ollama cloud-only, Mac Studio M5 Max/Ultra, provider speeds/prices from Artificial Analysis + OpenRouter, rental prices from RunPod + Lambda). NOT re-verified: practitioner estimates (ktransformers-class decode speed, electricity $/Mtok, rig cost bands, RAMageddon), Mac-cluster analogy figures
 author: "Samy BEN SADOK"
 tags: ["kimi-k3", "run-llm-locally", "self-host-llm", "open-weights", "moonshot-ai", "vllm", "local-llm", "guide"]
 draft: false
@@ -31,11 +31,11 @@ But local runs on a spectrum, from pointing your editor at a hosted endpoint to 
 <tr><th>Route</th><th>What you need</th><th>Realistic speed</th><th>Rough cost</th><th>Best for</th></tr>
 </thead>
 <tbody>
-<tr><td><strong>5. Use a provider</strong></td><td>Nothing, an API key</td><td>~29-465 tok/s, provider-dependent</td><td>K3 at $3 in / $15 out per M tokens (K3.1 Pro: $2 / $10)</td><td>Almost everyone</td></tr>
+<tr><td><strong>5. Use a provider</strong></td><td>Nothing, an API key</td><td>~37-240 tok/s end-to-end, provider-dependent</td><td>K3 at $3 in / $15 out per M tokens (K3.1 Pro: $2 / $10)</td><td>Almost everyone</td></tr>
 <tr><td><strong>1. Rent a K3-capable node</strong></td><td>8x B300 or 16x B200, by the hour</td><td>Same as Route 2</td><td>~$70-$160 / hour</td><td>Trying it, short jobs</td></tr>
 <tr><td><strong>2. Self-host on vLLM</strong></td><td>One 8x B300 node (or 16x B200)</td><td>111 tok/s TP8, 331 with spec decoding (vLLM, measured on GB300 NVL72)</td><td>Datacenter capex or cloud</td><td>Orgs with real GPU infra</td></tr>
 <tr><td><strong>3. CPU + RAM offload</strong></td><td>Big-RAM server + 1-4 GPUs</td><td>~10 tok/s decode, slow prefill</td><td>~$5k-$65k one-time</td><td>Homelab, overnight batch</td></tr>
-<tr><td><strong>4. Mac Studio cluster</strong></td><td>4-5x 512GB M5 Ultra Mac Studio</td><td>~15 tok/s by analogy, unmeasured</td><td>~$89k-$111k (4-5 x $22,299, Apple US list price on Nov 1, 2026)</td><td>Unified-memory experiments</td></tr>
+<tr><td><strong>4. Mac Studio cluster</strong></td><td>4-5x 512GB M5 Ultra Mac Studio</td><td>Unmeasured on M5; ~3-13 tok/s on older Macs</td><td>~$89k-$111k (4-5 x $22,299, Apple US list price on Nov 1, 2026)</td><td>Unified-memory experiments</td></tr>
 </tbody>
 </table>
 
@@ -62,7 +62,7 @@ One more thing the self-host audience needs before building: K3 ships under a cu
 
 Before you spend a dollar on hardware, rent the model for an hour. This is the route the local-inference community reaches for first: at launch, before third-party providers came online, launch-week reports had Moonshot's own hosted K3 rate-limiting people mid-task, so renting was the reliable way to evaluate it before committing to a build.
 
-The catch is what you rent. An 8x H100 box (RunPod lists an H100 SXM at $3.99 per GPU-hour, about $32 for eight) is the default SKU people reach for, but 8x H100 is 640GB, which cannot load a 1.56TB model at any precision this guide endorses. You need the same floor as Route 2, an 8x B300 or 16x B200 node: at RunPod's listed $8.99 per B300-hour and $7.99 per B200-hour that is about $72 and $128 an hour, and Lambda's 16-GPU B200 plan (two-week minimum) lists $9.86 per GPU-hour. You pay for the hour, not the tokens, which is exactly why this route is for measuring rather than production.
+The catch is what you rent. An 8x H100 box (RunPod lists an H100 SXM at $4.39 per GPU-hour on Secure Cloud, about $35 for eight) is the default SKU people reach for, but 8x H100 is 640GB, which cannot load a 1.56TB model at any precision this guide endorses. You need the same floor as Route 2, an 8x B300 or 16x B200 node: at RunPod's listed $9.29 per B300-hour and $8.99 per B200-hour that is about $74 and $144 an hour, and Lambda's 16-GPU B200 plan (two-week minimum) lists $9.86 per GPU-hour. You pay for the hour, not the tokens, which is exactly why this route is for measuring rather than production.
 
 Load your real workload, not a toy prompt. Push your actual context length and concurrency through the rented node, measure throughput and time to first token, then decide whether owning hardware makes sense. An hour of rental is cheaper than a wrong build. If you only want K3 in your editor, [a provider](#route-5-just-use-a-provider) is cheaper still.
 
@@ -117,13 +117,13 @@ Apple Silicon is the obvious candidate for a memory-hungry model, because a Mac 
 
 That is where the plan meets physics, and the physics is latency, not weight bandwidth. Cluster tooling like EXO or mlx.distributed shards the model layer-wise, so each machine holds its own layers and their experts resident; what crosses the link is a small activation vector at each pipeline boundary, on every token. Thunderbolt is far slower than each machine's local memory bandwidth, and the round trips serialize across four or five hops. The cost is the stalls between machines, not moving the weights themselves.
 
-Can it load? Probably, above about 2TB of usable aggregate memory. Is it a practical coding assistant? Nobody has published a K3 run on a Mac cluster yet. The closest datapoint is a prior-generation two-Mac rig with 1TB combined that reported about 15 tokens per second on other large models, plus an owner's own projection of a heavily-quantized K3 at a similar rate with, in their words, "abysmal" prefill. Treat 15 tokens per second as an analogy, not a measurement. A cluster is an experiment, not a workstation; for smaller models, see [what a 128GB Mac Studio runs](https://geotoolbox.ai/blog/mac-studio-m5-max-local-ai).
+Can it load? Probably, above about 2TB of usable aggregate memory. Is it a practical coding assistant? Owners posted experimental runs on forked builds of EXO, the open-source tool that splits a model across Macs, in [its K3 support thread](https://github.com/exo-explore/exo/issues/2236): one reported 13 tokens per second of decode and 130 of prefill on two 512GB M3 Ultra Mac Studios, so a quantized K3. Another reported 3.3 tokens per second on four machines. Treat about 13 tokens per second as the best owner result so far. A cluster is an experiment, not a workstation; for smaller models, see [what a 128GB Mac Studio runs](https://geotoolbox.ai/blog/mac-studio-m5-max-local-ai).
 
 ## Route 5: Just Use a Provider
 
-For the overwhelming majority of use cases, the way to run Kimi K3 "locally" is to point your local tools at a hosted endpoint and keep working. K3 had been on [OpenRouter](https://openrouter.ai/moonshotai/kimi-k3) through Moonshot's own API since mid-July; within days of the weights going public, independent providers like Together AI and Modal were serving it there too. You add one API key to Cursor, VS Code, or your own scripts, and K3 answers from someone else's cluster. Speed varies a lot by host: as of October 18, 2026 Artificial Analysis lists 17 providers, from a median of roughly 29 tokens per second at the slow end to about 465 at the fast end, and Moonshot's own endpoint (about 43 tokens per second) is the second slowest.
+For the overwhelming majority of use cases, the way to run Kimi K3 "locally" is to point your local tools at a hosted endpoint and keep working. K3 had been on [OpenRouter](https://openrouter.ai/moonshotai/kimi-k3) through Moonshot's own API since mid-July; within days of the weights going public, independent providers like Together AI and Modal were serving it there too. You add one API key to Cursor, VS Code, or your own scripts, and K3 answers from someone else's cluster. Speed varies a lot by host: as of December 3, 2026 Artificial Analysis lists 11 providers, from about 37 tokens per second to about 240 on its end-to-end measure (which counts the wait for the first token), and Moonshot's own endpoint is the slowest.
 
-It is worth being precise about what open weights change here, because the popular version overstates it. The argument that held up best in launch-week discussion is that the payoff is not laptop inference, which almost nobody can do, but the option of many independent hosts. That has driven prices down for smaller open models. On K3 that pressure is now visible: as our [Kimi API pricing](https://geotoolbox.ai/blog/kimi-api-pricing) breakdown documents, most of the 17 providers on Artificial Analysis still match Moonshot at $3 and $15, but as of October 18, 2026 OpenRouter lists 15 of its 26 K3 endpoints with a lower input or output price, from DeepInfra at $2.85 and $14.25 down to Relace at $0.25 and $8.00, and Artificial Analysis shows Makora at about $1.53 and $12.75 and LithosAI at $2.40 and $12.00. Several of the cheapest serve fp4 or fp8 builds, so compare the quantization and routing conditions before choosing a host. What you get today is durability, since a version cannot be silently retired, and the option of data residency for teams that need it. For K3, Moonshot's API runs $3.00 per million input tokens, $0.30 on a cache hit, and $15.00 per million output. Its newer K3.1 Pro is listed at $2.00, $0.20 and $10.00, and its weights are now on Hugging Face, but we have not checked what self-hosting it takes.
+It is worth being precise about what open weights change here, because the popular version overstates it. The argument that held up best in launch-week discussion is that the payoff is not laptop inference, which almost nobody can do, but the option of many independent hosts. That has driven prices down for smaller open models. On K3 that pressure is now visible: 10 of the 11 providers on Artificial Analysis still match Moonshot at $3 and $15, but as of December 3, 2026 OpenRouter lists 13 of its 28 K3 endpoints with a lower input or output price, down to Relace at $0.15 input ($12.29 output), with Chutes lowest on output at $9.50 ($1.85 input), though 8 of those 13 charge more than $15 for output. Several of the cheapest serve builds OpenRouter tags only as fp4 (K3 ships in MXFP4), so compare the quantization and routing conditions before choosing a host. What you get today is durability, since a version cannot be silently retired, and the option of data residency for teams that need it. For K3, [Moonshot's API](https://geotoolbox.ai/blog/kimi-api-pricing) runs $3.00 per million input tokens, $0.30 on a cache hit, and $15.00 per million output. Its newer K3.1 Pro is listed at $2.00, $0.20 and $10.00, and its weights are now on Hugging Face, but we have not checked what self-hosting it takes.
 
 ## Is Self-Hosting Kimi K3 Worth It?
 
@@ -141,7 +141,7 @@ The patient option the community keeps raising is to wait. Memory prices are ele
 
 ### Can I run Kimi K3 on a Mac?
 
-Not at the official weights' native MXFP4 precision on a single Mac. Even a 512GB Mac Studio falls short of the 1.56TB the official weights need. Unsloth's recommended 594GB 1-bit GGUF quant (about 79% top-1 agreement with the lossless build) does not fit in 512GB either, and its smallest build, UD-Q1_0 at 466GB, leaves little room for the KV cache and publishes no accuracy figure. These are heavily degraded models, not the one this guide benchmarks. A cluster of four or five 512GB Mac Studios can hold the native-precision weights, but the Thunderbolt link between them is far slower than each machine's internal memory, so the interconnect sets the speed. Nobody has published a K3 run on a Mac cluster; the closest analogy, a prior-generation rig on other large models, sat around 15 tokens per second. It loads. Whether it is usable is another question.
+Not at the official weights' native MXFP4 precision on a single Mac. Even a 512GB Mac Studio falls short of the 1.56TB the official weights need. Unsloth's recommended 594GB 1-bit GGUF quant (about 79% top-1 agreement with the lossless build) does not fit in 512GB either, and its smallest build, UD-Q1_0 at 466GB, leaves little room for the KV cache and publishes no accuracy figure. These are heavily degraded models, not the one this guide benchmarks. A cluster of four or five 512GB Mac Studios can hold the native-precision weights, but the Thunderbolt link between them is far slower than each machine's internal memory, so the interconnect sets the speed. Owner runs posted so far reach about 13 tokens per second at best, on two prior-generation 512GB Macs with a quantized build. It loads. Whether it is usable is another question.
 
 ### Do Ollama and llama.cpp support Kimi K3 yet?
 
@@ -153,7 +153,7 @@ The official repository is 1.56TB across 96 weight shards, in native MXFP4 4-bit
 
 ### What is the cheapest way to run Kimi K3?
 
-A hosted provider, by a wide margin. Moonshot's API charges $3 per million input tokens for K3 ($2 for the newer K3.1 Pro), and many competing hosts listed on OpenRouter and Artificial Analysis charge less. Self-hosting on your own electricity can run $80 to $200 per million tokens on a slow rig once you count power, before hardware. Cheap local inference of a 2.8T model is not currently a thing.
+A hosted provider, by a wide margin. Moonshot's API charges $3 per million input tokens for K3 ($2 for the newer K3.1 Pro), and several hosts listed on OpenRouter charge less. Self-hosting on your own electricity can run $80 to $200 per million tokens on a slow rig once you count power, before hardware. Cheap local inference of a 2.8T model is not currently a thing.
 
 ## What K3's Launch Says About AI Search
 
@@ -167,15 +167,16 @@ The self-inflicted half of that is worth ruling out first: whether AI crawlers c
 - Kimi K3 day-0 support - vLLM Blog, July 2026 - `vllm.ai/blog/2026-07-27-k3`
 - Kimi K3: Open Frontier Intelligence (technical report) - arXiv - `arxiv.org/abs/2607.24653`
 - Introducing Kimi K3.1 Pro (post-trained from K3) - Moonshot AI, October 2026 - `kimi.ai/blog/kimi-k3-1-pro`
-- Model inference pricing (K3 and K3.1 Pro rates) - Moonshot AI developer docs, accessed October 24, 2026 - `platform.kimi.ai/docs/pricing/chat`
+- Model inference pricing (K3 and K3.1 Pro rates) - Moonshot AI developer docs, accessed December 3, 2026 - `platform.kimi.ai/docs/pricing/chat`
 - Kimi K3 provider listing - OpenRouter - `openrouter.ai/moonshotai/kimi-k3`
 - Kimi K3 benchmarks, pricing, hardware requirements, and self-hosting - Northflank - `northflank.com/blog/what-is-kimi-k3-self-hosting`
-- Kimi K3 provider output-speed benchmarks - Artificial Analysis, October 2026 - `artificialanalysis.ai/models/kimi-k3`
+- Kimi K3 provider output-speed benchmarks - Artificial Analysis, accessed December 3, 2026 - `artificialanalysis.ai/models/kimi-k3`
 - deltafin (expert-streaming Kimi K3 on Apple Silicon) - GitHub - `github.com/gavamedia/deltafin`
 - Practitioner reports - r/LocalLLaMA, r/LocalLLM, r/kimi launch-week threads, July 2026
 - Kimi K3 GGUF quantizations and benchmarks - Unsloth Documentation - `unsloth.ai/docs/models/kimi-k3`
 - Kimi-K3-GGUF repository file listing - Unsloth / Hugging Face - `huggingface.co/unsloth/Kimi-K3-GGUF`
 - Mac Studio configurations and pricing - Apple US store, accessed November 1, 2026 - `apple.com/shop/buy-mac/mac-studio`
-- GPU cloud pricing - RunPod and Lambda - `runpod.io/pricing`, `lambda.ai/pricing`
+- GPU cloud pricing - RunPod and Lambda, accessed December 3, 2026 - `runpod.io/pricing`, `lambda.ai/pricing`
+- Kimi K3 support thread, issue #2236 (owner cluster runs) - exo-explore on GitHub - `github.com/exo-explore/exo/issues/2236`
 - model: add Kimi-K3 text model (PR #26185, merged August 15, 2026) - llama.cpp / GitHub - `github.com/ggml-org/llama.cpp/pull/26185`
 - model: support Kimi-K3 recurrent-state rollback (PR #28466, merged September 8, 2026) - llama.cpp / GitHub - `github.com/ggml-org/llama.cpp/pull/28466`

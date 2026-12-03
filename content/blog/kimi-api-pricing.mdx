@@ -2,8 +2,8 @@
 title: "Kimi API Pricing $MONTH_YEAR: Cost, Keys, and Limits"
 description: "What the Kimi API costs in $YEAR: per-model pricing, the $1 minimum, rate-limit tiers, and the endpoint split that quietly returns a 401 on a valid key."
 date: "2026-07-18"
-updated: "2026-11-07"
-recheckBy: "2026-11-20"  # 2026-10-24: verified K3.1 Pro, K3 and K2 prices, batch coverage (all four current models since the October 2026 changelog entry, re-read 2026-11-07), the K2 new-user cutoff (end of October) and the planned end-of-December K2 retirement against platform.kimi.ai docs; rate-limit tiers, 429 error types, caching, web-search REST and Kimi Code host as of 2026-10-18. K3.1 Pro weights were on Hugging Face on 2026-11-06 (not there on 2026-10-24); the K2 cutoff has passed. NOT verified: OpenRouter route economics beyond the 2026-10-18 K3 snapshot (no K3.1 Pro listing checked), the July DFS citation sample
+updated: "2026-12-03"
+recheckBy: "2026-12-10"  # 2026-12-03: only the OpenRouter K3 row and sentence re-verified (28 endpoints, $0.15-$4.50 input, Moonshot at $3/$15); the rest below is still due for its full recheck. 2026-10-24: verified K3.1 Pro, K3 and K2 prices, batch coverage (all four current models since the October 2026 changelog entry, re-read 2026-11-07), the K2 new-user cutoff (end of October) and the planned end-of-December K2 retirement against platform.kimi.ai docs; rate-limit tiers, 429 error types, caching, web-search REST and Kimi Code host as of 2026-10-18. K3.1 Pro weights were on Hugging Face on 2026-11-06 (not there on 2026-10-24); the K2 cutoff has passed. NOT verified: K3.1 Pro OpenRouter listing, the July DFS citation sample
 author: "Samy BEN SADOK"
 tags: ["kimi-ai", "kimi-k3", "moonshot-ai", "api-pricing", "llm", "pricing", "guide"]
 draft: false
@@ -13,7 +13,7 @@ The Kimi API costs $2.00 per million input tokens and $10.00 per million output 
 
 Those numbers are easy to find and easy to get wrong. We asked five AI engines what the Kimi API costs. Three produced confident tables whose highest input quote sat 73% above the lowest, because they were reading resellers instead of Moonshot's own docs.
 
-Everything below comes from the pricing pages themselves, checked October 18, 2026, with the model prices re-checked on October 24. Three things catch developers out: the endpoint split that returns a silent 401, the 429 that really means your balance is empty, and why prompt caching will not make the flagship as cheap as you are hoping.
+Everything below comes from the pricing pages themselves, checked October 18, 2026, with the model prices re-checked on October 24 and the OpenRouter K3 figures on December 3. Three things catch developers out: the endpoint split that returns a silent 401, the 429 that really means your balance is empty, and why prompt caching will not make the flagship as cheap as you are hoping.
 
 ## How Much Does the Kimi API Cost?
 
@@ -215,12 +215,12 @@ Moonshot sells the same weights through resellers, and the arbitrage runs in an 
 </thead>
 <tbody>
 <tr><td><strong>Moonshot direct</strong></td><td>K3.1 Pro, production workloads, batch jobs</td><td>Per token, prepaid balance</td><td>WeChat Pay and Alipay only for individuals</td></tr>
-<tr><td><strong>OpenRouter</strong></td><td>Multi-provider fallback, card payment</td><td>Per token, pass-through plus margin</td><td>Moonshot's own K3 endpoint matches direct; 26 K3 endpoints range from $0.25 to $4.50 input</td></tr>
+<tr><td><strong>OpenRouter</strong></td><td>Multi-provider fallback, card payment</td><td>Per token, pass-through plus margin</td><td>Moonshot's own K3 endpoint matches direct; 28 K3 endpoints range from $0.15 to $4.50 input (December 3, 2026)</td></tr>
 <tr><td><strong>Kimi Code</strong></td><td>Coding agents, predictable monthly spend</td><td>Subscription, rolling 5-hour limit</td><td>Shares the membership credit pool; separate keys and limits</td></tr>
 </tbody>
 </table>
 
-Before the sunset, [OpenRouter listed kimi-k2.5](https://openrouter.ai/moonshotai/kimi-k2.5) at $0.375 input and $2.025 output per million tokens against Moonshot's own $0.60 and $3.00 for the same model: 37.5% cheaper on input and 32.5% cheaper on output, through a reseller. On K3 as of October 18, [OpenRouter's](https://openrouter.ai/moonshotai/kimi-k3) Moonshot endpoint sat at parity, $3.00 and $15.00, while other hosts ranged from $0.25 to $4.50 input, so route economics depend on the host.
+Before the sunset, [OpenRouter listed kimi-k2.5](https://openrouter.ai/moonshotai/kimi-k2.5) at $0.375 input and $2.025 output per million tokens against Moonshot's own $0.60 and $3.00 for the same model: 37.5% cheaper on input and 32.5% cheaper on output, through a reseller. On K3 as of December 3, 2026, [OpenRouter's](https://openrouter.ai/moonshotai/kimi-k3) Moonshot endpoint sat at parity, $3.00 and $15.00, while other hosts ranged from $0.15 to $4.50 input, so route economics depend on the host.
 
 That gap is now history rather than an opportunity. K2.5 was retired in August 2026, and Moonshot's [model list](https://platform.kimi.ai/docs/models) confirms that calls to `kimi-k2.5` and the `moonshot-v1` series return a 404. Any reseller listing that survived the sunset is a stale catalogue entry, not a live route. The nearest replacement, `kimi-k2.7-code`, moves cache-miss input from $0.60 to $0.95. The general lesson stands even though this particular arbitrage is gone: check reseller pricing against the vendor's own rate before assuming first-party wins, and check the model is still alive before either.
 
@@ -288,7 +288,7 @@ For coding and agent work, kimi-k2.7-code at $0.95 input and $4.00 output is sti
 - WebSearch Pricing - Moonshot AI developer docs, accessed October 18, 2026 - `platform.kimi.ai/docs/pricing/websearch`
 - Troubleshooting and context caching guides - Moonshot AI developer docs, accessed October 18, 2026 - `platform.kimi.ai/docs/guide/troubleshooting`
 - Model List and Deprecation Schedule - Moonshot AI developer docs, accessed October 18, 2026 - `platform.kimi.ai/docs/models`
-- Kimi K3 model page - OpenRouter, accessed October 18, 2026 - `openrouter.ai/moonshotai/kimi-k3`
+- Kimi K3 model page - OpenRouter, accessed December 3, 2026 - `openrouter.ai/moonshotai/kimi-k3`
 - Kimi K2.5 model page - OpenRouter, accessed July 18, 2026 - `openrouter.ai/moonshotai/kimi-k2.5`
 - Kimi/Moonshot "Rate Limit" error masks insufficient funds - openclaw issue #43447, accessed July 18, 2026 - `github.com/openclaw/openclaw/issues/43447`
 - Account and Billing - Moonshot AI developer docs, accessed October 18, 2026 - `platform.kimi.ai/docs/guide/account-and-payments`
