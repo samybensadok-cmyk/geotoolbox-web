@@ -17,6 +17,11 @@ import { getAffiliateLink } from "@/lib/affiliate-links"
 
 export const dynamic = "force-dynamic"
 
+// Crude bot/tool classifier for the `go_click` log line (crawlers, HTTP libraries,
+// headless browsers, link checkers, preview fetchers). A label, never a block.
+const BOT_UA =
+  /bot|crawl|spider|slurp|preview|fetch|scan|check|monitor|curl|wget|python|node-fetch|axios|go-http|java\/|okhttp|libwww|httpclient|headless|phantom|playwright|puppeteer|lighthouse|facebookexternalhit|embedly|whatsapp|telegram|discord|slack/i
+
 export async function GET(
   req: NextRequest,
   { params }: { params: Promise<{ slug: string }> },
@@ -61,8 +66,27 @@ export async function GET(
     }
   }
 
-  // TODO(click-logging): optionally POST { slug, ref, ts } to the Neon-backed
-  // PHP endpoint here for per-post EPC, once an `affiliate_clicks` table exists.
+  // SG_AFFILIATE_CLICKS_V1 (2026-12-03): one structured line per redirect, read
+  // from the Vercel runtime logs (`go_click`). This is the RAW count: bots, link
+  // checkers and prefetchers included, which is why `bot` is classified here.
+  // The human floor is the client-side GA4 `affiliate_click` event
+  // (components/analytics/cta-click-tracker.tsx). No IP is logged.
+  try {
+    const ua = req.headers.get("user-agent") || ""
+    console.log(
+      JSON.stringify({
+        evt: "go_click",
+        slug: slug.toLowerCase(),
+        ref: (req.nextUrl.searchParams.get("ref") || "").slice(0, 120),
+        country: req.headers.get("x-vercel-ip-country") || "",
+        referer: Boolean(req.headers.get("referer")),
+        bot: BOT_UA.test(ua) || ua === "",
+        ua: ua.slice(0, 160),
+      }),
+    )
+  } catch {
+    // Logging must never block the redirect.
+  }
 
   const res = NextResponse.redirect(dest, 302)
   res.headers.set("X-Robots-Tag", "noindex, nofollow")
