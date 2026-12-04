@@ -53,6 +53,10 @@ export const AFFILIATE_LINKS: Record<string, AffiliateLink> = {
   // --- C8 · Local-AI hardware (retailers; no account yet, operator 2026-12-03) --
   "amazon-mac-studio": { url: "https://www.amazon.com/s?k=mac+studio+m5+max+128gb+40-core", program: "Amazon (Mac Studio)", cluster: "c8-hardware", pending: true },
   "bh-mac-studio": { url: "https://www.bhphotovideo.com/c/search?q=mac%20studio%20m5%20max%20128gb", program: "B&H Photo (Mac Studio)", cluster: "c8-hardware", pending: true },
+  "newegg-rtx-5090": { url: "https://www.newegg.com/p/pl?d=rtx+5090", program: "Newegg (RTX 5090)", cluster: "c8-hardware", pending: true },
+  "newegg-rtx-5060-ti-16gb": { url: "https://www.newegg.com/p/pl?d=rtx+5060+ti+16gb", program: "Newegg (RTX 5060 Ti 16GB)", cluster: "c8-hardware", pending: true },
+  "newegg-radeon-r9700": { url: "https://www.newegg.com/p/pl?d=radeon+ai+pro+r9700", program: "Newegg (Radeon AI PRO R9700)", cluster: "c8-hardware", pending: true },
+  "gmktec-evo-x2": { url: "https://www.gmktec.com/products/amd-ryzen%E2%84%A2-ai-max-395-evo-x2-ai-mini-pc", program: "GMKtec (EVO-X2)", cluster: "c8-hardware", pending: true },
   // --- C1 · Content optimization / AI writing ------------------------------
   surfer: { url: "https://get.surferseo.com/geotoolbox", program: "Surfer SEO", cluster: "c1-content" },
   "surfer-editor": { url: "https://get.surferseo.com/geotoolbox2", program: "Surfer SEO (Content Editor)", cluster: "c1-content" },

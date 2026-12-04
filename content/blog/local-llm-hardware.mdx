@@ -1,0 +1,381 @@
+---
+title: "Best GPU for AI in 2026: Local LLM Hardware by Budget"
+description: "The best GPU for AI and other local LLM hardware by budget: RTX 5090, used RTX 3090, Mac mini, Strix Halo and DGX Spark, with US prices from Dec 4, 2026."
+date: "2026-12-04"
+recheckBy: "2026-12-18"  # re-read US prices: Newegg RTX 5090 / 5060 Ti 16GB / R9700, GPU Dojo used 3090, Apple Mac mini M5 Pro 64GB + Mac Studio M5 Max 128GB, GMKtec EVO-X2 128GB, NVIDIA DGX Spark, Runpod RTX 5090; llama.cpp TurboQuant status
+author: "Samy BEN SADOK"
+tags: ["local-llm", "local-llm-hardware", "gpu", "rtx-5090", "dgx-spark", "mac-mini", "strix-halo"]
+draft: false
+---
+
+The best GPU for AI at home is the one with enough memory for the model you want to run:
+
+- For models that fit in 32GB of VRAM, the RTX 5090 is the fastest card and a used RTX 3090, from $1,250, is the 24GB value pick for CUDA.
+- For 70B and larger models, a 128GB Mac Studio, Strix Halo mini PC or DGX Spark holds what no single consumer GPU can.
+
+This guide is mainly about local inference with language models; one short section covers image generation and fine-tuning. Datacenter GPUs such as the H100 are rented, so they get one line at the end.
+
+We own one test machine, a 16GB M1 Pro MacBook Pro; we have not tested the other devices, and their numbers come from the reviewers and trackers we cite.
+
+## Best Local AI Hardware at a Glance
+
+Memory (VRAM on a GPU) decides which models load, and bandwidth decides inference speed. We judged the best hardware for local LLM use on those two numbers first, then on price.
+
+<figure className="not-prose my-6">
+  <BlogImage src="/blog/local-llm-hardware/local-llm-hardware-memory-vs-bandwidth-price.png" alt="Bar chart of eight local AI machines: total memory (16GB RTX 5060 Ti, 24GB used RTX 3090, 32GB Radeon AI PRO R9700 and RTX 5090, 64GB Mac mini M5 Pro, 128GB Ryzen AI Max+ 395, Mac Studio M5 Max and DGX Spark) and memory bandwidth from 256 GB/s to 1,792 GB/s, with US prices from December 4, 2026." w="1100" h="1425" sizes="(min-width: 768px) 768px, 100vw" className="w-full h-auto rounded-2xl border border-[var(--surface-warm-border)]" />
+  <figcaption className="mt-3 text-center text-sm text-gray-500">Specs from NVIDIA, AMD, Apple, GMKtec and NVIDIA DGX Spark pages; US prices read December 4, 2026.</figcaption>
+</figure>
+
+
+Prices are what US stores listed on December 4, 2026, from a US connection. Treat them as a snapshot.
+
+<table>
+<thead>
+<tr><th>Hardware</th><th>Total memory</th><th>Bandwidth</th><th>US price (Dec 4, 2026)</th><th>Best for</th></tr>
+</thead>
+<tbody>
+<tr><td>RTX 5060 Ti 16GB</td><td>16GB GDDR7</td><td>448 GB/s</td><td>from $789.99 (Newegg)</td><td>8B to 14B models on a budget</td></tr>
+<tr><td>Used RTX 3090</td><td>24GB GDDR6X</td><td>936 GB/s</td><td>from $1,250 used; $2,015 median ask (GPU Dojo, Dec 3)</td><td>32B models at good speed</td></tr>
+<tr><td>Radeon AI PRO R9700</td><td>32GB GDDR6</td><td>640 GB/s</td><td>from $1,999.99 (Newegg)</td><td>32GB without NVIDIA, on Linux</td></tr>
+<tr><td>RTX 5090</td><td>32GB GDDR7</td><td>1,792 GB/s</td><td>from $6,999.99 (Newegg)</td><td>Fastest speed on models that fit in 32GB</td></tr>
+<tr><td>Mac mini M5 Pro</td><td>64GB unified</td><td>307 GB/s</td><td>$2,699 for 64GB (Apple)</td><td>A quiet homelab box for 27B to 32B</td></tr>
+<tr><td>Ryzen AI Max+ 395 mini PC</td><td>128GB unified</td><td>256 GB/s</td><td>$3,499.99 for 128GB (GMKtec)</td><td>The cheapest 128GB box</td></tr>
+<tr><td>Mac Studio M5 Max</td><td>128GB unified</td><td>614 GB/s</td><td>$5,099 for 128GB (Apple)</td><td>Big models at the fastest 128GB generation speed</td></tr>
+<tr><td>NVIDIA DGX Spark</td><td>128GB unified</td><td>273 GB/s</td><td>$6,950 (NVIDIA)</td><td>CUDA tools in a 128GB box</td></tr>
+</tbody>
+</table>
+
+A consumer graphics card's price is the card alone, while the Macs and mini PCs are complete computers. Budget a PC around any GPU on this list.
+
+Up to about 32GB, a GPU is faster than anything else at the same capacity.
+
+## How Much Memory Do You Need for Local LLMs?
+
+Count about 0.6GB per billion parameters for a model at 4-bit quantization, then add room for the conversation.
+
+<figure className="not-prose my-6">
+  <BlogImage src="/blog/local-llm-hardware/which-models-fit-16gb-24gb-32gb-128gb.png" alt="Bar chart of model weight sizes at 4-bit: 8B about 5GB, 14B about 9GB, 27B to 32B about 17-20GB, 70B about 40-43GB and 120B mixture-of-experts about 63GB, against memory tiers of 16, 24, 32, 64 and 128GB." w="1100" h="718" sizes="(min-width: 768px) 768px, 100vw" className="w-full h-auto rounded-2xl border border-[var(--surface-warm-border)]" />
+  <figcaption className="mt-3 text-center text-sm text-gray-500">Approximate 4-bit weight sizes; KV cache from our own test on a 16GB M1 Pro MacBook Pro.</figcaption>
+</figure>
+
+
+<table>
+<thead>
+<tr><th>Model size (4-bit quantization)</th><th>Weights alone</th><th>Memory to buy</th><th>Hardware that fits</th></tr>
+</thead>
+<tbody>
+<tr><td>8B dense</td><td>about 5GB</td><td>8GB to 16GB</td><td>Any 16GB GPU, a 16GB Mac</td></tr>
+<tr><td>14B dense</td><td>about 9GB</td><td>16GB</td><td>RTX 5060 Ti 16GB, a 24GB Mac</td></tr>
+<tr><td>27B to 32B dense</td><td>about 17GB to 20GB</td><td>24GB to 32GB</td><td>Used RTX 3090, RTX 5090, R9700, 48GB+ Mac</td></tr>
+<tr><td>70B dense</td><td>about 40GB to 43GB</td><td>48GB to 64GB</td><td>Two 24GB GPUs, 64GB+ Mac, 128GB box</td></tr>
+<tr><td>120B mixture-of-experts</td><td>about 63GB (gpt-oss-120b)</td><td>96GB to 128GB</td><td>128GB Mac Studio, Strix Halo, DGX Spark</td></tr>
+</tbody>
+</table>
+
+Besides the weights, the model keeps a cache of the conversation, the **KV cache**, and it grows with every token of context.
+
+On the 16GB M1 Pro MacBook Pro we use at geotoolbox, Qwen2.5 Coder 7B at 4-bit (a 4.36GiB file) needed another 1,792MiB of cache for a 32,768-token context in llama.cpp. Long documents and coding agents push 24GB cards to their limit this way.
+
+Once a model fits, two speeds matter during inference:
+
+- **Decode (generation speed):** each new token of the answer reads the whole model from memory, so **memory bandwidth caps the speed**. A CPU can run small models from system RAM the same way, but far more slowly than a GPU. A 20GB model on the 936 GB/s RTX 3090 tops out near 47 tokens per second in theory; the same file on a 273 GB/s DGX Spark tops out near 14.
+- **Prefill (prompt reading):** the time to read your prompt before the first word appears, which buyers miss. It depends on compute rather than bandwidth, and older Macs are slow at it: our 2021 M1 Pro read a fresh prompt at 267 tokens per second and slowed to 169 once 16,384 tokens of context were loaded. For coding agents that resend long prompts, prefill matters as much as decode.
+
+Mixture-of-experts (MoE) models bend the bandwidth rule in your favor. They read only the active experts per token, so a 120B MoE with a few billion active parameters generates much faster than its size suggests.
+
+If you are new to quantization and file formats, start with our guide to [running an LLM locally](https://geotoolbox.ai/blog/run-llm-locally). To pick the model first, see our list of the [best open-source LLMs](https://geotoolbox.ai/blog/best-open-source-llms).
+
+## Best GPUs for AI and Local LLMs
+
+Pick the card by VRAM first. For most buyers the best GPU for local LLMs is still NVIDIA, because every local inference tool supports CUDA first, but AMD and Intel now sell 32GB cards for less.
+
+<AffiliateDisclosure>
+  Retailer links in this guide go through our redirect and may earn us a commission. We have not tested any of these devices; our only test machine is a 16GB M1 Pro MacBook Pro.
+</AffiliateDisclosure>
+
+### NVIDIA RTX 5090: Fastest Card for Models up to 32GB
+
+The RTX 5090 is the fastest consumer card for models that fit in its 32GB of VRAM. Its 1,792 GB/s of bandwidth is about twice a used RTX 3090's, which roughly doubles decode speed on the same model.
+
+On December 4, 2026, the cheapest in-stock 5090 cards at <a href="/go/newegg-rtx-5090?ref=local-llm-hardware" target="_blank" rel="sponsored nofollow noopener noreferrer">Newegg</a> started at $6,999.99.
+
+<figure className="not-prose my-6">
+  <BlogImage src="/blog/local-llm-hardware/newegg-rtx-5090-us-price.png" alt="Newegg US search results for RTX 5090 with a Los Angeles 90013 delivery address, showing an MSI Ventus 3X OC at $6,999.99 and a Gigabyte Gaming OC at $7,099.99. Captured logged out from a US connection on December 4, 2026." w="1160" h="1183" sizes="(min-width: 768px) 680px, 100vw" className="mx-auto w-full max-w-[680px] h-auto rounded-2xl border border-[var(--surface-warm-border)]" />
+  <figcaption className="mt-3 text-center text-sm text-gray-500">Newegg US search, logged out, US connection, captured December 4, 2026.</figcaption>
+</figure>
+
+
+At that price, the watch-out is capacity. A 70B model at 4-bit quantization does not fit, and 32GB leaves little room for long contexts on 32B models. Budget a 1,000W-class power supply too: NVIDIA rates the card at 575W total graphics power (TGP).
+
+### Used RTX 3090: The 24GB Value Pick
+
+A used RTX 3090 still gives you 24GB of fast VRAM for well under the price of a new RTX 5090. At 936 GB/s it runs 27B to 32B models at 4-bit with short to medium contexts.
+
+[GPU Dojo's tracker](https://gpudojo.com/rtx-3090) put the seller-weighted median eBay ask at $2,015 on December 3, 2026, with the cheapest listing at $1,250 ($1,270 delivered). Near that floor it is the cheapest fast 24GB NVIDIA card we priced; at the median, a new 32GB R9700 costs the same but has slower memory (640 GB/s) and no CUDA.
+
+<figure className="not-prose my-6">
+  <BlogImage src="/blog/local-llm-hardware/gpudojo-rtx-3090-used-price.png" alt="GPU Dojo page for the RTX 3090 24GB showing 936 GB/s memory bandwidth, used eBay offers from $1,250 and a seller-weighted median used asking price of $2,015 on December 3, 2026. Captured logged out from a US connection on December 4, 2026." w="1160" h="1994" sizes="(min-width: 768px) 680px, 100vw" className="mx-auto w-full max-w-[680px] h-auto rounded-2xl border border-[var(--surface-warm-border)]" />
+  <figcaption className="mt-3 text-center text-sm text-gray-500">GPU Dojo RTX 3090 page, logged out, US connection, captured December 4, 2026.</figcaption>
+</figure>
+
+
+The risks are the usual used-GPU ones: no warranty, worn fans and thermal pads, and cards that spent years mining. Two 3090s in a multi-GPU build give you 48GB for a 70B model at short contexts, but you need a motherboard with two PCIe slots, a case and a power supply that take both.
+
+### RTX 5060 Ti 16GB: The Budget Entry Point
+
+The RTX 5060 Ti is the cheapest new 16GB NVIDIA card, enough VRAM for 8B to 14B models. On December 4 it started at <a href="/go/newegg-rtx-5060-ti-16gb?ref=local-llm-hardware" target="_blank" rel="sponsored nofollow noopener noreferrer">$789.99 at Newegg</a>.
+
+Its 448 GB/s is less than half a 3090's, and 16GB stops short of 27B models without offloading part of the model to system RAM. Buy the 16GB version only: the 8GB card cannot hold a 14B model at 4-bit.
+
+The RTX 5070 Ti and RTX 5080 also carry 16GB of GDDR7 VRAM, at 896 GB/s and 960 GB/s. They generate faster but fit the same models, so they only add speed.
+
+<figure className="not-prose my-6">
+  <BlogImage src="/blog/local-llm-hardware/newegg-rtx-5060-ti-16gb-us-price.png" alt="Newegg US search results for RTX 5060 Ti 16GB delivering to Los Angeles 90013, with a Gigabyte WindForce 16GB card at $789.99 as the cheapest listing. Captured logged out from a US connection on December 4, 2026." w="1160" h="1394" sizes="(min-width: 768px) 680px, 100vw" className="mx-auto w-full max-w-[680px] h-auto rounded-2xl border border-[var(--surface-warm-border)]" />
+  <figcaption className="mt-3 text-center text-sm text-gray-500">Newegg US search, logged out, US connection, captured December 4, 2026.</figcaption>
+</figure>
+
+
+### AMD Radeon AI PRO R9700 or Intel Arc Pro B70: 32GB Without NVIDIA
+
+The Radeon AI PRO R9700 gives you 32GB for less than an RTX 5090. Newegg listed it from <a href="/go/newegg-radeon-r9700?ref=local-llm-hardware" target="_blank" rel="sponsored nofollow noopener noreferrer">$1,999.99</a> on December 4, and its 32GB of VRAM keeps a 27B model fully on the card.
+
+In Back2Gaming's tests on Linux with ROCm 7.2.4, it generated 31.7 tokens per second on a 27B model in llama.cpp, ahead of an RTX 5070 Ti at 30.3, which had to offload part of that model from its 16GB; on a 9B model the 5070 Ti was 49% faster.
+
+<figure className="not-prose my-6">
+  <BlogImage src="/blog/local-llm-hardware/newegg-radeon-ai-pro-r9700-us-price.png" alt="Newegg US search results for Radeon AI PRO R9700 delivering to Los Angeles 90013, with Gigabyte AI TOP and ASRock Creator 32GB cards at $1,999.99. Captured logged out from a US connection on December 4, 2026." w="1160" h="1846" sizes="(min-width: 768px) 680px, 100vw" className="mx-auto w-full max-w-[680px] h-auto rounded-2xl border border-[var(--surface-warm-border)]" />
+  <figcaption className="mt-3 text-center text-sm text-gray-500">Newegg US search, logged out, US connection, captured December 4, 2026.</figcaption>
+</figure>
+
+
+Intel's Arc Pro B70 also has 32GB, at 608 GB/s. It no longer sells near its list price: on October 27 the cheapest B70 sold directly by a US store was $1,499.99 at Micro Center, and Newegg marketplace listings ran up to $2,399, per Notebookcheck, against a $949 list price.
+
+StorageReview called the B70 "one of the most compelling workstation AI GPUs Intel has released to date" on July 14, but called Intel's LLM Scaler software "still a beta release at best." Check that your runtime supports the card before you buy: llama.cpp and Ollama do for the R9700, while Intel support varies by backend.
+
+Two cards we left off:
+
+- the 96GB RTX PRO 6000 is priced for workstation buyers
+- the RTX 4090 reportedly left production in 2024, per Digital Trends, so you would be buying it used for the same 24GB as a 3090
+
+## Best Unified-Memory Computers for Local AI
+
+For models too big for one GPU, the best computer for AI has unified memory. Apple Silicon Macs, Strix Halo mini PCs and the DGX Spark share one pool of memory between the CPU and GPU, so a 128GB box holds 70B and 120B models.
+
+The largest [open-weight models](https://geotoolbox.ai/blog/open-weights-vs-open-source) are still out of reach, as our guide to [running Kimi K3 locally](https://geotoolbox.ai/blog/how-to-run-kimi-k3-locally) shows. The trade is speed: these machines read memory at 256 GB/s to 614 GB/s, against 1,792 GB/s on an RTX 5090.
+
+### Mac mini M5 Pro: The Quiet Starter Box
+
+For local LLM work, only the M5 Pro Mac mini reaches 64GB. The base M6 model tops out at 32GB and 170 GB/s, so it suits models up to about 14B.
+
+On Apple's US store on December 4:
+
+- The M5 Pro Mac mini started at $1,699 with 24GB.
+- The 64GB build cost $2,699.
+- Apple lists 307 GB/s for the 15-core M5 Pro, and describes the $200 upgrade to the 18-core chip as a way to speed up running large language models.
+
+64GB runs 27B to 32B models with room for long contexts, and a 70B model at 4-bit only with a short one. macOS lets the GPU use roughly three-quarters of unified memory by default, so plan on about 48GB for the model.
+
+<figure className="not-prose my-6">
+  <BlogImage src="/blog/local-llm-hardware/apple-mac-mini-m5-pro-64gb-configurator.png" alt="Apple's US Mac mini configurator with the M5 Pro chip and 64GB of memory selected, priced at $2699. Captured logged out from a US connection on December 4, 2026." w="1160" h="776" sizes="(min-width: 768px) 680px, 100vw" className="mx-auto w-full max-w-[680px] h-auto rounded-2xl border border-[var(--surface-warm-border)]" />
+  <figcaption className="mt-3 text-center text-sm text-gray-500">Apple Store US configurator, logged out, US connection, captured December 4, 2026.</figcaption>
+</figure>
+
+
+### Mac Studio M5 Max 128GB: Big Models, Fast Decode
+
+The 128GB Mac Studio M5 Max is the configuration to buy for local AI. It cost $5,099 on Apple's US store on December 4, with a 40-core GPU and 614 GB/s. Past 128GB, the M5 Ultra Mac Studio offers 256GB or 512GB; its base 96GB build started at $5,499.
+
+The watch-outs: macOS gives the GPU about 75 percent of memory by default (about 96GB here) unless you change a setting each boot, memory cannot be upgraded, and there is no CUDA.
+
+<figure className="not-prose my-6">
+  <BlogImage src="/blog/local-llm-hardware/apple-mac-studio-m5-max-128gb-price.png" alt="Apple's US Mac Studio configurator with the M5 Max 40-core GPU and 128GB of memory selected, priced at $5099. Captured logged out from a US connection on December 4, 2026." w="1160" h="785" sizes="(min-width: 768px) 680px, 100vw" className="mx-auto w-full max-w-[680px] h-auto rounded-2xl border border-[var(--surface-warm-border)]" />
+  <figcaption className="mt-3 text-center text-sm text-gray-500">Apple Store US configurator, logged out, US connection, captured December 4, 2026.</figcaption>
+</figure>
+
+
+That bandwidth makes it the fastest 128GB machine on this list at generating answers. Our [Mac Studio M5 Max guide](https://geotoolbox.ai/blog/mac-studio-m5-max-local-ai) covers it in depth.
+
+### Ryzen AI Max+ 395 Mini PCs: The Cheapest 128GB
+
+For 128GB of shared memory at the lowest price, a Ryzen AI Max+ 395 (AMD "Strix Halo") machine is the best mini PC for AI. GMKtec listed its EVO-X2 with 128GB and 1TB of SSD storage at <a href="/go/gmktec-evo-x2?ref=local-llm-hardware" target="_blank" rel="sponsored nofollow noopener noreferrer">$3,499.99</a> on December 4, down from a $3,999.99 list price.
+
+<figure className="not-prose my-6">
+  <BlogImage src="/blog/local-llm-hardware/gmktec-evo-x2-128gb-us-price.png" alt="GMKtec store page for the EVO-X2 Ryzen AI Max+ 395 mini PC with 128GB RAM and a 1TB SSD selected, US plug, at $3,499.99 against a $3,999.99 list price. Captured logged out from a US connection on December 4, 2026." w="1160" h="1301" sizes="(min-width: 768px) 680px, 100vw" className="mx-auto w-full max-w-[680px] h-auto rounded-2xl border border-[var(--surface-warm-border)]" />
+  <figcaption className="mt-3 text-center text-sm text-gray-500">GMKtec store, logged out, US connection, captured December 4, 2026.</figcaption>
+</figure>
+
+
+At 256 GB/s it suits mixture-of-experts models best. [ComputingForGeeks' roundup of published benchmarks](https://computingforgeeks.com/dgx-spark-vs-strix-halo-vs-mac-studio/) puts gpt-oss-120b at about 50 tokens per second on these boxes.
+
+Two limits. Windows lets the GPU use 96GB from the BIOS, and you need Linux plus a kernel setting to reach about 115 to 120GB. And prompt reading is slow: at the 459 tokens per second the roundup lists, a 20,000-token codebase prompt takes over 40 seconds before the first word.
+
+### NVIDIA DGX Spark: CUDA in a 128GB Box
+
+NVIDIA's own US store listed the 128GB DGX Spark at $6,950 on December 4, the price [The Register reported](https://www.theregister.com/systems/2026/10/02/nvidia-debuts-4999-dgx-spark-with-half-the-ram-and-storage-amid-memory-crunch/5300622) when NVIDIA raised it in October, alongside a cheaper 64GB model expected around $4,999.
+
+<figure className="not-prose my-6">
+  <BlogImage src="/blog/local-llm-hardware/nvidia-dgx-spark-marketplace-price.png" alt="NVIDIA's US marketplace page for the DGX Spark listing 128GB of unified memory and a 4TB SSD at $6,950.00. Captured logged out from a US connection on December 4, 2026." w="1160" h="1021" sizes="(min-width: 768px) 680px, 100vw" className="mx-auto w-full max-w-[680px] h-auto rounded-2xl border border-[var(--surface-warm-border)]" />
+  <figcaption className="mt-3 text-center text-sm text-gray-500">NVIDIA marketplace US, logged out, US connection, captured December 4, 2026.</figcaption>
+</figure>
+
+
+You pay for the software and the prompt speed. The Spark runs the same CUDA stack as NVIDIA's data center GPUs, and the benchmarks ComputingForGeeks compiled show it reading prompts about five times faster than Strix Halo. That gap matters most when a team or several agents share one home server.
+
+For generation, the roundup lists gpt-oss-120b at 58.7 tokens per second in llama.cpp, close to Strix Halo, against 87.9 on an M5 Max MacBook Pro, and a dense 70B at 4.4 in Ollama.
+
+Buy the Spark if you build for CUDA or share it across agents. It runs Arm Linux, so check that your tools support Arm.
+
+## Run Bigger Models on Less Memory
+
+Three techniques stretch the memory you buy. None turns a 16GB machine into a 128GB one, so size your purchase for the model weights first.
+
+### Compress the Conversation Cache
+
+In March 2026 Google announced [TurboQuant](https://research.google/blog/turboquant-redefining-ai-efficiency-with-extreme-compression/), which stores the KV cache at about 3 bits and, in Google's tests, cut its memory by at least 6x with no accuracy loss. It shrinks the cache only, so it buys longer contexts while the model itself must still fit.
+
+Most local tools do not have it yet:
+
+- vLLM merged TurboQuant cache types in April 2026.
+- llama.cpp [closed the TurboQuant pull request](https://github.com/ggml-org/llama.cpp/pull/21089) without merging it in June. It instead merged a rotation step in April that improves its existing 8-bit and 4-bit cache types, and turns it on by default.
+- Ollama, LM Studio and MLX do not offer it as of December 4.
+
+That standard 8-bit cache is the one to use today. In our M1 Pro test above, switching from the default 16-bit cache to 8-bit cut that cache to 952MiB, and 4-bit cut it to 504MiB.
+
+<table>
+<thead>
+<tr><th>Cache type (llama.cpp)</th><th>Cache at 32,768 tokens</th><th>Generation speed, empty</th><th>Generation speed, 16,384 tokens in</th></tr>
+</thead>
+<tbody>
+<tr><td>16-bit (default)</td><td>1,792MiB</td><td>27.1 tok/s</td><td>19.9 tok/s</td></tr>
+<tr><td>8-bit (q8_0)</td><td>952MiB</td><td>26.4 tok/s</td><td>17.7 tok/s</td></tr>
+<tr><td>4-bit (q4_0)</td><td>504MiB</td><td>not measured</td><td>not measured</td></tr>
+</tbody>
+</table>
+
+In our one short run, the 8-bit cache cost about 11% of generation speed at 16,384 tokens, a fair trade for half the memory.
+
+### Keep the Experts in System RAM
+
+Mixture-of-experts models can park their expert weights in ordinary RAM while the rest runs on the GPU. Two settings do this:
+
+- llama.cpp's `--n-cpu-moe` flag
+- LM Studio's "Force Model Expert Weights onto CPU" option
+
+In the llama.cpp change that added a GPU expert cache in October, a 93.7 GiB model ran at 40.7 tokens per second on a 24GB RTX 4090. For these models, buy system RAM as well as VRAM. Ollama has no such option yet.
+
+### Stream the Weights from the SSD
+
+Apple's [LLM in a Flash paper](https://arxiv.org/abs/2312.11514) showed models running at up to twice the size of available memory by loading weights from flash storage on demand.
+
+The open-source Turbo Fieldfare project applies the idea to one model, Gemma 4 26B-A4B, in about 2GB of RAM on a Mac.
+
+Its own benchmarks show:
+
+- 5.5 to 6.8 tokens per second on an 8GB M2 MacBook Air
+- about half the speed of holding the model in memory on a 24GB M5 Pro
+
+It covers a single model, so buy RAM for the models you plan to run.
+
+## What about Image Generation and Fine-Tuning?
+
+Image models follow the same weight rule but need extra room for the rest of the pipeline. Black Forest Labs' FLUX.2 [dev] image model has 32 billion parameters, and its model card shows a 4-bit quantized version, with the text encoder run remotely, as a way to fit it on an RTX 4090.
+
+For Stable Diffusion or ComfyUI image work, buy the most VRAM you can afford.
+
+Fine-tuning needs more memory than running a model. Unsloth's requirements table lists these minimums for a 27B model:
+
+- QLoRA (4-bit) training: about 22GB
+- 16-bit LoRA: 64GB
+
+So a 24GB card is the floor for QLoRA on a 27B model; 16-bit LoRA on 14B and larger models outgrows any single card here, so use a 128GB box or rented GPUs.
+
+## Buy Now, Wait or Rent?
+
+Test the model you want on a hosted API before you buy hardware for it.
+
+The top answer in a November 2026 r/LocalLLM thread from a beginner pricing a coding rig was blunt: "Don't buy any hardware yet." The same commenter suggested spending $20 on OpenRouter to try the open models first, and warned they feel "More like Haiku" than a frontier model.
+
+If the model does the job, buy for its size.
+
+<figure className="not-prose my-6">
+  <BlogImage src="/blog/local-llm-hardware/local-ai-hardware-decision-flow.png" alt="Decision flow for local AI hardware: first test the model on a hosted API, then pick by model size, from an RTX 5060 Ti 16GB for up to 14B, to a used RTX 3090, R9700, RTX 5090 or 64GB Mac mini for 27B to 32B, to 128GB machines for 120B mixture-of-experts models, or renting an RTX 5090 from $0.69 an hour." w="1100" h="788" sizes="(min-width: 768px) 768px, 100vw" className="w-full h-auto rounded-2xl border border-[var(--surface-warm-border)]" />
+  <figcaption className="mt-3 text-center text-sm text-gray-500">US prices read December 4, 2026.</figcaption>
+</figure>
+
+
+Prices are the second reason to slow down. Memory costs rose all year, and hardware prices show it:
+
+<figure className="not-prose my-6">
+  <BlogImage src="/blog/local-llm-hardware/gpu-msrp-vs-street-price-december-2026.png" alt="Bar chart of launch price against US price on December 4, 2026: RTX 5090 $1,999 vs $6,999.99, DGX Spark 128GB $3,999 vs $6,950, Mac mini M5 Pro 24GB base $1,699 vs $1,699." w="1100" h="704" sizes="(min-width: 768px) 768px, 100vw" className="w-full h-auto rounded-2xl border border-[var(--surface-warm-border)]" />
+  <figcaption className="mt-3 text-center text-sm text-gray-500">Launch prices from NVIDIA, Tom's Hardware and Apple; US prices read December 4, 2026.</figcaption>
+</figure>
+
+
+Waiting for new GPUs is a gamble. NVIDIA has not confirmed an RTX 50 Super refresh; a June Benchlife report, relayed by Club386, put one at CES 2027 with 24GB versions of the 5070 Ti and 5080. Tom's Hardware reported in February that the RTX 60 series will likely debut in 2028.
+
+NVIDIA's RTX Spark machines and AMD's 192GB Ryzen AI Halo, both new this fall, add more shared-memory boxes; neither lowers GPU prices.
+
+Renting covers occasional use: Runpod listed RTX 5090s at $0.69 (Community Cloud) to $1.39 (Secure Cloud) an hour on December 4, so the $6,999.99 card costs the same as about 5,000 to 10,000 hours of rental.
+
+Buy when you:
+
+- would run it most working days
+- need your data to stay on a self-hosted machine
+- want to work offline
+
+Datacenter GPUs such as the H100 and B200 are for renting.
+
+If you run local models to research or draft content, the next question is whether AI answer engines can read your own site. The free geotoolbox [AI readiness checker](https://geotoolbox.ai/tools/ai-readiness) tests your domain's robots.txt, AI crawler access and sitemap in under a minute.
+
+## Frequently Asked Questions
+
+### Is 24GB of VRAM enough for a local LLM?
+
+Yes, for models up to about 32B parameters at 4-bit. A 70B dense model needs about 40GB, so it takes two 24GB cards, with room only for short contexts, or a machine with 64GB or more of unified memory.
+
+### Is 32GB of VRAM good for AI?
+
+32GB, on an RTX 5090 or Radeon AI PRO R9700, runs 32B models with more context room than 24GB, though long contexts stay tight. It still cannot hold a 70B model at 4-bit or a 120B mixture-of-experts model on one card.
+
+### What is the cheapest hardware to run a local LLM?
+
+A computer you already own. A 16GB Mac or any PC with a 12GB to 16GB GPU runs 7B to 8B models well, and 14B models with short contexts; our 16GB M1 Pro MacBook Pro generated 27 tokens per second on a 7B model.
+
+To buy new, the RTX 5060 Ti 16GB started at $789.99 on December 4.
+
+### Is a Mac mini good for running local LLMs?
+
+The 64GB Mac mini M5 Pro is a good quiet starter machine for 27B to 32B models, at $2,699 on Apple's US store on December 4. The base M6 models suit models up to about 14B.
+
+## Sources
+
+- Our own test: Qwen2.5 Coder 7B Q4_K_M in llama.cpp (build b1b770d90) on a 16GB M1 Pro MacBook Pro, KV cache f16, q8_0 and q4_0, December 4, 2026 - geotoolbox
+- Newegg US search results for RTX 5090, RTX 5060 Ti 16GB and Radeon AI PRO R9700, December 4, 2026 - Newegg - `newegg.com/p/pl?d=rtx+5090`
+- RTX 3090 used price tracker, December 3, 2026 - GPU Dojo - `gpudojo.com/rtx-3090`
+- Buy Mac mini and Buy Mac Studio, US store, December 4, 2026 - Apple - `apple.com/shop/buy-mac/mac-mini`
+- Mac mini technical specifications - Apple - `apple.com/mac-mini/specs`
+- Mac Studio technical specifications - Apple - `apple.com/mac-studio/specs`
+- FLUX.2 [dev] model card - Black Forest Labs - `huggingface.co/black-forest-labs/FLUX.2-dev`
+- Intel's Arc Pro B70 has climbed faster than AMD's 32GB Radeon AI Pro R9700, and memory costs alone can't explain why, October 27, 2026 - Notebookcheck - `notebookcheck.net/Intel-s-Arc-Pro-B70-has-climbed-faster-than-AMD-s-32GB-Radeon-AI-Pro-R9700-and-memory-costs-alone-can-t-explain-why.1435374.0.html`
+- Nvidia GeForce RTX 50 Super GPUs may launch in early 2027 with 50% more VRAM, June 9, 2026 - Club386 - `club386.com/nvidia-rtx-50-super-ces-2027`
+- Unsloth requirements - Unsloth - `unsloth.ai/docs/get-started/fine-tuning-for-beginners/unsloth-requirements`
+- Compare GeForce RTX 50 Series graphics cards - NVIDIA - `nvidia.com/en-us/geforce/graphics-cards/compare`
+- AMD Radeon AI PRO R9700 product page - AMD - `amd.com/en/products/graphics/workstations/radeon-ai-pro/ai-9000-series/amd-radeon-ai-pro-r9700.html`
+- AMD Ryzen AI Max+ 395 processor specifications - AMD - `amd.com/en/products/processors/laptop/ryzen/ai-300-series/amd-ryzen-ai-max-plus-395.html`
+- Nvidia's RTX 40-series is coming to an end, November 12, 2024 - Digital Trends - `digitaltrends.com/computing/nvidia-rtx-40-series-production-ends`
+- Report claims Nvidia will not be releasing any new RTX gaming GPUs in 2026, RTX 60 series likely debuting in 2028, February 5, 2026 - Tom's Hardware - `tomshardware.com/pc-components/gpus/report-claims-nvidia-will-not-be-releasing-any-new-rtx-gaming-gpus-in-2026-rtx-60-series-likely-debuting-in-2028`
+- Apple unveils a more powerful Mac mini featuring the all-new M6 and M5 Pro, August 25, 2026 - Apple Newsroom - `apple.com/newsroom/2026/08/apple-unveils-a-more-powerful-mac-mini-featuring-the-all-new-m6-and-m5-pro`
+- GMKtec EVO-X2 AI Mini PC (Ryzen AI Max+ 395), December 4, 2026 - GMKtec - `gmktec.com/products/amd-ryzen%E2%84%A2-ai-max-395-evo-x2-ai-mini-pc`
+- NVIDIA DGX Spark, US store, December 4, 2026 - NVIDIA - `marketplace.nvidia.com/en-us/enterprise/personal-ai-supercomputers/dgx-spark`
+- RTX 5090 GPU rental, December 4, 2026 - Runpod - `runpod.io/gpu-models/rtx-5090`
+- Nvidia debuts $4,999 DGX Spark with half the RAM and storage, October 2, 2026 - The Register - `theregister.com/systems/2026/10/02/nvidia-debuts-4999-dgx-spark-with-half-the-ram-and-storage-amid-memory-crunch/5300622`
+- Nvidia DGX Spark gets 18 percent price increase as memory shortages bite, Founders Edition now $4,699 up from $3,999, February 27, 2026 - Tom's Hardware - `tomshardware.com/desktops/mini-pcs/nvidia-dgx-spark-gets-18-percent-price-increase-as-memory-shortages-bite-founders-edition-now-usd4-699-up-from-usd3-999`
+- DGX Spark vs Strix Halo vs Mac Studio, updated November 21, 2026 - ComputingForGeeks - `computingforgeeks.com/dgx-spark-vs-strix-halo-vs-mac-studio`
+- AMD Radeon AI PRO R9700 32GB review, September 23, 2026 - Back2Gaming - `back2gaming.com/review/amd-radeon-ai-pro-r9700-32gb`
+- Intel Arc Pro B70 review, July 14, 2026 - StorageReview - `storagereview.com/review/intel-arc-pro-b70-review`
+- TurboQuant: Redefining AI efficiency with extreme compression, March 24, 2026 - Google Research - `research.google/blog/turboquant-redefining-ai-efficiency-with-extreme-compression`
+- llama.cpp pull requests #21089 (TurboQuant cache types, closed), #21038 (attention rotation, merged April 1, 2026) and #29887 (MoE expert cache, merged October 7, 2026) - ggml-org - `github.com/ggml-org/llama.cpp/pull/21089`
+- vLLM pull request #38479 (TurboQuant KV cache, merged April 15, 2026) - vLLM - `github.com/vllm-project/vllm/pull/38479`
+- LM Studio 0.3.23 release notes - LM Studio - `lmstudio.ai/blog/lmstudio-v0.3.23`
+- LLM in a Flash: Efficient Large Language Model Inference with Limited Memory - Apple (arXiv 2312.11514) - `arxiv.org/abs/2312.11514`
+- Turbo Fieldfare README and benchmarks - drumih on GitHub - `github.com/drumih/turbo-fieldfare`
+- Best local LLM setup for coding? Complete hardware beginner here, November 1, 2026 - r/LocalLLM - `reddit.com/r/LocalLLM/comments/1xl9nw8`
