@@ -14,10 +14,10 @@
 //    (L215-4) → Annex A. Model withdrawal form (L221-5 7°) → Annex B.
 //  - Entity facts (SIREN 827472424, RNE, address, franchise TVA) filled 2026-08-15 from public records; médiateur pending designation.
 
-export const TERMS_VERSION = "2.1" // 2.1: §5.4 cancelling a trial ends it at once (PHP twin SG_TERMS_VERSION)
-export const TERMS_UPDATED = "November 19, 2026" // 2026-11-19: §5.1 + §7.2 aligned with §5.4 (cancelling a v2.1+ trial ends it at once); clarification, version unchanged
-export const TERMS_EFFECTIVE_NEW = "October 27, 2026" // new customers: on publication
-export const TERMS_EFFECTIVE_EXISTING = "November 26, 2026" // existing customers: 30 days' notice
+export const TERMS_VERSION = "2.1.1" // 2.1.1: §5.3 one trial reminder (about 3 days before the first charge); 2.1: §5.4 cancelling a trial ends it at once (PHP twin SG_TERMS_VERSION)
+export const TERMS_UPDATED = "December 4, 2026" // 2026-12-04: 2.1.1 §5.3/§5.5 one trial reminder. Before: // 2026-11-19: §5.1 + §7.2 aligned with §5.4 (cancelling a v2.1+ trial ends it at once); clarification, version unchanged
+export const TERMS_EFFECTIVE_NEW = "December 4, 2026" // new customers: on publication
+export const TERMS_EFFECTIVE_EXISTING = "January 3, 2027" // existing customers: 30 days' notice
 
 const link = "text-accent-700 underline hover:text-accent-800"
 
@@ -165,14 +165,14 @@ export function TermsContent({ localeNote }: { localeNote?: React.ReactNode }) {
             <strong>5.2 Automatic conversion — read this carefully.</strong> <strong>Unless you cancel before the trial ends, your trial converts automatically into a paid subscription for the plan and billing interval (monthly or annual) you selected, and the payment method on file is charged the amount shown at checkout on the trial end date.</strong> The exact amount, currency and first-charge date are displayed at checkout before you confirm, and are repeated in the confirmation email we send when the trial starts. The subscription then renews automatically under §6.
           </P>
           <P>
-            <strong>5.3 Reminders.</strong> We send the trial confirmation email at enrollment (including the amount and date of the first charge and how to cancel) — this is the notice of the upcoming charge — and, in addition, reminder emails before the first charge, to the address on your account. Reminders are sent as a courtesy and to meet card-network rules; <strong>non-receipt of a reminder (for example because of a spam filter or a wrong address) does not affect the automatic conversion or entitle you to a refund</strong>. Keep your email address current.
+            <strong>5.3 Reminders.</strong> We send the trial confirmation email at enrollment (including the amount and date of the first charge and how to cancel); this is the notice of the upcoming charge. We also send one reminder email about three days before the first charge, to the address on your account. The reminder is a courtesy: <strong>not receiving it (for example because of a spam filter or a wrong address) does not affect the automatic conversion or entitle you to a refund</strong>. Keep your email address current.
           </P>
           <P>
             <strong>5.4 How to cancel a trial.</strong> Cancel at any time before the trial ends from <strong>Account → Manage subscription</strong> (Stripe customer portal), or by emailing{" "}
             <a href="mailto:samy@geotoolbox.ai" className={link}>samy@geotoolbox.ai</a>{" "}from the account owner&apos;s address before the trial end date and time shown in your account and in the confirmation email. A trial cancelled before it ends is never charged. <strong>For trials started under version 2.1 or later of these Terms (from October 27, 2026), cancelling a trial ends it immediately:</strong> access to the trial plan stops at once and your account moves to the free plan. A trial started earlier keeps its access until its end date. Because trials are one per customer (§5.6), subscribing again later is billed from the start. Cancellation is confirmed by email.
           </P>
           <P>
-            <strong>5.5 No refund for a missed cancellation.</strong> Because the conversion terms are disclosed at checkout and confirmed by email at enrollment, <strong>a charge that results from your not cancelling before the trial end is a valid charge and is non-refundable</strong> (subject only to §8.6); the additional reminders in §5.3 do not change this. This applies equally to monthly and annual subscriptions.
+            <strong>5.5 No refund for a missed cancellation.</strong> Because the conversion terms are disclosed at checkout and confirmed by email at enrollment, <strong>a charge that results from your not cancelling before the trial end is a valid charge and is non-refundable</strong> (subject only to §8.6); the reminder in §5.3 does not change this. This applies equally to monthly and annual subscriptions.
           </P>
           <P>
             <strong>5.6 One trial per customer.</strong> Trials are limited to one per person, company and payment method, and are not available on upgrades or re-subscriptions. We may refuse, shorten or end a trial early, decline the subscription, close duplicate accounts, or withdraw the trial offer, where we detect trial abuse (for example multiple accounts or payment methods) or at any time on notice.
