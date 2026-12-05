@@ -35,9 +35,10 @@ export type Campaign = {
   preview: boolean
 }
 
-// "/app?action=" (no slash): "/app/?..." answers 308 to this form on both the local server and the live site,
-// so calling it directly saves one round trip on every page view. Same backend handler.
-const PUBLIC_URL = "/app?action=campaign_public"
+// Public state comes from our own cached route (app/campaign-public.json/route.ts): the app's front end rewrites
+// its Cache-Control and adds a cookie, so the CDN never caches /app?action=campaign_public itself.
+// The per-visitor status call goes to the app directly ("/app?action=": "/app/?..." answers 308 to this form).
+const PUBLIC_URL = "/campaign-public.json"
 const STATUS_URL = "/app?action=campaign_status"
 const ACCT_KEY = "gt_acct_created"
 const FETCH_TIMEOUT_MS = 8000
@@ -73,8 +74,10 @@ function parseOffers(x: unknown): CampaignOffers | null {
 export function parsePublic(x: unknown): PublicLive | null {
   if (!isObj(x) || x.live !== true) return null
   if (typeof x.slug !== "string" || !SLUG_RE.test(x.slug)) return null
-  const startsMs = typeof x.starts_at === "string" ? Date.parse(x.starts_at) : NaN
-  const endsMs = typeof x.ends_at === "string" ? Date.parse(x.ends_at) : NaN
+  // ISO 8601 date-time with an explicit offset only (Date.parse alone would accept loose forms like "Dec 9 2026").
+  const ISO = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2}(?:\.\d{1,6})?)?(?:Z|[+-]\d{2}:?\d{2})$/
+  const startsMs = typeof x.starts_at === "string" && ISO.test(x.starts_at) ? Date.parse(x.starts_at) : NaN
+  const endsMs = typeof x.ends_at === "string" && ISO.test(x.ends_at) ? Date.parse(x.ends_at) : NaN
   if (!Number.isFinite(startsMs) || !Number.isFinite(endsMs) || endsMs <= startsMs) return null
   if (typeof x.trial_off !== "boolean") return null
   const offers = parseOffers(x.offers)
@@ -83,6 +86,19 @@ export function parsePublic(x: unknown): PublicLive | null {
   // "no free trial" for that shape either.
   if (x.trial_off && !(offers.annual && offers.monthly)) return null
   return { slug: x.slug, startsMs, endsMs, trialOff: x.trial_off, offers }
+}
+
+/**
+ * Server side (app/campaign-public.json/route.ts): the upstream public payload reduced to the fields the site
+ * reads, after the same validation the browser applies. Anything invalid, or not live, becomes {live:false}.
+ */
+export function sanitizePublicPayload(x: unknown): Record<string, unknown> {
+  const pub = parsePublic(x)
+  if (!pub || !isObj(x)) return { live: false }
+  const offers: Record<string, unknown> = {}
+  if (pub.offers.annual) offers.annual = { pct: pub.offers.annual.pct }
+  if (pub.offers.monthly) offers.monthly = { pct: pub.offers.monthly.pct, months: pub.offers.monthly.months }
+  return { live: true, slug: pub.slug, starts_at: x.starts_at, ends_at: x.ends_at, trial_off: pub.trialOff, offers }
 }
 
 type Status = { live: boolean; slug: string | null; serverNowS: number; eligible: boolean; accountCreatedS: number | null }
