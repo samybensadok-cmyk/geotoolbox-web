@@ -63,7 +63,7 @@ export default async function PrivacyPageFr({ params }: { params: Promise<{ loca
   return (
     <LegalFrame><div className="mx-auto max-w-3xl px-6 py-16 sm:py-24">
       <h1 className="text-3xl font-bold tracking-tight text-gray-900">Politique de confidentialité</h1>
-      <p className="mt-2 text-sm text-gray-600">Dernière mise à jour : 3 décembre 2026</p>
+      <p className="mt-2 text-sm text-gray-600">Dernière mise à jour : 5 décembre 2026</p>
       <p className="mt-2 text-xs text-gray-500">
         Cette traduction est fournie à titre de commodité. En cas de divergence, la{" "}
         <a href="/privacy" className="underline">version anglaise</a> prévaut.
@@ -76,10 +76,10 @@ export default async function PrivacyPageFr({ params }: { params: Promise<{ loca
             Lorsque vous vous connectez avec Google, nous recevons votre <strong>nom</strong>, votre <strong>adresse e-mail</strong> et votre <strong>photo de profil</strong> depuis votre compte Google.
           </p>
           <p className="mt-3">
-            Si vous connectez Google Search Console, nous accédons à la liste de vos propriétés GSC et à vos <strong>données de performance de recherche</strong> (requêtes, clics, impressions, position moyenne, pays, appareil, page, date) pour les sites que vous autorisez, via le scope <code className="px-1 py-0.5 rounded bg-gray-100 text-[13px]">https://www.googleapis.com/auth/webmasters.readonly</code>.
+            Si vous connectez Google Search Console, nous accédons à la liste de vos propriétés GSC et à vos <strong>données de performance de recherche</strong> (requêtes, clics, impressions, taux de clics, position moyenne, pays, appareil, page, date, apparence dans les résultats de recherche et performances dans Google Discover) pour les sites que vous autorisez, via le scope <code className="px-1 py-0.5 rounded bg-gray-100 text-[13px]">https://www.googleapis.com/auth/webmasters.readonly</code>.
           </p>
           <p className="mt-3">
-            Si vous connectez Google Analytics 4, nous accédons à la liste de vos propriétés GA4 et à vos <strong>métriques de trafic</strong> (sessions, utilisateurs, taux d&rsquo;engagement, conversions, pages d&rsquo;atterrissage, sources) via le scope <code className="px-1 py-0.5 rounded bg-gray-100 text-[13px]">https://www.googleapis.com/auth/analytics.readonly</code>. Nous les utilisons pour identifier le trafic issu des moteurs de recherche IA (ChatGPT, Gemini, Claude, Perplexity, NotebookLM).
+            Si vous connectez Google Analytics 4, nous accédons à la liste de vos propriétés GA4 et à vos <strong>métriques de trafic</strong> (sessions, utilisateurs, nouveaux utilisateurs et utilisateurs connus, sessions avec engagement, taux d&rsquo;engagement, durée moyenne des sessions, pages et écrans vus par session, événements clés/conversions, revenus, date, pages d&rsquo;atterrissage, sources de trafic, campagnes, termes de campagne et contenus d&rsquo;annonce, pays, appareil) via le scope <code className="px-1 py-0.5 rounded bg-gray-100 text-[13px]">https://www.googleapis.com/auth/analytics.readonly</code>. Nous les utilisons pour identifier le trafic issu des moteurs de recherche IA (ChatGPT, Gemini, Claude, Perplexity, NotebookLM).
           </p>
         </section>
 

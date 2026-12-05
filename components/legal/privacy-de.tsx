@@ -5,7 +5,7 @@ export function PrivacyDe() {
   return (
     <div className="mx-auto max-w-3xl px-6 py-16 sm:py-24">
       <h1 className="text-3xl font-bold tracking-tight text-gray-900">Datenschutzerklärung</h1>
-      <p className="mt-2 text-sm text-gray-600">Zuletzt aktualisiert: 3. Dezember 2026</p>
+      <p className="mt-2 text-sm text-gray-600">Zuletzt aktualisiert: 5. Dezember 2026</p>
       <p className="mt-2 text-xs text-gray-500">
         Diese Übersetzung dient ausschließlich der Information. Bei Abweichungen ist die{" "}
         <a href="/privacy" className="underline">englische Fassung</a> maßgeblich.
@@ -18,10 +18,10 @@ export function PrivacyDe() {
             Wenn Sie sich mit Google anmelden, erhalten wir aus Ihrem Google-Konto Ihren <strong>Namen</strong>, Ihre <strong>E-Mail-Adresse</strong> und Ihr <strong>Profilbild</strong>.
           </p>
           <p className="mt-3">
-            Wenn Sie Google Search Console verbinden, greifen wir für die von Ihnen freigegebenen Websites auf die Liste Ihrer GSC-Properties und Ihre <strong>Suchleistungsdaten</strong> (Suchanfragen, Klicks, Impressionen, durchschnittliche Position, Land, Gerät, Seite, Datum) zu, und zwar über den Scope <code className="px-1 py-0.5 rounded bg-gray-100 text-[13px]">https://www.googleapis.com/auth/webmasters.readonly</code>.
+            Wenn Sie Google Search Console verbinden, greifen wir für die von Ihnen freigegebenen Websites auf die Liste Ihrer GSC-Properties und Ihre <strong>Suchleistungsdaten</strong> (Suchanfragen, Klicks, Impressionen, Klickrate, durchschnittliche Position, Land, Gerät, Seite, Datum, Darstellung in den Suchergebnissen und Leistung in Google Discover) zu, und zwar über den Scope <code className="px-1 py-0.5 rounded bg-gray-100 text-[13px]">https://www.googleapis.com/auth/webmasters.readonly</code>.
           </p>
           <p className="mt-3">
-            Wenn Sie Google Analytics 4 verbinden, greifen wir über den Scope <code className="px-1 py-0.5 rounded bg-gray-100 text-[13px]">https://www.googleapis.com/auth/analytics.readonly</code> auf die Liste Ihrer GA4-Properties und Ihre <strong>Traffic-Kennzahlen</strong> (Sitzungen, Nutzer, Engagement-Rate, Conversions, Landingpages, Quelldimensionen) zu. Damit ermitteln wir den Traffic, der von KI-Suchmaschinen (ChatGPT, Gemini, Claude, Perplexity, NotebookLM) stammt.
+            Wenn Sie Google Analytics 4 verbinden, greifen wir über den Scope <code className="px-1 py-0.5 rounded bg-gray-100 text-[13px]">https://www.googleapis.com/auth/analytics.readonly</code> auf die Liste Ihrer GA4-Properties und Ihre <strong>Traffic-Kennzahlen</strong> (Sitzungen, Nutzer, neue und wiederkehrende Nutzer, Sitzungen mit Interaktion, Engagement-Rate, durchschnittliche Sitzungsdauer, Seiten- und Bildschirmaufrufe pro Sitzung, Schlüsselereignisse/Conversions, Umsatz, Datum, Landingpages, Traffic-Quellen, Kampagnen, Kampagnenbegriffe und Anzeigeninhalte, Land, Gerät) zu. Damit ermitteln wir den Traffic, der von KI-Suchmaschinen (ChatGPT, Gemini, Claude, Perplexity, NotebookLM) stammt.
           </p>
         </section>
 

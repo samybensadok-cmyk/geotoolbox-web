@@ -6,7 +6,7 @@ export function PrivacyContent({ localeNote }: { localeNote?: ReactNode } = {}) 
   return (
     <div className="mx-auto max-w-3xl px-6 py-16 sm:py-24">
       <h1 className="text-3xl font-bold tracking-tight text-gray-900">Privacy Policy</h1>
-      <p className="mt-2 text-sm text-gray-600">Last updated: December 3, 2026</p>
+      <p className="mt-2 text-sm text-gray-600">Last updated: December 5, 2026</p>
       {localeNote}
 
       <div className="mt-10 space-y-8 text-[15px] leading-relaxed text-gray-600">
@@ -16,10 +16,10 @@ export function PrivacyContent({ localeNote }: { localeNote?: ReactNode } = {}) 
             When you sign in with Google, we receive your <strong>name</strong>, <strong>email address</strong>, and <strong>profile picture</strong> from your Google account.
           </p>
           <p className="mt-3">
-            If you connect Google Search Console, we access your GSC property list and <strong>search performance data</strong> (queries, clicks, impressions, average position, country, device, page, date) for the sites you authorize, under the <code className="px-1 py-0.5 rounded bg-gray-100 text-[13px]">https://www.googleapis.com/auth/webmasters.readonly</code> scope.
+            If you connect Google Search Console, we access your GSC property list and <strong>search performance data</strong> (queries, clicks, impressions, click-through rate, average position, country, device, page, date, search appearance, and Google Discover performance) for the sites you authorize, under the <code className="px-1 py-0.5 rounded bg-gray-100 text-[13px]">https://www.googleapis.com/auth/webmasters.readonly</code> scope.
           </p>
           <p className="mt-3">
-            If you connect Google Analytics 4, we access your GA4 property list and <strong>traffic metrics</strong> (sessions, users, engagement rate, conversions, landing pages, source dimensions) under the <code className="px-1 py-0.5 rounded bg-gray-100 text-[13px]">https://www.googleapis.com/auth/analytics.readonly</code> scope. We use this to identify traffic from AI search engines (ChatGPT, Gemini, Claude, Perplexity, NotebookLM).
+            If you connect Google Analytics 4, we access your GA4 property list and <strong>traffic metrics</strong> (sessions, users, new vs returning users, engaged sessions, engagement rate, average session duration, page and screen views per session, key events/conversions, revenue, date, landing pages, traffic sources, campaigns, campaign terms and ad content, country, device) under the <code className="px-1 py-0.5 rounded bg-gray-100 text-[13px]">https://www.googleapis.com/auth/analytics.readonly</code> scope. We use this to identify traffic from AI search engines (ChatGPT, Gemini, Claude, Perplexity, NotebookLM).
           </p>
         </section>
 

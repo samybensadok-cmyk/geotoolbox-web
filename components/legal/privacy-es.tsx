@@ -4,7 +4,7 @@ export function PrivacyEs() {
   return (
     <div className="mx-auto max-w-3xl px-6 py-16 sm:py-24">
       <h1 className="text-3xl font-bold tracking-tight text-gray-900">Política de privacidad</h1>
-      <p className="mt-2 text-sm text-gray-600">Última actualización: 3 de diciembre de 2026</p>
+      <p className="mt-2 text-sm text-gray-600">Última actualización: 5 de diciembre de 2026</p>
       <p className="mt-2 text-xs text-gray-500">
         Esta traducción se facilita únicamente a título informativo. En caso de divergencia, prevalece la{" "}
         <a href="/privacy" className="underline">versión en inglés</a>.
@@ -17,10 +17,10 @@ export function PrivacyEs() {
             Cuando el usuario inicia sesión con Google, recibimos de su cuenta de Google su <strong>nombre</strong>, su <strong>dirección de correo electrónico</strong> y su <strong>foto de perfil</strong>.
           </p>
           <p className="mt-3">
-            Si el usuario conecta Google Search Console, accedemos a su lista de propiedades de GSC y a sus <strong>datos de rendimiento en la búsqueda</strong> (consultas, clics, impresiones, posición media, país, dispositivo, página, fecha) de los sitios que autorice, con el alcance <code className="px-1 py-0.5 rounded bg-gray-100 text-[13px]">https://www.googleapis.com/auth/webmasters.readonly</code>.
+            Si el usuario conecta Google Search Console, accedemos a su lista de propiedades de GSC y a sus <strong>datos de rendimiento en la búsqueda</strong> (consultas, clics, impresiones, CTR, posición media, país, dispositivo, página, fecha, aspecto en los resultados de búsqueda y rendimiento en Google Discover) de los sitios que autorice, con el alcance <code className="px-1 py-0.5 rounded bg-gray-100 text-[13px]">https://www.googleapis.com/auth/webmasters.readonly</code>.
           </p>
           <p className="mt-3">
-            Si el usuario conecta Google Analytics 4, accedemos a su lista de propiedades de GA4 y a sus <strong>métricas de tráfico</strong> (sesiones, usuarios, tasa de interacción, conversiones, páginas de destino, dimensiones de origen) con el alcance <code className="px-1 py-0.5 rounded bg-gray-100 text-[13px]">https://www.googleapis.com/auth/analytics.readonly</code>. Utilizamos estos datos para identificar el tráfico procedente de motores de búsqueda con IA (ChatGPT, Gemini, Claude, Perplexity, NotebookLM).
+            Si el usuario conecta Google Analytics 4, accedemos a su lista de propiedades de GA4 y a sus <strong>métricas de tráfico</strong> (sesiones, usuarios, usuarios nuevos y recurrentes, sesiones con interacción, tasa de interacción, duración media de la sesión, páginas y pantallas vistas por sesión, eventos clave/conversiones, ingresos, fecha, páginas de destino, fuentes de tráfico, campañas, términos de campaña y contenido de anuncio, país, dispositivo) con el alcance <code className="px-1 py-0.5 rounded bg-gray-100 text-[13px]">https://www.googleapis.com/auth/analytics.readonly</code>. Utilizamos estos datos para identificar el tráfico procedente de motores de búsqueda con IA (ChatGPT, Gemini, Claude, Perplexity, NotebookLM).
           </p>
         </section>
 
