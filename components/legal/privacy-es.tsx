@@ -14,7 +14,7 @@ export function PrivacyEs() {
         <section>
           <h2 className="text-lg font-semibold text-gray-900">1. Datos que recopilamos</h2>
           <p className="mt-2">
-            Cuando el usuario inicia sesión con Google, recibimos de su cuenta de Google su <strong>nombre</strong>, su <strong>dirección de correo electrónico</strong> y su <strong>foto de perfil</strong>.
+            Cuando el usuario inicia sesión con Google, recibimos de su cuenta de Google su <strong>nombre</strong>, su <strong>dirección de correo electrónico</strong>, su <strong>foto de perfil</strong>, si Google ha verificado esa dirección y el identificador único de su cuenta de Google. Guardamos el identificador y, en una cuenta nueva, también el nombre y la dirección de correo electrónico, para reconocer la cuenta; la foto de perfil no se usa ni se guarda.
           </p>
           <p className="mt-3">
             Si el usuario conecta Google Search Console, accedemos a su lista de propiedades de GSC y a sus <strong>datos de rendimiento en la búsqueda</strong> (consultas, clics, impresiones, CTR, posición media, país, dispositivo, página, fecha, aspecto en los resultados de búsqueda y rendimiento en Google Discover) de los sitios que autorice, con el alcance <code className="px-1 py-0.5 rounded bg-gray-100 text-[13px]">https://www.googleapis.com/auth/webmasters.readonly</code>.

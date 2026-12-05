@@ -15,7 +15,7 @@ export function PrivacyDe() {
         <section>
           <h2 className="text-lg font-semibold text-gray-900">1. Welche Daten wir erheben</h2>
           <p className="mt-2">
-            Wenn Sie sich mit Google anmelden, erhalten wir aus Ihrem Google-Konto Ihren <strong>Namen</strong>, Ihre <strong>E-Mail-Adresse</strong> und Ihr <strong>Profilbild</strong>.
+            Wenn Sie sich mit Google anmelden, erhalten wir aus Ihrem Google-Konto Ihren <strong>Namen</strong>, Ihre <strong>E-Mail-Adresse</strong>, Ihr <strong>Profilbild</strong>, die Angabe, ob Google diese E-Mail-Adresse bestätigt hat, und die eindeutige ID Ihres Google-Kontos. Wir speichern die ID und bei einem neuen Konto auch Namen und E-Mail-Adresse, um Ihr Konto zu erkennen; das Profilbild wird weder verwendet noch gespeichert.
           </p>
           <p className="mt-3">
             Wenn Sie Google Search Console verbinden, greifen wir für die von Ihnen freigegebenen Websites auf die Liste Ihrer GSC-Properties und Ihre <strong>Suchleistungsdaten</strong> (Suchanfragen, Klicks, Impressionen, Klickrate, durchschnittliche Position, Land, Gerät, Seite, Datum, Darstellung in den Suchergebnissen und Leistung in Google Discover) zu, und zwar über den Scope <code className="px-1 py-0.5 rounded bg-gray-100 text-[13px]">https://www.googleapis.com/auth/webmasters.readonly</code>.

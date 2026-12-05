@@ -13,7 +13,7 @@ export function PrivacyContent({ localeNote }: { localeNote?: ReactNode } = {}) 
         <section>
           <h2 className="text-lg font-semibold text-gray-900">1. What We Collect</h2>
           <p className="mt-2">
-            When you sign in with Google, we receive your <strong>name</strong>, <strong>email address</strong>, and <strong>profile picture</strong> from your Google account.
+            When you sign in with Google, we receive your <strong>name</strong>, <strong>email address</strong>, <strong>profile picture</strong>, whether Google has verified the email address, and your Google account&apos;s unique ID. We store the ID and, for a new account, the name and email address, to identify your account; the profile picture is not used or stored.
           </p>
           <p className="mt-3">
             If you connect Google Search Console, we access your GSC property list and <strong>search performance data</strong> (queries, clicks, impressions, click-through rate, average position, country, device, page, date, search appearance, and Google Discover performance) for the sites you authorize, under the <code className="px-1 py-0.5 rounded bg-gray-100 text-[13px]">https://www.googleapis.com/auth/webmasters.readonly</code> scope.

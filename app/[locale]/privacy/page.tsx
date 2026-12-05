@@ -73,7 +73,7 @@ export default async function PrivacyPageFr({ params }: { params: Promise<{ loca
         <section>
           <h2 className="text-lg font-semibold text-gray-900">1. Les données que nous collectons</h2>
           <p className="mt-2">
-            Lorsque vous vous connectez avec Google, nous recevons votre <strong>nom</strong>, votre <strong>adresse e-mail</strong> et votre <strong>photo de profil</strong> depuis votre compte Google.
+            Lorsque vous vous connectez avec Google, nous recevons votre <strong>nom</strong>, votre <strong>adresse e-mail</strong>, votre <strong>photo de profil</strong>, l&rsquo;indication que Google a vérifié ou non cette adresse e-mail et l&rsquo;identifiant unique de votre compte Google. Nous conservons l&rsquo;identifiant et, pour un nouveau compte, le nom et l&rsquo;adresse e-mail, afin de reconnaître votre compte ; la photo de profil n&rsquo;est ni utilisée ni conservée.
           </p>
           <p className="mt-3">
             Si vous connectez Google Search Console, nous accédons à la liste de vos propriétés GSC et à vos <strong>données de performance de recherche</strong> (requêtes, clics, impressions, taux de clics, position moyenne, pays, appareil, page, date, apparence dans les résultats de recherche et performances dans Google Discover) pour les sites que vous autorisez, via le scope <code className="px-1 py-0.5 rounded bg-gray-100 text-[13px]">https://www.googleapis.com/auth/webmasters.readonly</code>.
