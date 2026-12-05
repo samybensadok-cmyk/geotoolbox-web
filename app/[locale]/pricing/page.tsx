@@ -8,11 +8,9 @@ import { PricingCards, type PricingCardsCopy } from "@/components/pricing/pricin
 import { ComparisonTable, type ComparisonCopy } from "@/components/pricing/comparison-table"
 import { TryFreeBand, type TryFreeCopy } from "@/components/pricing/try-free-band"
 import { PromoSignupLink } from "@/components/pricing/promo-signup-link"
-import { SaleStrip } from "@/components/pricing/sale-strip"
-import { AnnualBonusStrip } from "@/components/pricing/annual-bonus-strip"
-import { BlackFridayStrip } from "@/components/pricing/black-friday-strip"
-import { CyberTakeover } from "@/components/pricing/cyber-takeover"
-import { CM_TAKEOVER_SCRIPT } from "@/lib/black-friday"
+import { CampaignStrip } from "@/components/campaign/campaign-strip"
+import { CampaignSwap } from "@/components/campaign/campaign-swap"
+import { withoutTrialSentences } from "@/lib/campaign"
 import { PricingFaq } from "@/components/pricing/pricing-faq"
 import { ThreeWays } from "@/components/pricing/three-ways"
 import { JsonLd } from "@/components/seo/json-ld"
@@ -120,10 +118,6 @@ export default async function PricingPage({
 
       {/* Dark kit (2026-11-28): presentation only; copy, links, tracking and JSON-LD are unchanged. */}
       <DarkPage>
-      {/* SG_BF2026_CM_TAKEOVER: 48 h Cyber Monday hero. Server HTML keeps it hidden; this inline script shows it
-          before first paint while the window is open (no flash, no layout shift). H1, metadata and JSON-LD unchanged. */}
-      <script dangerouslySetInnerHTML={{ __html: CM_TAKEOVER_SCRIPT }} />
-      <CyberTakeover locale={locale} money={cardsCopy.money} mostPopular={cardsCopy.badge.mostPopular} trialCta={cardsCopy.cta.startTrial ?? "Start 7-day free trial"} />
       <section className={`${k.heroGlow} ${styles.hero}`}>
         <div className={k.wrap}>
           <Index label={t("hero.eyebrow")} />
@@ -131,18 +125,18 @@ export default async function PricingPage({
             {t("hero.h1a")} <span>{t("hero.h1accent")}</span>
           </h1>
           <div className={styles.heroFoot}>
-            <p className={styles.heroSub}>{t("hero.sub")}</p>
+            {/* During a trial-off flash campaign the hero drops its free-trial sentence (fr/es/de carry one). */}
+            <p className={styles.heroSub}><CampaignSwap alt={withoutTrialSentences(t("hero.sub"))} locale={locale}>{t("hero.sub")}</CampaignSwap></p>
           </div>
         </div>
       </section>
 
-      {/* Plans: offer strips, the audience/billing toggles and the cards, then what every plan includes. */}
+      {/* Plans: the flash-campaign strip (client-only, empty unless a campaign is shown), the audience/billing
+          toggles and the cards, then what every plan includes. */}
       <section className={styles.plans}>
         <div className={k.wrap}>
-        <SaleStrip locale={locale} />
-        <AnnualBonusStrip locale={locale} />
-        <BlackFridayStrip locale={locale} />
         <div id={PLANS_ANCHOR} className={styles.plansAnchor}>
+          <CampaignStrip locale={locale} />
           <PricingCards copy={cardsCopy} locale={locale} creditsLabel={compareCopy.groups[0].rows[0].label} />
         </div>
 
@@ -221,7 +215,7 @@ export default async function PricingPage({
 
       <TryFreeBand copy={tryFreeCopy} />
 
-      <PricingFaq items={faq} heading={t("faq.heading")} />
+      <PricingFaq items={faq} heading={t("faq.heading")} locale={locale} />
 
       {/* Final CTA */}
       <section className={k.section}>
@@ -229,10 +223,10 @@ export default async function PricingPage({
           <div className={styles.final}>
             <div>
               <h2 className={styles.finalTitle}>
-                {t("finalCta.h2")}
+                <CampaignSwap k="finalH2" locale={locale}>{t("finalCta.h2")}</CampaignSwap>
               </h2>
               <p className={styles.finalBody}>
-                {t("finalCta.body")}
+                <CampaignSwap k="finalBody" locale={locale}>{t("finalCta.body")}</CampaignSwap>
               </p>
             </div>
             <PromoSignupLink
@@ -243,7 +237,7 @@ export default async function PricingPage({
               href={`${siteConfig.appSignupUrl}${currencyParam(locale)}`}
               className={`${k.btnLime} ${styles.finalCta}`}
             >
-              {t("finalCta.cta")}<Arrow />
+              <CampaignSwap k="trialCta" locale={locale}>{t("finalCta.cta")}</CampaignSwap><Arrow />
             </PromoSignupLink>
           </div>
         </div>

@@ -21,8 +21,9 @@ import {
 } from "@/lib/promo"
 import { useCountdown } from "@/components/promo/use-countdown"
 import { currencyParam } from "@/lib/i18n/currency"
-import { useBfLive } from "@/components/promo/use-bf-live"
-import { BF_CARD_COPY, bfAnnualPct, bfAnnualYear, bfLocale, bfMaxAnnualPct, bfMonthly, bfPctLabel, isBfRush } from "@/lib/black-friday"
+import { useCampaign } from "@/components/campaign/use-campaign"
+import { annualYearOne, campaignCopy, fill as cmpFill, monthlyDiscounted, perMonthOf, type Campaign } from "@/lib/campaign"
+import cmpCss from "@/components/campaign/campaign.module.css"
 import k from "@/components/brand/dark-kit.module.css"
 import st from "./pricing-experience.module.css"
 
@@ -156,34 +157,71 @@ const ORGANIC_VARIANT = "organic"
 const fill = (tpl: string, vars: Record<string, string>) =>
   tpl.replace(/\{(\w+)\}/g, (m, k) => vars[k] ?? m)
 
-type PriceView = { big: string; sub: string | null; save: string | null; strike: string | null; bfPill?: string }
-function priceDisplay(plan: Plan, annual: boolean, copy: PricingCardsCopy, locale: string, promo: boolean, bf = false): PriceView {
+type PriceView = {
+  big: string
+  sub: string | null
+  save: string | null
+  strike: string | null
+  /** flash campaign card state (lib/campaign.ts): pill, two-line sub with the bold amount, amount for the CTA */
+  cmp?: { pill: string; l1: [string, string, string]; l2: string; amount: string; trialOff: boolean }
+}
+
+/** "billed today: {total} for year one" -> [before, amount, after] so the amount renders bold. */
+function splitAround(tpl: string, key: string, value: string, vars: Record<string, string>): [string, string, string] {
+  const i = tpl.indexOf(`{${key}}`)
+  if (i < 0) return [cmpFill(tpl, vars), "", ""]
+  return [cmpFill(tpl.slice(0, i), vars), value, cmpFill(tpl.slice(i + key.length + 2), vars)]
+}
+
+/** The offer that applies to this card at this interval, or null (no offer key, Enterprise, custom price). */
+function cmpOfferFor(plan: Plan, annual: boolean, cmp: Campaign | null) {
+  if (!cmp || plan.priceMonthly === null || plan.priceMonthly <= 0 || plan.cta.href.startsWith("http")) return null
+  if (annual) return plan.priceYearly && cmp.offers.annual ? { kind: "annual" as const, pct: cmp.offers.annual.pct, months: 0 } : null
+  return cmp.offers.monthly ? { kind: "monthly" as const, pct: cmp.offers.monthly.pct, months: cmp.offers.monthly.months } : null
+}
+
+function priceDisplay(plan: Plan, annual: boolean, copy: PricingCardsCopy, locale: string, promo: boolean, cmp: Campaign | null = null): PriceView {
   const money = (n: number) => fill(copy.money, { amount: fmtPromoAmount(n, locale) })
   if (plan.priceMonthly === null) return { big: copy.custom, sub: null, save: null, strike: null }
-  // SG_BF2026_V1 (redesign 2026-11-17, operator: "prices are not strike through with discount visible on the cards"):
-  // while Black Friday is live every self-serve card shows list price struck through, the BF price, a pill and the
-  // saving. Same numbers the backend applies at checkout (lib/black-friday.ts mirrors SG_BF2026 + the Stripe coupons).
-  if (bf && plan.priceMonthly > 0) {
-    const t = BF_CARD_COPY[bfLocale(locale)]
-    if (annual && plan.priceYearly) {
-      // SG_BF2026_CM_TIERS: per-plan annual % from Mon 00:00 PT (Starter 30, Plus 40, Pro 50, agency 40).
-      const pct = bfAnnualPct(plan.id)
-      const year = bfAnnualYear(plan.priceYearly, pct)
+  // Flash campaign (2026-12-05): list price struck through, the offer price, a pill and a two-line sub
+  // ("billed today: $474 for year one" / "then $948/yr"), so every card's sub sits on the same two rows.
+  // Same numbers the backend's coupons charge: annual = a repeating-1-month coupon on the yearly price
+  // (the whole first year), monthly = pct off for `months` invoices.
+  const offer = cmpOfferFor(plan, annual, cmp)
+  if (offer && cmp) {
+    const t = campaignCopy(locale)
+    const pct = t.pct(offer.pct)
+    if (offer.kind === "annual" && plan.priceYearly) {
+      const year = annualYearOne(plan.priceYearly, offer.pct)
+      const total = money(year)
       return {
-        big: money(Math.round((year / 12) * 100) / 100),
-        strike: money(Math.round((plan.priceYearly / 12) * 100) / 100),
-        sub: fill(t.subAnnual, { total: money(year), full: money(plan.priceYearly) }),
+        big: money(perMonthOf(year)),
+        strike: money(perMonthOf(plan.priceYearly)),
+        sub: null,
         save: null,
-        bfPill: bfPctLabel(pct, bfLocale(locale)),
+        cmp: {
+          pill: cmpFill(t.pillAnnual, { pct }),
+          l1: splitAround(cmp.trialOff ? t.subAnnualToday : t.subAnnual, "total", total, {}),
+          l2: cmpFill(t.subAnnualThen, { full: money(plan.priceYearly) }),
+          amount: total,
+          trialOff: cmp.trialOff,
+        },
       }
     }
-    const mo = bfMonthly(plan.priceMonthly)
+    const mo = monthlyDiscounted(plan.priceMonthly, offer.pct)
+    const months = t.months(offer.months)
     return {
       big: money(mo),
       strike: money(plan.priceMonthly),
-      sub: fill(t.subMonthly, { full: money(plan.priceMonthly) }),
+      sub: null,
       save: null,
-      bfPill: t.pillMonthly,
+      cmp: {
+        pill: cmpFill(t.pillMonthly, { pct, months }),
+        l1: splitAround(cmp.trialOff ? t.subMonthlyToday : t.subMonthly, "price", money(mo), { months }),
+        l2: cmpFill(t.subMonthlyThen, { full: money(plan.priceMonthly) }),
+        amount: money(mo),
+        trialOff: cmp.trialOff,
+      },
     }
   }
   if (promo && plan.priceMonthly > 0) {
@@ -223,26 +261,13 @@ function priceDisplay(plan: Plan, annual: boolean, copy: PricingCardsCopy, local
   return { big: money(plan.priceMonthly), sub: copy.billedMonthly, save: null, strike: null }
 }
 
-/** SG_BF2026_V2 — "$47.40" -> $47 + small ".40"; "47,40 €" -> 47 + small ",40" + " €". Other strings unchanged. */
-function BfPrice({ value }: { value: string }) {
-  const m = value.match(/^(.*?\d)([.,]\d{2})(\D*)$/)
-  if (!m) return <>{value}</>
-  return (
-    <>
-      {m[1]}
-      <span className={st.cents}>{m[2]}</span>
-      {m[3]}
-    </>
-  )
-}
-
 export function PricingCards({ copy, locale, creditsLabel = "Monthly credits" }: { copy: PricingCardsCopy; locale: string; creditsLabel?: string }) {
   // Monthly first (operator call 2026-07-31): lead with the real monthly price,
   // let the annual toggle reveal the discount via the strikethrough anchor.
-  // SG_BF2026_V1: until the visitor picks an interval, Black Friday opens on annual (the bigger, 40% deal).
-  const bfLive = useBfLive()
+  // Flash campaign: until the visitor picks an interval, a run with an annual offer opens on annual.
+  const cmp = useCampaign()
   const [annualChoice, setAnnual] = useState<boolean | null>(null)
-  const annual = annualChoice ?? bfLive
+  const annual = annualChoice ?? !!cmp?.offers.annual
   // Defaults to "brand" because Starter is the advertised entry point.
   const [segment, setSegment] = useState<PlanSegment>("brand")
   const visibleTiers = PLANS.filter((p) => p.segments.includes(segment))
@@ -339,8 +364,8 @@ export function PricingCards({ copy, locale, creditsLabel = "Monthly credits" }:
       setPromo(fallback)
     } else if (resMatches && msLeft !== null && msLeft <= 0) setPromo(fallback)
   }, [isPersonal, resMatches, msLeft])
-  // During Black Friday the backend applies the BF code itself; legacy promo carriers are ignored here too.
-  const promoOn = !!promo && !bfLive
+  // During a flash campaign the backend applies the campaign itself; legacy promo carriers are ignored here too.
+  const promoOn = !!promo && !cmp
   const promoUi = PROMO_UI[(locale === "fr" || locale === "es" || locale === "de" ? locale : "en") as PromoLocale]
 
   return (
@@ -387,9 +412,9 @@ export function PricingCards({ copy, locale, creditsLabel = "Monthly credits" }:
             >
               {label}
               {isAnnual && (
-                bfLive ? (
-                  <span className={st.bfToggle}>
-                    {bfPctLabel(bfMaxAnnualPct(), bfLocale(locale))}
+                cmp?.offers.annual ? (
+                  <span className={cmpCss.cToggle}>
+                    {cmpFill(campaignCopy(locale).toggleBadge, { pct: campaignCopy(locale).pct(cmp.offers.annual.pct) })}
                   </span>
                 ) : (
                   <span className={st.saveBadge}>
@@ -418,8 +443,8 @@ export function PricingCards({ copy, locale, creditsLabel = "Monthly credits" }:
         {visibleTiers.map((plan) => {
           const trialBrands = ({ starter: 1, consultant: 2, pro: 2, agency: 3 } as Record<string, number>)[plan.id]
           const trialCopy = TRIAL_COPY[locale] ?? TRIAL_COPY.en
-          const p = priceDisplay(plan, annual, copy, locale, promoOn, bfLive)
-          const bfCard = !!p.bfPill
+          const p = priceDisplay(plan, annual, copy, locale, promoOn, cmp)
+          const cmpCard = p.cmp
           const c = copy.plans[plan.id]
           const seg = segment === "agency" ? c.agency : undefined
           const tagline = seg?.tagline ?? c.tagline
@@ -432,9 +457,12 @@ export function PricingCards({ copy, locale, creditsLabel = "Monthly credits" }:
           const inheritsFrom = plan.inheritsFrom[segment]
           const isFeatured = plan.featured?.includes(segment) ?? false
           const isExternal = plan.cta.href.startsWith("http")
-          const hasTrial = !!plan.trialDays && !isExternal
+          // A trial-off campaign removes the trial only on a (plan, interval) that carries an offer (same rule as checkout).
+          const hasTrial = !!plan.trialDays && !isExternal && !(cmpCard && cmpCard.trialOff)
           const ctaLabel = isExternal
             ? copy.cta.bookCall
+            : cmpCard && cmpCard.trialOff
+              ? cmpFill(campaignCopy(locale).cardCta, { plan: plan.name, amount: cmpCard.amount })
             : hasTrial
               ? copy.cta.startTrial ?? "Start 7-day free trial"
               : copy.cta.getStarted
@@ -466,26 +494,33 @@ export function PricingCards({ copy, locale, creditsLabel = "Monthly credits" }:
                 )}
               </div>
 
-              {/* SG_BF2026_V2 (2026-11-18 benchmark: Proton, WP Rocket, Elementor, SE Ranking): the discount is quiet
-                  (small grey strike + one soft pill), the price is loud in normal ink with small cents. */}
               {/* Row slots: every card renders the same 15 grid rows (empty when a row does not apply), so the
                   cards share one row structure via subgrid and every line sits level across the cards. */}
               <div className={st.slotStrike}>
-                {bfCard && p.strike && (
-                  <div className={st.bfStrikeRow}>
-                    <s className={st.bfStrike}>{p.strike}</s>
-                    <span className={st.bfPill}>{p.bfPill}</span>
+                {cmpCard && p.strike && (
+                  <div className={cmpCss.cStrikeRow}>
+                    <s className={cmpCss.cStrike}>{p.strike}</s>
+                    <span className={cmpCss.cPill}>{cmpCard.pill}</span>
                   </div>
                 )}
               </div>
               <div className={st.priceRow}>
-                <span className={cn(st.big, bfCard && st.bigBf, plan.priceMonthly === null && st.bigWord)}>{bfCard ? <BfPrice value={p.big} /> : p.big}</span>
+                <span className={cn(st.big, plan.priceMonthly === null && st.bigWord)}>{p.big}</span>
                 {plan.priceMonthly !== null && plan.priceMonthly > 0 && (
                   <span className={st.per}>{copy.perMo}</span>
                 )}
               </div>
               <div className={st.meta}>
-                {!bfCard && p.strike && (annual || promoOn) && (
+                {cmpCard && (
+                  <span className={cmpCss.cSub}>
+                    {cmpCard.l1[0]}
+                    <b>{cmpCard.l1[1]}</b>
+                    {cmpCard.l1[2]}
+                    <br />
+                    {cmpCard.l2}
+                  </span>
+                )}
+                {!cmpCard && p.strike && (annual || promoOn) && (
                   <s className={st.strike}>{p.strike}</s>
                 )}
                 {promoOn && plan.priceMonthly !== null && plan.priceMonthly > 0 && (
@@ -501,16 +536,9 @@ export function PricingCards({ copy, locale, creditsLabel = "Monthly credits" }:
                 )}
               </div>
 
-              <div>
-              {bfCard && annual && isBfRush() && (
-                <p className={st.bonus}>
-                  <span>
-                    <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="6" width="12" height="8" rx="1" /><path d="M1.5 6h13V4h-13zM8 4v10M8 4c-1-2.5-4-2.5-4-.8C4 4 6 4 8 4zm0 0c1-2.5 4-2.5 4-.8C12 4 10 4 8 4z" /></svg>
-                    {BF_CARD_COPY[bfLocale(locale)].bonus}
-                  </span>
-                </p>
-              )}
-              </div>
+              {/* Empty row slot (was the Black Friday bonus line); kept so the 15-row subgrid stays aligned. */}
+              <div />
+
 
               <p className={st.tagline}>{tagline}</p>
 
@@ -523,6 +551,9 @@ export function PricingCards({ copy, locale, creditsLabel = "Monthly credits" }:
                 {ctaLabel}
               </Link>
               <div className={st.slotTrial}>
+              {cmpCard && cmpCard.trialOff && (
+                <p className={cmpCss.cNote}>{campaignCopy(locale).cardNote}</p>
+              )}
               {hasTrial && copy.trialNote && (
                 <p className={st.trialNote}>{copy.trialNote}</p>
               )}

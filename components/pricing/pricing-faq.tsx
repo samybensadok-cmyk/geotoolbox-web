@@ -1,5 +1,7 @@
 import k from "@/components/brand/dark-kit.module.css"
 import st from "./pricing-experience.module.css"
+import { CampaignSwap } from "@/components/campaign/campaign-swap"
+import type { SwapKey } from "@/lib/campaign"
 
 type FAQItem = { question: string; answer: string }
 
@@ -8,7 +10,16 @@ type FAQItem = { question: string; answer: string }
  * shared FeatureFaq it replaces on /pricing (compact layout, every item collapsed); FeatureFaq itself
  * stays as it is for the other pages that use it.
  */
-export function PricingFaq({ items, heading }: { items: FAQItem[]; heading: string }) {
+/** Items 0-1 answer "how does the free trial work" / "do I need a card"; during a trial-off flash campaign
+ *  their visible text is swapped client-side (CampaignSwap). The FAQPage JSON-LD below is never swapped. */
+const SWAPS: Record<number, { q?: SwapKey; a?: SwapKey; match: RegExp }> = {
+  0: { q: "faq0q", a: "faq0a", match: /trial|essai|prueba|Testphase/i },
+  1: { a: "faq1a", match: /card|carte|tarjeta|Karte/i },
+}
+// Swap only when the item still asks what the swap answers (guards a reorder of messages/*.json).
+const swapFor = (i: number, question: string) => (SWAPS[i] && SWAPS[i].match.test(question) ? SWAPS[i] : undefined)
+
+export function PricingFaq({ items, heading, locale = "en" }: { items: FAQItem[]; heading: string; locale?: string }) {
   if (items.length === 0) return null
 
   const jsonLd = {
@@ -46,12 +57,12 @@ export function PricingFaq({ items, heading }: { items: FAQItem[]; heading: stri
                       {String(i + 1).padStart(2, "0")}
                     </span>
                     <span>
-                      {item.question}
+                      {swapFor(i, item.question)?.q ? <CampaignSwap k={swapFor(i, item.question)!.q} locale={locale}>{item.question}</CampaignSwap> : item.question}
                     </span>
                   </span>
                 </summary>
                 <div className={st.faqA}>
-                  {item.answer}
+                  {swapFor(i, item.question)?.a ? <CampaignSwap k={swapFor(i, item.question)!.a} locale={locale}>{item.answer}</CampaignSwap> : item.answer}
                 </div>
               </details>
             </li>

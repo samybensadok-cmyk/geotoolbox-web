@@ -4,6 +4,7 @@ import { PromoSignupLink } from "@/components/pricing/promo-signup-link"
 import { cn } from "@/lib/utils"
 import { COMPARE_COLUMNS, COMPARE_GROUPS } from "@/lib/plans"
 import { currencyParam } from "@/lib/i18n/currency"
+import { CampaignSwap } from "@/components/campaign/campaign-swap"
 import k from "@/components/brand/dark-kit.module.css"
 import st from "./pricing-experience.module.css"
 
@@ -12,6 +13,15 @@ const SIGNUP = "/app/?page=signup"
 // Agencies tab (the cards feature Pro on the Brands tab; one table, one anchor).
 const FEATURED = "agency"
 const BOOK_CALL = "https://calendly.com/samy-bensadok/30min-call"
+// The "Free trial" row, found by its identity in lib/plans.ts (never by its localized label). During a trial-off
+// flash campaign its "7 days" cells read "Not during offer" (client swap; static HTML unchanged).
+const TRIAL_ROW = (() => {
+  for (let gi = 0; gi < COMPARE_GROUPS.length; gi++) {
+    const ri = COMPARE_GROUPS[gi].rows.findIndex((r) => r.label === "Free trial")
+    if (ri >= 0) return { gi, ri }
+  }
+  return null
+})()
 
 // Localized labels for the comparison matrix, merged with COMPARE_GROUPS by
 // index. Included/not-included is ALWAYS the boolean from lib/plans.ts — the
@@ -119,7 +129,7 @@ export function ComparisonTable({ copy, locale = "en", headingHidden = false }: 
               </tr>
             </thead>
             <tbody>
-              {groups.map((g) => (
+              {groups.map((g, gi) => (
                 <Fragment key={g.group}>
                   <tr>
                     <td
@@ -129,7 +139,7 @@ export function ComparisonTable({ copy, locale = "en", headingHidden = false }: 
                       <span className={st.groupLabel}>{g.group}</span>
                     </td>
                   </tr>
-                  {g.rows.map((row) => (
+                  {g.rows.map((row, ri) => (
                     <tr key={row.label}>
                       <th scope="row" className={st.rowLabel}>{row.label}</th>
                       {row.values.slice(1).map((v, i) => (
@@ -140,7 +150,11 @@ export function ComparisonTable({ copy, locale = "en", headingHidden = false }: 
                             COMPARE_COLUMNS[i].id === FEATURED && st.colFeatured
                           )}
                         >
-                          <Cell value={v} copy={copy} />
+                          {TRIAL_ROW && TRIAL_ROW.gi === gi && TRIAL_ROW.ri === ri && typeof v === "string" && /\d/.test(v) ? (
+                            <CampaignSwap k="compareCell" locale={locale}><Cell value={v} copy={copy} /></CampaignSwap>
+                          ) : (
+                            <Cell value={v} copy={copy} />
+                          )}
                         </td>
                       ))}
                     </tr>
