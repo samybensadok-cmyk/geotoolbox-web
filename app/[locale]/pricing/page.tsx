@@ -9,8 +9,7 @@ import { ComparisonTable, type ComparisonCopy } from "@/components/pricing/compa
 import { TryFreeBand, type TryFreeCopy } from "@/components/pricing/try-free-band"
 import { PromoSignupLink } from "@/components/pricing/promo-signup-link"
 import { CampaignStrip } from "@/components/campaign/campaign-strip"
-import { CampaignSwap } from "@/components/campaign/campaign-swap"
-import { withoutTrialSentences } from "@/lib/campaign"
+import { CampaignHeroSub, CampaignSwap } from "@/components/campaign/campaign-swap"
 import { PricingFaq } from "@/components/pricing/pricing-faq"
 import { ThreeWays } from "@/components/pricing/three-ways"
 import { JsonLd } from "@/components/seo/json-ld"
@@ -125,8 +124,8 @@ export default async function PricingPage({
             {t("hero.h1a")} <span>{t("hero.h1accent")}</span>
           </h1>
           <div className={styles.heroFoot}>
-            {/* During a trial-off flash campaign the hero drops its free-trial sentence (fr/es/de carry one). */}
-            <p className={styles.heroSub}><CampaignSwap alt={withoutTrialSentences(t("hero.sub"))} locale={locale}>{t("hero.sub")}</CampaignSwap></p>
+            {/* During a flash campaign the hero quotes the offer prices and (trial-off runs) drops its free-trial sentence. */}
+            <p className={styles.heroSub}><CampaignHeroSub text={t("hero.sub")} locale={locale} /></p>
           </div>
         </div>
       </section>
@@ -236,6 +235,7 @@ export default async function PricingPage({
               // not quietly drop the discount its cards just advertised.
               href={`${siteConfig.appSignupUrl}${currencyParam(locale)}`}
               className={`${k.btnLime} ${styles.finalCta}`}
+              campaignOffer
             >
               <CampaignSwap k="trialCta" locale={locale}>{t("finalCta.cta")}</CampaignSwap><Arrow />
             </PromoSignupLink>

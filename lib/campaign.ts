@@ -17,6 +17,7 @@
  */
 import { isEuroLocale } from "@/lib/i18n/currency"
 import { fmtPromoAmount } from "@/lib/promo"
+import { PLANS } from "@/lib/plans"
 
 export type CampaignOffers = {
   annual?: { pct: number }
@@ -78,6 +79,9 @@ export function parsePublic(x: unknown): PublicLive | null {
   if (typeof x.trial_off !== "boolean") return null
   const offers = parseOffers(x.offers)
   if (!offers) return null
+  // The backend refuses a trial-off run that discounts only ONE interval (it goes dark); never show
+  // "no free trial" for that shape either.
+  if (x.trial_off && !(offers.annual && offers.monthly)) return null
   return { slug: x.slug, startsMs, endsMs, trialOff: x.trial_off, offers }
 }
 
@@ -301,7 +305,6 @@ type Copy = {
   cardCta: string
   cardNote: string
   toggleBadge: string
-  navUpTo: string
   navGet: string
   heroMicro: string
   diyItem: string
@@ -317,6 +320,9 @@ type Copy = {
   termsJoin: string
   compareCell: string
   inlineText: string
+  inlineTerms: string
+  /** /pricing hero: the "plans from" fragment, matched in the static message and replaced with offer prices */
+  heroPrice: { re: RegExp; tpl: string; mOffer: string; mList: string; aOffer: string; aList: string }
 }
 
 const pctEn = (n: number) => `${n}%`
@@ -358,7 +364,6 @@ export const CAMPAIGN_COPY: Record<CmpLocale, Copy> = {
     cardCta: "Get {plan} · {amount} today",
     cardNote: "Billed today · no free trial during this offer",
     toggleBadge: "−{pct}",
-    navUpTo: "Up to {pct} off",
     navGet: "Get {pct} off",
     heroMicro: "24-hour offer: {lead} · billed today · no free trial",
     diyItem: "{lead} · billed today, no free trial",
@@ -372,7 +377,16 @@ export const CAMPAIGN_COPY: Record<CmpLocale, Copy> = {
     termsMonthly: "{pct} off the {first} on monthly plans",
     termsJoin: " and ",
     compareCell: "Not during offer",
-    inlineText: "Comparing tools? See it on your own domain first — one scan across up to 8 AI engines. 24-hour offer for new accounts: {pct} off your {first}.",
+    inlineText: "24-hour offer for new accounts: {lead}{terms}. Track your brand across up to 8 AI engines.",
+    inlineTerms: " · billed today · no free trial",
+    heroPrice: {
+      re: /Plans from \$[\d.,]+\/month, or \$[\d.,]+\/month billed yearly\./,
+      tpl: "Plans from {mPart}, or {aPart} billed yearly.",
+      mOffer: "{m}/month for your {first}",
+      mList: "{m}/month",
+      aOffer: "{a}/month for your first year",
+      aList: "{a}/month",
+    },
   },
   fr: {
     months: (n) => `${n} mois`,
@@ -410,8 +424,7 @@ export const CAMPAIGN_COPY: Record<CmpLocale, Copy> = {
     cardCta: "{plan} · {amount} aujourd’hui",
     cardNote: "Facturé aujourd’hui · pas d’essai gratuit pendant l’offre",
     toggleBadge: "{pct}",
-    navUpTo: "Jusqu’à {pct}",
-    navGet: "{pct} aujourd’hui",
+    navGet: "Profiter de {pct}",
     heroMicro: "Offre 24 h : {lead} · facturé aujourd’hui · sans essai gratuit",
     diyItem: "{lead} · facturé aujourd’hui, sans essai gratuit",
     closeBody: "Obtenez votre score de visibilité IA gratuit sans carte, profitez de {lead} avec notre offre 24 h, ou réservez un appel.",
@@ -424,7 +437,16 @@ export const CAMPAIGN_COPY: Record<CmpLocale, Copy> = {
     termsMonthly: "{pct} sur les {first} en mensuel",
     termsJoin: " et ",
     compareCell: "Pas pendant l’offre",
-    inlineText: "Vous comparez les outils ? Voyez d’abord le vôtre à l’œuvre : un scan sur jusqu’à 8 moteurs d’IA. Offre 24 h pour les nouveaux comptes : {pct} sur vos {first}.",
+    inlineText: "Offre 24 h pour les nouveaux comptes : {lead}{terms}. Suivez votre marque sur jusqu’à 8 moteurs d’IA.",
+    inlineTerms: " · facturé aujourd’hui · sans essai gratuit",
+    heroPrice: {
+      re: /à partir de [\d\s.,]+€\/mois \([\d\s.,]+€\/mois en facturation annuelle\)/,
+      tpl: "à partir de {mPart} ({aPart} en facturation annuelle)",
+      mOffer: "{m}/mois pendant vos {first}",
+      mList: "{m}/mois",
+      aOffer: "{a}/mois la première année",
+      aList: "{a}/mois",
+    },
   },
   es: {
     months: (n) => (n === 1 ? "1 mes" : `${n} meses`),
@@ -462,8 +484,7 @@ export const CAMPAIGN_COPY: Record<CmpLocale, Copy> = {
     cardCta: "{plan} · {amount} hoy",
     cardNote: "Se cobra hoy · sin prueba gratis durante la oferta",
     toggleBadge: "{pct}",
-    navUpTo: "Hasta {pct}",
-    navGet: "{pct} hoy",
+    navGet: "Consigue {pct}",
     heroMicro: "Oferta 24 h: {lead} · se cobra hoy · sin prueba gratis",
     diyItem: "{lead} · se cobra hoy, sin prueba gratis",
     closeBody: "Consigue tu puntuación de visibilidad en IA gratis y sin tarjeta, aprovecha {lead} con nuestra oferta de 24 h o reserva una llamada.",
@@ -476,7 +497,16 @@ export const CAMPAIGN_COPY: Record<CmpLocale, Copy> = {
     termsMonthly: "{pct} en los {first} con los planes mensuales",
     termsJoin: " y ",
     compareCell: "No durante la oferta",
-    inlineText: "¿Estás comparando herramientas? Compruébalo primero en tu propio dominio: un escaneo en hasta 8 motores de IA. Oferta de 24 h para cuentas nuevas: {pct} en tus {first}.",
+    inlineText: "Oferta de 24 h para cuentas nuevas: {lead}{terms}. Sigue tu marca en hasta 8 motores de IA.",
+    inlineTerms: " · se cobra hoy · sin prueba gratis",
+    heroPrice: {
+      re: /desde \$[\d.,]+\/mes \(\$[\d.,]+\/mes con facturación anual\)/,
+      tpl: "desde {mPart} ({aPart} con facturación anual)",
+      mOffer: "{m}/mes durante tus {first}",
+      mList: "{m}/mes",
+      aOffer: "{a}/mes el primer año",
+      aList: "{a}/mes",
+    },
   },
   de: {
     months: (n) => (n === 1 ? "1 Monat" : `${n} Monate`),
@@ -514,7 +544,6 @@ export const CAMPAIGN_COPY: Record<CmpLocale, Copy> = {
     cardCta: "{plan} · heute {amount}",
     cardNote: "Heute fällig · keine kostenlose Testphase während des Angebots",
     toggleBadge: "{pct}",
-    navUpTo: "Bis zu {pct}",
     navGet: "{pct} sichern",
     heroMicro: "24-Stunden-Angebot: {lead} · heute fällig · keine Testphase",
     diyItem: "{lead} · heute fällig, keine Testphase",
@@ -528,7 +557,16 @@ export const CAMPAIGN_COPY: Record<CmpLocale, Copy> = {
     termsMonthly: "{pct} auf die {first} bei monatlicher Zahlung",
     termsJoin: " und ",
     compareCell: "Nicht im Angebot",
-    inlineText: "Du vergleichst Tools? Sieh dir das Ergebnis zuerst an deiner eigenen Domain an: ein Scan über bis zu 8 KI-Engines. 24-Stunden-Angebot für neue Konten: {pct} auf deine {first}.",
+    inlineText: "24-Stunden-Angebot für neue Konten: {lead}{terms}. Verfolge deine Marke auf bis zu 8 KI-Engines.",
+    inlineTerms: " · heute fällig · ohne Testphase",
+    heroPrice: {
+      re: /ab [\d.,]+\s€\/Monat \([\d.,]+\s€\/Monat bei Jahreszahlung\)/,
+      tpl: "ab {mPart} ({aPart} bei Jahreszahlung)",
+      mOffer: "{m}/Monat für deine {first}",
+      mList: "{m}/Monat",
+      aOffer: "{a}/Monat im ersten Jahr",
+      aList: "{a}/Monat",
+    },
   },
 }
 
@@ -555,13 +593,40 @@ export function leadText(c: Campaign, locale: string): string {
   return fill(t.barMonthly, { pct: t.pct(m.pct), first: t.firstMonths(m.months) })
 }
 
-/** Header / page CTA label: "Up to 50% off" when the two offers differ, else "Get 50% off". */
+/** The offer the bare CTAs open on: annual when the run has one, else monthly (operator 2026-12-05). */
+export const landingInterval = (c: Campaign): "annual" | "monthly" => (c.offers.annual ? "annual" : "monthly")
+
+/** Header / home / blog / final CTA label: "Get 50% off" for the interval those links open on. */
 export function offerCtaLabel(c: Campaign, locale: string): string {
   const t = campaignCopy(locale)
-  const a = c.offers.annual?.pct
-  const m = c.offers.monthly?.pct
-  if (a !== undefined && m !== undefined && a !== m) return fill(t.navUpTo, { pct: t.pct(maxPct(c)) })
-  return fill(t.navGet, { pct: t.pct(maxPct(c)) })
+  const pct = c.offers.annual ? c.offers.annual.pct : c.offers.monthly!.pct
+  return fill(t.navGet, { pct: t.pct(pct) })
+}
+
+/** Same signup href, opened on the campaign's landing interval (every other parameter kept). Off: unchanged. */
+export function campaignHref(href: string, c: Campaign | null): string {
+  if (!c) return href
+  const interval = landingInterval(c)
+  return /([?&])interval=[^&#]*/.test(href)
+    ? href.replace(/([?&])interval=[^&#]*/, `$1interval=${interval}`)
+    : href.replace(/(#.*)?$/, (h) => `${href.includes("?") ? "&" : "?"}interval=${interval}${h}`)
+}
+
+/** /pricing hero: swap the static "plans from $99/month, or $79/month billed yearly" fragment for the offer prices. */
+export function heroPriceText(text: string, c: Campaign, locale: string): string {
+  const t = campaignCopy(locale)
+  const hp = t.heroPrice
+  const entry = PLANS.filter((p) => p.priceMonthly !== null && p.priceMonthly > 0 && p.priceYearly).sort((a, b) => a.priceMonthly! - b.priceMonthly!)[0]
+  if (!entry || !hp.re.test(text)) return text
+  const m = c.offers.monthly
+  const a = c.offers.annual
+  const mPart = m
+    ? fill(hp.mOffer, { m: cmpMoney(monthlyDiscounted(entry.priceMonthly!, m.pct), locale), first: t.firstMonths(m.months) })
+    : fill(hp.mList, { m: cmpMoney(entry.priceMonthly!, locale) })
+  const aPart = a
+    ? fill(hp.aOffer, { a: cmpMoney(perMonthOf(annualYearOne(entry.priceYearly!, a.pct)), locale) })
+    : fill(hp.aList, { a: cmpMoney(Math.round(entry.priceYearly! / 12), locale) })
+  return text.replace(hp.re, fill(hp.tpl, { mPart, aPart }))
 }
 
 function termsSentence(c: Campaign, locale: string): string {
@@ -594,18 +659,14 @@ export type SwapKey =
  *  - CTA-adjacent copy needs a monthly offer (that is where those links land);
  *  - page-wide statements (FAQ, compare cell, the pricing hero) need both offers (no trial on any interval).
  */
-export const trialGoneOnMonthly = (c: Campaign): boolean => c.trialOff && !!c.offers.monthly
+export const trialGoneOnLanding = (c: Campaign): boolean => c.trialOff
 export const trialGoneEverywhere = (c: Campaign): boolean => c.trialOff && !!c.offers.monthly && !!c.offers.annual
 const PAGE_WIDE: ReadonlySet<SwapKey> = new Set<SwapKey>(["faq0q", "faq0a", "faq1a", "compareCell"])
-
-/** Label for a bare signup link (lands on monthly): the offer label only when monthly carries an offer. */
-export const bareLinkOfferLabel = (c: Campaign | null, locale: string): string | null =>
-  c && c.offers.monthly ? offerCtaLabel(c, locale) : null
 
 export function swapText(k: SwapKey, c: Campaign, locale: string): string | null {
   const t = campaignCopy(locale)
   const lead = leadText(c, locale)
-  if (!(PAGE_WIDE.has(k) ? trialGoneEverywhere(c) : trialGoneOnMonthly(c))) return null
+  if (!(PAGE_WIDE.has(k) ? trialGoneEverywhere(c) : trialGoneOnLanding(c))) return null
   switch (k) {
     case "heroMicro":
       return fill(t.heroMicro, { lead })
@@ -630,14 +691,13 @@ export function swapText(k: SwapKey, c: Campaign, locale: string): string | null
   }
 }
 
-/** Blog CTAs land on interval=monthly, so they quote the MONTHLY offer only (null when there is none). */
+/** Blog CTAs open on the landing interval (annual when offered) and quote that offer. */
 export function blogOffer(c: Campaign | null, locale: string): { text: string; button: string } | null {
-  if (!c || !c.offers.monthly) return null
+  if (!c) return null
   const t = campaignCopy(locale)
-  const m = c.offers.monthly
   return {
-    text: fill(t.inlineText, { pct: t.pct(m.pct), first: t.firstMonths(m.months) }),
-    button: fill(t.navGet, { pct: t.pct(m.pct) }),
+    text: fill(t.inlineText, { lead: leadText(c, locale), terms: c.trialOff ? t.inlineTerms : "" }),
+    button: offerCtaLabel(c, locale),
   }
 }
 

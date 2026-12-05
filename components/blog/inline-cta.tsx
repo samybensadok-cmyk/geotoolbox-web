@@ -6,7 +6,7 @@ import { trackEvent } from "@/lib/analytics"
 import { promoQuery, resolveOfferFromLocation } from "@/lib/promo"
 import { currencyParam } from "@/lib/i18n/currency"
 import { useCampaign } from "@/components/campaign/use-campaign"
-import { blogOffer } from "@/lib/campaign"
+import { blogOffer, campaignHref } from "@/lib/campaign"
 
 type Variant = { text: string; button: string; href: string }
 
@@ -236,11 +236,13 @@ export function InlineCta({
   // Hrefs are built at render time, not baked into the static variant table: signup is locale- and
   // offer-dependent, and every target now carries the ARTICLE in its ?ref= breadcrumb (SG_AIR_ATTRIB_C1),
   // which the table cannot know.
-  // Flash campaign: the signup variant lands on interval=monthly, so it quotes the monthly offer (if the run has one).
-  const offer = blogOffer(useCampaign(), locale)
+  // Flash campaign: the signup variant opens on the campaign's interval (annual when offered) and its copy
+  // becomes the offer (the "see it on your own domain first" trial pitch is dropped while the run is shown).
+  const campaign = useCampaign()
+  const offer = blogOffer(campaign, locale)
   const v =
     target === "signup"
-      ? { ...raw, ...(offer ?? {}), href: signupHref(locale, slug) }
+      ? { ...raw, ...(offer ?? {}), href: campaignHref(signupHref(locale, slug), campaign) }
       : { ...raw, href: `${raw.href}?${refParam(slug)}` }
   return (
     <aside className="not-prose my-10 flex flex-col items-start gap-4 rounded-[6px] border border-[#e4e6e3] bg-[#f7f8f6] p-5 sm:flex-row sm:items-center sm:justify-between sm:gap-6">

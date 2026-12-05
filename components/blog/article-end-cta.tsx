@@ -5,7 +5,7 @@ import { trackEvent } from "@/lib/analytics"
 import { promoQuery, resolveOfferFromLocation } from "@/lib/promo"
 import { currencyParam } from "@/lib/i18n/currency"
 import { useCampaign } from "@/components/campaign/use-campaign"
-import { blogOffer } from "@/lib/campaign"
+import { blogOffer, campaignHref } from "@/lib/campaign"
 
 /**
  * SG_BLOG_CTA_V2 (2026-09-01) — the page-closing CTA for articles and glossary terms.
@@ -64,12 +64,13 @@ export function ArticleEndCta({
   // links now do the same, so a French-page reader on an English browser is not quoted USD.
   const currency = currencyParam(locale)
   const href = `/app/?page=signup&interval=monthly${currency}&ref=${surface}-end`
-  // Flash campaign: this link lands on monthly, so it quotes the monthly offer ("Get 40% off"), if the run has one.
-  const offer = blogOffer(useCampaign(), locale)
+  // Flash campaign: opens on the campaign's interval (annual when offered) and quotes that offer ("Get 50% off").
+  const campaign = useCampaign()
+  const offer = blogOffer(campaign, locale)
 
   return (
     <Link
-      href={href + offerSuffix()}
+      href={campaignHref(href + offerSuffix(), campaign)}
       prefetch={false}
       onClick={() =>
         trackEvent("blog_cta_click", { placement: `${surface}_end`, cta_target: "signup", article: slug, locale })

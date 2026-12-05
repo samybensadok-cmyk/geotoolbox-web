@@ -3,6 +3,8 @@
 import Link from "next/link"
 import { useSyncExternalStore } from "react"
 import { promoQuery, resolveOfferFromLocation } from "@/lib/promo"
+import { useCampaign } from "@/components/campaign/use-campaign"
+import { campaignHref } from "@/lib/campaign"
 
 /**
  * SG_PROMO_ORGANIC_V1 (2026-09-01) — a signup link that carries whatever offer the visitor is
@@ -45,15 +47,19 @@ export function PromoSignupLink({
   href,
   className,
   children,
+  campaignOffer = false,
 }: {
   href: string
   className?: string
   children: React.ReactNode
+  /** opens on the flash campaign's interval while one is shown (the /pricing final CTA) */
+  campaignOffer?: boolean
 }) {
   const suffix = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot)
+  const campaign = useCampaign()
 
   return (
-    <Link href={href + suffix} prefetch={false} className={className}>
+    <Link href={campaignOffer ? campaignHref(href + suffix, campaign) : href + suffix} prefetch={false} className={className}>
       {children}
     </Link>
   )
