@@ -2,7 +2,7 @@
 title: "Bing Webmaster Tools: Einrichtung, IndexNow und KI-Zitate"
 description: "Bing Webmaster Tools einrichten, Änderungen per IndexNow melden und den Bericht AI Performance lesen, der Zitate in Copilot zählt. Mit Zahlen für Deutschland."
 date: "2026-10-16"
-updated: "2026-11-16"
+updated: "2026-12-05"
 author: "Samy BEN SADOK"
 tags: ["bing-webmaster-tools", "indexnow", "bing", "technical-seo", "ai-search", "guide"]
 draft: false
@@ -130,7 +130,7 @@ Auf dieser Website schickt ein GitHub-Actions-Workflow seit dem 3. Juli 2026 bei
   <figcaption className="mt-3 text-center text-sm text-gray-500">Die Such-Performance für geotoolbox.ai, 3-Monats-Ansicht am 16. Oktober 2026. Laut dem Hinweis unter dem Diagramm gibt es Daten zu Schlüsselwörtern und Seiten nur für Web-Traffic, nicht für Chat. Die angezeigten Summen umfassen einen neueren Zeitraum als die Zahlen vom 4. Oktober im Text.</figcaption>
 </figure>
 
-Daneben gibt es Werkzeuge, die dieser Leitfaden nicht im Detail behandelt. Laut [Microsofts Überblick](https://www.bing.com/webmasters/help/refreshed-webmaster-tools-7c7d2533) zeigt die Keyword-Recherche Suchbegriffe mit ihrem Suchvolumen in Bing. Die Website-Prüfung crawlt deine Website auf Abruf und sucht nach typischen technischen SEO-Fehlern, und der Site-Explorer zeigt die Struktur der Website samt Weiterleitungen, Crawl-Problemen und per robots.txt gesperrten URLs. Der Backlink-Bericht listet verweisende Seiten, verweisende Domains und Ankertexte; über „Links ablehnen“ meldest du Seiten, Verzeichnisse oder Domains, deren Links dir unnatürlich erscheinen. Mit der [Crawlsteuerung](https://www.bing.com/webmasters/help/crawl-control-55a30303) legst du für jede der 24 Stunden des Tages fest, ob Bingbot schneller oder langsamer crawlen soll, etwa langsamer zu deinen Stoßzeiten. Eine `crawl-delay`-Anweisung in der robots.txt hat dabei immer Vorrang.
+Daneben gibt es Werkzeuge, die dieser Leitfaden nicht im Detail behandelt. Laut [Microsofts Überblick](https://www.bing.com/webmasters/help/refreshed-webmaster-tools-7c7d2533) zeigt die Keyword-Recherche Suchbegriffe mit ihrem Suchvolumen in Bing. Die Website-Prüfung crawlt deine Website auf Abruf und sucht nach typischen technischen SEO-Fehlern, und der Site-Explorer zeigt die Struktur der Website samt Weiterleitungen, Crawl-Problemen und per robots.txt gesperrten URLs. Der Backlink-Bericht listet verweisende Seiten, verweisende Domains und Ankertexte; das Tool „Links ablehnen“ (Disavow Links) gibt es nicht mehr, Microsoft hatte die Entfernung im September 2023 für Oktober angekündigt. Mit der [Crawlsteuerung](https://www.bing.com/webmasters/help/crawl-control-55a30303) legst du für jede der 24 Stunden des Tages fest, ob Bingbot schneller oder langsamer crawlen soll, etwa langsamer zu deinen Stoßzeiten. Eine `crawl-delay`-Anweisung in der robots.txt hat dabei immer Vorrang.
 
 ## Der Bericht AI Performance im Detail
 
@@ -214,16 +214,14 @@ Beide erledigen dieselbe Grundaufgabe für verschiedene Suchmaschinen, und du br
 <tr><th></th><th>Bing Webmaster Tools</th><th>Google Search Console</th></tr>
 </thead>
 <tbody>
-<tr><td><strong>KI-Berichte</strong></td><td>AI Performance: Zitate in Copilot, in Bings KI-Zusammenfassungen und bei ausgewählten Partnern</td><td>Der <a href="https://developers.google.com/search/blog/2026/06/gen-ai-performance-reports">am 3. Juni 2026 angekündigte</a> „Leistungsbericht zu generativen KI-Funktionen“, seit dem 31. August 2026 für alle Websites weltweit verfügbar: Impressionen in den AI Overviews (auf Deutsch: „Übersicht mit KI“) und im KI-Modus</td></tr>
+<tr><td><strong>KI-Berichte</strong></td><td>AI Performance: Zitate in Copilot, in Bings KI-Zusammenfassungen und bei ausgewählten Partnern</td><td>Der <a href="https://developers.google.com/search/blog/2026/06/gen-ai-performance-reports">am 3. Juni 2026 angekündigte</a> „Leistungsbericht zu generativen KI-Funktionen“, seit dem 31. August 2026 für alle Websites weltweit verfügbar: Impressionen in den AI Overviews (auf Deutsch: „Übersicht mit KI“) und im KI-Modus, dazu Klicks und Klickrate (CTR) <a href="https://developers.google.com/search/blog/2026/12/search-generative-ai-insights">seit dem 1. Dezember 2026</a></td></tr>
 <tr><td><strong>Änderungen an die Suchmaschine melden</strong></td><td>IndexNow, dazu Sitemaps</td><td>Sitemaps und normales Crawling; Google steht nicht auf der Liste der IndexNow-Suchmaschinen</td></tr>
 </tbody>
 </table>
 
-Diese KI-Berichte messen Unterschiedliches. Bing zählt Zitate, Google zählt Impressionen in seinen KI-Funktionen, eine Zahl kann die andere also nicht ersetzen.
+Diese KI-Berichte messen Unterschiedliches. Bing zählt Zitate, Google zählt Impressionen in seinen KI-Funktionen und seit dem 1. Dezember 2026 auch die Klicks daraus; eine Zahl kann die andere also nicht ersetzen.
 
 ## Fehlerbehebung: Seite wird bei Bing nicht indexiert
-
-Geh diese Punkte der Reihe nach durch, vom einfachsten Check bis zum Support-Ticket.
 
 1. **Prüfe den Zugriff.** Ein pauschales `Disallow`, das KI-Bots fernhalten soll, kann auch Bingbot aussperren. Blockiere deshalb nach User-Agent, mit der Liste aus [unserem Leitfaden zu KI-Crawlern](https://geotoolbox.ai/blog/ai-crawlers). Prüfe danach Firewall- und CDN-Regeln, die unbekannte Bots mit einer Challenge abfangen. Die technischen Grundlagen dahinter fasst unser Ratgeber zu [technischem SEO](https://geotoolbox.ai/blog/technical-seo) zusammen.
 2. **Prüfe die URL.** Die URL-Überprüfung zeigt, wann Bing die Seite entdeckt, gecrawlt und indexiert hat, und der Tab „Live-URL“ verrät, was Bingbot beim Abruf sieht. Meldet die Prüfung etwa „Erkannt, aber nicht gecrawlt“, kennt Bing die URL, hat sie aber noch nicht gecrawlt oder indexiert. Behebe, was du findest, und klicke dann im Rahmen deines Kontingents auf „Indizierung anfordern“.
@@ -238,11 +236,11 @@ In einem [Thread vom 31. Juli 2026 zu null Impressionen](https://learn.microsoft
 
 ## Was du diese Woche tun solltest
 
-Bestätige oder importiere die Website, reiche die Sitemap ein, schalte IndexNow ein und gib den Berichten dann ein paar Wochen Zeit, bevor du Schlüsse ziehst. Das Tool lohnt sich als kostenloser Check, ob Bing deine Seiten erreicht, und als Microsofts eigene Zählung der Zitate in Copilot.
+Bestätige oder importiere die Website, reiche die Sitemap ein, schalte IndexNow ein und gib den Berichten dann ein paar Wochen Zeit, bevor du Schlüsse ziehst.
 
 Vor jedem Bericht steht eine Frage: Kommen die Crawler überhaupt an deine Seiten heran? Unser kostenloser [robots.txt Tester](https://geotoolbox.ai/tools/robots-txt-tester) prüft, ob deine Pfade für Bingbot, OAI-SearchBot, PerplexityBot und die übrigen Crawler auf seiner Liste freigegeben sind, und zeigt jeweils die Zeile, die den Ausschlag gegeben hat.
 
-Für die Engines, die dieser Bericht nicht nennt, schickt [geotoolbox](https://geotoolbox.ai/features/ai-visibility-tracker) deine Prompts nach Zeitplan durch ChatGPT, Perplexity, Gemini, Claude, Googles KI-Funktionen und Grok; wie viele Engines es sind, hängt von deinem Tarif ab. Wie jeder Tracker wertet es Stichproben zu den Prompts aus, die du auswählst, nicht die tatsächlichen Suchanfragen von Nutzern.
+Für die Engines, die AI Performance nicht nennt, schickt [geotoolbox](https://geotoolbox.ai/features/ai-visibility-tracker) deine Prompts nach Zeitplan durch ChatGPT, Perplexity, Gemini, Claude, Googles KI-Funktionen und Grok; wie viele Engines es sind, hängt von deinem Tarif ab. Wie jeder Tracker wertet es Stichproben zu den Prompts aus, die du auswählst, nicht die tatsächlichen Suchanfragen von Nutzern.
 
 ## Häufige Fragen
 
@@ -281,6 +279,8 @@ Google Search Console. Die Bing Webmaster Tools sind das Gegenstück für Bing u
 - IONOS Hilfe-Center, Domain mit Bing Webmaster Tools verbinden (abgerufen am 16. Oktober 2026) - `ionos.de/hilfe/domains/mit-externem-dienst-verbinden/domain-mit-bing-webmaster-tools-verbinden/`
 - OpenAI Help Center, Searching the web with ChatGPT (abgerufen am 16. Oktober 2026) - `help.openai.com/en/articles/9237897-chatgpt-search`
 - Google Search Central Blog, Introducing Search Generative AI performance reports in Search Console (3. Juni 2026; Hinweis vom 31. August 2026) - `developers.google.com/search/blog/2026/06/gen-ai-performance-reports`
+- Google Search Central Blog, Deeper insights into your Search generative AI and property group performance in Search Console (1. Dezember 2026) - `developers.google.com/search/blog/2026/12/search-generative-ai-insights`
+- Bing Webmaster Blog, Bing Webmaster Tools to Remove Disavow Links Feature in October 2023 (21. September 2023) - `blogs.bing.com/webmaster/2023/9/Bing-Webmaster-Tools-to-Remove-Disavow-Links-Feature-in-October-2023/`
 - Search Console-Hilfe, Leistungsbericht zu generativen KI-Funktionen (Google Suche) (abgerufen am 16. Oktober 2026) - `support.google.com/webmasters/answer/16984139?hl=de`
 - Search Engine Roundtable, Bing Webmaster Tools Gets 24 Months Of Data & More (8. August 2025) - `seroundtable.com/bing-webmaster-tools-gets-24-months-39906.html`
 - Microsoft Q&A, BWT shows my website as indexed successfully, but Bing Search shows no pages or impressions (31. Juli 2026) - `learn.microsoft.com/en-in/answers/questions/5962187/bing-webmaster-tools-shows-my-website-as-indexed-s`
@@ -290,4 +290,4 @@ Google Search Console. Die Bing Webmaster Tools sind das Gegenstück für Bing u
 - Startpage Support, Herkunft der Suchergebnisse (abgerufen am 16. Oktober 2026) - `support.startpage.com/hc/de/articles/4521418101524`
 - Bitkom, Ein Drittel nutzt KI mindestens einmal pro Woche (28. April 2026) - `bitkom.org/Presse/Presseinformation/Ein-Drittel-nutzt-KI-mindestens-einmal-pro-Woche`
 - Microsoft Support, Unterstützte Sprachen für Microsoft Copilot (Stand September 2026) - `support.microsoft.com/de-de/topic/26de43a1-c176-4908-bef7-29c8c37ac7ce`
-- geotoolbox, eigene Beobachtungen und Screenshots aus den Bing Webmaster Tools für geotoolbox.ai (7. Oktober 2026; Screenshots der deutschen Oberfläche vom 16. Oktober 2026) - eigene Daten
+- geotoolbox, eigene Beobachtungen und Screenshots aus den Bing Webmaster Tools für geotoolbox.ai (7. Oktober 2026; Screenshots der deutschen Oberfläche vom 16. Oktober 2026; Navigationsprüfung vom 5. Dezember 2026) - eigene Daten

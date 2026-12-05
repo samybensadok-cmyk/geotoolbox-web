@@ -2,7 +2,7 @@
 title: "Bing Webmaster Tools : guide, IndexNow et AI Performance"
 description: "Configurez Bing Webmaster Tools, prévenez Bing avec IndexNow et lisez AI Performance, le rapport des citations dans Copilot et les réponses IA de Bing."
 date: "2026-10-14"
-updated: "2026-11-16"
+updated: "2026-12-05"
 recheckBy: "2026-12-14"  # 2026-11-16 revérifié sur l'aide Microsoft et les blogs Bing : rien de nouveau sur AI Performance depuis Topics Portfolio (13 oct.) ; annonce AI Training/Grounding du 30 oct. ajoutée. NON revérifié : libellés d'écran, captures et chiffres propres (interface connectée), écran de transition d'ancrage (ouvre le 15 déc. 2026) : rouvrir Bing Webmaster Tools avant de s'appuyer sur un détail d'écran
 author: "Samy BEN SADOK"
 tags: ["bing-webmaster-tools", "indexnow", "bing", "technical-seo", "ai-search", "guide"]
@@ -129,7 +129,7 @@ Sur ce site, depuis le 3 juillet 2026, un workflow GitHub Actions envoie une not
   <figcaption className="mt-3 text-center text-sm text-gray-500">Performances de recherche pour geotoolbox.ai, vue sur 3 mois au 16 octobre 2026. Le bandeau sous le graphique précise que les mots clés et les données de pages ne sont disponibles que pour le trafic web, pas pour les conversations. Les totaux affichés portent sur une fenêtre plus récente que les chiffres du 4 octobre cités plus bas.</figcaption>
 </figure>
 
-Le [descriptif du portail](https://www.bing.com/webmasters/help/refreshed-webmaster-tools-7c7d2533) par Microsoft recense d'autres outils que ce guide ne détaille pas. « Recherche de mots clés » affiche les expressions que les internautes saisissent dans Bing, avec leurs volumes de recherche. « Analyse du site » est un audit à la demande qui explore votre site à la recherche des problèmes techniques SEO courants. « Explorateur de site » montre la structure du site avec ses redirections, ses problèmes d'exploration et les URL bloquées par le robots.txt. « Liens retour » (les backlinks) liste les pages référentes, les domaines référents et les textes d'ancrage, avec un outil intégré pour désavouer des liens. [« Contrôle de l'analyse »](https://www.bing.com/webmasters/help/crawl-control-55a30303) règle Bingbot pour qu'il explore plus vite ou plus lentement à chacune des 24 heures de la journée ; une directive crawl-delay dans votre robots.txt l'emporte toujours.
+Le [descriptif du portail](https://www.bing.com/webmasters/help/refreshed-webmaster-tools-7c7d2533) par Microsoft recense d'autres outils que ce guide ne détaille pas. « Recherche de mots clés » affiche les expressions que les internautes saisissent dans Bing, avec leurs volumes de recherche. « Analyse du site » est un audit à la demande qui explore votre site à la recherche des problèmes techniques SEO courants. « Explorateur de site » montre la structure du site avec ses redirections, ses problèmes d'exploration et les URL bloquées par le robots.txt. « Liens retour » (les backlinks) liste les pages référentes, les domaines référents et les textes d'ancrage ; l'outil de désaveu de liens (Disavow Links) n'y figure plus, Microsoft ayant annoncé en septembre 2023 sa suppression pour octobre. [« Contrôle de l'analyse »](https://www.bing.com/webmasters/help/crawl-control-55a30303) règle Bingbot pour qu'il explore plus vite ou plus lentement à chacune des 24 heures de la journée ; une directive crawl-delay dans votre robots.txt l'emporte toujours.
 
 ## Le rapport AI Performance, vue par vue
 
@@ -213,16 +213,14 @@ Les deux outils remplissent la même fonction de base, chacun pour son moteur, e
 <tr><th></th><th>Bing Webmaster Tools</th><th>Google Search Console</th></tr>
 </thead>
 <tbody>
-<tr><td><strong>Rapports IA</strong></td><td>AI Performance : citations dans Copilot, les résumés IA de Bing et des partenaires sélectionnés</td><td>Rapports sur les performances de l'IA générative (Search Generative AI performance reports), <a href="https://developers.google.com/search/blog/2026/06/gen-ai-performance-reports">annoncés le 3 juin 2026</a> et étendus à tous les sites, dans le monde entier, au 31 août 2026 : impressions dans les AI Overviews (aperçus IA) et le Mode IA (AI Mode)</td></tr>
+<tr><td><strong>Rapports IA</strong></td><td>AI Performance : citations dans Copilot, les résumés IA de Bing et des partenaires sélectionnés</td><td>Rapports sur les performances de l'IA générative (Search Generative AI performance reports), <a href="https://developers.google.com/search/blog/2026/06/gen-ai-performance-reports">annoncés le 3 juin 2026</a> et étendus à tous les sites, dans le monde entier, au 31 août 2026 : impressions dans les AI Overviews (aperçus IA) et le Mode IA (AI Mode), plus les clics et le taux de clic (CTR) <a href="https://developers.google.com/search/blog/2026/12/search-generative-ai-insights">depuis le 1er décembre 2026</a></td></tr>
 <tr><td><strong>Prévenir le moteur des changements</strong></td><td>IndexNow, plus les sitemaps</td><td>Sitemaps et exploration normale ; Google ne figure pas dans la liste IndexNow</td></tr>
 </tbody>
 </table>
 
-Ces deux rapports IA mesurent des choses différentes. Bing compte des citations, Google compte des impressions dans ses fonctions IA : un chiffre de l'un ne peut pas remplacer celui de l'autre.
+Ces deux rapports IA mesurent des choses différentes. Bing compte des citations, Google compte des impressions dans ses fonctions IA et, depuis le 1er décembre 2026, les clics qu'elles génèrent : un chiffre de l'un ne peut pas remplacer celui de l'autre.
 
 ## Dépannage : une page n'est pas indexée par Bing
-
-Suivez ces étapes dans l'ordre, du contrôle le moins coûteux au ticket de support.
 
 1. **Vérifiez l'accès.** Un `Disallow` trop large, écrit pour tenir les robots d'IA à distance, peut aussi bloquer Bingbot : bloquez par user agent, avec la liste de [notre guide des robots d'exploration d'IA](https://geotoolbox.ai/blog/ai-crawlers). Passez ensuite en revue les règles de pare-feu ou de CDN qui imposent un défi (challenge) aux robots inconnus.
 2. **Inspectez l'URL.** L'outil Inspection d'URL indique quand Bing a découvert, exploré et indexé la page, et l'onglet « URL active » montre ce que voit Bingbot. Si l'inspection affiche « Découverte mais pas analysée » (Bing connaît l'URL sans l'avoir encore explorée ou indexée), corrigez ce que vous trouvez, puis demandez l'indexation dans la limite de votre quota.
@@ -237,17 +235,17 @@ Dans un [fil du 31 juillet 2026 sur des impressions à zéro](https://learn.micr
 
 ## Que faire cette semaine
 
-Vérifiez ou importez le site, soumettez le sitemap, activez IndexNow, puis laissez quelques semaines de données s'accumuler avant de tirer des conclusions. L'outil se justifie à double titre : il vérifie gratuitement que Bing accède à vos pages, et il fournit le décompte de vos [citations Copilot](https://geotoolbox.ai/blog/best-copilot-rank-tracker) tenu par Microsoft lui-même.
+Vérifiez ou importez le site, soumettez le sitemap, activez IndexNow, puis laissez quelques semaines de données s'accumuler avant de tirer des conclusions.
 
 Avant même de lire le rapport, vérifiez une chose : les robots arrivent-ils jusqu'à vos pages ? Notre outil gratuit [robots.txt Tester](https://geotoolbox.ai/tools/robots-txt-tester) contrôle vos chemins pour Bingbot, OAI-SearchBot, PerplexityBot et les autres robots qu'il liste, et affiche la ligne précise à l'origine de chaque verdict.
 
-Pour les moteurs que ce rapport ne nomme pas, [geotoolbox](https://geotoolbox.ai/features/ai-visibility-tracker) exécute vos prompts sur ChatGPT, Perplexity, Gemini, Claude, les fonctions IA de Google et Grok, à intervalles réguliers ; le nombre de moteurs dépend de votre offre. Comme tout outil de suivi, il teste un échantillon de prompts que vous choisissez, et non les requêtes réelles des internautes.
+Pour les moteurs qu'AI Performance ne nomme pas, [geotoolbox](https://geotoolbox.ai/features/ai-visibility-tracker) exécute vos prompts sur ChatGPT, Perplexity, Gemini, Claude, les fonctions IA de Google et Grok, à intervalles réguliers ; le nombre de moteurs dépend de votre offre. Comme tout outil de suivi, il teste un échantillon de prompts que vous choisissez, et non les requêtes réelles des internautes.
 
 ## Foire aux questions
 
 ### Bing est-il encore utilisé ?
 
-Suffisamment pour mériter une vérification avant de trancher. En France, Bing pèse 5,47 % des recherches en septembre 2026 selon StatCounter, et 15,79 % sur ordinateur. Performances de recherche vous montre combien de clics Bing vous a envoyés, sur des plages allant jusqu'à 24 mois, et AI Performance combien de fois Copilot vous a cité.
+Suffisamment pour mériter une vérification avant de trancher. En France, Bing pèse 5,47 % des recherches en septembre 2026 selon StatCounter, et 15,79 % sur ordinateur. Performances de recherche vous montre combien de clics Bing vous a envoyés, sur des plages allant jusqu'à 24 mois, et AI Performance [combien de fois Copilot vous a cité](https://geotoolbox.ai/blog/best-copilot-rank-tracker).
 
 ### Bing Webmaster Tools est-il gratuit ?
 
@@ -278,6 +276,8 @@ Google Search Console. Bing Webmaster Tools en est l'équivalent chez Bing, et i
 - IndexNow, fichier des moteurs participants (consulté le 14 octobre 2026) - `indexnow.org/searchengines.json`
 - OpenAI Help Center, Searching the web with ChatGPT (consulté le 14 octobre 2026) - `help.openai.com/en/articles/9237897-chatgpt-search`
 - Google Search Central Blog, Introducing Search Generative AI performance reports in Search Console (3 juin 2026 ; note ajoutée le 31 août 2026) - `developers.google.com/search/blog/2026/06/gen-ai-performance-reports`
+- Google Search Central Blog, Deeper insights into your Search generative AI and property group performance in Search Console (1er décembre 2026) - `developers.google.com/search/blog/2026/12/search-generative-ai-insights`
+- Bing Webmaster Blog, Bing Webmaster Tools to Remove Disavow Links Feature in October 2023 (21 septembre 2023) - `blogs.bing.com/webmaster/2023/9/Bing-Webmaster-Tools-to-Remove-Disavow-Links-Feature-in-October-2023/`
 - Search Engine Roundtable, Bing Webmaster Tools Gets 24 Months Of Data & More (8 août 2025) - `seroundtable.com/bing-webmaster-tools-gets-24-months-39906.html`
 - Microsoft Q&A, BWT shows my website as indexed successfully, but Bing Search shows no pages or impressions (31 juillet 2026) - `learn.microsoft.com/en-in/answers/questions/5962187/bing-webmaster-tools-shows-my-website-as-indexed-s`
 - StatCounter, Search Engine Market Share in France (septembre 2026, tous appareils, ordinateur et mobile) - `gs.statcounter.com/search-engine-market-share/all/france` ; `gs.statcounter.com/search-engine-market-share/desktop/france` ; `gs.statcounter.com/search-engine-market-share/mobile/france`
@@ -285,4 +285,4 @@ Google Search Console. Bing Webmaster Tools en est l'équivalent chez Bing, et i
 - Ecosia, Search results providers (page mise à jour le 12 août 2026) - `support.ecosia.org/article/579-search-results-providers`
 - Qwant, Politique de confidentialité (consulté le 14 octobre 2026) - `about.qwant.com/legal/confidentialite/`
 - Microsoft Support, Supported languages for Microsoft Copilot (page mise à jour en septembre 2026, consultée le 14 octobre 2026) - `support.microsoft.com/en-us/topic/26de43a1-c176-4908-bef7-29c8c37ac7ce`
-- geotoolbox, observations et captures d'écran de première main sur Bing Webmaster Tools pour geotoolbox.ai (7 et 16 octobre 2026) - données propres
+- geotoolbox, observations et captures d'écran de première main sur Bing Webmaster Tools pour geotoolbox.ai (7 et 16 octobre 2026, puis 5 décembre 2026) - données propres
