@@ -4,9 +4,11 @@
 .barRow{max-width:80rem;margin:0 auto;display:flex;align-items:center;justify-content:center;gap:16px;min-height:54px;padding:8px 52px 8px 20px}
 .barKick{display:flex;align-items:center;gap:8px;padding-right:16px;border-right:1px solid rgba(7,8,8,.28);align-self:stretch;font:500 11px/1 var(--font-mono),"DM Mono",ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
 .dot{width:8px;height:8px;background:#070808;display:inline-block;flex:none}
-.barMsg{min-width:0;font-size:14px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* One line, never an ellipsis: the secondary terms are a second flex item that wraps out of view (clipped) when the
+   line is too short for them, so a longer locale or bigger numbers drop the terms, never cut a word. */
+.barMsg{min-width:0;display:flex;flex-wrap:wrap;align-items:baseline;column-gap:0;height:24px;overflow:hidden;font-size:14px;line-height:24px;white-space:nowrap}
 .barMsg b{font-size:17px;font-weight:800;letter-spacing:-.01em}
-.barMore{font-weight:500}
+.barMore{font-weight:500;padding-left:6px}
 .barShort{display:none;font-size:15px;font-weight:800;letter-spacing:-.01em;white-space:nowrap}
 .cd{display:flex;align-items:center;gap:3px;flex:none}
 .tile{display:flex;align-items:baseline;justify-content:center;gap:2px;min-width:44px;padding:7px 6px 6px;background:#070808;color:#cdff00;font:500 20px/1 var(--font-mono),"DM Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums}
@@ -17,15 +19,15 @@
 .barCta:focus-visible,.barX:focus-visible{outline:2px solid #070808;outline-offset:2px}
 .barCtaShort{display:none}
 .barX{position:absolute;right:10px;top:50%;transform:translateY(-50%);display:flex;align-items:center;justify-content:center;width:32px;height:32px;background:none;border:0;color:#070808;font-size:16px;line-height:1;cursor:pointer}
-@media (max-width:1279px){.barMore{display:none}}
 @media (max-width:1023px){.barKick{display:none}}
 @media (max-width:767px){
- .barRow{justify-content:flex-start;gap:8px;min-height:48px;padding:6px 40px 6px 12px}
+ .barRow{justify-content:flex-start;gap:6px;min-height:48px;padding:6px 38px 6px 12px}
  .barMsg{display:none}.barShort{display:block;font-size:14px;flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
- .tile{min-width:0;padding:6px 4px 5px;font-size:14px}.tile small{display:none}.sep{font-size:12px;padding:0}
- .barCta{min-height:32px;padding:0 10px;font-size:13px}.barCtaLong{display:none}.barCtaShort{display:inline}
+ .tile{min-width:0;padding:6px 3px 5px;font-size:14px}.tile small{display:none}.sep{font-size:12px;padding:0}
+ .barCta{min-height:32px;gap:6px;padding:0 9px;font-size:13px}.barCtaLong{display:none}.barCtaShort{display:inline}
  .barX{right:4px;width:30px}
 }
+@media (max-width:379px){.barRow{padding-left:10px}.barShort{font-size:13px}.barArrow{display:none}}
 @media (prefers-reduced-motion:reduce){.secTile,.secSep{display:none}}
 
 /* /pricing strip (inside the dark page) */

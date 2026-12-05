@@ -84,7 +84,7 @@ function Bar({ c, locale, pathname, onClose }: { c: Campaign; locale: string; pa
         </p>
         <p className={css.barMsg}>
           <b>{big}</b>
-          {more.length > 0 && <span className={css.barMore}>{` · ${more.join(" · ")}`}</span>}
+          {more.length > 0 && <span className={css.barMore}>{`· ${more.join(" · ")}`}</span>}
         </p>
         <p className={css.barShort}>{short}</p>
         <CampaignCountdown c={c} locale={locale} />
@@ -96,7 +96,7 @@ function Bar({ c, locale, pathname, onClose }: { c: Campaign; locale: string; pa
         >
           <span className={css.barCtaLong}>{t.barCta}</span>
           <span className={css.barCtaShort}>{t.barCtaShort}</span>
-          <span aria-hidden="true">→</span>
+          <span className={css.barArrow} aria-hidden="true">→</span>
         </a>
       </div>
       <button

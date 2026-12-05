@@ -27,8 +27,8 @@ export function CampaignStrip({ locale }: { locale: string }) {
         <p className={css.stripKick}>
           <i className={css.dot} aria-hidden="true" />
           <span>{t.kicker}</span>
-          <span aria-hidden="true">·</span>
-          <span>{fill(t.ends, { end: endLabel(c, locale) })}</span>
+          {/* separator travels with the end date, so a wrap never leaves a dangling "·" at a line end */}
+          <span>· {fill(t.ends, { end: endLabel(c, locale) })}</span>
         </p>
         <h2 id="cmp-strip-title" className={css.stripH}>
           <em>{fill(lead.em, leadVars)}</em>
