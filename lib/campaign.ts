@@ -1,0 +1,627 @@
+/**
+ * Flash campaigns (2026-12-05): a reusable, time-boxed new-customer discount run from the app's
+ * campaign table. The SITE only displays it; the backend decides who gets the discount at checkout.
+ *
+ * Flow, per page view (RootShell's banner calls refreshCampaign() on every pathname):
+ *   1. GET /app/?action=campaign_public (credentials omitted, identical for every visitor).
+ *   2. Only when that says live: GET /app/?action=campaign_status (same-origin, never cached) for
+ *      this visitor's eligibility and the server clock.
+ *   3. The visitor sees the offer only when status.eligible AND no stored account-creation time
+ *      (localStorage gt_acct_created) predates the campaign start.
+ * Anything unexpected (non-200, non-JSON, bad shape, slug mismatch, network error) = no campaign.
+ * Nothing here runs on the server: the server snapshot is always null, so static HTML is unchanged
+ * whether or not a campaign is live.
+ *
+ * All copy for the campaign surfaces lives in this file (not messages/*.json), with {placeholders}
+ * filled from the live payload, so a new run needs no copy edit unless the wording changes.
+ */
+import { isEuroLocale } from "@/lib/i18n/currency"
+import { fmtPromoAmount } from "@/lib/promo"
+
+export type CampaignOffers = {
+  annual?: { pct: number }
+  monthly?: { pct: number; months: number }
+}
+
+export type Campaign = {
+  slug: string
+  startsMs: number
+  endsMs: number
+  trialOff: boolean
+  offers: CampaignOffers
+  /** server clock minus browser clock, in ms (0 in preview) */
+  offsetMs: number
+  preview: boolean
+}
+
+const PUBLIC_URL = "/app/?action=campaign_public"
+const STATUS_URL = "/app/?action=campaign_status"
+const ACCT_KEY = "gt_acct_created"
+const FETCH_TIMEOUT_MS = 8000
+const SLUG_RE = /^[a-z0-9-]{3,24}$/
+
+// ---------------------------------------------------------------------------------------------
+// Parsing (fail closed)
+// ---------------------------------------------------------------------------------------------
+
+type PublicLive = { slug: string; startsMs: number; endsMs: number; trialOff: boolean; offers: CampaignOffers }
+
+const isObj = (x: unknown): x is Record<string, unknown> => typeof x === "object" && x !== null && !Array.isArray(x)
+const isPct = (x: unknown): x is number => typeof x === "number" && Number.isInteger(x) && x >= 1 && x <= 90
+
+function parseOffers(x: unknown): CampaignOffers | null {
+  if (!isObj(x)) return null
+  const out: CampaignOffers = {}
+  if (x.annual !== undefined) {
+    if (!isObj(x.annual) || !isPct(x.annual.pct)) return null
+    out.annual = { pct: x.annual.pct }
+  }
+  if (x.monthly !== undefined) {
+    const m = x.monthly
+    if (!isObj(m) || !isPct(m.pct)) return null
+    const months = m.months
+    if (typeof months !== "number" || !Number.isInteger(months) || months < 1 || months > 24) return null
+    out.monthly = { pct: m.pct, months }
+  }
+  return out.annual || out.monthly ? out : null
+}
+
+/** campaign_public body → live campaign, or null for {live:false} and for anything malformed. */
+export function parsePublic(x: unknown): PublicLive | null {
+  if (!isObj(x) || x.live !== true) return null
+  if (typeof x.slug !== "string" || !SLUG_RE.test(x.slug)) return null
+  const startsMs = typeof x.starts_at === "string" ? Date.parse(x.starts_at) : NaN
+  const endsMs = typeof x.ends_at === "string" ? Date.parse(x.ends_at) : NaN
+  if (!Number.isFinite(startsMs) || !Number.isFinite(endsMs) || endsMs <= startsMs) return null
+  if (typeof x.trial_off !== "boolean") return null
+  const offers = parseOffers(x.offers)
+  if (!offers) return null
+  return { slug: x.slug, startsMs, endsMs, trialOff: x.trial_off, offers }
+}
+
+type Status = { live: boolean; slug: string | null; serverNowS: number; eligible: boolean; accountCreatedS: number | null }
+
+export function parseStatus(x: unknown): Status | null {
+  if (!isObj(x) || typeof x.live !== "boolean") return null
+  const serverNowS = x.server_now
+  if (typeof serverNowS !== "number" || !Number.isFinite(serverNowS) || serverNowS <= 0) return null
+  if (!x.live) return { live: false, slug: null, serverNowS, eligible: false, accountCreatedS: null }
+  if (typeof x.slug !== "string" || typeof x.eligible !== "boolean") return null
+  const acct = x.account_created_at
+  const accountCreatedS = typeof acct === "number" && Number.isFinite(acct) && acct > 0 ? acct : null
+  return { live: true, slug: x.slug, serverNowS, eligible: x.eligible, accountCreatedS }
+}
+
+// ---------------------------------------------------------------------------------------------
+// Store (module-level; read through useCampaign() in components/campaign/use-campaign.ts)
+// ---------------------------------------------------------------------------------------------
+
+let current: Campaign | null = null
+const listeners = new Set<() => void>()
+let seq = 0
+let endTimer: ReturnType<typeof setTimeout> | null = null
+let previewBase: number | null = null
+
+function emit() {
+  for (const l of listeners) l()
+}
+
+function sameCampaign(a: Campaign | null, b: Campaign | null): boolean {
+  if (a === null || b === null) return a === b
+  return (
+    a.slug === b.slug &&
+    a.startsMs === b.startsMs &&
+    a.endsMs === b.endsMs &&
+    a.trialOff === b.trialOff &&
+    JSON.stringify(a.offers) === JSON.stringify(b.offers) &&
+    Math.abs(a.offsetMs - b.offsetMs) < 2000
+  )
+}
+
+function setCampaign(nextIn: Campaign | null) {
+  if (endTimer) {
+    clearTimeout(endTimer)
+    endTimer = null
+  }
+  const next = nextIn && msLeft(nextIn) > 0 ? nextIn : null
+  // Keep the same object reference when nothing changed, so useSyncExternalStore does not re-render.
+  const changed = !sameCampaign(current, next)
+  if (changed) current = next
+  if (current) {
+    // Flip every surface off at the end of the window, even with no further page view.
+    const wait = Math.min(msLeft(current) + 50, 2_000_000_000)
+    endTimer = setTimeout(() => setCampaign(null), wait)
+  }
+  if (changed) emit()
+}
+
+export function subscribeCampaign(cb: () => void): () => void {
+  listeners.add(cb)
+  return () => {
+    listeners.delete(cb)
+  }
+}
+export const getCampaign = (): Campaign | null => current
+export const getServerCampaign = (): Campaign | null => null
+
+/** Milliseconds until the campaign ends, on the server's clock. */
+export function msLeft(c: Campaign, now: number = Date.now()): number {
+  return Math.max(0, c.endsMs - (now + c.offsetMs))
+}
+
+function previewAllowed(): boolean {
+  try {
+    const h = window.location.hostname
+    if (!(h === "localhost" || h === "127.0.0.1" || h.endsWith(".vercel.app"))) return false
+    return new URLSearchParams(window.location.search).get("cmp-preview") === "1"
+  } catch {
+    return false
+  }
+}
+
+/** QA preview: a built-in fake run (50% year one / 40% × 3 months, ends in 13 h). Never on geotoolbox.ai. */
+function previewCampaign(): Campaign {
+  if (previewBase === null) previewBase = Date.now()
+  return {
+    slug: "cmp-preview",
+    startsMs: previewBase - 11 * 3600_000,
+    endsMs: previewBase + 13 * 3600_000,
+    trialOff: true,
+    offers: { annual: { pct: 50 }, monthly: { pct: 40, months: 3 } },
+    offsetMs: 0,
+    preview: true,
+  }
+}
+
+async function getJson(url: string, credentials: RequestCredentials, cache: RequestCache): Promise<unknown> {
+  const ctl = new AbortController()
+  const t = setTimeout(() => ctl.abort(), FETCH_TIMEOUT_MS)
+  try {
+    const r = await fetch(url, { credentials, cache, signal: ctl.signal, headers: { Accept: "application/json" } })
+    if (!r.ok) return null
+    const type = r.headers.get("content-type") ?? ""
+    if (!type.includes("json")) return null
+    return await r.json()
+  } catch {
+    return null
+  } finally {
+    clearTimeout(t)
+  }
+}
+
+function siteEligible(status: Status, startsMs: number): boolean {
+  if (!status.eligible) return false
+  try {
+    if (status.accountCreatedS !== null) localStorage.setItem(ACCT_KEY, String(Math.floor(status.accountCreatedS)))
+    const stored = Number(localStorage.getItem(ACCT_KEY) ?? "")
+    if (Number.isFinite(stored) && stored > 0 && stored * 1000 < startsMs) return false
+  } catch {
+    /* storage blocked: rely on the server's answer */
+  }
+  return true
+}
+
+/** Re-read the campaign for this page view. Safe to call often; a newer call always wins. */
+export async function refreshCampaign(): Promise<void> {
+  if (typeof window === "undefined") return
+  const my = ++seq
+  if (previewBase !== null || previewAllowed()) {
+    setCampaign(previewCampaign())
+    return
+  }
+  const pub = parsePublic(await getJson(PUBLIC_URL, "omit", "default"))
+  if (my !== seq) return
+  if (!pub) {
+    setCampaign(null)
+    return
+  }
+  const t0 = Date.now()
+  const status = parseStatus(await getJson(STATUS_URL, "same-origin", "no-store"))
+  if (my !== seq) return
+  if (!status || !status.live || status.slug !== pub.slug || !siteEligible(status, pub.startsMs)) {
+    setCampaign(null)
+    return
+  }
+  const t1 = Date.now()
+  const offsetMs = status.serverNowS * 1000 - Math.round((t0 + t1) / 2)
+  setCampaign({ ...pub, offsetMs, preview: false })
+}
+
+// ---------------------------------------------------------------------------------------------
+// Price math (every number comes from lib/plans.ts; math in whole cents)
+// ---------------------------------------------------------------------------------------------
+
+/** First-year total on an annual plan: list yearly price minus pct, to the cent. */
+export const annualYearOne = (priceYearly: number, pct: number): number => Math.round(priceYearly * (100 - pct)) / 100
+/** That total shown per month, to the cent. */
+export const perMonthOf = (yearTotal: number): number => Math.round((yearTotal * 100) / 12) / 100
+/** Discounted monthly price for the first N months, to the cent. */
+export const monthlyDiscounted = (priceMonthly: number, pct: number): number => Math.round(priceMonthly * (100 - pct)) / 100
+
+/** "$39.50" · "39,50 €" · "€ 39,50". Same number formatting as the pricing cards. */
+export function cmpMoney(n: number, locale: string): string {
+  const amount = fmtPromoAmount(n, locale)
+  if (!isEuroLocale(locale)) return `$${amount}`
+  return locale === "nl" ? `€ ${amount}` : `${amount} €`
+}
+
+// ---------------------------------------------------------------------------------------------
+// Copy
+// ---------------------------------------------------------------------------------------------
+
+export type CmpLocale = "en" | "fr" | "es" | "de"
+export const cmpLocale = (l: string | undefined): CmpLocale => (l === "fr" || l === "es" || l === "de" ? l : "en")
+
+export const fill = (tpl: string, vars: Record<string, string>): string =>
+  tpl.replace(/\{(\w+)\}/g, (m, k: string) => vars[k] ?? m)
+
+type Copy = {
+  /** "3 months" */
+  months: (n: number) => string
+  /** "first 3 months" (the words that follow "your") */
+  firstMonths: (n: number) => string
+  pct: (n: number) => string
+  kicker: string
+  ends: string
+  barAnnual: string
+  barMonthly: string
+  barMoreMonthly: string
+  barNoTrial: string
+  barShortAnnual: string
+  barShortMonthly: string
+  barCta: string
+  barCtaShort: string
+  dismiss: string
+  cdUnits: [string, string, string]
+  cdUnitsLong: [string, string, string]
+  cdLabel: string
+  stripAnnual: { em: string; rest: string }
+  stripMonthlyOnly: { em: string; rest: string }
+  stripMonthlySecond: string
+  termNew: string
+  termBilled: string
+  termBilledRest: string
+  termThen: string
+  pillAnnual: string
+  pillMonthly: string
+  subAnnualToday: string
+  subAnnual: string
+  subAnnualThen: string
+  subMonthlyToday: string
+  subMonthly: string
+  subMonthlyThen: string
+  cardCta: string
+  cardNote: string
+  toggleBadge: string
+  navUpTo: string
+  navGet: string
+  heroMicro: string
+  diyItem: string
+  closeBody: string
+  finalH2: string
+  finalBody: string
+  faq0q: string
+  faq0a: string
+  faq1a: string
+  /** sentence parts for {terms} in the FAQ answers */
+  termsAnnual: string
+  termsMonthly: string
+  termsJoin: string
+  compareCell: string
+  inlineText: string
+}
+
+const pctEn = (n: number) => `${n}%`
+
+export const CAMPAIGN_COPY: Record<CmpLocale, Copy> = {
+  en: {
+    months: (n) => (n === 1 ? "1 month" : `${n} months`),
+    firstMonths: (n) => (n === 1 ? "first month" : `first ${n} months`),
+    pct: pctEn,
+    kicker: "24-hour offer · new accounts",
+    ends: "ends {end}",
+    barAnnual: "{pct} off your first year",
+    barMonthly: "{pct} off your {first}",
+    barMoreMonthly: "{pct} off {months} on monthly",
+    barNoTrial: "billed today, no free trial",
+    barShortAnnual: "{pct} off year one",
+    barShortMonthly: "{pct} off {months}",
+    barCta: "See prices",
+    barCtaShort: "Prices",
+    dismiss: "Dismiss offer",
+    cdUnits: ["H", "M", "S"],
+    cdUnitsLong: ["HRS", "MIN", "SEC"],
+    cdLabel: "Offer ends in",
+    stripAnnual: { em: "{pct} off", rest: " your first year on annual plans." },
+    stripMonthlyOnly: { em: "{pct} off", rest: " your {first} on monthly plans." },
+    stripMonthlySecond: " {pct} off your {first} on monthly.",
+    termNew: "New accounts only",
+    termBilled: "Billed today",
+    termBilledRest: " · no free trial during this offer",
+    termThen: "Then list price · cancel any time",
+    pillAnnual: "−{pct} · year one",
+    pillMonthly: "−{pct} · {months}",
+    subAnnualToday: "billed today: {total} for year one",
+    subAnnual: "{total} for year one",
+    subAnnualThen: "then {full}/yr",
+    subMonthlyToday: "billed today: {price}/mo for {months}",
+    subMonthly: "{price}/mo for {months}",
+    subMonthlyThen: "then {full}/mo",
+    cardCta: "Get {plan} · {amount} today",
+    cardNote: "Billed today · no free trial during this offer",
+    toggleBadge: "−{pct}",
+    navUpTo: "Up to {pct} off",
+    navGet: "Get {pct} off",
+    heroMicro: "24-hour offer: {lead} · billed today · no free trial",
+    diyItem: "{lead} · billed today, no free trial",
+    closeBody: "Get your free AI visibility score with no card, take {lead} with our 24-hour offer, or book a call.",
+    finalH2: "{lead}, for 24 hours",
+    finalBody: "One credit pool across every tool. New accounts only: billed today, no free trial during this offer, cancel any time.",
+    faq0q: "Is there a free trial during the 24-hour offer?",
+    faq0a: "No. During this offer new accounts pay today at the discounted price: {terms}, then list price. You can cancel any time. Outside the offer, Starter, Plus, Pro and Growth start with a 7-day free trial.",
+    faq1a: "Yes, a card is needed. During this 24-hour offer you are billed today and there is no free trial: {terms}, then list price. Plans bill monthly or annually, and you can cancel any time.",
+    termsAnnual: "{pct} off the first year on annual plans",
+    termsMonthly: "{pct} off the {first} on monthly plans",
+    termsJoin: " and ",
+    compareCell: "Not during offer",
+    inlineText: "Comparing tools? See it on your own domain first — one scan across up to 8 AI engines. 24-hour offer for new accounts: {pct} off your {first}.",
+  },
+  fr: {
+    months: (n) => `${n} mois`,
+    firstMonths: (n) => (n === 1 ? "premier mois" : `${n} premiers mois`),
+    pct: (n) => `−${n} %`,
+    kicker: "Offre 24 h · nouveaux comptes",
+    ends: "fin {end}",
+    barAnnual: "{pct} sur votre 1re année",
+    barMonthly: "{pct} sur vos {first}",
+    barMoreMonthly: "{pct} pendant {months} en mensuel",
+    barNoTrial: "facturé aujourd’hui, sans essai gratuit",
+    barShortAnnual: "{pct} la 1re année",
+    barShortMonthly: "{pct} pendant {months}",
+    barCta: "Voir les prix",
+    barCtaShort: "Prix",
+    dismiss: "Fermer l’offre",
+    cdUnits: ["H", "M", "S"],
+    cdUnitsLong: ["H", "MIN", "S"],
+    cdLabel: "Fin de l’offre dans",
+    stripAnnual: { em: "{pct}", rest: " sur votre première année en annuel." },
+    stripMonthlyOnly: { em: "{pct}", rest: " sur vos {first} en mensuel." },
+    stripMonthlySecond: " {pct} sur vos {first} en mensuel.",
+    termNew: "Nouveaux comptes uniquement",
+    termBilled: "Facturé aujourd’hui",
+    termBilledRest: " · pas d’essai gratuit pendant l’offre",
+    termThen: "Puis prix catalogue · résiliable à tout moment",
+    pillAnnual: "{pct} · 1re année",
+    pillMonthly: "{pct} · {months}",
+    subAnnualToday: "facturé aujourd’hui : {total} la 1re année",
+    subAnnual: "{total} la 1re année",
+    subAnnualThen: "puis {full}/an",
+    subMonthlyToday: "facturé aujourd’hui : {price}/mois pendant {months}",
+    subMonthly: "{price}/mois pendant {months}",
+    subMonthlyThen: "puis {full}/mois",
+    cardCta: "{plan} · {amount} aujourd’hui",
+    cardNote: "Facturé aujourd’hui · pas d’essai gratuit pendant l’offre",
+    toggleBadge: "{pct}",
+    navUpTo: "Jusqu’à {pct}",
+    navGet: "{pct} aujourd’hui",
+    heroMicro: "Offre 24 h : {lead} · facturé aujourd’hui · sans essai gratuit",
+    diyItem: "{lead} · facturé aujourd’hui, sans essai gratuit",
+    closeBody: "Obtenez votre score de visibilité IA gratuit sans carte, profitez de {lead} avec notre offre 24 h, ou réservez un appel.",
+    finalH2: "{lead}, pendant 24 heures",
+    finalBody: "Un seul pool de crédits pour tous les outils. Nouveaux comptes uniquement : facturé aujourd’hui, pas d’essai gratuit pendant l’offre, résiliable à tout moment.",
+    faq0q: "Y a-t-il un essai gratuit pendant l’offre 24 h ?",
+    faq0a: "Non. Pendant l’offre, les nouveaux comptes paient aujourd’hui le prix réduit : {terms}, puis le prix catalogue. Vous pouvez résilier à tout moment. En dehors de l’offre, Starter, Plus, Pro et Growth commencent par 7 jours d’essai gratuit.",
+    faq1a: "Oui, une carte est nécessaire. Pendant cette offre 24 h, vous êtes facturé aujourd’hui, sans essai gratuit : {terms}, puis le prix catalogue. Les offres se facturent au mois ou à l’année, et vous pouvez résilier à tout moment.",
+    termsAnnual: "{pct} sur la première année en annuel",
+    termsMonthly: "{pct} sur les {first} en mensuel",
+    termsJoin: " et ",
+    compareCell: "Pas pendant l’offre",
+    inlineText: "Vous comparez les outils ? Voyez d’abord le vôtre à l’œuvre : un scan sur jusqu’à 8 moteurs d’IA. Offre 24 h pour les nouveaux comptes : {pct} sur vos {first}.",
+  },
+  es: {
+    months: (n) => (n === 1 ? "1 mes" : `${n} meses`),
+    firstMonths: (n) => (n === 1 ? "primer mes" : `primeros ${n} meses`),
+    pct: (n) => `−${n} %`,
+    kicker: "Oferta 24 h · cuentas nuevas",
+    ends: "termina {end}",
+    barAnnual: "{pct} en tu primer año",
+    barMonthly: "{pct} en tus {first}",
+    barMoreMonthly: "{pct} durante {months} en mensual",
+    barNoTrial: "se cobra hoy, sin prueba gratis",
+    barShortAnnual: "{pct} el primer año",
+    barShortMonthly: "{pct} durante {months}",
+    barCta: "Ver precios",
+    barCtaShort: "Precios",
+    dismiss: "Cerrar oferta",
+    cdUnits: ["H", "M", "S"],
+    cdUnitsLong: ["H", "MIN", "S"],
+    cdLabel: "La oferta termina en",
+    stripAnnual: { em: "{pct}", rest: " en tu primer año con los planes anuales." },
+    stripMonthlyOnly: { em: "{pct}", rest: " en tus {first} con los planes mensuales." },
+    stripMonthlySecond: " {pct} en tus {first} en mensual.",
+    termNew: "Solo cuentas nuevas",
+    termBilled: "Se cobra hoy",
+    termBilledRest: " · sin prueba gratis durante la oferta",
+    termThen: "Después, precio de lista · cancela cuando quieras",
+    pillAnnual: "{pct} · primer año",
+    pillMonthly: "{pct} · {months}",
+    subAnnualToday: "se cobra hoy: {total} el primer año",
+    subAnnual: "{total} el primer año",
+    subAnnualThen: "luego {full}/año",
+    subMonthlyToday: "se cobra hoy: {price}/mes durante {months}",
+    subMonthly: "{price}/mes durante {months}",
+    subMonthlyThen: "luego {full}/mes",
+    cardCta: "{plan} · {amount} hoy",
+    cardNote: "Se cobra hoy · sin prueba gratis durante la oferta",
+    toggleBadge: "{pct}",
+    navUpTo: "Hasta {pct}",
+    navGet: "{pct} hoy",
+    heroMicro: "Oferta 24 h: {lead} · se cobra hoy · sin prueba gratis",
+    diyItem: "{lead} · se cobra hoy, sin prueba gratis",
+    closeBody: "Consigue tu puntuación de visibilidad en IA gratis y sin tarjeta, aprovecha {lead} con nuestra oferta de 24 h o reserva una llamada.",
+    finalH2: "{lead}, durante 24 horas",
+    finalBody: "Una sola bolsa de créditos para todas las herramientas. Solo cuentas nuevas: se cobra hoy, sin prueba gratis durante la oferta, cancela cuando quieras.",
+    faq0q: "¿Hay prueba gratis durante la oferta de 24 h?",
+    faq0a: "No. Durante la oferta, las cuentas nuevas pagan hoy el precio rebajado: {terms}, y después el precio de lista. Puedes cancelar cuando quieras. Fuera de la oferta, Starter, Plus, Pro y Growth empiezan con una prueba gratis de 7 días.",
+    faq1a: "Sí, se necesita tarjeta. Durante esta oferta de 24 h se cobra hoy y no hay prueba gratis: {terms}, y después el precio de lista. Los planes se facturan mensual o anualmente y puedes cancelar cuando quieras.",
+    termsAnnual: "{pct} en el primer año con los planes anuales",
+    termsMonthly: "{pct} en los {first} con los planes mensuales",
+    termsJoin: " y ",
+    compareCell: "No durante la oferta",
+    inlineText: "¿Estás comparando herramientas? Compruébalo primero en tu propio dominio: un escaneo en hasta 8 motores de IA. Oferta de 24 h para cuentas nuevas: {pct} en tus {first}.",
+  },
+  de: {
+    months: (n) => (n === 1 ? "1 Monat" : `${n} Monate`),
+    firstMonths: (n) => (n === 1 ? "ersten Monat" : `ersten ${n} Monate`),
+    pct: (n) => `−${n} %`,
+    kicker: "24-Stunden-Angebot · neue Konten",
+    ends: "endet {end}",
+    barAnnual: "{pct} auf dein erstes Jahr",
+    barMonthly: "{pct} auf deine {first}",
+    barMoreMonthly: "{pct} für {months} bei monatlicher Zahlung",
+    barNoTrial: "heute fällig, keine Testphase",
+    barShortAnnual: "{pct} im 1. Jahr",
+    barShortMonthly: "{pct} für {months}",
+    barCta: "Preise ansehen",
+    barCtaShort: "Preise",
+    dismiss: "Angebot schließen",
+    cdUnits: ["H", "M", "S"],
+    cdUnitsLong: ["STD", "MIN", "SEK"],
+    cdLabel: "Angebot endet in",
+    stripAnnual: { em: "{pct}", rest: " auf dein erstes Jahr bei jährlicher Zahlung." },
+    stripMonthlyOnly: { em: "{pct}", rest: " auf deine {first} bei monatlicher Zahlung." },
+    stripMonthlySecond: " {pct} auf deine {first} bei monatlicher Zahlung.",
+    termNew: "Nur für neue Konten",
+    termBilled: "Heute fällig",
+    termBilledRest: " · keine kostenlose Testphase während des Angebots",
+    termThen: "Danach Listenpreis · jederzeit kündbar",
+    pillAnnual: "{pct} · 1. Jahr",
+    pillMonthly: "{pct} · {months}",
+    subAnnualToday: "heute fällig: {total} für das 1. Jahr",
+    subAnnual: "{total} für das 1. Jahr",
+    subAnnualThen: "danach {full}/Jahr",
+    subMonthlyToday: "heute fällig: {price}/Monat für {months}",
+    subMonthly: "{price}/Monat für {months}",
+    subMonthlyThen: "danach {full}/Monat",
+    cardCta: "{plan} · heute {amount}",
+    cardNote: "Heute fällig · keine kostenlose Testphase während des Angebots",
+    toggleBadge: "{pct}",
+    navUpTo: "Bis zu {pct}",
+    navGet: "{pct} sichern",
+    heroMicro: "24-Stunden-Angebot: {lead} · heute fällig · keine Testphase",
+    diyItem: "{lead} · heute fällig, keine Testphase",
+    closeBody: "Hol dir deinen kostenlosen KI-Sichtbarkeits-Score ohne Karte, sichere dir mit unserem 24-Stunden-Angebot {lead} oder buche ein Gespräch.",
+    finalH2: "{lead}, nur 24 Stunden",
+    finalBody: "Ein Credit-Pool für alle Tools. Nur für neue Konten: heute fällig, keine kostenlose Testphase während des Angebots, jederzeit kündbar.",
+    faq0q: "Gibt es während des 24-Stunden-Angebots eine kostenlose Testphase?",
+    faq0a: "Nein. Während des Angebots zahlen neue Konten heute den reduzierten Preis: {terms}, danach den Listenpreis. Du kannst jederzeit kündigen. Außerhalb des Angebots starten Starter, Plus, Pro und Growth mit einer 7-tägigen kostenlosen Testphase.",
+    faq1a: "Ja, eine Karte ist nötig. Während dieses 24-Stunden-Angebots ist die Zahlung heute fällig, eine Testphase gibt es nicht: {terms}, danach den Listenpreis. Tarife werden monatlich oder jährlich abgerechnet, und du kannst jederzeit kündigen.",
+    termsAnnual: "{pct} auf das erste Jahr bei jährlicher Zahlung",
+    termsMonthly: "{pct} auf die {first} bei monatlicher Zahlung",
+    termsJoin: " und ",
+    compareCell: "Nicht im Angebot",
+    inlineText: "Du vergleichst Tools? Sieh dir das Ergebnis zuerst an deiner eigenen Domain an: ein Scan über bis zu 8 KI-Engines. 24-Stunden-Angebot für neue Konten: {pct} auf deine {first}.",
+  },
+}
+
+export const campaignCopy = (locale: string | undefined): Copy => CAMPAIGN_COPY[cmpLocale(locale)]
+
+/** Visitor-local end time, e.g. "Sat, Dec 12, 11:59 PM PST". Client-only (time zone of the browser). */
+export function endLabel(c: Campaign, locale: string): string {
+  const tag = { en: "en-US", fr: "fr-FR", es: "es-ES", de: "de-DE" }[cmpLocale(locale)]
+  try {
+    return new Intl.DateTimeFormat(tag, { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit", timeZoneName: "short" }).format(new Date(c.endsMs))
+  } catch {
+    return new Date(c.endsMs).toUTCString()
+  }
+}
+
+/** The largest discount on offer (what "Up to X% off" quotes). */
+export const maxPct = (c: Campaign): number => Math.max(c.offers.annual?.pct ?? 0, c.offers.monthly?.pct ?? 0)
+
+/** "50% off your first year" (annual leads), else "40% off your first 3 months". */
+export function leadText(c: Campaign, locale: string): string {
+  const t = campaignCopy(locale)
+  if (c.offers.annual) return fill(t.barAnnual, { pct: t.pct(c.offers.annual.pct) })
+  const m = c.offers.monthly!
+  return fill(t.barMonthly, { pct: t.pct(m.pct), first: t.firstMonths(m.months) })
+}
+
+/** Header / page CTA label: "Up to 50% off" when the two offers differ, else "Get 50% off". */
+export function offerCtaLabel(c: Campaign, locale: string): string {
+  const t = campaignCopy(locale)
+  const a = c.offers.annual?.pct
+  const m = c.offers.monthly?.pct
+  if (a !== undefined && m !== undefined && a !== m) return fill(t.navUpTo, { pct: t.pct(maxPct(c)) })
+  return fill(t.navGet, { pct: t.pct(maxPct(c)) })
+}
+
+function termsSentence(c: Campaign, locale: string): string {
+  const t = campaignCopy(locale)
+  const parts: string[] = []
+  if (c.offers.annual) parts.push(fill(t.termsAnnual, { pct: t.pct(c.offers.annual.pct) }))
+  if (c.offers.monthly) parts.push(fill(t.termsMonthly, { pct: t.pct(c.offers.monthly.pct), first: t.firstMonths(c.offers.monthly.months) }))
+  return parts.join(t.termsJoin)
+}
+
+/**
+ * Text swaps for static (server-rendered) copy. Each returns null when the swap does not apply to
+ * this campaign, so the server text stays. Trial wording swaps need a trial-off run.
+ */
+export type SwapKey =
+  | "heroMicro"
+  | "diyItem"
+  | "closeBody"
+  | "trialCta"
+  | "finalH2"
+  | "finalBody"
+  | "faq0q"
+  | "faq0a"
+  | "faq1a"
+  | "compareCell"
+
+export function swapText(k: SwapKey, c: Campaign, locale: string): string | null {
+  const t = campaignCopy(locale)
+  const lead = leadText(c, locale)
+  if (!c.trialOff) return null
+  switch (k) {
+    case "heroMicro":
+      return fill(t.heroMicro, { lead })
+    case "diyItem":
+      return fill(t.diyItem, { lead })
+    case "closeBody":
+      return fill(t.closeBody, { lead })
+    case "trialCta":
+      return offerCtaLabel(c, locale)
+    case "finalH2":
+      return fill(t.finalH2, { lead })
+    case "finalBody":
+      return t.finalBody
+    case "faq0q":
+      return t.faq0q
+    case "faq0a":
+      return fill(t.faq0a, { terms: termsSentence(c, locale) })
+    case "faq1a":
+      return fill(t.faq1a, { terms: termsSentence(c, locale) })
+    case "compareCell":
+      return t.compareCell
+  }
+}
+
+/** Blog CTAs land on interval=monthly, so they quote the MONTHLY offer only (null when there is none). */
+export function blogOffer(c: Campaign | null, locale: string): { text: string; button: string } | null {
+  if (!c || !c.offers.monthly) return null
+  const t = campaignCopy(locale)
+  const m = c.offers.monthly
+  return {
+    text: fill(t.inlineText, { pct: t.pct(m.pct), first: t.firstMonths(m.months) }),
+    button: fill(t.navGet, { pct: t.pct(m.pct) }),
+  }
+}
+
+/** Drop the sentences that promise a free trial (server-side, for static copy shown during a trial-off run). */
+export function withoutTrialSentences(text: string): string | null {
+  const parts = text.split(/(?<=[.!?])\s+/)
+  const kept = parts.filter((s) => !/\b(free trial|trial)\b|essai|prueba|Testphase|testen/i.test(s))
+  return kept.length === parts.length || kept.length === 0 ? null : kept.join(" ")
+}
