@@ -9,7 +9,8 @@ import { cn } from "@/lib/utils"
 import { localizeNavHref } from "@/lib/i18n/nav"
 import { currencyParam } from "@/lib/i18n/currency"
 import headerStyles from "./header.module.css"
-import { BfNavPill } from "@/components/services/black-friday-services"
+import { useCampaign } from "@/components/campaign/use-campaign"
+import { offerCtaLabel } from "@/lib/campaign"
 
 export function Header({ nav, locale = "en" }: { nav?: Record<string, string>; locale?: string }) {
   // Keeps chrome links inside the visitor's locale. A no-op on `en`, and a
@@ -30,7 +31,9 @@ export function Header({ nav, locale = "en" }: { nav?: Record<string, string>; l
   // No plan= here: the server defaults to Plus, and an explicit plan param marks a REAL choice
   // (signup provenance `plan_explicit`). Pricing cards still pass their own plan.
   const startHref = `${siteConfig.appSignupUrl}&ref=${isHomepage ? "home-header" : "nav-header"}${currencyParam(locale)}`
-  const startLabel = nav?.startFree ?? "Start free trial"
+  // Flash campaign: the same door, labelled with the offer ("Up to 50% off") while an eligible campaign is shown.
+  const campaign = useCampaign()
+  const startLabel = campaign ? offerCtaLabel(campaign, locale) : nav?.startFree ?? "Start free trial"
   const trackStart = () => { if (isHomepage) trackEvent("app_cta_click", { placement: "home_header", cta_target: startHref, locale, design_version: "home_v4" }) }
 
   const [mobileOpen, setMobileOpen] = useState(false)
@@ -165,7 +168,6 @@ export function Header({ nav, locale = "en" }: { nav?: Record<string, string>; l
             className="flex min-h-[40px] items-center rounded-md px-2 lg:px-3 text-[13px] font-medium text-gray-700 transition-colors hover:text-gray-900 hover:bg-gray-50"
           >
             {nav?.pricing ?? "Pricing"}
-            <BfNavPill locale={locale} className="hidden lg:inline" />
           </Link>
 
           <Link
@@ -293,7 +295,6 @@ export function Header({ nav, locale = "en" }: { nav?: Record<string, string>; l
               className="rounded-lg px-2 py-3 text-sm font-medium text-gray-900 hover:bg-gray-50"
             >
               {nav?.pricing ?? "Pricing"}
-              <BfNavPill locale={locale} />
             </Link>
 
             <Link

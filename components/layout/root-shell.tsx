@@ -1,12 +1,7 @@
 import localFont from "next/font/local"
 import { Header } from "@/components/layout/header"
 import { Footer } from "@/components/layout/footer"
-import { PromoBanner } from "@/components/layout/promo-banner"
-import { ExitIntentPopup } from "@/components/layout/exit-intent-popup"
-import { SaleBanner } from "@/components/layout/sale-banner"
-import { AnnualBonusBanner } from "@/components/layout/annual-bonus-banner"
-import { BlackFridayBanner } from "@/components/layout/black-friday-banner"
-import { BlackFridayExitPopup } from "@/components/layout/black-friday-exit-popup"
+import { CampaignBanner } from "@/components/campaign/campaign-banner"
 import { ReportExitPopup } from "@/components/layout/report-exit-popup"
 import { ConsentManager } from "@/components/consent/consent-manager"
 import { ImageLightbox } from "@/components/ui/image-lightbox"
@@ -93,14 +88,9 @@ export function RootShell({
     >
       <body className="min-h-full flex flex-col antialiased">
         <a href="#main-content" className="skip-link">{common?.skipToContent ?? "Skip to main content"}</a>
-        <PromoBanner locale={locale} />
-        {/* SG_SALE_OCT30_V1 (2026-10-24): October sale banner, hides itself after 2026-10-31. Replaces the free-scan
-            banner (components/layout/scan-banner.tsx, LIVE=false, no longer mounted). */}
-        <SaleBanner locale={locale} />
-        {/* SG_ANNUAL_BONUS_NOV15_V1 (2026-11-09): free audit + 30-min call with annual plans, hides itself after Sun Nov 15 midnight PT. */}
-        <AnnualBonusBanner locale={locale} />
-        {/* SG_BF2026_V1 (2026-11-16): Black Friday teaser until Mon Nov 23 00:00 PT, then the live offer until Wed Dec 2 23:59:59 PT; hides itself outside that window. */}
-        <BlackFridayBanner locale={locale} />
+        {/* Flash campaign bar (2026-12-05): client-only, renders nothing unless the app reports a live campaign this
+            visitor is eligible for. Replaces the dated promo/sale/bonus/Black Friday bars, which are no longer mounted. */}
+        <CampaignBanner locale={locale} />
         <Header nav={nav} locale={locale} />
         <main id="main-content" className="flex-1">{children}</main>
         <Footer nav={nav} footer={footer} locale={locale} />
@@ -114,11 +104,6 @@ export function RootShell({
         {/* SG_SERVICE_CLICKS_V1: one delegated listener counting book_call_click (calendly.com links) and
             service_buy_click (/app/?action=service_checkout links) on every page of both root layouts. */}
         <CtaClickTracker />
-        {/* SG_PROMO_EXIT_V1: last-chance founding-offer popup, desktop-only
-            exit-intent trigger. See components/layout/exit-intent-popup.tsx. */}
-        <ExitIntentPopup locale={locale} />
-        {/* SG_BF2026_EXIT_V1: Black Friday exit-intent (desktop, once, hidden on /pricing /app /services). */}
-        <BlackFridayExitPopup locale={locale} />
         {/* SG_REPORT_EXIT_V1: EN-only, desktop-only; stands down while a discount campaign is live. */}
         <ReportExitPopup locale={locale} />
       </body>

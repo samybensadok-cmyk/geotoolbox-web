@@ -4,6 +4,8 @@ import Link from "next/link"
 import { trackEvent } from "@/lib/analytics"
 import { promoQuery, resolveOfferFromLocation } from "@/lib/promo"
 import { currencyParam } from "@/lib/i18n/currency"
+import { useCampaign } from "@/components/campaign/use-campaign"
+import { blogOffer } from "@/lib/campaign"
 
 /**
  * SG_BLOG_CTA_V2 (2026-09-01) — the page-closing CTA for articles and glossary terms.
@@ -62,6 +64,8 @@ export function ArticleEndCta({
   // links now do the same, so a French-page reader on an English browser is not quoted USD.
   const currency = currencyParam(locale)
   const href = `/app/?page=signup&interval=monthly${currency}&ref=${surface}-end`
+  // Flash campaign: this link lands on monthly, so it quotes the monthly offer ("Get 40% off"), if the run has one.
+  const offer = blogOffer(useCampaign(), locale)
 
   return (
     <Link
@@ -72,7 +76,7 @@ export function ArticleEndCta({
       }
       className={className}
     >
-      {label}
+      {offer ? offer.button : label}
       <svg className="h-3.5 w-3.5" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
         <path d="M4 7h6m0 0L7 4m3 3-3 3" strokeLinecap="round" strokeLinejoin="round" />
       </svg>

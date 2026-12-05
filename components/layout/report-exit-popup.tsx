@@ -6,6 +6,7 @@ import { trackEvent } from "@/lib/analytics"
 import { isPromoLive } from "@/lib/promo"
 import { isBonusLive } from "@/lib/annual-bonus"
 import { REPORT_OFFER } from "@/lib/report-offer"
+import { useCampaign } from "@/components/campaign/use-campaign"
 
 /**
  * SG_REPORT_EXIT_V1 (2026-09-22) — desktop exit-intent popup for the $1,250 Report.
@@ -39,7 +40,9 @@ export function ReportExitPopup({ locale = "en" }: { locale?: string }) {
   const dialogRef = useRef<HTMLDivElement>(null)
   const ctaRef = useRef<HTMLAnchorElement>(null)
 
-  const suppressed = locale !== "en" || isSuppressedPath(pathname)
+  // A flash campaign shown to this visitor owns the promo slot: the popup stands down (and closes if open).
+  const campaign = useCampaign()
+  const suppressed = locale !== "en" || isSuppressedPath(pathname) || campaign !== null
   // Same stale-closure guard as the promo popup: this mounts once in RootShell, so a client-side
   // navigation onto a suppressed page must disarm, and the listener must read the current value.
   const suppressedRef = useRef(suppressed)

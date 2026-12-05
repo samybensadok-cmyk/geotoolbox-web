@@ -16,6 +16,7 @@ import { Orbit, FilterHint } from "./orbit"
 import { EngineAutoplay } from "./engine-autoplay"
 import { geist } from "./geist"
 import { RevealOnScroll } from "@/components/brand/reveal"
+import { CampaignSwap } from "@/components/campaign/campaign-swap"
 import s from "./home-v3.module.css"
 
 // Homepage v4 (2026-11-28): dark "citation orbit" design. Every number on this page is read from
@@ -116,10 +117,10 @@ export async function HomeV3() {
             <div>
               <p className={s.footnote}><span className={s.footnoteIdx} aria-hidden="true">[1]</span><span className={s.heroSub}>{tOld("subhead")}</span></p>
               <div className={s.ctaRow}>
-                <HomeAction href={startTrial("home-hero")} placement="home_hero" locale={locale} className={s.btnLime}>{tOld("freeCta")}<Arrow /></HomeAction>
+                <HomeAction href={startTrial("home-hero")} placement="home_hero" locale={locale} className={s.btnLime}><CampaignSwap k="trialCta" locale={locale}>{tOld("freeCta")}</CampaignSwap><Arrow /></HomeAction>
                 <a href={BOOK_CALL} data-cta-placement="home_hero" className={s.btnOutline} {...ext}>{t("bookCall")}</a>
               </div>
-              <p className={s.micro}>{tOld("freeTerms")}</p>
+              <p className={s.micro}><CampaignSwap k="heroMicro" locale={locale}>{tOld("freeTerms")}</CampaignSwap></p>
             </div>
             <div className={s.freeBox}>
               <p className={s.freeLabel}>{t("freeLabel")}</p>
@@ -336,7 +337,7 @@ export async function HomeV3() {
                 <h3 className={s.stageTitle}>{t("how.fixTitle")}</h3>
                 <p className={s.stageCopy}>{t("how.fixBody")}</p>
                 <div className={s.ctaRow}>
-                  <HomeAction href={startTrial("home-how")} placement="home_how" locale={locale} className={s.btnLime}>{tOld("freeCta")}<Arrow /></HomeAction>
+                  <HomeAction href={startTrial("home-how")} placement="home_how" locale={locale} className={s.btnLime}><CampaignSwap k="trialCta" locale={locale}>{tOld("freeCta")}</CampaignSwap><Arrow /></HomeAction>
                   <Link href={L("/features")} className={s.btnOutline}>{t("how.features")}</Link>
                 </div>
               </div>
@@ -365,9 +366,9 @@ export async function HomeV3() {
               <div className={s.tierHead}><h3 className={s.tierKicker}>{t("pricing.diyKicker")}</h3></div>
               <p className={s.tierPrice}><small>{t("pricing.from")}</small> {money(Math.round(starter.priceYearly! / 12), locale)}<span>{t("pricing.billedYearly")}</span></p>
               <p className={s.tierAlt}>{t("pricing.diyAlt", { price: money(starter.priceMonthly!, locale) })}</p>
-              <ul className={s.tierList}>{(t.raw("pricing.diyItems") as string[]).map(x => <li key={x}><Check />{x.replace("{plans}", trialPlans)}</li>)}</ul>
+              <ul className={s.tierList}>{(t.raw("pricing.diyItems") as string[]).map(x => <li key={x}><Check />{x.includes("{plans}") ? <CampaignSwap k="diyItem" locale={locale}>{x.replace("{plans}", trialPlans)}</CampaignSwap> : x}</li>)}</ul>
               <div className={s.tierCtas}>
-                <HomeAction href={`${siteConfig.appSignupUrl}&plan=starter&ref=home-pricing-diy${currencyParam(locale)}`} placement="home_pricing_diy" locale={locale} className={s.btnLime}>{tOld("freeCta")}<Arrow /></HomeAction>
+                <HomeAction href={`${siteConfig.appSignupUrl}&plan=starter&ref=home-pricing-diy${currencyParam(locale)}`} placement="home_pricing_diy" locale={locale} className={s.btnLime}><CampaignSwap k="trialCta" locale={locale}>{tOld("freeCta")}</CampaignSwap><Arrow /></HomeAction>
                 <Link href={L("/pricing")} className={s.btnOutline}>{t("pricing.compare")}</Link>
               </div>
             </article>
@@ -434,14 +435,14 @@ export async function HomeV3() {
             <div>
               <Index n="09" label={t("close.index")} />
               <h2 id="close-title" className={s.closeTitle}>{t("close.title")}</h2>
-              <p className={s.closeBody}>{t("close.body")}</p>
+              <p className={s.closeBody}><CampaignSwap k="closeBody" locale={locale}>{t("close.body")}</CampaignSwap></p>
             </div>
             <div className={s.closeActions}>
               <HomeAction href={freeScan("home-close-free")} placement="home_footer_free" locale={locale} className={s.freeBtn}>
                 <span className={s.freeBtnText}>{t("freeCta")}</span><Arrow />
               </HomeAction>
               <div className={s.ctaRow}>
-                <HomeAction href={startTrial("home-close")} placement="home_footer" locale={locale} className={s.btnLime}>{tOld("freeCta")}<Arrow /></HomeAction>
+                <HomeAction href={startTrial("home-close")} placement="home_footer" locale={locale} className={s.btnLime}><CampaignSwap k="trialCta" locale={locale}>{tOld("freeCta")}</CampaignSwap><Arrow /></HomeAction>
                 <a href={BOOK_CALL} data-cta-placement="home_close" className={s.btnOutline} {...ext}>{t("bookCall")}</a>
               </div>
             </div>
