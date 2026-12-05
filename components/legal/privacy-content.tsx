@@ -56,7 +56,7 @@ export function PrivacyContent({ localeNote }: { localeNote?: ReactNode } = {}) 
             Server-side storage is limited to:
           </p>
           <ul className="mt-2 list-disc pl-5 space-y-1">
-            <li>Your OAuth tokens (access and refresh), encrypted at rest, retained until you disconnect</li>
+            <li>Your OAuth tokens (access and refresh), encrypted at rest, stored with each connected Search Console property and retained until you disconnect that property (Google Analytics uses the same Google connection, so disconnecting only Google Analytics removes its property link and report copies but not the tokens)</li>
             <li>Your connected GSC property and GA4 property identifiers, deleted when you disconnect</li>
             <li>Temporary copies of GA4 API responses, kept in files on our application server so pages load fast: a copy is reused for 15 minutes to 6 hours. Copies older than 6 hours are deleted automatically whenever GA4 reports are used, and all copies are deleted when you disconnect Google Analytics or Search Console.</li>
             <li>Search query text from Search Console with a search-intent label, in a cache we use to label search intent. It is not linked to your account, and entries older than 30 days are deleted automatically when the Keywords report runs.</li>

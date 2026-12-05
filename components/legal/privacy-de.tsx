@@ -58,7 +58,7 @@ export function PrivacyDe() {
             Die serverseitige Speicherung beschränkt sich auf:
           </p>
           <ul className="mt-2 list-disc pl-5 space-y-1">
-            <li>Ihre OAuth-Tokens (Access- und Refresh-Token), verschlüsselt gespeichert und aufbewahrt, bis Sie die Verbindung trennen</li>
+            <li>Ihre OAuth-Tokens (Access- und Refresh-Token), verschlüsselt mit jeder verbundenen Search-Console-Property gespeichert und aufbewahrt, bis Sie diese Property trennen (Google Analytics nutzt dieselbe Google-Verbindung: Wenn Sie nur Google Analytics trennen, werden die Property-Verknüpfung und die Berichtskopien gelöscht, nicht aber die Tokens)</li>
             <li>Die Kennungen Ihrer verbundenen GSC- und GA4-Properties, die beim Trennen der Verbindung gelöscht werden</li>
             <li>Temporäre Kopien von Antworten der GA4-API, die in Dateien auf unserem Anwendungsserver abgelegt werden, damit Seiten schnell laden: Eine Kopie wird 15 Minuten bis 6 Stunden lang wiederverwendet. Kopien, die älter als 6 Stunden sind, werden bei jeder Nutzung der GA4-Berichte automatisch gelöscht, und alle Kopien werden gelöscht, wenn Sie die Verbindung zu Google Analytics oder Search Console trennen.</li>
             <li>Den Text von Suchanfragen aus der Search Console mit einer Kennzeichnung der Suchintention, in einem Cache, mit dem wir die Suchintention einordnen. Er ist Ihrem Konto nicht zugeordnet, und Einträge, die älter als 30 Tage sind, werden automatisch gelöscht, wenn der Keywords-Bericht ausgeführt wird.</li>

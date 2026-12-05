@@ -57,7 +57,7 @@ export function PrivacyEs() {
             El almacenamiento en el servidor se limita a:
           </p>
           <ul className="mt-2 list-disc pl-5 space-y-1">
-            <li>Los tokens OAuth del usuario (de acceso y de actualización), cifrados en reposo, que se conservan hasta que el usuario desconecte la integración</li>
+            <li>Los tokens OAuth del usuario (de acceso y de actualización), cifrados en reposo, guardados con cada propiedad de Search Console conectada y conservados hasta que el usuario desconecte esa propiedad (Google Analytics usa la misma conexión de Google: desconectar solo Google Analytics elimina el vínculo con la propiedad y las copias de informes, pero no los tokens)</li>
             <li>Los identificadores de las propiedades de GSC y GA4 conectadas, que se eliminan cuando el usuario desconecta la integración</li>
             <li>Copias temporales de las respuestas de la API de GA4, guardadas en archivos en nuestro servidor de aplicaciones para que las páginas carguen rápido: cada copia se reutiliza durante entre 15 minutos y 6 horas. Las copias con más de 6 horas se eliminan automáticamente cada vez que se usan los informes de GA4, y todas las copias se eliminan cuando el usuario desconecta Google Analytics o Search Console.</li>
             <li>El texto de las consultas de búsqueda procedentes de Search Console, con una etiqueta de intención de búsqueda, en una caché que usamos para clasificar la intención de búsqueda. No está vinculado a la cuenta del usuario, y las entradas con más de 30 días se eliminan automáticamente cuando se ejecuta el informe Keywords.</li>

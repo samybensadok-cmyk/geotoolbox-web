@@ -114,7 +114,7 @@ export default async function PrivacyPageFr({ params }: { params: Promise<{ loca
           </p>
           <p className="mt-3">Le stockage côté serveur se limite à :</p>
           <ul className="mt-2 list-disc pl-5 space-y-1">
-            <li>Vos jetons OAuth (accès et rafraîchissement), chiffrés au repos, conservés jusqu&rsquo;à ce que vous déconnectiez l&rsquo;intégration concernée</li>
+            <li>Vos jetons OAuth (accès et rafraîchissement), chiffrés au repos, enregistrés avec chaque propriété Search Console connectée et conservés jusqu&rsquo;à ce que vous déconnectiez cette propriété (Google Analytics utilise la même connexion Google : déconnecter seulement Google Analytics supprime le lien vers la propriété et les copies de rapports, mais pas les jetons)</li>
             <li>Les identifiants de vos propriétés GSC et GA4 connectées, supprimés lorsque vous déconnectez l&rsquo;intégration concernée</li>
             <li>Des copies temporaires des réponses de l&rsquo;API GA4, conservées dans des fichiers sur notre serveur d&rsquo;application pour accélérer l&rsquo;affichage : une copie est réutilisée pendant 15 minutes à 6 heures. Les copies de plus de 6 heures sont supprimées automatiquement chaque fois que les rapports GA4 sont utilisés, et toutes les copies sont supprimées lorsque vous déconnectez Google Analytics ou Search Console.</li>
             <li>Le texte des requêtes de recherche issues de Search Console, avec une étiquette d&rsquo;intention de recherche, dans un cache qui sert à classer l&rsquo;intention de recherche. Il n&rsquo;est pas lié à votre compte, et les entrées de plus de 30 jours sont supprimées automatiquement lorsque le rapport Keywords s&rsquo;exécute.</li>
