@@ -192,9 +192,15 @@ async function getJson(url: string, credentials: RequestCredentials, cache: Requ
 }
 
 function siteEligible(status: Status, startsMs: number): boolean {
-  if (!status.eligible) return false
+  // Remember the account's creation time FIRST, whatever the answer: a logged-in existing customer gets
+  // eligible:false + account_created_at, and this memo is what keeps the offer hidden after they log out.
   try {
     if (status.accountCreatedS !== null) localStorage.setItem(ACCT_KEY, String(Math.floor(status.accountCreatedS)))
+  } catch {
+    /* storage blocked */
+  }
+  if (!status.eligible) return false
+  try {
     const stored = Number(localStorage.getItem(ACCT_KEY) ?? "")
     if (Number.isFinite(stored) && stored > 0 && stored * 1000 < startsMs) return false
   } catch {
@@ -582,10 +588,24 @@ export type SwapKey =
   | "faq1a"
   | "compareCell"
 
+/**
+ * Trial-off copy is only true where the trial is actually gone. Checkout removes it per (plan, interval) that
+ * carries an offer, and the bare signup links (header, home buttons, final CTA) open on MONTHLY, so:
+ *  - CTA-adjacent copy needs a monthly offer (that is where those links land);
+ *  - page-wide statements (FAQ, compare cell, the pricing hero) need both offers (no trial on any interval).
+ */
+export const trialGoneOnMonthly = (c: Campaign): boolean => c.trialOff && !!c.offers.monthly
+export const trialGoneEverywhere = (c: Campaign): boolean => c.trialOff && !!c.offers.monthly && !!c.offers.annual
+const PAGE_WIDE: ReadonlySet<SwapKey> = new Set<SwapKey>(["faq0q", "faq0a", "faq1a", "compareCell"])
+
+/** Label for a bare signup link (lands on monthly): the offer label only when monthly carries an offer. */
+export const bareLinkOfferLabel = (c: Campaign | null, locale: string): string | null =>
+  c && c.offers.monthly ? offerCtaLabel(c, locale) : null
+
 export function swapText(k: SwapKey, c: Campaign, locale: string): string | null {
   const t = campaignCopy(locale)
   const lead = leadText(c, locale)
-  if (!c.trialOff) return null
+  if (!(PAGE_WIDE.has(k) ? trialGoneEverywhere(c) : trialGoneOnMonthly(c))) return null
   switch (k) {
     case "heroMicro":
       return fill(t.heroMicro, { lead })
