@@ -334,6 +334,7 @@ export const COMPARE_GROUPS: CompareGroup[] = [
       { label: "AI article writing (5-stage)", values: [N, N, "15/mo", "30/mo", "30/mo", "60/mo"] },
       { label: "Actions: weekly prioritized to-do list", values: [N, N, Y, Y, Y, Y] },
       { label: "AI prompt suggestions", values: [N, N, Y, Y, Y, Y] },
+      { label: "Monthly AI visibility report by email", values: [N, Y, Y, Y, Y, Y] },
       { label: "White-label client reports", values: [N, N, N, N, Y, Y] },
       { label: "One-off GEO audit & strategy", values: [N, N, N, N, N, Y] },
     ],
