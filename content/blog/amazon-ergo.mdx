@@ -1,0 +1,236 @@
+---
+title: "Amazon Ergo AI Model: Specs, Benchmarks, Price and License"
+description: "Amazon Ergo is Amazon's open-weight coding model: 1.1T parameters, $1/$3 per million tokens on Bedrock, a 626 GB download. Benchmarks, license, who it suits."
+date: "2026-12-06"
+recheckBy: "2026-12-20"  # 2026-12-06 captures: HF model card + LICENSE.md, Bedrock model card prices, Artificial Analysis v5.0.2 (index 38, 326 tok/s, $1.67/task); next check: Turbo pricing, smaller Ergo, GGUF/llama.cpp support, AA rank
+author: "Samy BEN SADOK"
+tags: ["amazon-ergo", "amazon", "aws", "bedrock", "open-weights", "llm", "ai-coding", "ai-news", "release-date"]
+draft: false
+---
+
+**Amazon Ergo** is Amazon's open-weight AI model for coding agents, released on December 1, 2026. It has 1.1 trillion parameters and a 1M-token context window, the weights are free on Hugging Face, and Amazon Bedrock charges $1 per million input tokens and $3 per million output tokens on its global profile.
+
+On Artificial Analysis it is the second-best open model, behind Moonshot's Kimi K3.1 Pro, and the best one built in the US. Both AI models we asked without web search did not know it.
+
+## What Is Amazon Ergo?
+
+Ergo comes from Amazon Frontier Model Research (FMR) and launched at AWS re:Invent. TechCrunch called it Amazon's first internally developed open-weight AI model.
+
+Amazon built it for software engineering and agent work: tasks where the model plans, runs tools, checks its own output and keeps going for many steps.
+
+Amazon says it built the training infrastructure from scratch in 11 months. By its own measure, Ergo's base model is 19.6 times as compute-efficient on code as Kimi K2 Base (the baseline), while Amazon's earlier Nova 2 scores 0.10x on the same chart. Amazon's demos include a rate-limiting library built from an empty folder, with 48 of 48 hidden tests passing, and a complete chess game from a single prompt.
+
+<figure className="my-8">
+  <BlogImage src="/blog/amazon-ergo/amazon-ergo-spec-card.png" alt="Amazon Ergo spec card: 1.1 trillion parameters with 55 billion active, 256 routed experts plus 1 shared, 1M-token context, $1 and $3 per million tokens on Bedrock, 626 GB smallest download, text-only input" w="1100" h="647" sizes="(min-width: 768px) 768px, 100vw" className="w-full h-auto rounded-2xl border border-[var(--surface-warm-border)]" />
+  <figcaption className="mt-3 text-center text-sm text-gray-500">Amazon Ergo's key numbers, from the Hugging Face model card and the Amazon Bedrock model card (checked December 6, 2026).</figcaption>
+</figure>
+
+The Amazon Ergo AI model is a mixture-of-experts design with 1.1 trillion parameters and 55 billion active parameters per token. Each layer has 256 routed experts, 8 of them active per token, plus 1 shared expert.
+
+The context window is **1,048,576 tokens**, and a single reply can run to 128K tokens (131,072). Ergo is text only in this release: it cannot read images, screenshots or diagrams.
+
+Ergo always reasons before it answers, so simple prompts still burn output tokens. Amazon's model cards also disagree on the knowledge cutoff: the Hugging Face card says **June 2026**, the Bedrock model card says **May 2026**.
+
+On Bedrock the model is listed as Amazon Ergo-1.0, and the weights are free to download from Hugging Face. That makes Ergo an [open-weight model, not open source](https://geotoolbox.ai/blog/open-weights-vs-open-source).
+
+## Amazon Ergo Benchmarks: Amazon's Numbers vs Independent Tests
+
+Amazon's launch post says Ergo "ranks first among U.S. open-weights models on all seven coding benchmarks" it reports. Amazon's runs support that, but what matters more is how Ergo compares with Moonshot's Kimi K3.1 Pro, the best open model overall, and who ran each test.
+
+The Hugging Face model card lists 12 benchmarks and marks the difference in a footnote: a dagger means "an independently run public leaderboard", and "Unmarked cells: our runs." Most of its coding numbers are Amazon's own runs. The table below shows 7 of them, with Artificial Analysis's live scores in its rows, plus its index.
+
+<table>
+<thead><tr><th>Benchmark</th><th>Amazon Ergo</th><th>Kimi K3.1 Pro</th><th>Who ran it</th></tr></thead>
+<tbody>
+<tr><td>AI SWE (FMR-Bench, internal)</td><td><strong>65.4</strong></td><td>58.6</td><td>Amazon, on its own private tasks</td></tr>
+<tr><td>DeepSWE (pass@1)</td><td>74.2</td><td><strong>77.9</strong></td><td>Amazon</td></tr>
+<tr><td>Terminal-Bench 4.0 (pass@1)</td><td>46.2</td><td><strong>63.3</strong></td><td>Amazon</td></tr>
+<tr><td>FrontierSWE v2</td><td><strong>31.5</strong></td><td>29.3</td><td>Amazon</td></tr>
+<tr><td>Terminal-Bench Science 0.1</td><td>21.3</td><td><strong>35.7</strong></td><td>Amazon</td></tr>
+<tr><td>AutomationBench-AA</td><td>69.0</td><td><strong>73.3</strong></td><td>Artificial Analysis (independent)</td></tr>
+<tr><td>Briefcase-AA 1.1 (Elo)</td><td>1631</td><td><strong>1671</strong></td><td>Artificial Analysis (independent)</td></tr>
+<tr><td>Artificial Analysis Intelligence Index</td><td>38</td><td><strong>47</strong></td><td>Artificial Analysis</td></tr>
+</tbody>
+</table>
+
+Count the rows in Amazon's own 12-benchmark table and Kimi K3.1 Pro leads 8 of them. Ergo wins 4: FrontierSWE v2 and three internal FMR-Bench tests (AI SWE, Ultra Long Horizon and Code Quality) that nobody outside Amazon can rerun.
+
+<figure className="my-8">
+  <BlogImage src="/blog/amazon-ergo/amazon-ergo-benchmarks-vs-kimi.png" alt="Bar chart comparing Amazon Ergo and Kimi K3.1 Pro on AI SWE, DeepSWE, Terminal-Bench 4.0, FrontierSWE v2, AutomationBench-AA and the Artificial Analysis Intelligence Index, each labeled as Amazon's run or Artificial Analysis" w="1100" h="780" sizes="(min-width: 768px) 768px, 100vw" className="w-full h-auto rounded-2xl border border-[var(--surface-warm-border)]" />
+  <figcaption className="mt-3 text-center text-sm text-gray-500">In this chart Ergo leads only on Amazon-run tests. On Artificial Analysis's FrontierCode-AA 2.0, not charted, Ergo scores 28.8 to Kimi's 25.5.</figcaption>
+</figure>
+
+On [Artificial Analysis](https://artificialanalysis.ai/models/amazon-ergo), Ergo scores 38 on the Intelligence Index v5.0.2, second among open-weight models behind Kimi K3.1 Pro at 47 and ahead of Tencent's Hy4 at 35 and DeepSeek V4.1 Flash 1017 (Max) at 32. That makes it the strongest open model built in the US.
+
+Against current closed models the picture is mixed. On Amazon's DeepSWE runs Ergo's 74.2 edges past Claude Opus 5.5 (71.3) and GPT-6 Astra (71.2) but trails Claude Fable 5.2 (75.2). On its Ultra Long Horizon test the gap is wide: 20.5 for Ergo against 72.6 for Claude Fable 5.2, 60.1 for Claude Opus 5.5 and 44.9 for GPT-6 Astra.
+
+## Amazon Ergo Pricing and Cost per Task
+
+On Amazon Bedrock, Ergo costs **$1 per million input tokens** and **$3 per million output tokens** on the global profile, which can route requests across supported AWS Regions worldwide. Cached input drops to $0.03 per million.
+
+The US profile, which keeps requests inside US Regions, costs $1.10 and $3.30. The Bedrock model card lists the same price for Standard, Flex and Batch.
+
+<table>
+<thead><tr><th>Price per 1M tokens</th><th>Global profile</th><th>US profile</th></tr></thead>
+<tbody>
+<tr><td>Input</td><td>$1.00</td><td>$1.10</td></tr>
+<tr><td>Cached input</td><td>$0.03</td><td>$0.033</td></tr>
+<tr><td>Cache write</td><td>$1.25</td><td>$1.375</td></tr>
+<tr><td>Output</td><td>$3.00</td><td>$3.30</td></tr>
+</tbody>
+</table>
+
+### Cost per Task
+
+Token count is the other half of the bill. Artificial Analysis counted 171 million output tokens across its index runs, against a median of 106 million for open-weight models over 150B parameters, and calls Ergo "very verbose". It rates the $1/$3 price "somewhat expensive" next to that group's medians of $0.51 and $1.84.
+
+Per task, Ergo looks better against Kimi. Artificial Analysis prices it at **$1.67 per Intelligence Index task**, against $3.68 for Kimi K3.1 Pro, and estimates 7.2 minutes of generation per task, against 38.6 for Kimi on its own API and a 13.3-minute median. Hy4 and DeepSeek V4.1 Flash cost less per task ($1.03, $0.60) but take 13.6 and 12.6 minutes. These are Artificial Analysis's own tasks, not Amazon's.
+
+Amazon's own number, on its internal AI SWE tasks, is 14.3 minutes and $1.41 per task, which it calls 50% faster than Kimi K3.1 Pro at about 10% lower cost. Its launch video argues that "each turn is fast so the finished task takes less time and costs less overall".
+
+For a feel of real costs, take an agent step that reads 500,000 tokens of a codebase, 400,000 of them from cache, and writes 40,000 tokens. On the global profile that is about $0.10 of fresh input, $0.01 of cached input and $0.12 of output, roughly $0.23, plus $0.50 each time those 400,000 tokens are written to the cache, which expires after 30 minutes. Our [AI token cost guide](https://geotoolbox.ai/blog/ai-token-cost) shows how that compares with closed models.
+
+### Speed on Bedrock
+
+On raw throughput, Amazon quotes over 400 output tokens per second on Trainium3. Artificial Analysis measured 326, and the ComputingForGeeks lab measured 280 to 400 end to end. Turbo mode on Trainium3SR reaches 2,200 output tokens per second, but only in limited preview, with pricing still unannounced.
+
+## Is Amazon Ergo Open Source? What the License Allows
+
+No. Ergo is open-weight: you can download, run, fine-tune, redistribute and sell it, but Amazon has not released the training data, only a public summary of the training content, published for the EU AI Act. It ships under a custom license, the Amazon Ergo Open-Weights License, and three parts of it matter in practice.
+
+### The Revenue Clause for Model Resellers
+
+The first is the revenue clause. Section 3 of the <a href="https://huggingface.co/Amazon-FMR/Ergo/blob/main/LICENSE.md" rel="nofollow noopener noreferrer" target="_blank">license</a> applies only to a "Model as a Service business", meaning you give third parties API or hosted access to the model for inference or fine-tuning. If your company and its affiliates together exceed **US$20,000,000** in gross revenue over any 12 months, you need "a separate written agreement with Amazon" before offering Ergo in that business.
+
+Section 3 "does not apply to (a) Licensee's internal use, research, or any commercial activity that is not part of a Model as a Service business, or (b) Licensee's use of the Model as a component to power features of the Licensee's own product or service that is not part of a Model as a Service business".
+
+A company running Ergo for its own staff, or inside its own app, is outside the clause at any size, as long as that app does not give third parties API or hosted access to the model.
+
+### Acceptable Use and Training Data
+
+The second is the Acceptable Use Policy in Exhibit A. Among other things, it bans using Ergo "to intentionally circumvent safety measures or model alignment to enable model functionality disabled by Amazon". The largest sub-thread in the [Hacker News launch discussion](https://news.ycombinator.com/item?id=50718402) argues this "isn't an open-weight license" at all, reading it as a ban on fine-tunes that strip refusals. One reply reads the clause more narrowly.
+
+The third is Section 4: you may not use Ergo to reverse engineer or reconstruct its training data.
+
+Our ranking of the [best open-source LLMs](https://geotoolbox.ai/blog/best-open-source-llms) lists the license of each major open model.
+
+## Can You Run Amazon Ergo Locally?
+
+Not on a typical desktop. The smallest official download is 626 GB, before any memory for the context window. Ergo only computes with 55 billion parameters per token, but any token can route to any expert, so all 1.1 trillion parameters have to sit in memory the whole time.
+
+<table>
+<thead><tr><th>Checkpoint on Hugging Face</th><th>Precision</th><th>Download</th><th>Smallest node reported to serve it</th></tr></thead>
+<tbody>
+<tr><td>Amazon-FMR/Ergo</td><td>MXFP4 (4-bit)</td><td>626 GB</td><td>8x H200 (vLLM only), 8x B200 or 4x GB300</td></tr>
+<tr><td>Amazon-FMR/Ergo-mxfp8</td><td>MXFP8 (8-bit)</td><td>1.17 TB</td><td>8x B200 or 8x B300</td></tr>
+<tr><td>Amazon-FMR/Ergo-bf16</td><td>BF16 (16-bit)</td><td>2.22 TB</td><td>8x B300 (experts cast to MXFP8 at load) or 16 Blackwell GPUs</td></tr>
+</tbody>
+</table>
+
+<figure className="my-8">
+  <BlogImage src="/blog/amazon-ergo/amazon-ergo-download-size-vs-hardware.png" alt="Scale chart of Amazon Ergo's 626 GB, 1.17 TB and 2.22 TB downloads next to the memory of a 512 GB Mac Studio, eight 80 GB H100 GPUs and eight 141 GB H200 GPUs" w="1100" h="772" sizes="(min-width: 768px) 768px, 100vw" className="w-full h-auto rounded-2xl border border-[var(--surface-warm-border)]" />
+  <figcaption className="mt-3 text-center text-sm text-gray-500">Weights alone, to scale. On 8 H200s, loaded with its draft model, Ergo took 82.4 GiB per GPU, so by the lab's estimate 8 H100s of 80 GB cannot fit it.</figcaption>
+</figure>
+
+The node sizes come from a [ComputingForGeeks lab test](https://computingforgeeks.com/run-amazon-ergo-locally/), which estimates that eight 80 GB H100s "run out of memory before the KV cache gets a byte". On eight H200s it measured 158 to 178 tokens per second for a single user.
+
+Amazon names SGLang and vLLM as supported from day one; the same lab reports no GGUF or Ollama build yet.
+
+Self-hosting also moves the safety work to you. Amazon's service card says that when you run the weights yourself, you own the deployment and the guardrails. Fine-tuning runs on Amazon SageMaker AI, or with Hugging Face Transformers on the BF16 checkpoint.
+
+### Self-Hosting Cost and a Smaller Ergo
+
+In that lab test the API also won on cost. The lab paid $42.11 for an hour of its 8x H200 node at full load, while by its estimate Bedrock would have charged about $20.24 for the same uncached tokens, and concluded that you should run Ergo yourself "when the reason is control, not cost".
+
+Local users mostly want a smaller Ergo. In the [r/LocalLLM launch thread](https://www.reddit.com/r/LocalLLM/comments/1yaawxq/amazon_releases_ergo_open_weights_11t_moe_55b/), the poster, who disclosed working at AWS, replied that they were "working with the team on the smaller model asks".
+
+For models that fit one machine, our [local LLM hardware guide](https://geotoolbox.ai/blog/local-llm-hardware) matches them to budgets.
+
+## How to Use Amazon Ergo with Claude Code, Codex and Kiro
+
+On Bedrock you call Ergo through a cross-Region inference profile, either `global.amazon.ergo-1.0` or `us.amazon.ergo-1.0`. In-Region inference is not supported, so the base model ID will not work on demand.
+
+Amazon says that on Bedrock, Ergo runs with zero data retention and zero operator access: prompts and outputs are not stored or used for training.
+
+### Settings That Save Debugging Time
+
+`reasoning_effort` accepts low, medium, high, xhigh or max, and "none" returns a 400 error. The Hugging Face model card calls the effort fixed, and the ComputingForGeeks lab found the setting barely changes token use, so control cost with `max_completion_tokens` and caching instead. Keep `max_completion_tokens` at 8,192 or more, because reasoning uses part of that budget and a small cap cuts the answer off.
+
+In a default Converse call, Bedrock returns the reasoning as a redacted block; the Bedrock model card lists summarized reasoning as supported.
+
+For long jobs, the model card recommends letting the agent test and verify its own changes, so give it a test suite and a sandbox.
+
+Setup differs by agent:
+
+1. **Codex and OpenCode** use Bedrock's OpenAI-compatible endpoint with a Bedrock API key and region, per the ComputingForGeeks guide.
+2. **Claude Code** needs a LiteLLM proxy, since Ergo has no Anthropic Messages API; map its model slots to the Ergo profile.
+3. **Kiro**, Amazon's own coding agent, offers Ergo in preview to Pro, Pro+, Pro Max, Power and enterprise users, not on the Free tier.
+
+## What AI Assistants Say about Amazon Ergo
+
+On December 6, 2026, five days after launch, we asked the same eight questions about Ergo to five AI assistants with web search on: ChatGPT (search forced on), Google AI Mode, Perplexity's Sonar API, the Gemini app and a Claude agent with web search. All returned the core facts: 1.1 trillion parameters, 55 billion active, $1 and $3 per million tokens on Bedrock, though in 2 of 8 answers the Gemini app said it had no live search.
+
+We also asked Gemini and Claude with web search off. Gemini 3.8 Flash denied the model exists, saying Amazon "has not announced or released an AI model or software product called 'Ergo'". Claude Opus declined to guess: "I do not have any information about a model called Amazon Ergo."
+
+<figure className="my-8">
+  <BlogImage src="/blog/amazon-ergo/ai-assistants-on-amazon-ergo.png" alt="Grid of seven AI assistant answers about Amazon Ergo on December 6, 2026: five engines with web search gave the correct specs and price, while without search Gemini 3.8 Flash denied the model exists and Claude Opus said it had no information" w="1100" h="795" sizes="(min-width: 768px) 768px, 100vw" className="w-full h-auto rounded-2xl border border-[var(--surface-warm-border)]" />
+  <figcaption className="mt-3 text-center text-sm text-gray-500">Our panel run, December 6, 2026: web search on vs training data only.</figcaption>
+</figure>
+
+Classic search had its own problem. When we first checked Google's US results for "amazon ergo" on December 6, 7 of the 10 organic results on page one were Amazon.com shopping pages, mostly ergonomic products, and the AI Overview split its answer between the model and ergonomic gear. 51 minutes later it covered only the model.
+
+Engines that retrieve live pages had mostly caught up by the time we checked, while models answering only from training data stay blind until their next update.
+
+That is the problem brands face in [AI visibility](https://geotoolbox.ai/blog/what-is-ai-visibility): what an assistant says depends on what it can retrieve, and at geotoolbox we track that answer engine by engine.
+
+## Who Should Use Amazon Ergo?
+
+Use Ergo for high-volume agent work where speed per task matters more than first-try accuracy.
+
+<table>
+<thead><tr><th>Your situation</th><th>Verdict</th></tr></thead>
+<tbody>
+<tr><td>Coding agents on AWS, lots of routine tasks</td><td><strong>Trial it.</strong> Fast, with no hardware to run; check pass rates on your own tasks.</td></tr>
+<tr><td>You need a US-built open model</td><td><strong>Use it.</strong> It is the strongest one on Artificial Analysis.</td></tr>
+<tr><td>Hardest long-horizon or science work</td><td><strong>Skip it.</strong> Current closed models lead by wide margins on long tasks.</td></tr>
+<tr><td>Tasks that start from screenshots or mockups</td><td><strong>Skip it.</strong> Ergo is text only.</td></tr>
+<tr><td>Running a model on a laptop or one GPU</td><td><strong>Skip it.</strong> Wait for a smaller release.</td></tr>
+</tbody>
+</table>
+
+If you launch products yourself, geotoolbox's [AI brand monitoring dashboard](https://geotoolbox.ai/features/domain-overview) shows what each AI engine says and cites about your brand, so you can see when the answers catch up.
+
+## Frequently Asked Questions
+
+### Is Amazon Ergo free?
+
+The weights are free to download from Hugging Face and use commercially under the Amazon Ergo Open-Weights License, subject to its acceptable use policy and a separate agreement for large model resellers. Running it on Amazon Bedrock's global profile costs $1 per million input tokens and $3 per million output tokens.
+
+### How do you access Amazon Ergo?
+
+Call it on Amazon Bedrock through the `global.amazon.ergo-1.0` or `us.amazon.ergo-1.0` profile, use `amazon/ergo-1.0` on OpenRouter, pick it in Kiro on a paid plan, or download the weights from Hugging Face (Amazon-FMR/Ergo).
+
+### Is Amazon Ergo better than Kimi K3.1 Pro?
+
+Not on most public tests. Kimi K3.1 Pro leads 8 of the 12 benchmarks on Amazon's own table and scores 47 to Ergo's 38 on Artificial Analysis. On Artificial Analysis's own tasks, though, Ergo costs less than half as much per task ($1.67 against $3.68) and takes 7.2 minutes against 38.6.
+
+### What is Amazon Ergo's knowledge cutoff?
+
+Amazon's documents disagree. The Hugging Face model card says June 2026 and the Amazon Bedrock model card says May 2026.
+
+## Sources
+
+- Introducing Amazon Ergo - Amazon Frontier Model Research, December 1, 2026 - `aboutamazon.com/amazon-ergo`
+- Amazon Ergo model card - Hugging Face, Amazon-FMR, checked December 6, 2026 - `huggingface.co/Amazon-FMR/Ergo`
+- Amazon Ergo Open-Weights License - Hugging Face, checked December 6, 2026 - `huggingface.co/Amazon-FMR/Ergo/blob/main/LICENSE.md`
+- Amazon Ergo-1.0 model card - Amazon Bedrock documentation, checked December 6, 2026 - `docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html`
+- Amazon Ergo AI Service Card - AWS, checked December 6, 2026 - `docs.aws.amazon.com/ai/responsible-ai/amazon-ergo/overview.html`
+- Amazon Ergo is now available in Kiro - Kiro, December 1, 2026 - `kiro.dev/blog/ergo/`
+- Amazon Ergo: Intelligence, Performance and Price Analysis - Artificial Analysis, checked December 6, 2026 - `artificialanalysis.ai/models/amazon-ergo`
+- Amazon releases its first open-weight model, Ergo - TechCrunch, December 1, 2026 - `techcrunch.com/2026/12/01/amazon-releases-its-first-open-weight-model-ergo-to-protect-enterprise-exhaust/`
+- Run Amazon Ergo locally - ComputingForGeeks, December 2026 - `computingforgeeks.com/run-amazon-ergo-locally/`
+- Amazon Ergo on Bedrock with Claude Code, Codex and OpenCode - ComputingForGeeks, December 2026 - `computingforgeeks.com/amazon-ergo-bedrock-claude-code-codex-opencode/`
+- Amazon Ergo on OpenRouter - OpenRouter, checked December 6, 2026 - `openrouter.ai/amazon/ergo-1.0`
+- Introducing Amazon Ergo: A Frontier Open Weight Model - AWS Developers on YouTube, December 1, 2026 - `youtube.com/watch?v=6-LdlFZfW9c`
+- Amazon Ergo launch discussion - Hacker News, December 1, 2026 - `news.ycombinator.com/item?id=50718402`
+- Amazon releases Ergo: open weights, 1.1T MoE - r/LocalLLM, December 1, 2026 - `reddit.com/r/LocalLLM/comments/1yaawxq/amazon_releases_ergo_open_weights_11t_moe_55b/`

@@ -85,6 +85,7 @@ export const TOPICS: Topic[] = [
       "what-is-claude-ai", "what-is-gemini", "what-is-grok", "what-is-copilot",
       "what-is-deepseek", "what-is-kimi-ai", "what-is-qwen", "what-is-glm-5-3",
       "jev", "typesafe-ai", "system-one-model", "rlcd",
+      "amazon-ergo",
     ],
   },
   {
