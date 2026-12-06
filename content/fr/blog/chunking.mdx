@@ -2,7 +2,7 @@
 title: "Chunking : ce que c'est, et ce que Google dit d'ignorer"
 description: "Le chunking est un concept RAG réel, mais une tactique SEO fragile. Ce que Google dit d'éviter, et la structure qui obtient vraiment des citations IA."
 date: "2026-07-05"
-updated: "2026-08-10"
+updated: "2026-12-06"
 author: "Samy BEN SADOK"
 tags: ["content-chunking", "geo", "ai-search", "rag", "content-strategy"]
 draft: false
@@ -23,7 +23,7 @@ Cette page remet les choses en ordre : ce que le chunking signifie réellement d
 
 ## Ce qu'il faut retenir
 
-- **Le chunking est une étape technique du pipeline RAG, côté moteur, et non un réglage que l'auteur d'une page peut activer** : Google le liste explicitement parmi les tactiques à ignorer dans son guide d'optimisation pour l'IA générative, mis à jour le 29 juin 2026.
+- **Le chunking est une étape technique du pipeline RAG, côté moteur, et non un réglage que l'auteur d'une page peut activer** : Google le liste explicitement parmi les tactiques à ignorer dans son guide d'optimisation pour l'IA générative, mis à jour le 2 décembre 2026.
 - Aucune taille de chunk précise (passages de 100 à 300 mots, blocs de 500 tokens) n'est reliée par une étude publiée à un gain de citation IA : chaque chiffre provient d'un contexte différent (configuration RAG, featured snippets de Google, seuils de lisibilité), pas d'une mesure de recherche IA.
 - En France, le seul concurrent direct sur ce sujet (Abondance.com, août 2025) présente le chunking comme un débat d'experts non tranché, sans jamais citer la position officielle de Google ni la déclaration de Danny Sullivan de janvier 2026 : cet article est l'un des premiers en français à intégrer les deux.
 - Même le chunking automatique échappe à votre contrôle, jusque dans le navigateur : le DocumentChunker de Chrome peut découper vos pages en passages d'environ 200 mots, sans vous demander votre avis.
@@ -70,7 +70,7 @@ Voici la nuance à retenir. Les ingénieurs choisissent parmi de nombreuses stra
 
 ## L'astuce que Google vient de vous dire d'ignorer
 
-Google l'a écrit noir sur blanc. Son [guide d'optimisation pour les fonctionnalités d'IA générative](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide), mis à jour le 29 juin 2026, liste le « chunking de contenu » parmi les tactiques que les propriétaires de sites peuvent ignorer : « Il n'y a aucune obligation de découper votre contenu en tout petits morceaux pour que l'IA le comprenne mieux. Les systèmes de Google sont capables de saisir les nuances entre plusieurs sujets sur une page et d'afficher la partie pertinente aux utilisateurs. » Si vos pages sont longues et couvrent plusieurs sujets, ce n'est pas un défaut à corriger.
+Google l'a écrit noir sur blanc. Son [guide d'optimisation pour les fonctionnalités d'IA générative](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide), mis à jour le 2 décembre 2026 (l'entrée sur le chunking figurait déjà dans sa version de juillet 2026), liste le « découpage » du contenu parmi les tactiques que les propriétaires de sites peuvent ignorer : « Il n'est pas nécessaire de segmenter votre contenu en petits morceaux pour que l'IA le comprenne mieux. Les systèmes Google saisissent les nuances que recèlent plusieurs sujets sur une même page et en présentent la partie la plus intéressante aux utilisateurs. » Le même passage poursuit : « Il peut arriver que des pages plus courtes (ou plus longues) donnent de meilleurs résultats selon votre audience et le sujet en question, mais il n'y a pas de longueur de page idéale. En définitive, créez vos pages en pensant à votre audience et pas uniquement à la recherche optimisée par l'IA générative. » Si vos pages sont longues et couvrent plusieurs sujets, ce n'est pas un défaut à corriger.
 
 Le chunking figure dans cette liste de tactiques à ignorer, aux côtés des [fichiers llms.txt](https://geotoolbox.ai/blog/llms-txt), de la réécriture spécifique à l'IA, et de l'accent excessif sur les données structurées. Le même guide, déjà examiné dans notre test du [balisage schema pour la recherche IA](https://geotoolbox.ai/blog/schema-markup-for-ai), s'applique ici : Google indique que des tactiques comme le chunking, les fichiers texte IA superflus et les schémas spécifiques à l'IA générative ne sont pas nécessaires ; les fondamentaux classiques du SEO restent d'actualité.
 
@@ -176,10 +176,6 @@ Pas sous la forme d'un projet de chunking. Aucune donnée avant-après n'existe 
 ### Qu'est-ce que le chunking sémantique ?
 
 Une technique de pipeline qui découpe les documents aux frontières de sujet détectées par embeddings, plutôt qu'à des comptages de tokens fixes. Amazon Bedrock le propose en option configurable, avec des tailles de buffer et des seuils de rupture fixés par celui qui construit la base de connaissances. Comme toute stratégie de chunking, ça tourne côté moteur ; vous n'avez aucun moyen d'y soumettre vos pages.
-
-### Qu'est-ce que le context chunking ?
-
-Une famille de techniques de pipeline de récupération qui évitent aux chunks d'arriver orphelins : les chunkers sémantiques peuvent vectoriser chaque phrase avec un buffer de ses voisines, et les configurations hiérarchiques récupèrent un petit chunk enfant tout en donnant au modèle sa section parente plus large. Amazon Bedrock documente les deux. Dans les deux cas, la configuration revient à qui construit le pipeline ; un rédacteur n'y touche jamais.
 
 ## Sources
 
