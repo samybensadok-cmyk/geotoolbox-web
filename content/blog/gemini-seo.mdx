@@ -2,7 +2,7 @@
 title: "Gemini SEO: How to Get Cited in Google Gemini"
 description: "Gemini SEO means getting cited in Google Gemini's answers. How grounding, the Google index, Google-Extended, and the four Gemini surfaces actually work."
 date: "2026-06-27"
-updated: "2026-12-05"
+updated: "2026-12-06"
 author: "Samy BEN SADOK"
 tags: ["gemini", "gemini-seo", "geo", "ai-visibility", "guide"]
 draft: false
@@ -46,7 +46,7 @@ This is where most "Gemini SEO" advice goes wrong, and the mistake can quietly r
   </tbody>
 </table>
 
-Google is explicit that these are separate doors. Its documentation on [AI features and your website](https://developers.google.com/search/docs/appearance/ai-features) states that AI Overviews and AI Mode are built into Search, so "robots.txt directives for Googlebot is the control for site owners to manage access," and that you limit what they show with the standard `nosnippet`, `data-nosnippet`, `max-snippet`, or `noindex` controls. Google-Extended is for "some of Google's other systems," not Search. Google's own [crawler documentation](https://developers.google.com/search/docs/crawling-indexing/google-common-crawlers) puts the load-bearing line plainly: "Google-Extended does not impact a site's inclusion in Google Search nor is it used as a ranking signal in Google Search."
+Google is explicit that these are separate doors. Its documentation on [controlling how your content is used for generative AI](https://developers.google.com/search/docs/fundamentals/gen-ai-controls) says that AI Overviews and AI Mode may draw on content you make available to Googlebot, that the Search generative AI control in Search Console manages whether your content appears in them, and that you limit what they show with the standard `nosnippet`, `data-nosnippet`, `max-snippet`, or `noindex` controls. Google-Extended is a separate robots.txt token for certain other generative AI products, not Search. Google's own [crawler documentation](https://developers.google.com/search/docs/crawling-indexing/google-common-crawlers) puts the load-bearing line plainly: "Google-Extended does not impact a site's inclusion in Google Search nor is it used as a ranking signal in Google Search."
 
 So training and citation are two switches, not one. Plenty of brands block Google-Extended to opt out of AI training, a perfectly reasonable choice, and assume they have "blocked Gemini." Not quite. Blocking Google-Extended does drop you from the two surfaces it gates, the Gemini app and the API, but you stay fully eligible for AI Overviews and AI Mode, because those ride Googlebot. The damaging mistake is the reverse: a broad firewall or robots rule that blocks Googlebot, which pulls you out of the index every Gemini surface draws from. Our [AI Crawler Checker](https://geotoolbox.ai/tools/ai-crawler-checker) fetches your robots.txt server-side and shows which of 34 AI crawlers, Google-Extended and Googlebot included, you are allowing or blocking, so you can confirm you have not closed the wrong door.
 
@@ -102,9 +102,9 @@ One pattern surprises SEOs. Ranking number one does not guarantee the citation. 
 
 A few tactics get sold as Gemini requirements that Google's own documentation contradicts. Skip them and spend the time on the list above.
 
-**You need an llms.txt file.** You do not. Google states directly that you "don't need to create new machine readable files, AI text files, or markup" to appear in these features. There is no evidence Gemini reads llms.txt, so treat it as unproven, not a requirement.
+**You need an llms.txt file.** Not for Google Search. Google's [generative AI guide](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide) states directly that you "don't need to create new machine readable files, AI text files, markup, or Markdown" to appear in Google Search, generative AI features included. There is no evidence Gemini reads llms.txt, so treat it as unproven, not a requirement.
 
-**Schema markup triggers citations.** It does not, at least not directly. The same Google guidance is explicit that there is "no special schema.org structured data that you need to add" to appear in AI Overviews or AI Mode. Standard schema still earns its place by helping Google understand your entities and by qualifying you for rich results, but it is plumbing, not a citation button. Do not expect a FAQ block to pull you into an answer on its own.
+**Schema markup triggers citations.** Not by Google's account. Google's generative AI guide is explicit that "there's no special schema.org markup you need to add" for generative AI search. Standard schema still earns its place by helping Google understand your entities and by qualifying you for rich results, but it is plumbing, not a citation button. Do not expect a FAQ block to pull you into an answer on its own.
 
 **You have to be in the training data.** Also false, and this is the one the crawler section already debunked. Gemini grounds on the live index for current questions, so a page published yesterday can be cited today as long as it is crawled and indexed. Being part of a past training run is neither necessary nor sufficient.
 
@@ -155,7 +155,8 @@ Start at the gate the citation guides skip: can Googlebot actually reach and ren
 
 ## Sources
 
-- AI features and your website - Google Search Central - `developers.google.com/search/docs/appearance/ai-features`
+- Control how your content is used for generative AI at Google - Google Search Central, updated November 24, 2026 - `developers.google.com/search/docs/fundamentals/gen-ai-controls`
+- Google's Guide to Optimizing for Generative AI Features on Google Search - Google Search Central, updated December 2, 2026 - `developers.google.com/search/docs/fundamentals/ai-optimization-guide`
 - Grounding with Google Search - Google AI for Developers (Gemini API) - `ai.google.dev/gemini-api/docs/google-search`
 - Google-Extended and the Google crawlers - Google Search Central - `developers.google.com/search/docs/crawling-indexing/google-common-crawlers`
 - GEO: Generative Engine Optimization - Aggarwal et al., KDD 2024 - `arxiv.org/abs/2311.09735`
