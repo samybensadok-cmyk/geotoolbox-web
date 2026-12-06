@@ -39,11 +39,13 @@ export type TryFreeCopy = {
   all: string
   /** one line per tool, keyed by slug; the tool NAME is a product identifier and stays EN */
   tools: { slug: string; name: string; desc: string }[]
+  /** one line pointing to the free MCP connector (same checks, inside Claude) */
+  mcp?: { lead: string; link: string }
 }
 
 const REF = "ref=pricing-tryfree"
 
-export function TryFreeBand({ copy }: { copy: TryFreeCopy }) {
+export function TryFreeBand({ copy, mcpHref }: { copy: TryFreeCopy; mcpHref?: string }) {
   return (
     <section className={`${k.section} ${st.tryFree}`}>
       <div className={`${k.wrap} ${st.split}`}>
@@ -62,6 +64,14 @@ export function TryFreeBand({ copy }: { copy: TryFreeCopy }) {
           >
             {copy.all} →
           </Link>
+          {copy.mcp && mcpHref ? (
+            <p className={st.tryFreeMcp}>
+              {copy.mcp.lead}{" "}
+              <Link href={`${mcpHref}?${REF}-mcp`} prefetch={false} className={k.textLink}>
+                {copy.mcp.link} →
+              </Link>
+            </p>
+          ) : null}
         </div>
 
         <ul className={st.toolIndex}>

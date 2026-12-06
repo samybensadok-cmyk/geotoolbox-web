@@ -60,7 +60,7 @@ function NotFoundContent() {
                     className={`${n.card} ${kit.sweep}`}
                   >
                     <p className={n.cardLabel}>Browse features</p>
-                    <p className={n.cardTitle}>14 features</p>
+                    <p className={n.cardTitle}>15 features</p>
                     <p className={n.cardText}>Every capability in one place.</p>
                   </Link>
                 </li>

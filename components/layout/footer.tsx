@@ -62,6 +62,7 @@ export function Footer({
               <li><Link href={L("/features/geo-scan")} className="text-sm text-gray-600 hover:text-gray-900 transition-colors">GEO Scan</Link></li>
               <li><Link href={L("/features/content-analyzer")} className="text-sm text-gray-600 hover:text-gray-900 transition-colors">Content Analyzer</Link></li>
               <li><Link href={L("/features/content-studio")} className="text-sm text-gray-600 hover:text-gray-900 transition-colors">Content Studio</Link></li>
+              <li><Link href={L("/features/mcp-connector")} className="text-sm text-gray-600 hover:text-gray-900 transition-colors">MCP Connector</Link></li>
             </ul>
           </div>
 

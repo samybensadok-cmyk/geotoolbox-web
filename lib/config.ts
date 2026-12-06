@@ -75,6 +75,7 @@ export const siteConfig = {
         { slug: "geo-scan", name: "GEO Scan", desc: "8-engine AI visibility scan" },
         { slug: "agent-readiness", name: "Agent Readiness", desc: "Site-level AI agent + crawler readiness scan" },
         { slug: "query-fanout", name: "Query Fan-Out", desc: "The real questions AI fans out for a topic" },
+        { slug: "mcp-connector", name: "MCP Connector", desc: "Free AI-readiness checks inside Claude", free: true },
       ],
     },
     {

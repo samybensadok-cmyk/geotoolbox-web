@@ -5,6 +5,7 @@ import { kit, Arrow } from "@/components/brand/dark-kit"
 import { ToolsPage, ToolIndex, toolsKit as tk } from "@/components/tools/tool-page"
 import { HowItWorks3Step, type Step } from "@/components/features/how-it-works"
 import { FeatureFaq } from "@/components/features/feature-faq"
+import { McpNote } from "@/components/tools/mcp-note"
 import { siteConfig } from "@/lib/config"
 import { JsonLd } from "@/components/seo/json-ld"
 import { softwareApplicationSchema, howToSchema } from "@/lib/seo-schema"
@@ -123,6 +124,7 @@ export default function LlmsTxtCheckerPage() {
           <div className={`${tk.heroTool} ${tk.mount}`}>
             <LlmsTxtCheckerWidget />
           </div>
+          <McpNote tool="check_llms_txt" />
         </div>
       </section>
 

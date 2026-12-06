@@ -48,7 +48,7 @@ export default function OGImage() {
             lineHeight: 1.4,
           }}
         >
-          14 features to measure and own your visibility across eight AI engines.
+          15 features to measure and own your visibility across eight AI engines.
         </div>
 
         {/* Bottom bar */}

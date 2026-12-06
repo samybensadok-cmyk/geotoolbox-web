@@ -36,6 +36,7 @@ export function FeatureHero({
   microcopy = "7-day free trial · cancel anytime",
   base = "",
   breadcrumbLabels,
+  afterCtas,
   children,
 }: {
   /** breadcrumb leaf (Features > X) */
@@ -53,6 +54,8 @@ export function FeatureHero({
   secondaryLabel?: string
   secondaryHref?: string
   microcopy?: ReactNode
+  /** optional block under the microcopy (e.g. a copyable value) */
+  afterCtas?: ReactNode
   /** locale path prefix for the breadcrumb trail ("" for en, "/fr" for fr) */
   base?: string
   /** localized breadcrumb names; EN defaults keep EN byte-identical */
@@ -84,6 +87,7 @@ export function FeatureHero({
               )}
             </div>
             {microcopy && <p className={s.micro}>{microcopy}</p>}
+            {afterCtas}
           </div>
 
           {children && (

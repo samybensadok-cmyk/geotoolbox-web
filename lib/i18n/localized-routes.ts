@@ -21,6 +21,7 @@ export const LOCALIZED_MARKETING_ROUTES: readonly string[] = [
   "/features/content-studio",
   "/features/domain-overview",
   "/features/geo-scan",
+  "/features/mcp-connector",
   "/features/pr-coverage-tracker",
   "/features/query-fanout",
   "/features/white-label-reports",

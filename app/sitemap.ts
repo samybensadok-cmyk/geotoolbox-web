@@ -49,12 +49,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...hubEntries,
     ...marketingEntries("/features", { changeFrequency: "weekly", priority: 0.9 }),
     ...marketingEntries("/pricing", { changeFrequency: "weekly", priority: 0.9 }),
-    // 14 feature detail pages — localized under app/[locale]/features (2026-07-22).
+    // 15 feature detail pages — localized under app/[locale]/features (2026-07-22).
     ...[
       "ai-visibility-tracker",
       "geo-scan",
       "agent-readiness",
       "query-fanout",
+      "mcp-connector",
       "content-analyzer",
       "content-studio",
       "domain-overview",

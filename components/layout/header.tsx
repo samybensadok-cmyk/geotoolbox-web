@@ -140,7 +140,7 @@ export function Header({ nav, locale = "en" }: { nav?: Record<string, string>; l
                                 onClick={() => setFeaturesOpen(false)}
                                 className={headerStyles.menuItem}
                               >
-                                <span className={headerStyles.menuName}>{f.name}<svg aria-hidden="true" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M4 7h6m0 0L7 4m3 3-3 3" strokeLinecap="round" strokeLinejoin="round" /></svg></span>
+                                <span className={headerStyles.menuName}>{f.name}{"free" in f && f.free ? <span className={headerStyles.menuFree}>{nav?.free ?? "Free"}</span> : null}<svg aria-hidden="true" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M4 7h6m0 0L7 4m3 3-3 3" strokeLinecap="round" strokeLinejoin="round" /></svg></span>
                                 <span className={headerStyles.menuDesc}>{f.desc}</span>
                               </Link>
                             </li>
@@ -274,6 +274,11 @@ export function Header({ nav, locale = "en" }: { nav?: Record<string, string>; l
                             className="block rounded-md py-1.5 text-sm font-medium text-gray-800 hover:text-accent-700"
                           >
                             {f.name}
+                            {"free" in f && f.free ? (
+                              <span className="ml-2 inline-block rounded-sm border border-current px-1.5 py-px align-[1px] font-mono text-[10px] font-semibold uppercase tracking-wider text-accent-700">
+                                {nav?.free ?? "Free"}
+                              </span>
+                            ) : null}
                           </Link>
                         </li>
                       ))}

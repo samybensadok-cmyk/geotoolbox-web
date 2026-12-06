@@ -29,11 +29,12 @@ const MARKETING_ROOTS = new Set([
   "/",
   "/features",
   "/pricing",
-  // All 14 feature detail pages migrated under app/[locale]/features (2026-07-22).
+  // All 15 feature detail pages are under app/[locale]/features (14 migrated 2026-07-22, mcp-connector 2026-12-06).
   "/features/ai-visibility-tracker",
   "/features/geo-scan",
   "/features/agent-readiness",
   "/features/query-fanout",
+  "/features/mcp-connector",
   "/features/content-analyzer",
   "/features/content-studio",
   "/features/domain-overview",

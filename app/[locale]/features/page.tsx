@@ -47,6 +47,7 @@ const groupMeta: {
       { slug: "geo-scan", name: "GEO Scan" },
       { slug: "agent-readiness", name: "Agent Readiness" },
       { slug: "query-fanout", name: "Query Fan-Out" },
+      { slug: "mcp-connector", name: "MCP Connector" },
     ],
   },
   {

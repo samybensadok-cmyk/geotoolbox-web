@@ -212,7 +212,7 @@ export default async function PricingPage({
         </div>
       </section>
 
-      <TryFreeBand copy={tryFreeCopy} />
+      <TryFreeBand copy={tryFreeCopy} mcpHref={`${base}/features/mcp-connector`} />
 
       <PricingFaq items={faq} heading={t("faq.heading")} locale={locale} />
 

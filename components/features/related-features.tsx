@@ -19,6 +19,7 @@ type Slug =
   | "query-fanout"
   | "ask-geotoolbox"
   | "white-label-reports"
+  | "mcp-connector"
 
 const ALL_FEATURES = siteConfig.featureGroups.flatMap((g) => g.features)
 
