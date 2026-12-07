@@ -2,7 +2,7 @@
 title: "How to Reduce Claude Code Token Costs (and Why They Add Up Fast)"
 description: "Claude Code burns tokens fast because it re-reads your whole context on every step. Here is the mechanism, plus the highest-impact ways to cut your token bill."
 date: "2026-07-04"
-updated: "2026-11-16"
+updated: "2026-12-07"
 recheckBy: "2026-12-14"  # 2026-11-16: Pro launch-offer sentence date-anchored (support page dateModified 2026-11-09), needs no past-tensing. NOT re-verified: the rest of the page (Claude Code cost docs, API prices)
 author: "Samy BEN SADOK"
 tags: ["claude-code", "agentic-ai", "claude", "claude-sonnet-5", "anthropic"]
@@ -85,7 +85,7 @@ This is the lever that matters most, because it attacks the mechanism directly. 
 
 Two commands do most of the work, and people confuse them. `/clear` wipes the conversation history entirely while keeping your files and tools. Use it when you switch to unrelated work, so the React bug you just fixed stops riding along into a Postgres question. `/compact` replaces a long back-and-forth with a short summary and keeps going, preserving the decisions and current task state while discarding raw tool output. Use it at a natural break, when you finish a phase, not reactively after Claude starts forgetting things. A healthy session compacts into a better summary than a degraded one.
 
-The bigger mistake is letting a session ride all the way to the context ceiling. At that point Claude Code auto-compacts for you, spending tokens to summarize and then carrying a lossy version forward, and a session you keep nursing past that point pays for that again and again while getting fuzzier each time. When you do not actually need the history, a clean `/clear` or a fresh session is cheaper and sharper than riding repeated auto-compactions.
+The bigger mistake is letting a session ride to the auto-compact point (near 400K tokens by default on 1M-context models). At that point Claude Code auto-compacts for you, spending tokens to summarize and then carrying a lossy version forward, and a session nursed past that point pays again and again while getting fuzzier. When you do not actually need the history, a clean `/clear` or a fresh session is cheaper and sharper than riding repeated auto-compactions.
 
 You can tell compaction what to keep:
 
