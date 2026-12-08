@@ -27,6 +27,8 @@ export const KNOWN_TOP_LEVEL: ReadonlySet<string> = new Set([
   "en", "fr", "es", "de",
   // app/* route handlers and special files
   "consent", "go", "md",
+  // app/.well-known/* (OAuth discovery for the MCP endpoint): JSON for non-browser clients
+  ".well-known",
   // Next.js metadata file conventions that resolve to EXTENSIONLESS routes
   // (app/opengraph-image.tsx -> /opengraph-image). Easy to forget precisely
   // because there is no directory for them; the gate derives these too.
