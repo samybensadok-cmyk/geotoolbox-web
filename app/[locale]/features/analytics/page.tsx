@@ -248,19 +248,7 @@ export default async function AnalyticsPage({
         primaryHref="/app"
         secondaryLabel={t("hero.secondaryLabel")}
         secondaryHref="#dashboards"
-        microcopy={
-          <>
-            <span className="font-semibold text-gray-300">{t("hero.microcopyBeta")}</span>{" "}
-            {t("hero.microcopyPre")}{" "}
-            <a
-              href="mailto:samy@geotoolbox.ai"
-              className="underline underline-offset-2 transition-colors hover:text-white"
-            >
-              {t("hero.microcopyEmail")}
-            </a>{" "}
-            {t("hero.microcopyPost")}
-          </>
-        }
+        microcopy={t("hero.microcopy")}
       >
         {/* AI traffic visual */}
         <figure aria-label={t("hero.figureAriaLabel")} className="relative m-0 rounded-[2rem] border border-gray-200 bg-white p-6 sm:p-8 shadow-[0_20px_60px_-20px_rgba(15,23,42,0.12)]">
@@ -408,13 +396,7 @@ export default async function AnalyticsPage({
       {/* CTA */}
       <FeatureCloseCta
         title={t("finalCta.h2")}
-        sub={
-          <>
-            {t("finalCta.ctaSubPre")}{" "}
-            <a href="mailto:samy@geotoolbox.ai">{t("finalCta.ctaSubEmail")}</a>{" "}
-            {t("finalCta.ctaSubPost")}
-          </>
-        }
+        sub={t("finalCta.ctaSub")}
       >
         <Link href="/app" prefetch={false} className={k.btnLime}>
           {t("finalCta.button")}
