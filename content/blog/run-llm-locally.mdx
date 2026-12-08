@@ -2,8 +2,8 @@
 title: "How to Run an LLM Locally (2026 Guide)"
 description: "Run a large language model on your own Mac or PC. A practical guide to hardware, tools, quantization, setup, using it for coding, and whether it's worth it."
 date: "2026-07-22"
-updated: "2026-12-04"
-recheckBy: "2026-12-08"  # re-read the Ollama library tag sizes (gemma4, qwen3.8, gpt-oss), the Gemma 4 / Qwen3.8 / gpt-oss model cards, the Ollama Claude Code doc and the GPT4All release page
+updated: "2026-12-08"
+recheckBy: "2026-12-22"  # re-read the Ollama library tag sizes (gemma4, qwen3.8, gpt-oss) and the Gemma 4 E4B audio capability, the Gemma 4 / Qwen3.8 / gpt-oss model cards, the Ollama quickstart and Claude Code doc, the Continue GitHub repo status, whether Qwen4-35B-A3B / Inkling 2 Mini belong in the shortlist, and the GPT4All release page
 author: "Samy BEN SADOK"
 tags: ["local-llm", "run-llm-locally", "ollama", "open-source-llm", "llm"]
 draft: false
@@ -93,14 +93,14 @@ Which model, though? That is a separate decision with its own moving parts, and 
 
 ## Which Models to Pull Right Now
 
-As of November 2026, three families cover consumer hardware well, and the model cards for all three list Apache 2.0: Google's Gemma 4, Alibaba's Qwen and OpenAI's gpt-oss. Sizes below are Ollama's listed downloads, and a model close to your limit still needs room for context.
+As of December 2026, three families cover consumer hardware well, and the model cards for all three list Apache 2.0: Google's Gemma 4, Alibaba's Qwen and OpenAI's gpt-oss. Sizes below are Ollama's listed downloads, and a model close to your limit still needs room for context.
 
 <table>
 <thead>
 <tr><th>Model</th><th>Download</th><th>Memory tier</th><th>Good for</th></tr>
 </thead>
 <tbody>
-<tr><td><strong>Gemma 4 E4B</strong> (<code>gemma4:e4b</code>)</td><td>6.6 GB</td><td>8 GB</td><td>Everyday chat on a small machine; accepts images (audio not yet in Ollama)</td></tr>
+<tr><td><strong>Gemma 4 E4B</strong> (<code>gemma4:e4b</code>)</td><td>6.6 GB</td><td>8 GB</td><td>Everyday chat on a small machine; accepts images</td></tr>
 <tr><td><strong>Gemma 4 12B</strong></td><td>8.0 GB</td><td>12 GB</td><td>A step up in quality, with a 256K context window</td></tr>
 <tr><td><strong>gpt-oss-20b</strong></td><td>14 GB</td><td>16 GB</td><td>Reasoning and tool calling; OpenAI says it runs within 16 GB</td></tr>
 <tr><td><strong>Qwen3.8 27B</strong> (<code>qwen3.8</code>)</td><td>18 GB</td><td>24 GB</td><td>General use and agentic coding, with image input</td></tr>
@@ -115,7 +115,7 @@ Two things to watch. Gemma 4 26B A4B activates only 3.8B of its 25.2B parameters
 With Ollama, the whole process is short, and most of the fifteen minutes is the model downloading in the background.
 
 1. **Install Ollama.** Download it from [ollama.com](https://ollama.com/download) and run the installer. It sets up a background service and adds the `ollama` command to your terminal.
-2. **Pull and run a model.** In a terminal, type `ollama run gemma4`. Ollama downloads the model on the first run, then drops you into an interactive chat right there in the terminal. Swap `gemma4` for any model in its [library](https://ollama.com/library); on 8 GB or less, `gemma4:e2b` (4.6 GB at Q4_K_M) is a safe first pull.
+2. **Pull and run a model.** In a terminal, type `ollama run gemma4`. Ollama downloads the model on the first run, then drops you into an interactive chat right there in the terminal. Swap `gemma4` for any model in its [library](https://ollama.com/library); on an 8 GB machine, `gemma4:e2b` is the safe first pull: Ollama lists 4.6 GB for its Q4_K_M build, while its quickstart puts the download near 7.2 GB and recommends 8 GB of available VRAM or unified memory.
 3. **Chat.** Type a message and press enter. That is a large language model answering from your own machine, no account and no internet required.
 
 <figure>
@@ -135,9 +135,9 @@ This is where a local model earns its keep, and it is the part most guides skip.
 
 Ollama serves that endpoint at `http://localhost:11434/v1`. Because the request never leaves your computer, the API key is not checked, so any placeholder value works.
 
-For **Cursor** or the **Continue** extension in VS Code and JetBrains, the setup is the same idea in both: add a model provider, set the base URL to your local endpoint, and choose a model you have pulled (Qwen3.8 27B and Qwen3.6 35B-A3B both publish agentic-coding results on their model cards). [Continue](https://www.continue.dev/) has native Ollama support in its config, so it is often the smoothest path to a local coding assistant. For a wider set of options here, we keep a running list of [open-source tools for Claude Code](https://geotoolbox.ai/blog/claude-code-open-source-tools).
+For an editor or coding tool that accepts a custom OpenAI-compatible provider, the setup is the same idea: add a model provider, set the base URL to your local endpoint, and choose a model you have pulled (Qwen3.8 27B and Qwen3.6 35B-A3B both publish agentic-coding results on their model cards). Continue, long the usual open-source pick here, is no longer maintained: its GitHub repository says it is read-only, and Cursor acquired Continue. The simplest path now is Ollama's own `ollama launch`, which sets up coding tools such as Claude Code, OpenCode and Codex with a local model, no environment variables or config files needed. For a wider set of options here, we keep a running list of [open-source tools for Claude Code](https://geotoolbox.ai/blog/claude-code-open-source-tools).
 
-**Claude Code has one gotcha worth knowing before you waste an hour on it.** Claude Code speaks Anthropic's message format, not OpenAI's, so it does not use the same `/v1` endpoint as Cursor or Continue. Ollama exposes a separate Anthropic-compatible endpoint for exactly this, and the simplest path is to let it connect everything for you with `ollama launch claude`. Ollama's docs advise a context window of 64k or higher for local models here. If you set it up by hand instead, export these variables and add them to your shell profile so they persist: `ANTHROPIC_BASE_URL` pointed at your local Ollama, `ANTHROPIC_AUTH_TOKEN` set to any value, and `ANTHROPIC_API_KEY` set to an empty string. Do not skip that last one: a cloud Anthropic key already sitting in your environment can otherwise override the local setup, which is the exact dead end this section is about. See [Ollama's documented Claude Code integration](https://docs.ollama.com/integrations/claude-code) for the full walkthrough.
+**Claude Code has one gotcha worth knowing before you waste an hour on it.** Claude Code speaks Anthropic's message format, not OpenAI's, so it does not use the same `/v1` endpoint as other coding tools. Ollama exposes a separate Anthropic-compatible endpoint for exactly this, and the simplest path is to let it connect everything for you with `ollama launch claude`. Ollama's docs advise a context window of 64k or higher for local models here. If you set it up by hand instead, export these variables and add them to your shell profile so they persist: `ANTHROPIC_BASE_URL` pointed at your local Ollama, `ANTHROPIC_AUTH_TOKEN` set to any value, and `ANTHROPIC_API_KEY` set to an empty string. Ollama's docs flag one more trap: Claude Code's own settings can override shell variables, so if a base URL or credential is already set there, update it and run `/status` to check the connection. See [Ollama's documented Claude Code integration](https://docs.ollama.com/integrations/claude-code) for the full walkthrough.
 
 Be honest with yourself about the result. A local 7B to 32B coding model is not a frontier cloud model. It handles autocomplete, boilerplate, and private codebases you cannot paste into a cloud tool, and it costs nothing per token after the hardware. Treat it as a strong second seat for privacy-sensitive or offline work.
 
@@ -199,7 +199,7 @@ Once you have seen how a model reads and summarizes text, the natural next quest
 - Running local models with Claude Code - Ollama, 2026 - `docs.ollama.com/integrations/claude-code`
 - Hugging Face model hub - Hugging Face - `huggingface.co`
 - LM Studio - Element Labs - `lmstudio.ai`
-- Continue (local AI code assistant) - Continue - `continue.dev`
+- Continue repository (no longer maintained; acquired by Cursor) - GitHub, Continue - `github.com/continuedev/continue`, `continue.dev`
 - llama.cpp inference engine - ggml-org, GitHub - `github.com/ggml-org/llama.cpp`
 - Ollama model library: gemma4, qwen3.8, gpt-oss tag pages (download sizes) - Ollama, checked November 8, 2026 - `ollama.com/library`
 - Qwen3.8-27B model card - Qwen on Hugging Face, last modified November 7, 2026 - `huggingface.co/Qwen/Qwen3.8-27B`
