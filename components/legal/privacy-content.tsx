@@ -6,7 +6,7 @@ export function PrivacyContent({ localeNote }: { localeNote?: ReactNode } = {}) 
   return (
     <div className="mx-auto max-w-3xl px-6 py-16 sm:py-24">
       <h1 className="text-3xl font-bold tracking-tight text-gray-900">Privacy Policy</h1>
-      <p className="mt-2 text-sm text-gray-600">Last updated: December 5, 2026</p>
+      <p className="mt-2 text-sm text-gray-600">Last updated: December 8, 2026</p>
       {localeNote}
 
       <div className="mt-10 space-y-8 text-[15px] leading-relaxed text-gray-600">
@@ -19,7 +19,7 @@ export function PrivacyContent({ localeNote }: { localeNote?: ReactNode } = {}) 
             If you connect Google Search Console, we access your GSC property list and <strong>search performance data</strong> (queries, clicks, impressions, click-through rate, average position, country, device, page, date, search appearance, and Google Discover performance) for the sites you authorize, under the <code className="px-1 py-0.5 rounded bg-gray-100 text-[13px]">https://www.googleapis.com/auth/webmasters.readonly</code> scope.
           </p>
           <p className="mt-3">
-            If you connect Google Analytics 4, we access your GA4 property list and <strong>traffic metrics</strong> (sessions, users, new vs returning users, engaged sessions, engagement rate, average session duration, page and screen views per session, key events/conversions, revenue, date, landing pages, traffic sources, campaigns, campaign terms and ad content, country, device) under the <code className="px-1 py-0.5 rounded bg-gray-100 text-[13px]">https://www.googleapis.com/auth/analytics.readonly</code> scope. We use this to identify traffic from AI search engines (ChatGPT, Gemini, Claude, Perplexity, NotebookLM).
+            If you connect Google Analytics 4, we access your GA4 property list and <strong>traffic metrics</strong> (sessions, users, new vs returning users, engaged sessions, engagement rate, average session duration, page and screen views per session, key events/conversions, revenue, date, landing pages, traffic sources, campaigns, campaign terms and ad content, default channel groups, country, device) under the <code className="px-1 py-0.5 rounded bg-gray-100 text-[13px]">https://www.googleapis.com/auth/analytics.readonly</code> scope. We use this to identify traffic from AI search engines and assistants (ChatGPT, Gemini, Claude, Perplexity, Copilot, Grok, DeepSeek and others). For page-level and conversion reports we may also read event names, page paths and page titles, hostnames, and the source and medium through which visitors first arrived on your site.
           </p>
         </section>
 
@@ -28,6 +28,7 @@ export function PrivacyContent({ localeNote }: { localeNote?: ReactNode } = {}) 
           <ul className="mt-2 list-disc pl-5 space-y-1">
             <li>To authenticate you and display your account information</li>
             <li>To show your Google Search Console and Google Analytics 4 data within the GEO Toolbox dashboard</li>
+            <li>To combine, in the app&apos;s Analytics tab, the Search Console and Google Analytics 4 figures of your pages with GEO Toolbox data (your Tracker citations and citability scores, and the latest public Agent Readiness scan of your domain); this happens on our servers and nothing is sent to a third party</li>
             <li>To run AI features that you start yourself: grouping your search queries and writing content briefs (see below)</li>
             <li>To send you a weekly email summary of your results, including your Search Console clicks, impressions and top pages for the last 7 days</li>
             <li>To generate AI visibility reports for your domains</li>
@@ -58,7 +59,7 @@ export function PrivacyContent({ localeNote }: { localeNote?: ReactNode } = {}) 
           <ul className="mt-2 list-disc pl-5 space-y-1">
             <li>Your OAuth tokens (access and refresh), encrypted at rest, stored with each connected Search Console property and retained until you disconnect that property (Google Analytics uses the same Google connection, so disconnecting only Google Analytics removes its property link and report copies but not the tokens)</li>
             <li>Your connected GSC property and GA4 property identifiers, deleted when you disconnect</li>
-            <li>Temporary copies of GA4 API responses, kept in files on our application server so pages load fast: a copy is reused for 15 minutes to 6 hours. Copies older than 6 hours are deleted automatically whenever GA4 reports are used, and all copies are deleted when you disconnect Google Analytics or Search Console.</li>
+            <li>Temporary copies of GA4 API responses and of the reports built from them (which can include your pages&apos; Search Console clicks, impressions and positions), kept in files on our application server so pages load fast: a copy is reused for 15 minutes to 6 hours. Copies older than 6 hours are deleted automatically whenever GA4 reports are used, and all copies are deleted when you disconnect Google Analytics or Search Console.</li>
             <li>Search query text from Search Console with a search-intent label, in a cache we use to label search intent. It is not linked to your account, and entries older than 30 days are deleted automatically when the Keywords report runs.</li>
             <li>The figures in your weekly email summary (including Search Console clicks, impressions and top pages), deleted with your account</li>
             <li>Authentication logs (sign-in attempts, session cookies) — purged automatically within 7 days of inactivity</li>
@@ -85,7 +86,7 @@ export function PrivacyContent({ localeNote }: { localeNote?: ReactNode } = {}) 
           <ul className="mt-2 list-disc pl-5 space-y-1">
             <li>Google OAuth: authentication</li>
             <li>Google Search Console API: search performance data</li>
-            <li>Google Analytics Data API: AI traffic data</li>
+            <li>Google Analytics Data API: AI traffic and page-level traffic reports</li>
             <li>Google Analytics 4: aggregated usage analytics for our website</li>
             <li>Microsoft Clarity: aggregated usage analytics for our website (heatmaps and session replay with sensitive text and inputs masked)</li>
             <li>DataForSEO: search-intent labels for Search Console queries in the Keywords report (query text only)</li>

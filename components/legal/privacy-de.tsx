@@ -5,7 +5,7 @@ export function PrivacyDe() {
   return (
     <div className="mx-auto max-w-3xl px-6 py-16 sm:py-24">
       <h1 className="text-3xl font-bold tracking-tight text-gray-900">Datenschutzerklärung</h1>
-      <p className="mt-2 text-sm text-gray-600">Zuletzt aktualisiert: 5. Dezember 2026</p>
+      <p className="mt-2 text-sm text-gray-600">Zuletzt aktualisiert: 8. Dezember 2026</p>
       <p className="mt-2 text-xs text-gray-500">
         Diese Übersetzung dient ausschließlich der Information. Bei Abweichungen ist die{" "}
         <a href="/privacy" className="underline">englische Fassung</a> maßgeblich.
@@ -21,7 +21,7 @@ export function PrivacyDe() {
             Wenn Sie Google Search Console verbinden, greifen wir für die von Ihnen freigegebenen Websites auf die Liste Ihrer GSC-Properties und Ihre <strong>Suchleistungsdaten</strong> (Suchanfragen, Klicks, Impressionen, Klickrate, durchschnittliche Position, Land, Gerät, Seite, Datum, Darstellung in den Suchergebnissen und Leistung in Google Discover) zu, und zwar über den Scope <code className="px-1 py-0.5 rounded bg-gray-100 text-[13px]">https://www.googleapis.com/auth/webmasters.readonly</code>.
           </p>
           <p className="mt-3">
-            Wenn Sie Google Analytics 4 verbinden, greifen wir über den Scope <code className="px-1 py-0.5 rounded bg-gray-100 text-[13px]">https://www.googleapis.com/auth/analytics.readonly</code> auf die Liste Ihrer GA4-Properties und Ihre <strong>Traffic-Kennzahlen</strong> (Sitzungen, Nutzer, neue und wiederkehrende Nutzer, Sitzungen mit Interaktion, Engagement-Rate, durchschnittliche Sitzungsdauer, Seiten- und Bildschirmaufrufe pro Sitzung, Schlüsselereignisse/Conversions, Umsatz, Datum, Landingpages, Traffic-Quellen, Kampagnen, Kampagnenbegriffe und Anzeigeninhalte, Land, Gerät) zu. Damit ermitteln wir den Traffic, der von KI-Suchmaschinen (ChatGPT, Gemini, Claude, Perplexity, NotebookLM) stammt.
+            Wenn Sie Google Analytics 4 verbinden, greifen wir über den Scope <code className="px-1 py-0.5 rounded bg-gray-100 text-[13px]">https://www.googleapis.com/auth/analytics.readonly</code> auf die Liste Ihrer GA4-Properties und Ihre <strong>Traffic-Kennzahlen</strong> (Sitzungen, Nutzer, neue und wiederkehrende Nutzer, Sitzungen mit Interaktion, Engagement-Rate, durchschnittliche Sitzungsdauer, Seiten- und Bildschirmaufrufe pro Sitzung, Schlüsselereignisse/Conversions, Umsatz, Datum, Landingpages, Traffic-Quellen, Kampagnen, Kampagnenbegriffe und Anzeigeninhalte, Standard-Channelgruppen, Land, Gerät) zu. Damit ermitteln wir den Traffic, der von KI-Suchmaschinen und KI-Assistenten (ChatGPT, Gemini, Claude, Perplexity, Copilot, Grok, DeepSeek und weiteren) stammt. Für Berichte auf Seitenebene und zu Conversions können wir außerdem Ereignisnamen, Seitenpfade und Seitentitel, Hostnamen sowie Quelle und Medium auslesen, über die Besucher erstmals auf Ihre Website gekommen sind.
           </p>
         </section>
 
@@ -30,6 +30,7 @@ export function PrivacyDe() {
           <ul className="mt-2 list-disc pl-5 space-y-1">
             <li>Um Sie zu authentifizieren und Ihre Kontoinformationen anzuzeigen</li>
             <li>Um Ihre Daten aus Google Search Console und Google Analytics 4 im GEO-Toolbox-Dashboard anzuzeigen</li>
+            <li>Um im Tab &bdquo;Analytics&ldquo; der App die Search-Console- und Google-Analytics-4-Zahlen Ihrer Seiten mit GEO-Toolbox-Daten zusammenzuführen (Ihren Tracker-Zitierungen und Zitierfähigkeits-Scores sowie dem neuesten öffentlichen Agent-Readiness-Scan Ihrer Domain); das geschieht auf unseren Servern, und es wird nichts an Dritte übermittelt</li>
             <li>Um KI-Funktionen auszuführen, die Sie selbst starten: das Gruppieren Ihrer Suchanfragen und das Erstellen von Content-Briefs (siehe unten)</li>
             <li>Um Ihnen eine wöchentliche E-Mail-Zusammenfassung Ihrer Ergebnisse zu senden, einschließlich der Klicks, Impressionen und Top-Seiten aus der Search Console der letzten 7 Tage</li>
             <li>Um Berichte zur KI-Sichtbarkeit Ihrer Domains zu erstellen</li>
@@ -60,7 +61,7 @@ export function PrivacyDe() {
           <ul className="mt-2 list-disc pl-5 space-y-1">
             <li>Ihre OAuth-Tokens (Access- und Refresh-Token), verschlüsselt mit jeder verbundenen Search-Console-Property gespeichert und aufbewahrt, bis Sie diese Property trennen (Google Analytics nutzt dieselbe Google-Verbindung: Wenn Sie nur Google Analytics trennen, werden die Property-Verknüpfung und die Berichtskopien gelöscht, nicht aber die Tokens)</li>
             <li>Die Kennungen Ihrer verbundenen GSC- und GA4-Properties, die beim Trennen der Verbindung gelöscht werden</li>
-            <li>Temporäre Kopien von Antworten der GA4-API, die in Dateien auf unserem Anwendungsserver abgelegt werden, damit Seiten schnell laden: Eine Kopie wird 15 Minuten bis 6 Stunden lang wiederverwendet. Kopien, die älter als 6 Stunden sind, werden bei jeder Nutzung der GA4-Berichte automatisch gelöscht, und alle Kopien werden gelöscht, wenn Sie die Verbindung zu Google Analytics oder Search Console trennen.</li>
+            <li>Temporäre Kopien von Antworten der GA4-API und von den daraus erstellten Berichten (die Search-Console-Klicks, -Impressionen und -Positionen Ihrer Seiten enthalten können), die in Dateien auf unserem Anwendungsserver abgelegt werden, damit Seiten schnell laden: Eine Kopie wird 15 Minuten bis 6 Stunden lang wiederverwendet. Kopien, die älter als 6 Stunden sind, werden bei jeder Nutzung der GA4-Berichte automatisch gelöscht, und alle Kopien werden gelöscht, wenn Sie die Verbindung zu Google Analytics oder Search Console trennen.</li>
             <li>Den Text von Suchanfragen aus der Search Console mit einer Kennzeichnung der Suchintention, in einem Cache, mit dem wir die Suchintention einordnen. Er ist Ihrem Konto nicht zugeordnet, und Einträge, die älter als 30 Tage sind, werden automatisch gelöscht, wenn der Keywords-Bericht ausgeführt wird.</li>
             <li>Die Zahlen Ihrer wöchentlichen E-Mail-Zusammenfassung (einschließlich Klicks, Impressionen und Top-Seiten aus der Search Console), die mit Ihrem Konto gelöscht werden</li>
             <li>Authentifizierungsprotokolle (Anmeldeversuche, Sitzungscookies) &ndash; werden nach spätestens 7 Tagen Inaktivität automatisch gelöscht</li>
@@ -87,7 +88,7 @@ export function PrivacyDe() {
           <ul className="mt-2 list-disc pl-5 space-y-1">
             <li>Google OAuth: Authentifizierung</li>
             <li>Google Search Console API: Suchleistungsdaten</li>
-            <li>Google Analytics Data API: Daten zum KI-Traffic</li>
+            <li>Google Analytics Data API: Berichte zum KI-Traffic und zum Traffic auf Seitenebene</li>
             <li>Google Analytics 4: aggregierte Nutzungsstatistiken für unsere Website</li>
             <li>Microsoft Clarity: aggregierte Nutzungsstatistiken für unsere Website (Heatmaps und Sitzungsaufzeichnungen, bei denen sensible Texte und Eingaben maskiert werden)</li>
             <li>DataForSEO: Kennzeichnung der Suchintention für Search-Console-Suchanfragen im Keywords-Bericht (nur der Text der Suchanfragen)</li>

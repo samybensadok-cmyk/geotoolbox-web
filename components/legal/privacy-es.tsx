@@ -4,7 +4,7 @@ export function PrivacyEs() {
   return (
     <div className="mx-auto max-w-3xl px-6 py-16 sm:py-24">
       <h1 className="text-3xl font-bold tracking-tight text-gray-900">Política de privacidad</h1>
-      <p className="mt-2 text-sm text-gray-600">Última actualización: 5 de diciembre de 2026</p>
+      <p className="mt-2 text-sm text-gray-600">Última actualización: 8 de diciembre de 2026</p>
       <p className="mt-2 text-xs text-gray-500">
         Esta traducción se facilita únicamente a título informativo. En caso de divergencia, prevalece la{" "}
         <a href="/privacy" className="underline">versión en inglés</a>.
@@ -20,7 +20,7 @@ export function PrivacyEs() {
             Si el usuario conecta Google Search Console, accedemos a su lista de propiedades de GSC y a sus <strong>datos de rendimiento en la búsqueda</strong> (consultas, clics, impresiones, CTR, posición media, país, dispositivo, página, fecha, aspecto en los resultados de búsqueda y rendimiento en Google Discover) de los sitios que autorice, con el alcance <code className="px-1 py-0.5 rounded bg-gray-100 text-[13px]">https://www.googleapis.com/auth/webmasters.readonly</code>.
           </p>
           <p className="mt-3">
-            Si el usuario conecta Google Analytics 4, accedemos a su lista de propiedades de GA4 y a sus <strong>métricas de tráfico</strong> (sesiones, usuarios, usuarios nuevos y recurrentes, sesiones con interacción, tasa de interacción, duración media de la sesión, páginas y pantallas vistas por sesión, eventos clave/conversiones, ingresos, fecha, páginas de destino, fuentes de tráfico, campañas, términos de campaña y contenido de anuncio, país, dispositivo) con el alcance <code className="px-1 py-0.5 rounded bg-gray-100 text-[13px]">https://www.googleapis.com/auth/analytics.readonly</code>. Utilizamos estos datos para identificar el tráfico procedente de motores de búsqueda con IA (ChatGPT, Gemini, Claude, Perplexity, NotebookLM).
+            Si el usuario conecta Google Analytics 4, accedemos a su lista de propiedades de GA4 y a sus <strong>métricas de tráfico</strong> (sesiones, usuarios, usuarios nuevos y recurrentes, sesiones con interacción, tasa de interacción, duración media de la sesión, páginas y pantallas vistas por sesión, eventos clave/conversiones, ingresos, fecha, páginas de destino, fuentes de tráfico, campañas, términos de campaña y contenido de anuncio, grupos de canales predeterminados, país, dispositivo) con el alcance <code className="px-1 py-0.5 rounded bg-gray-100 text-[13px]">https://www.googleapis.com/auth/analytics.readonly</code>. Utilizamos estos datos para identificar el tráfico procedente de motores de búsqueda y asistentes con IA (ChatGPT, Gemini, Claude, Perplexity, Copilot, Grok, DeepSeek y otros). Para los informes por página y de conversión, también podemos leer los nombres de eventos, las rutas y los títulos de página, los nombres de host, y la fuente y el medio por los que los visitantes llegaron por primera vez al sitio del usuario.
           </p>
         </section>
 
@@ -29,6 +29,7 @@ export function PrivacyEs() {
           <ul className="mt-2 list-disc pl-5 space-y-1">
             <li>Para autenticar al usuario y mostrar la información de su cuenta</li>
             <li>Para mostrar sus datos de Google Search Console y Google Analytics 4 en el panel de GEO Toolbox</li>
+            <li>Para cruzar, en la pestaña Analytics de la aplicación, las cifras de Search Console y Google Analytics 4 de las páginas del usuario con datos de GEO Toolbox (sus citas del Tracker y sus puntuaciones de citabilidad, y el último análisis público de Agent Readiness de su dominio); este cruce se hace en nuestros servidores y no se envía nada a terceros</li>
             <li>Para ejecutar las funciones de IA que inicia el propio usuario: agrupar sus consultas de búsqueda y redactar briefs de contenido (véase más abajo)</li>
             <li>Para enviarle por correo electrónico un resumen semanal de sus resultados, incluidos los clics, las impresiones y las páginas principales de Search Console de los últimos 7 días</li>
             <li>Para generar informes de visibilidad en IA de sus dominios</li>
@@ -59,7 +60,7 @@ export function PrivacyEs() {
           <ul className="mt-2 list-disc pl-5 space-y-1">
             <li>Los tokens OAuth del usuario (de acceso y de actualización), cifrados en reposo, guardados con cada propiedad de Search Console conectada y conservados hasta que el usuario desconecte esa propiedad (Google Analytics usa la misma conexión de Google: desconectar solo Google Analytics elimina el vínculo con la propiedad y las copias de informes, pero no los tokens)</li>
             <li>Los identificadores de las propiedades de GSC y GA4 conectadas, que se eliminan cuando el usuario desconecta la integración</li>
-            <li>Copias temporales de las respuestas de la API de GA4, guardadas en archivos en nuestro servidor de aplicaciones para que las páginas carguen rápido: cada copia se reutiliza durante entre 15 minutos y 6 horas. Las copias con más de 6 horas se eliminan automáticamente cada vez que se usan los informes de GA4, y todas las copias se eliminan cuando el usuario desconecta Google Analytics o Search Console.</li>
+            <li>Copias temporales de las respuestas de la API de GA4 y de los informes elaborados a partir de ellas (que pueden incluir los clics, las impresiones y las posiciones de Search Console de las páginas del usuario), guardadas en archivos en nuestro servidor de aplicaciones para que las páginas carguen rápido: cada copia se reutiliza durante entre 15 minutos y 6 horas. Las copias con más de 6 horas se eliminan automáticamente cada vez que se usan los informes de GA4, y todas las copias se eliminan cuando el usuario desconecta Google Analytics o Search Console.</li>
             <li>El texto de las consultas de búsqueda procedentes de Search Console, con una etiqueta de intención de búsqueda, en una caché que usamos para clasificar la intención de búsqueda. No está vinculado a la cuenta del usuario, y las entradas con más de 30 días se eliminan automáticamente cuando se ejecuta el informe Keywords.</li>
             <li>Las cifras del resumen semanal por correo electrónico (incluidos los clics, las impresiones y las páginas principales de Search Console), que se eliminan junto con la cuenta</li>
             <li>Los registros de autenticación (intentos de inicio de sesión, cookies de sesión) — se eliminan automáticamente tras un máximo de 7 días de inactividad</li>
@@ -86,7 +87,7 @@ export function PrivacyEs() {
           <ul className="mt-2 list-disc pl-5 space-y-1">
             <li>Google OAuth: autenticación</li>
             <li>API de Google Search Console: datos de rendimiento en la búsqueda</li>
-            <li>API de datos de Google Analytics: datos de tráfico procedente de IA</li>
+            <li>API de datos de Google Analytics: informes de tráfico procedente de IA y de tráfico por página</li>
             <li>Google Analytics 4: analítica de uso agregada de nuestro sitio web</li>
             <li>Microsoft Clarity: analítica de uso agregada de nuestro sitio web (mapas de calor y grabaciones de sesión con el texto sensible y los campos de entrada enmascarados)</li>
             <li>DataForSEO: etiquetas de intención de búsqueda para las consultas de Search Console del informe Keywords (solo el texto de las consultas)</li>

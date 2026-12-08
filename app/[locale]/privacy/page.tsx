@@ -63,7 +63,7 @@ export default async function PrivacyPageFr({ params }: { params: Promise<{ loca
   return (
     <LegalFrame><div className="mx-auto max-w-3xl px-6 py-16 sm:py-24">
       <h1 className="text-3xl font-bold tracking-tight text-gray-900">Politique de confidentialité</h1>
-      <p className="mt-2 text-sm text-gray-600">Dernière mise à jour : 5 décembre 2026</p>
+      <p className="mt-2 text-sm text-gray-600">Dernière mise à jour : 8 décembre 2026</p>
       <p className="mt-2 text-xs text-gray-500">
         Cette traduction est fournie à titre de commodité. En cas de divergence, la{" "}
         <a href="/privacy" className="underline">version anglaise</a> prévaut.
@@ -79,7 +79,7 @@ export default async function PrivacyPageFr({ params }: { params: Promise<{ loca
             Si vous connectez Google Search Console, nous accédons à la liste de vos propriétés GSC et à vos <strong>données de performance de recherche</strong> (requêtes, clics, impressions, taux de clics, position moyenne, pays, appareil, page, date, apparence dans les résultats de recherche et performances dans Google Discover) pour les sites que vous autorisez, via le scope <code className="px-1 py-0.5 rounded bg-gray-100 text-[13px]">https://www.googleapis.com/auth/webmasters.readonly</code>.
           </p>
           <p className="mt-3">
-            Si vous connectez Google Analytics 4, nous accédons à la liste de vos propriétés GA4 et à vos <strong>métriques de trafic</strong> (sessions, utilisateurs, nouveaux utilisateurs et utilisateurs connus, sessions avec engagement, taux d&rsquo;engagement, durée moyenne des sessions, pages et écrans vus par session, événements clés/conversions, revenus, date, pages d&rsquo;atterrissage, sources de trafic, campagnes, termes de campagne et contenus d&rsquo;annonce, pays, appareil) via le scope <code className="px-1 py-0.5 rounded bg-gray-100 text-[13px]">https://www.googleapis.com/auth/analytics.readonly</code>. Nous les utilisons pour identifier le trafic issu des moteurs de recherche IA (ChatGPT, Gemini, Claude, Perplexity, NotebookLM).
+            Si vous connectez Google Analytics 4, nous accédons à la liste de vos propriétés GA4 et à vos <strong>métriques de trafic</strong> (sessions, utilisateurs, nouveaux utilisateurs et utilisateurs connus, sessions avec engagement, taux d&rsquo;engagement, durée moyenne des sessions, pages et écrans vus par session, événements clés/conversions, revenus, date, pages d&rsquo;atterrissage, sources de trafic, campagnes, termes de campagne et contenus d&rsquo;annonce, groupes de canaux par défaut, pays, appareil) via le scope <code className="px-1 py-0.5 rounded bg-gray-100 text-[13px]">https://www.googleapis.com/auth/analytics.readonly</code>. Nous les utilisons pour identifier le trafic issu des moteurs de recherche et assistants IA (ChatGPT, Gemini, Claude, Perplexity, Copilot, Grok, DeepSeek et d&rsquo;autres). Pour les rapports par page et de conversion, nous pouvons aussi lire les noms d&rsquo;événements, les chemins et titres de pages, les noms d&rsquo;hôte, ainsi que la source et le support par lesquels les visiteurs sont arrivés pour la première fois sur votre site.
           </p>
         </section>
 
@@ -88,6 +88,7 @@ export default async function PrivacyPageFr({ params }: { params: Promise<{ loca
           <ul className="mt-2 list-disc pl-5 space-y-1">
             <li>Pour vous authentifier et afficher les informations de votre compte</li>
             <li>Pour afficher vos données Google Search Console et Google Analytics 4 dans le tableau de bord GEO Toolbox</li>
+            <li>Pour croiser, dans l&rsquo;onglet Analytics de l&rsquo;application, les chiffres Search Console et Google Analytics 4 de vos pages avec des données GEO Toolbox (vos citations du Tracker et vos scores de citabilité, ainsi que la dernière analyse Agent Readiness publique de votre domaine) ; ce croisement se fait sur nos serveurs et rien n&rsquo;est envoyé à un tiers</li>
             <li>Pour exécuter les fonctionnalités d&rsquo;IA que vous lancez vous-même : regroupement de vos requêtes de recherche et rédaction de briefs de contenu (voir ci-dessous)</li>
             <li>Pour vous envoyer un récapitulatif hebdomadaire de vos résultats par e-mail, y compris les clics, impressions et meilleures pages Search Console des 7 derniers jours</li>
             <li>Pour générer des rapports de visibilité IA pour vos domaines</li>
@@ -116,7 +117,7 @@ export default async function PrivacyPageFr({ params }: { params: Promise<{ loca
           <ul className="mt-2 list-disc pl-5 space-y-1">
             <li>Vos jetons OAuth (accès et rafraîchissement), chiffrés au repos, enregistrés avec chaque propriété Search Console connectée et conservés jusqu&rsquo;à ce que vous déconnectiez cette propriété (Google Analytics utilise la même connexion Google : déconnecter seulement Google Analytics supprime le lien vers la propriété et les copies de rapports, mais pas les jetons)</li>
             <li>Les identifiants de vos propriétés GSC et GA4 connectées, supprimés lorsque vous déconnectez l&rsquo;intégration concernée</li>
-            <li>Des copies temporaires des réponses de l&rsquo;API GA4, conservées dans des fichiers sur notre serveur d&rsquo;application pour accélérer l&rsquo;affichage : une copie est réutilisée pendant 15 minutes à 6 heures. Les copies de plus de 6 heures sont supprimées automatiquement chaque fois que les rapports GA4 sont utilisés, et toutes les copies sont supprimées lorsque vous déconnectez Google Analytics ou Search Console.</li>
+            <li>Des copies temporaires des réponses de l&rsquo;API GA4 et des rapports construits à partir de celles-ci (qui peuvent inclure les clics, impressions et positions Search Console de vos pages), conservées dans des fichiers sur notre serveur d&rsquo;application pour accélérer l&rsquo;affichage : une copie est réutilisée pendant 15 minutes à 6 heures. Les copies de plus de 6 heures sont supprimées automatiquement chaque fois que les rapports GA4 sont utilisés, et toutes les copies sont supprimées lorsque vous déconnectez Google Analytics ou Search Console.</li>
             <li>Le texte des requêtes de recherche issues de Search Console, avec une étiquette d&rsquo;intention de recherche, dans un cache qui sert à classer l&rsquo;intention de recherche. Il n&rsquo;est pas lié à votre compte, et les entrées de plus de 30 jours sont supprimées automatiquement lorsque le rapport Keywords s&rsquo;exécute.</li>
             <li>Les chiffres de votre récapitulatif hebdomadaire par e-mail (dont les clics, impressions et meilleures pages Search Console), supprimés avec votre compte</li>
             <li>Les journaux d&rsquo;authentification (tentatives de connexion, cookies de session) — purgés automatiquement sous 7 jours d&rsquo;inactivité</li>
@@ -143,7 +144,7 @@ export default async function PrivacyPageFr({ params }: { params: Promise<{ loca
           <ul className="mt-2 list-disc pl-5 space-y-1">
             <li>Google OAuth : authentification</li>
             <li>API Google Search Console : données de performance de recherche</li>
-            <li>API Google Analytics Data : données de trafic IA</li>
+            <li>API Google Analytics Data : rapports de trafic IA et de trafic par page</li>
             <li>Google Analytics 4 : statistiques d&rsquo;usage agrégées de notre site</li>
             <li>Microsoft Clarity : statistiques d&rsquo;usage agrégées de notre site (cartes de chaleur et relecture de session avec masquage des textes sensibles et des champs)</li>
             <li>DataForSEO : étiquettes d&rsquo;intention de recherche pour les requêtes Search Console du rapport Keywords (texte des requêtes uniquement)</li>

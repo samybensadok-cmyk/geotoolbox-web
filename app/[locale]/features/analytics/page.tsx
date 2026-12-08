@@ -68,7 +68,7 @@ const subDashboards: { tag: string; cat: Cat; viz: Viz }[] = [
 const aiTraffic = [
   { source: "ChatGPT", sessions: 487, delta: "+23%" },
   { source: "Perplexity", sessions: 342, delta: "+41%" },
-  { source: "AI Overviews", sessions: 203, delta: "+18%" },
+  { source: "Grok", sessions: 203, delta: "+18%" },
   { source: "Gemini", sessions: 128, delta: "+8%" },
   { source: "Claude", sessions: 94, delta: "+12%" },
   { source: "Bing Copilot", sessions: 67, delta: "+4%" },
