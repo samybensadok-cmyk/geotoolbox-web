@@ -1,6 +1,7 @@
 import { archiveRedirect } from "./lib/blog-archive-redirects"
 import createMiddleware from "next-intl/middleware"
-import { NextResponse, type NextRequest } from "next/server"
+import { NextResponse, type NextFetchEvent, type NextRequest } from "next/server"
+import { reportAiBotHit } from "./lib/agent-traffic-edge"
 import { routing, contentLocales } from "./i18n/routing"
 import { isDefinitelyUnknownPath, prefersNonHtml } from "./lib/known-routes"
 import { GLOSSARY_REDIRECTS } from "./lib/glossary-redirects"
@@ -93,8 +94,10 @@ function isProxiedToOrigin(pathname: string): boolean {
   )
 }
 
-export default function middleware(request: NextRequest) {
+export default function middleware(request: NextRequest, event: NextFetchEvent) {
   const { pathname } = request.nextUrl
+  // Agent traffic: AI crawler / assistant fetches go to the app's ingest (after the response, never blocking).
+  reportAiBotHit(request, event)
 
   // SG_GEO_HEADER_V1 (2026-09-21): forward the visitor's country to the Replit-proxied app.
   // Vercel strips the reserved `x-vercel-*` request headers on an EXTERNAL rewrite, so
