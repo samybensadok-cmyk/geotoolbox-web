@@ -308,7 +308,7 @@ export default async function AnalyticsPage({
               Opportunities:    { bg: "bg-emerald-50/50",  border: "border-emerald-100",  dot: "bg-emerald-500",  text: "text-emerald-700",  pictoHex: "var(--subtle)" },
               "Decay & Health": { bg: "bg-amber-50/60",    border: "border-amber-100",    dot: "bg-amber-500",    text: "text-amber-700",    pictoHex: "var(--subtle)" },
               "Content Map":    { bg: "bg-slate-100/50",   border: "border-slate-200",    dot: "bg-slate-500",    text: "text-slate-700",    pictoHex: "var(--subtle)" },
-              "AI Crossover":   { bg: "bg-sky-50/60",      border: "border-sky-100",      dot: "bg-sky-500",      text: "text-sky-700",      pictoHex: "var(--accent)" },
+              "AI Crossover":   { bg: "bg-slate-100/50",   border: "border-slate-200",    dot: "bg-slate-500",    text: "text-slate-700",    pictoHex: "var(--accent)" },
             }[cat]
             const gridCols = {
               Overview:         "sm:grid-cols-2",
