@@ -6,7 +6,7 @@ export function PrivacyContent({ localeNote }: { localeNote?: ReactNode } = {}) 
   return (
     <div className="mx-auto max-w-3xl px-6 py-16 sm:py-24">
       <h1 className="text-3xl font-bold tracking-tight text-gray-900">Privacy Policy</h1>
-      <p className="mt-2 text-sm text-gray-600">Last updated: December 8, 2026</p>
+      <p className="mt-2 text-sm text-gray-600">Last updated: December 9, 2026</p>
       {localeNote}
 
       <div className="mt-10 space-y-8 text-[15px] leading-relaxed text-gray-600">
@@ -29,7 +29,7 @@ export function PrivacyContent({ localeNote }: { localeNote?: ReactNode } = {}) 
             <li>To authenticate you and display your account information</li>
             <li>To show your Google Search Console and Google Analytics 4 data within the GEO Toolbox dashboard</li>
             <li>To combine, in the app&apos;s Analytics tab, the Search Console and Google Analytics 4 figures of your pages with GEO Toolbox data (your Tracker citations and citability scores, and the latest public Agent Readiness scan of your domain); this happens on our servers and nothing is sent to a third party</li>
-            <li>To run AI features that you start yourself: grouping your search queries and writing content briefs (see below)</li>
+            <li>To run AI features that you start yourself: grouping your search queries, writing content briefs and suggesting a Tracker prompt from a search you choose to track (see below)</li>
             <li>To send you a weekly email summary of your results, including your Search Console clicks, impressions and top pages for the last 7 days</li>
             <li>To generate AI visibility reports for your domains</li>
             <li>To send you occasional emails about GEO Toolbox features and offers (see below; you can unsubscribe at any time)</li>
@@ -38,10 +38,13 @@ export function PrivacyContent({ localeNote }: { localeNote?: ReactNode } = {}) 
             <strong>Search Console and Google Analytics data is used only to provide the features listed above (your dashboard and in-app tools, the AI features you start and your weekly summary), never for product and offer emails, advertising, lending decisions or sale to data brokers.</strong> We do not use Google user data to develop, improve, or train generalized AI or machine-learning models. We do not transfer Google user data to third parties except as necessary to provide or improve the Service, or as required by law. Our handling of Google user data conforms to the <a href="https://developers.google.com/terms/api-services-user-data-policy" className="text-accent-700 underline hover:text-accent-800">Google API Services User Data Policy</a>, including the Limited Use requirements.
           </p>
           <p className="mt-3">
-            <strong>AI features that use Search Console data.</strong> Two features that you start yourself send Search Console data to our AI provider, Anthropic (Claude API), to produce the result you asked for: &ldquo;Refine with AI&rdquo; in the Clusters report sends your search queries so they can be grouped, and a content brief for one of your pages includes that page&apos;s Search Console metrics (position, clicks, impressions, their trend and up to 10 related search queries). The result is shown in your account, and you can share a content brief yourself, through its private link or by emailing it to an address you enter; its generated text may include that page&apos;s Search Console metrics or queries, and it is retained with your other analysis outputs. Anthropic processes this data on our behalf, and its commercial terms do not allow Anthropic to train models on it. Google Analytics 4 data is never sent to an AI provider.
+            <strong>AI features that use Search Console data.</strong> Three features that you start yourself send Search Console data to our AI provider, Anthropic (Claude API), to produce the result you asked for: &ldquo;Refine with AI&rdquo; in the Clusters report sends your search queries so they can be grouped, a content brief for one of your pages includes that page&apos;s Search Console metrics (position, clicks, impressions, their trend and up to 10 related search queries), and &ldquo;+ Track&rdquo; sends the one search you chose so a Tracker prompt can be suggested from it (see &ldquo;Tracking a Search Console search&rdquo; below). The result is shown in your account, and you can share a content brief yourself, through its private link or by emailing it to an address you enter; its generated text may include that page&apos;s Search Console metrics or queries, and it is retained with your other analysis outputs. Anthropic processes this data on our behalf, and its commercial terms do not allow Anthropic to train models on it. Google Analytics 4 data is never sent to an AI provider.
           </p>
           <p className="mt-3">
             <strong>Search intent labels.</strong> When the Keywords report loads, the text of your Search Console queries with at least 10 impressions is sent to DataForSEO, which returns a search-intent label for each query. Only the query text is sent, without your account details.
+          </p>
+          <p className="mt-3">
+            <strong>Tracking a Search Console search.</strong> In the Questions report (&ldquo;+ Track&rdquo;) and the Quick Wins report (&ldquo;+ Tracker&rdquo;) you can add a search to your AI Visibility Tracker. The text of that one search is sent to Anthropic, together with your brand&apos;s name and domain so the suggestion does not name your own brand, and Anthropic suggests a prompt written from it; no clicks, impressions, positions or pages are sent. You review the prompt and can edit it before you add it. Once added, it is one of your tracked prompts and, like any prompt you add yourself, its text is sent on every Tracker run to the AI answer engines and data providers the Tracker uses (see Section 4). We store the search you started from with that prompt, so the Questions view can show the search as tracked.
           </p>
           <p className="mt-3">
             <strong>Product and offer emails.</strong> If you created an account or ran a free scan, we may occasionally email you about GEO Toolbox features and offers, based on our legitimate interest in telling existing users about a similar service. We only use your email address and name for this, never your Search Console or Analytics data. Every one of these emails has a one-click unsubscribe link, and you can object at any time by replying to it or writing to <a href="mailto:samy@geotoolbox.ai" className="text-accent-700 underline hover:text-accent-800">samy@geotoolbox.ai</a>.
@@ -61,6 +64,7 @@ export function PrivacyContent({ localeNote }: { localeNote?: ReactNode } = {}) 
             <li>Your connected GSC property and GA4 property identifiers, deleted when you disconnect</li>
             <li>Temporary copies of GA4 API responses and of the reports built from them (which can include your pages&apos; Search Console clicks, impressions and positions), kept in files on our application server so pages load fast: a copy is reused for 15 minutes to 6 hours. Copies older than 6 hours are deleted automatically whenever GA4 reports are used, and all copies are deleted when you disconnect Google Analytics or Search Console.</li>
             <li>Search query text from Search Console with a search-intent label, in a cache we use to label search intent. It is not linked to your account, and entries older than 30 days are deleted automatically when the Keywords report runs.</li>
+            <li>The Search Console searches you added to the Tracker with &ldquo;+ Track&rdquo; or &ldquo;+ Tracker&rdquo;, stored with the Tracker prompt made from each of them so the Questions view can show them as tracked. They stay when you disconnect Search Console or delete the prompt or its brand, and are deleted with your account; you can ask us to remove them at any time.</li>
             <li>The figures in your weekly email summary (including Search Console clicks, impressions and top pages), deleted with your account</li>
             <li>Authentication logs (sign-in attempts, session cookies) — purged automatically within 7 days of inactivity</li>
             <li>Page-fetch cache (rendered HTML we fetched on your behalf to analyze) — held up to 24 hours, then superseded on the next fetch</li>
@@ -90,7 +94,7 @@ export function PrivacyContent({ localeNote }: { localeNote?: ReactNode } = {}) 
             <li>Google Analytics 4: aggregated usage analytics for our website</li>
             <li>Microsoft Clarity: aggregated usage analytics for our website (heatmaps and session replay with sensitive text and inputs masked)</li>
             <li>DataForSEO: search-intent labels for Search Console queries in the Keywords report (query text only)</li>
-            <li>Anthropic: AI processing (Claude API) for features you start, including the two Search Console features described in Section 2</li>
+            <li>Anthropic: AI processing (Claude API) for features you start, including the three Search Console features described in Section 2, and classification of the answers collected by the AI Visibility Tracker</li>
             <li>Stripe: payment processing (we never store card numbers ourselves)</li>
             <li>Resend: email delivery (verification, magic links, digests, and occasional product and offer emails)</li>
             <li>Vercel: application hosting</li>
@@ -98,6 +102,9 @@ export function PrivacyContent({ localeNote }: { localeNote?: ReactNode } = {}) 
             <li>Neon: PostgreSQL database hosting</li>
             <li>Sentry: error monitoring (no PII transmitted)</li>
           </ul>
+          <p className="mt-3">
+            <strong>AI Visibility Tracker prompts.</strong> To produce the answers the Tracker measures, the text of your tracked prompts (including prompts added with &ldquo;+ Track&rdquo;) is sent on every Tracker run to AI answer engines, directly or through data providers that query them for us. The engines are OpenAI, Google (Gemini, AI Overviews and AI Mode), Microsoft (Copilot) and Perplexity, and, when the Claude, Grok or DeepSeek engines are used, Anthropic, xAI and DeepSeek; the data providers are DataForSEO, SerpApi, Apify, querying.ai and OpenRouter. The AI answer engines receive the prompt as a question and answer it under their own terms.
+          </p>
         </section>
 
         <section>
@@ -131,7 +138,7 @@ export function PrivacyContent({ localeNote }: { localeNote?: ReactNode } = {}) 
         <section>
           <h2 className="text-lg font-semibold text-gray-900">7. International Data Transfers</h2>
           <p className="mt-2">
-            We are based in the European Union, and several of the subprocessors listed in Section 4 (including Google, Microsoft, Anthropic, Vercel, Neon, Stripe, and Sentry) process data in the United States. Where personal data of individuals in the EEA, the United Kingdom, or Switzerland is transferred to the United States, we rely on the <strong>EU&ndash;U.S. Data Privacy Framework</strong> (and its UK and Swiss extensions) where the provider holds an active certification, and on the European Commission&apos;s <strong>Standard Contractual Clauses</strong>{" "}incorporated into the provider&apos;s data processing agreement otherwise. Analytics data (Google Analytics, Microsoft Clarity) is only processed at all for EEA/UK/Swiss visitors after explicit consent (see Section 6).
+            We are based in the European Union, and several of the subprocessors listed in Section 4 (including Google, Microsoft, Anthropic, Vercel, Neon, Stripe, and Sentry) process data in the United States. Where personal data of individuals in the EEA, the United Kingdom, or Switzerland is transferred to the United States, we rely on the <strong>EU&ndash;U.S. Data Privacy Framework</strong> (and its UK and Swiss extensions) where the provider holds an active certification, and on the European Commission&apos;s <strong>Standard Contractual Clauses</strong>{" "}incorporated into the provider&apos;s data processing agreement otherwise. Separately, the AI answer engines and data providers the AI Visibility Tracker uses (Section 4) receive the text of your tracked prompts, and the engines answer them under their own terms; some of them are located outside the EU, including in the United States, and DeepSeek states that it stores data on servers in the People&apos;s Republic of China. Analytics data (Google Analytics, Microsoft Clarity) is only processed at all for EEA/UK/Swiss visitors after explicit consent (see Section 6).
           </p>
         </section>
 
