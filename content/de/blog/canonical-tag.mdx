@@ -1,0 +1,361 @@
+---
+title: "Canonical Tag: wie Google und KI-Suchen eine URL wählen"
+description: "Was ein Canonical Tag ist, wie Google die kanonische URL auswählt, was die Search-Console-Meldungen bedeuten und welche URL KI-Suchmaschinen zitieren."
+date: "2026-12-09"
+updated: "2026-12-09"
+author: "Samy BEN SADOK"
+tags: ["canonical-tags", "technical-seo", "google-search-console", "duplicate-content", "ai-search", "guide"]
+draft: false
+locale: "de"
+donorSlug: "canonical-tags"
+donorCommit: "a8047fc4"
+noindex: false
+---
+
+Ein Canonical Tag sagt Suchmaschinen, welche von mehreren URLs mit demselben Inhalt die maßgebliche ist. Google behandelt ihn als starken Hinweis, nicht als Befehl. Und KI-Antworten, die deine Seite zitieren, können auf eine andere URL zeigen als die, die du angegeben hast.
+
+Setzt sich Google über deinen Tag hinweg, meldet die Search Console das. Die Ursache ist oft ein widersprüchliches Signal an anderer Stelle der Website. Bei KI-Suchmaschinen kommt eine zweite Frage hinzu: welche Version sie zitieren.
+
+## Das Wichtigste in Kürze
+
+- **Ein Canonical Tag (`rel="canonical"`) ist für Google ein Hinweis und keine Regel:** Google wählt die kanonische URL selbst, und Weiterleitungen sowie `rel="canonical"` sind dabei die starken Signale, die Sitemap ein schwaches.
+- **Bei „Duplikat – Google hat eine andere Seite als der Nutzer als kanonische Seite bestimmt“ lohnt sich die Prüfung meist.** Die drei übrigen Canonical-Meldungen der Search Console erfordern in der Regel kein Eingreifen.
+- **In unserem Test vom 4. Oktober 2026 zitierte ChatGPT in 13 von 20 API-Quellenangaben eine andere URL als die angegebene kanonische.** Gemini und Perplexity zitierten die kanonische URL überall, wo wir es prüfen konnten.
+- **Für Länderversionen in derselben Sprache (`.de`, `.at`, `.ch`) empfiehlt Google Kanonisierung und hreflang zusammen**, und Google kann solche Versionen trotzdem zu einer kanonischen URL zusammenlegen.
+- **Weniger URL-Varianten helfen bei Google und Bing:** Weiterleitungen für ausgediente Adressen, interne Links auf eine einzige Adresse und nur kanonische URLs in der Sitemap.
+
+## Was ist ein Canonical Tag?
+
+Ein **Canonical Tag** ist eine Zeile HTML-Code im `<head>` einer Seite. Er sagt Suchmaschinen, welche URL die Hauptversion ist, wenn derselbe Inhalt unter mehreren Adressen erreichbar ist:
+
+```html
+<link rel="canonical" href="https://example.com/kleider/gruenes-kleid" />
+```
+
+„Canonical“ heißt auf Deutsch „kanonisch“, also maßgeblich. Gemeint ist die verbindliche Fassung von etwas, das unter mehreren Namen auftaucht. Viele deutsche Ratgeber nennen diese Fassung auch das Original oder die Originalseite.
+
+Der Tag heißt auch `rel="canonical"` oder kanonischer Link. Drei Begriffe werden oft verwechselt:
+
+- **Canonical Tag:** deine Angabe, also das `<link>`-Element oder sein Gegenstück im HTTP-Header.
+- **Kanonische URL:** die Adresse, die den Inhalt am Ende in den Suchergebnissen vertritt.
+- **Kanonisierung:** der Auswahlprozess selbst. Google beschreibt ihn so: „Bei der Kanonisierung wird die repräsentative kanonische URL eines Inhalts ausgewählt.“ Der Vorgang werde „häufig als Deduplizierung bezeichnet“.
+
+Der Unterschied zwischen den ersten beiden ist der Kern des Themas. Google hält ausdrücklich fest, dass „eine kanonische Präferenz ein Hinweis und keine Regel ist“.
+
+### Beispiel für eine kanonische URL
+
+Angenommen, eine Produktseite ist unter all diesen Adressen erreichbar:
+
+- `https://example.com/kleider/gruenes-kleid`
+- `https://example.com/kleider/gruenes-kleid?utm_source=newsletter`
+- `https://example.com/kleider/cocktail?farbe=gruen&sort=preis`
+- `http://www.example.com/kleider/gruenes-kleid`
+
+Für einen Crawler sind das vier URLs mit demselben Hauptinhalt: **Duplicate Content**. Jede Variante trägt einen Canonical Tag, der auf die erste Adresse zeigt. Die erste, das Original, zeigt auf sich selbst: ein **selbstreferenzierendes Canonical**, das Google auch für die kanonische Seite empfiehlt.
+
+## Wie Google die kanonische URL auswählt
+
+Google geht vom Inhalt aus. Seiten, deren Hauptinhalt gleich aussieht, fasst Google zu einem Cluster zusammen. Laut seiner Dokumentation zur Kanonisierung kennzeichnet es die Seite als kanonisch, „die objektiv die vollständigste und für Nutzerinnen und Nutzer der Google Suche nützlichste Seite ist“.
+
+Deine Signale fließen in diese Wahl ein. Googles [Leitfaden zum Zusammenfassen doppelter URLs](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls?hl=de) ordnet drei Methoden nach Stärke und nennt einige weitere Signale:
+
+<figure>
+  <BlogImage src="/blog/canonical-tag/canonical-signale-staerke-de.png" alt="Googles Canonical-Signale nach Stärke: Weiterleitungen und rel canonical sind starke Signale, die Sitemap ein schwaches." w="1100" h="701" sizes="(min-width: 768px) 768px, 100vw" className="w-full h-auto rounded-2xl border border-[var(--surface-warm-border)]" />
+  <figcaption className="mt-3 text-center text-sm text-gray-500">Googles eigene Rangfolge der Signale, die du steuerst. Zeigen sie auf dieselbe URL, verstärken sie sich.</figcaption>
+</figure>
+
+<table>
+<thead>
+<tr><th>Signal</th><th>Wie Google es einstuft</th><th>Was das Signal schwächt (unsere Einschätzung)</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>Weiterleitung</strong> (301/308)</td><td>Starkes Signal</td><td>Weiterleitungsketten oder interne Links, die weiter auf die alte URL zeigen</td></tr>
+<tr><td><strong>rel="canonical"</strong> (Link-Element oder HTTP-Header)</td><td>Starkes Signal</td><td>Ein blockiertes, auf noindex gesetztes, weitergeleitetes oder fehlerhaftes Ziel oder eines, das gar kein Duplikat der Seite ist</td></tr>
+<tr><td><strong>Eintrag in der Sitemap</strong></td><td>Schwaches Signal</td><td>Nicht kanonische URLs in der Sitemap oder eine andere URL als im Tag</td></tr>
+<tr><td><strong>HTTPS statt HTTP</strong></td><td>Weiteres Signal: wird standardmäßig bevorzugt</td><td>Ungültiges Zertifikat, Weiterleitungen von HTTPS auf HTTP oder ein Canonical auf die HTTP-Version</td></tr>
+<tr><td><strong>Zugehörigkeit zu einem hreflang-Cluster</strong></td><td>Weiteres Signal: wird bevorzugt</td><td>Fehlende Rückverweise oder ein Canonical auf eine andere Sprache</td></tr>
+<tr><td><strong>Interne Links</strong></td><td>Best Practice: auf die kanonische URL verlinken</td><td>Navigation und Fließtext, die auf ein Duplikat statt auf die kanonische URL verlinken</td></tr>
+</tbody>
+</table>
+
+Zwei Punkte sind besonders wichtig. Erstens heißt es bei Google: „Beachte, dass diese Methoden kombiniert werden können und dadurch effektiver werden.“ Eine 301-Weiterleitung vom `www`-Host, ein selbstreferenzierendes Canonical und eine Sitemap nur mit kanonischen URLs zeigen alle in dieselbe Richtung. Die [Webmaster-Richtlinien von Bing](https://www.bing.com/webmasters/help/webmaster-guidelines-30fba23a) sagen es für Sitemaps ausdrücklich: „List only canonical URLs“. Wie das geht, zeigt unser [Leitfaden zur XML-Sitemap](https://geotoolbox.ai/blog/xml-sitemap).
+
+Zweitens: Widersprüchliche Signale verwässern deine Präferenz und können dazu führen, dass Google eine andere URL wählt. Google rät: „Gib nicht verschiedene kanonische URLs für dieselbe Seite an.“ Das gilt auch, wenn die Sitemap eine URL nennt und das Canonical-Element eine andere. Interne Links zählen ebenfalls: Ein Menü, das auf jeder Seite `/kleider/gruenes-kleid?ref=nav` verlinkt, schickt Google immer wieder zur falschen URL.
+
+### Was die Wahl für Crawling und Linksignale bedeutet
+
+Google schreibt: „Die kanonische Seite wird am häufigsten gecrawlt, die Duplikate dagegen seltener, um die Crawling-Last auf Websites zu reduzieren.“ Wählt Google das falsche Canonical, kann ausgerechnet die URL, die du am häufigsten aktualisierst, am seltensten besucht werden.
+
+Auch die Linksignale folgen dieser Wahl. Signale, die auf ein Duplikat zeigen, werden laut Google mit den Links zur bevorzugten URL konsolidiert, sobald diese kanonisch wird. Canonicals geben also Linkkraft weiter, aber erst, wenn Google sie akzeptiert.
+
+## Welche URL zitieren KI-Suchmaschinen?
+
+In unserem Test vom 4. Oktober 2026 nannte ChatGPT in 13 von 20 Quellenangaben über die API und in 11 von 22 Quellenangaben der ChatGPT-Oberfläche eine andere URL als die angegebene kanonische. Bei Gemini (nach Auflösung seiner Weiterleitungslinks) und bei Perplexity stimmten die URLs mit dem Canonical überein, wo immer wir es prüfen konnten. Wie die Engines ihre URL wählen, legen nur einige offen.
+
+### Google: AI Overviews und KI-Modus
+
+Google AI Overviews (auf Deutsch: „Übersicht mit KI“) und der KI-Modus (engl. „AI Mode“) bauen auf Googles Index auf. Laut Googles Leitfaden zu generativen KI-Funktionen muss eine Seite „indexiert und für die Anzeige in der Google Suche mit einem Snippet geeignet sein“, damit sie für diese Funktionen infrage kommt. Zusätzlich muss die Website in der Search Console in die generativen KI-Funktionen der Google Suche einbezogen sein.
+
+Da die Kanonisierung diesen Index prägt, dürften die Funktionen nur selten auf eine URL verlinken, die Google nicht ausgewählt hat. Das ist unsere Schlussfolgerung: Die Dokumentation sagt nicht, welche URL ein Quellenlink genau anzeigt, und Links können Zusätze wie Zeitstempel bei Videos enthalten. Um die Indexierung geht es in unserem [Leitfaden zu SEO für AI Overviews](https://geotoolbox.ai/blog/google-ai-overviews-seo).
+
+### Bing und Copilot
+
+Bei Bing und Copilot ist der Zusammenhang dokumentiert. Bings Webmaster-Richtlinien decken inzwischen auch Copilot und Grounding-Ergebnisse ab (Search Engine Roundtable berichtete im Februar 2026 über die neue Fassung). Dort steht: „Duplicate URLs dilute signals and reduce Bing’s confidence in selecting a URL for grounding results or citations.“ Bings weitere Regeln fürs Grounding erklärt unser [Artikel zu Copilot-SEO](https://geotoolbox.ai/blog/copilot-seo).
+
+### ChatGPT und Perplexity
+
+Für die ChatGPT-Suche und Perplexity fanden wir keine dokumentierten Canonical-Regeln für Webergebnisse. OpenAIs FAQ für Publisher erwähnte `rel="canonical"` in der archivierten Fassung vom 4. Oktober 2026 nicht, und Perplexitys Dokumentation zu seinen Crawlern ebenfalls nicht.
+
+In einer [Fallstudie vom 16. Februar 2026](https://www.gsqi.com/marketing-blog/rel-canonical-hint-cascade-chatgpt/) beobachtete Glenn Gabe: Als Google das Canonical einer Website ignorierte, zeigte ChatGPT die URL, die Google ausgewählt hatte. Er deutet das als Hinweis, dass ChatGPT auf Googles Ergebnisse zurückgreift.
+
+### Unser Test: 181 KI-Quellenangaben ausgewertet
+
+Am 4. Oktober 2026 haben wir bei geotoolbox acht Fragen zu Canonical Tags über die KI-Endpunkte von DataForSEO gestellt: drei davon an alle Engines, die übrigen fünf jeweils nur an einen Teil der Engines. Die ersten drei liefen zusätzlich per Scraper über die ChatGPT-Oberfläche.
+
+Danach haben wir den Tracking-Parameter entfernt, den ChatGPT selbst anhängt, die Links von Gemini bis zur Ziel-URL verfolgt und jede zitierte URL Zeichen für Zeichen mit dem Canonical verglichen, das die jeweilige Seite angibt.
+
+<figure>
+  <BlogImage src="/blog/canonical-tag/ki-zitate-canonical-vs-variante-de.png" alt="Anteil der KI-Quellenangaben, die auf die angegebene kanonische URL zeigen, nach Engine, in einem Test vom Oktober 2026." w="1100" h="756" sizes="(min-width: 768px) 768px, 100vw" className="w-full h-auto rounded-2xl border border-[var(--surface-warm-border)]" />
+  <figcaption className="mt-3 text-center text-sm text-gray-500">Unser Test vom 4. Oktober 2026. Die 7 Quellenangaben von Claude stammen aus einem einzigen seiner sechs Prompts und fehlen im Diagramm.</figcaption>
+</figure>
+
+<table>
+<thead>
+<tr><th>Engine (Modell)</th><th>Geprüfte Quellenangaben</th><th>Angegebene kanonische URL</th><th>Andere URL derselben Seite</th><th>Nicht prüfbar (blockiert, Fehler oder kein Tag)</th></tr>
+</thead>
+<tbody>
+<tr><td>OpenAI API (gpt-5.6-sol)</td><td>20</td><td>7</td><td>13</td><td>0</td></tr>
+<tr><td>ChatGPT-Oberfläche (Scraper)</td><td>22</td><td>7</td><td>11</td><td>4</td></tr>
+<tr><td>Gemini (gemini-3.8-flash)</td><td>21</td><td>20</td><td>0</td><td>1</td></tr>
+<tr><td>Perplexity (sonar-pro)</td><td>111</td><td>97</td><td>0</td><td>14</td></tr>
+<tr><td>Claude (claude-opus-5)</td><td>7</td><td>7</td><td>0</td><td>0</td></tr>
+</tbody>
+</table>
+
+Die 24 abweichenden Quellenangaben von ChatGPT verteilten sich auf 10 verschiedene URLs für fünf Seiten der Google-Dokumentation, meist mit angehängten Parametern wie `rd`, `visit_id`, `post_id=noID` und `missing=undefined`. Drei dieser Angaben (zwei URLs) unterscheiden sich nur durch ein großgeschriebenes oder fehlendes `hl=en`. Perplexity zitierte dagegen bei vier dieser fünf Seiten die angegebene URL.
+
+Den Großteil der 181 Quellenangaben lieferte Perplexity. Die Links von Gemini stammen aus 2 seiner 5 Prompts. Claude lieferte nur bei 1 von 6 Prompts Quellen.
+
+Der Test deckt nur ein Thema an einem einzigen Tag ab. Er zeigt, welche URL jede Engine zitiert hat. Ob ein Canonical Tag beeinflusst, was ChatGPT abruft oder wie es Quellen gewichtet, zeigt er nicht.
+
+### Tracking-Parameter in ChatGPT-Links
+
+ChatGPT hängt an zitierte Links einen eigenen Parameter an. OpenAIs FAQ für Publisher nannte in der [archivierten Fassung vom 4. Oktober 2026](https://web.archive.org/web/20261004224023/https://help.openai.com/en/articles/12627856-publishers-and-developers-faq) `utm_source=chatgpt.com` in Verweis-URLs aus ChatGPT (die Live-Seite leitet inzwischen auf OpenAIs Hinweis zur Einstellung von Atlas um). Unsere API-Läufe lieferten stattdessen `utm_source=openai`. Ein selbstreferenzierendes Canonical deckt diese Parameter-Variante bei Google ab: Die Seite liefert unter der Parameter-URL denselben Tag aus, der auf die saubere URL zeigt. Wie ChatGPT Quellen abruft, erklärt unser Beitrag dazu, [wie die ChatGPT-Suche funktioniert](https://geotoolbox.ai/blog/how-chatgpt-search-works).
+
+Praktisch heißt das: Biete den Engines möglichst wenige URL-Varianten an. Leite ausgediente Adressen weiter, verlinke intern auf eine einzige Adresse und halte Parameter aus der Sitemap heraus. Ob das die Quellenangaben von ChatGPT verändert, haben wir nicht getestet. Es ist aber genau das, was Google und Bing empfehlen, und gehört zu den technischen Grundlagen von [KI-SEO](https://geotoolbox.ai/blog/ai-seo).
+
+## Canonical-Meldungen in der Search Console
+
+Der Bericht zur Seitenindexierung in der Google Search Console sortiert nicht indexierte URLs nach Gründen. Vier davon betreffen die Kanonisierung, und meist musst du dich nur um einen kümmern. Die Bezeichnungen unten stammen aus der deutschen Hilfeseite zum Bericht, in Klammern steht die englische Fassung.
+
+<table>
+<thead>
+<tr><th>Meldung</th><th>Was Google damit meint</th><th>Was du tun solltest</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>Alternative Seite mit richtigem kanonischen Tag</strong> (Alternate page with proper canonical tag)</td><td>Die URL ist eine Alternative, etwa eine AMP- oder Mobilversion, und verweist korrekt auf eine indexierte kanonische Seite.</td><td>Nichts, solange diese URL nicht selbst ranken soll. Klick nicht bei Tausenden solcher URLs auf <strong>„Fehlerbehebung überprüfen“</strong>.</td></tr>
+<tr><td><strong>Duplikat – vom Nutzer nicht als kanonisch festgelegt</strong> (Duplicate without user-selected canonical)</td><td>Google hat Duplikate gefunden. Da du kein Canonical angegeben hast, hat Google eine andere URL als kanonisch gewählt und zeigt die geprüfte URL nicht an.</td><td>Prüf die URL, um Googles Wahl zu sehen. Setz ein Canonical, wenn du anderer Meinung bist, oder sorg dafür, dass sich die Seiten wirklich unterscheiden.</td></tr>
+<tr><td><strong>Duplikat – Google hat eine andere Seite als der Nutzer als kanonische Seite bestimmt</strong> (Duplicate, Google chose different canonical than user)</td><td>Du hast ein Canonical angegeben, aber Google hat eine andere URL indexiert, die es für besser geeignet hält.</td><td>Die einzige Meldung, die sich meist zu untersuchen lohnt. Den Ablauf beschreibt der nächste Abschnitt.</td></tr>
+<tr><td><strong>Seite mit Weiterleitung</strong> (Page with redirect)</td><td>Eine nicht kanonische URL, die weiterleitet. Sie wird nicht indexiert, das Ziel möglicherweise schon.</td><td>Nichts, es sei denn, eine URL, die indexiert werden soll, leitet versehentlich weiter.</td></tr>
+</tbody>
+</table>
+
+Die erste Zeile sorgt für die meiste Unruhe: Die Zahlen können in die Hunderttausende gehen, und in Foren berichten Betreiber immer wieder, dass sie bei solchen URLs auf „Fehlerbehebung überprüfen“ klicken. Die Hilfeseite stellt dazu klar, dass du nichts weiter unternehmen musst. Alternative Sprachversionen erkennt die Search Console laut derselben Seite gar nicht.
+
+Bei „Duplikat – vom Nutzer nicht als kanonisch festgelegt“ hat Google die Entscheidung für dich getroffen. Die Hilfeseite sagt: „Das ist kein Fehler, sondern durchaus beabsichtigt, da Google keine doppelten Seiten bereitstellt.“ Relevant wird die Meldung nur, wenn Google die falsche URL gewählt hat oder die Seite nie ein Duplikat sein sollte.
+
+Außerdem solltest du laut Google keine „100-prozentige Abdeckung“ erwarten, also 100 % deiner URLs im Index. Ziel ist, dass jede wichtige kanonische Seite im Index ist. **Gecrawlt – zurzeit nicht indexiert** ist ein anderer Status, der für sich genommen nicht auf ein Canonical-Problem hinweist. Ein Canonical Tag behebt ihn nicht.
+
+## Wenn Google eine andere kanonische URL wählt
+
+Bei „Duplikat – Google hat eine andere Seite als der Nutzer als kanonische Seite bestimmt“ klärst du zuerst, ob Google falschliegt. Googles Leitfaden zur Fehlerbehebung empfiehlt: „Überlege dir, ob die von Google ausgewählte kanonische URL für deine Nutzer aus der Google Suche sinnvoller ist als deine bevorzugte kanonische URL.“ Wenn nicht, geh so vor:
+
+1. **Prüf die Daten aus dem Google-Index, nicht den Live-Test.** Lies im URL-Prüftool unter „Seitenindexierung“ die Felder „Von Google ausgewählte kanonische URL“ und „Vom Nutzer angegebene kanonische URL“. Die Hilfe sagt klar: „Der Live-Test kann nicht vorhersagen, ob die getestete Version als kanonisch betrachtet wird.“ Nur die indexierten Daten zeigen Googles Wahl.
+2. **Öffne alle drei Seiten nebeneinander:** die geprüfte URL, dein angegebenes Canonical und Googles Wahl. Laut Hilfeseite gilt: „Wenn die vom Nutzer angegebene kanonische URL der aktuellen Seite nicht ähnelt, wählt Google diese URL nie als kanonisch aus.“ Ein Canonical wirkt nur zwischen Duplikaten oder fast gleichen Seiten. Konkurrieren zwei verschiedene Seiten mit derselben Suchintention um eine Suchanfrage, ist das kein Fall für ein Canonical, sondern [Keyword-Kannibalisierung](https://geotoolbox.ai/blog/keyword-cannibalization).
+3. **Such nach widersprüchlichen Signalen.** Gleiche Weiterleitungen, interne Links, Sitemap-Einträge, hreflang und HTTPS mit der Signaltabelle oben ab.
+4. **Prüf den rohen und den gerenderten Head.** Sieh dir den Quellcode, den gerenderten DOM und die Antwort-Header an. Ein Plugin oder Skript kann ein zweites, abweichendes Canonical ausgeben.
+5. **Grenze die Seiten klar voneinander ab oder leg sie zusammen.** Sollen beide ranken, gestalte ihre Hauptinhalte klar unterschiedlich. Wenn nicht, wähl eine aus und leite die andere per 301 weiter.
+6. **Beantrage für die wichtigen URLs die Indexierung und warte.** Klick in der URL-Prüfung auf **„Indexierung beantragen“**. Google schreibt: „Selbst nachdem du Probleme mit Inhalten behoben hast, kann es bis zu zwei Wochen dauern, bis Google Seiten aus einem doppelten Cluster entfernt.“ Die Funktion ist kontingentiert, nutze sie daher nur für deine wichtigsten URLs.
+
+Für mehr als eine Handvoll URLs liefert die URL Inspection API dieselben Felder, mit einem Kontingent von 2.000 Abfragen pro Tag und Website.
+
+<figure>
+  <BlogImage src="/blog/canonical-tag/url-pruefung-canonical-ergebnisse-de.png" alt="Ergebnisse der URL-Prüfung für vier Varianten unserer eigenen URLs und ihr Status bei der Kanonisierung." w="1100" h="769" sizes="(min-width: 768px) 768px, 100vw" className="w-full h-auto rounded-2xl border border-[var(--surface-warm-border)]" />
+  <figcaption className="mt-3 text-center text-sm text-gray-500">Die weitergeleiteten Varianten kennt Google nicht. Die Sperre per robots.txt verdeckt ein noindex, das Google nicht lesen kann.</figcaption>
+</figure>
+
+Die Abbildung zeigt unsere eigene Website, geprüft am 8. Dezember 2026. Bei unserem Beitrag zum Ausschalten der AI Overviews stimmen beide Canonicals überein. Die Variante mit Schrägstrich am Ende und die `www`-Variante sind Google unbekannt und leiten per 308 auf die saubere URL weiter. Die vierte Zeile erklärt der Abschnitt zur robots.txt weiter unten.
+
+### Wenn Google eine fremde Domain als kanonisch wählt
+
+Am meisten erschreckt es, wenn Google eine URL auf einer fremden Website als kanonisch wählt, oft auf einer Casino- oder Spam-Domain. Googles Leitfaden zur Fehlerbehebung nennt dafür vor allem drei Ursachen. Erstens Hacking-Angriffe, die ein domainübergreifendes `rel="canonical"` oder eine 3xx-Weiterleitung einschleusen. Zweitens falsch konfigurierte Server, die identische Soft-404-Seiten ausliefern. Drittens, in seltenen Fällen, eine Kopie deiner Inhalte auf einer fremden Website: Dann verweist Google auf den Hoster und einen DMCA-Antrag.
+
+Ein Leitfaden in Googles deutscher Search-Central-Community (verfasst von einem Google Product Expert, laut eigenem Hinweis keine offizielle Google-Dokumentation) nennt zusätzlich ehemals geparkte Domains und JavaScript-Fehlerseiten, die mit HTTP 200 antworten. Er rät für längere Entwicklungsphasen zu einem Passwortschutz (HTTP 401) und für kurze Wartungsfenster zu HTTP 503.
+
+Prüf deshalb dein rohes HTML und deine Header auf ein Canonical, das du nicht selbst gesetzt hast. Kontrolliere dann, was deine Fehlerseiten und dein Server für unbekannte Hostnamen ausliefern: Antwortet eine „nicht gefunden“-Seite mit Status 200, kann Google sie mit den Seiten beliebiger anderer Websites zu einem Cluster zusammenfassen.
+
+## Canonical Tag setzen
+
+Für die Angabe selbst wählst du entweder das Link-Element im HTML oder den HTTP-Header. Weiterleitungen, interne Links und Sitemap-Einträge sollten dazu passen. Google empfiehlt vollständige, absolute URLs statt relativer Pfade und akzeptiert das Link-Element nur, wenn es im `<head>`-Abschnitt des HTML-Codes steht.
+
+### Im HTML
+
+Setz das oben gezeigte `<link rel="canonical">`-Element in den Head jedes Duplikats und der kanonischen Seite selbst. Lass es auf eine URL zeigen, die direkt mit 200 antwortet: nicht auf eine Weiterleitung, eine Fehlerseite oder eine Seite, die ihrerseits auf eine andere kanonisiert.
+
+Platziere es weit oben. Googles Hinweise zu gültigen Metadaten sagen: „Wenn du ein ungültiges Element im `<head>`-Element verwendest, ignoriert Google alle Elemente, die nach dem ungültigen Element angegeben sind.“ Steht also ein `img` oder `iframe` im Head, geht ein Canonical darunter verloren.
+
+### Im HTTP-Header
+
+Für PDFs und andere Dateien ohne HTML sendest du stattdessen einen `Link`-Header:
+
+```
+Link: <https://example.com/downloads/white-paper.pdf>; rel="canonical"
+```
+
+Header und Element gleichzeitig zu verwenden, wird laut Google zwar unterstützt, „ist aber fehleranfälliger“, weil beide auseinanderlaufen können. In der Praxis ist der Header selten: In der Desktop-Auswertung des Web Almanac 2025 von HTTP Archive gaben 0,6 % der untersuchten Websites das Canonical per HTTP-Header aus, 64,4 % im rohen HTML.
+
+Wir nutzen den Header selbst: Zu jedem Blogartikel auf geotoolbox.ai gibt es unter demselben Pfad plus `.md` eine Markdown-Fassung für KI-Agenten. Die Markdown-Fassung unseres Artikels zu Ahrefs-Alternativen antwortet mit `link: <https://geotoolbox.ai/de/blog/ahrefs-alternativen>; rel="canonical"` und nennt damit die HTML-Seite als kanonisch.
+
+### Mit JavaScript
+
+Setz das Canonical im HTML, das der Server ausliefert, und lass es nie von JavaScript ändern. Die meisten Websites liefern das Canonical direkt im HTML aus: Laut Web Almanac 2025 fehlte es nur in rund 2 % der Fälle im rohen HTML und tauchte erst im gerenderten DOM auf. Für den Ausnahmefall schreibt Google: „Wenn du die kanonische URL nicht im HTML-Quellcode festlegen kannst, lasse sie weg und lege sie nur mit JavaScript fest.“ In den Tests, die unser [Leitfaden zu JavaScript-SEO](https://geotoolbox.ai/blog/javascript-seo) zusammenträgt, lesen mehrere KI-Crawler und Abruf-Bots nur das rohe HTML. Ein Grund mehr, das Canonical serverseitig auszuliefern.
+
+### In Next.js
+
+Der App Router rendert `alternates.canonical` aus der Metadata-API. Metadaten aus dem Layout werden flach mit denen der Seiten zusammengeführt. Ein Canonical im Root-Layout kann so auf jeder Seite ohne eigenes Canonical landen und damit für die ganze Website die Startseite als kanonische URL angeben.
+
+Seit Next.js 15.2 kann die Ausgabe eines dynamischen `generateMetadata` im Body nachgestreamt werden, wenn der Client nicht als HTML-beschränkter Bot erkannt wird. Prüf die Antworten deshalb mit einem Crawler-User-Agent. Setz `metadataBase` auf deine Produktivdomain: Next.js setzt relative URLs in den Metadaten mit dieser Basis-URL zusammen, und ohne `metadataBase` können sie relativ bleiben. Ein relatives Canonical ist aber genau einer der häufigen Fehler, die weiter unten stehen.
+
+### In Shopify
+
+Themes geben laut Shopifys Theme-Dokumentation `{{ canonical_url }}` im Head aus. Ein typisches Duplikat entsteht, wenn Kollektionsseiten über den Filter `within: collection` auf `/collections/x/products/y` verlinken. Shopify rät, dabei „the SEO implications“ zu bedenken. Verlinkst du stattdessen einfach `{{ product.url }}`, bleiben die internen Links auf der kanonischen Produkt-URL.
+
+### In Shopware 6
+
+Shopware 6 gibt jeder Produktvariante standardmäßig ein eigenes Canonical, nämlich ihre eigene SEO-URL. Im SEO-Tab des Produkts kannst du mit „Verwende dieselbe Canonical-URL für alle Varianten“ und „Variante für Canonical-URL“ alle Varianten auf die URL einer gewählten Variante zeigen lassen. Pro Verkaufskanal lässt sich unter „SEO-URLs“ zudem eine eigene Canonical-URL festlegen.
+
+### In WordPress und Wix
+
+Der WordPress-Kern gibt über die Funktion `rel_canonical()` ein selbstreferenzierendes Canonical auf einzelnen Beiträgen und Seiten aus. SEO-Plugins erweitern das und erlauben eigene Canonicals. In Yoast SEO etwa trägst du eine abweichende kanonische URL in der Yoast-Seitenleiste des Editors unter den erweiterten Einstellungen ein, und zwar als vollständige Adresse mit Protokoll. Achte darauf, dass nur ein einziges Plugin den Tag ausgibt.
+
+Wix setzt auf jeder Seite ein selbstreferenzierendes Canonical. Die deutsche Wix-Hilfe rät, es nicht zu ändern. Im Tab „Erweiterte SEO“ lässt sich aber ein eigenes Canonical für Seiten festlegen, zu denen mehrere URLs führen.
+
+## Canonical, 301, noindex oder robots.txt?
+
+Jedes dieser Werkzeuge erledigt eine andere Aufgabe:
+
+<table>
+<thead>
+<tr><th>Dein Ziel</th><th>Werkzeug</th><th>Warum nicht die anderen</th></tr>
+</thead>
+<tbody>
+<tr><td>Eine doppelte URL dauerhaft stilllegen (alter Slug, <code>www</code>, HTTP)</td><td><strong>Weiterleitung per 301 oder 308</strong></td><td>Bei einem Canonical bleibt das Duplikat für Nutzer und Crawler erreichbar</td></tr>
+<tr><td>Eine fast gleiche Variante nutzbar halten (Tracking-Parameter, Session-IDs, Druckansicht), aber nur eine URL ranken lassen</td><td><strong>rel="canonical"</strong></td><td>Eine Weiterleitung würde die Variante unbrauchbar machen; noindex entfernt sie aus der Suche, statt ihre Signale mit der kanonischen URL zusammenzuführen</td></tr>
+<tr><td>Eine Seite ganz aus der Suche heraushalten (interne Suchergebnisse, Danke-Seiten)</td><td><strong>noindex</strong></td><td>Ein Canonical ist ein Hinweis und wirkt nur zwischen Duplikaten</td></tr>
+<tr><td>Das Crawling endloser oder aufwendiger URL-Bereiche stoppen</td><td><strong>robots.txt</strong></td><td>Nie zur Kanonisierung: Google kann keinen Tag auf einer Seite lesen, die es nicht abrufen darf</td></tr>
+</tbody>
+</table>
+
+Bei Parametern gilt: Behalte einen Query-String im Canonical nur, wenn er den Hauptinhalt ändert, etwa eine Seitenzahl oder einen Filter, der wirklich eine andere Produktauswahl ergibt. URLs mit Tracking- oder Session-Parametern bekommen ein Canonical, das auf die saubere URL zeigt.
+
+Nutze noindex nicht als Werkzeug zur Kanonisierung. In Googles Worten: „Wir raten davon ab, unter Verwendung von noindex die Auswahl einer kanonischen Seite innerhalb einer einzelnen Website zu verhindern, weil dadurch die Seite für die Suche vollständig blockiert wird.“ Was die einzelnen Robots-Regeln bei Google und Bing bewirken, zeigt unser Leitfaden zu [Meta-Tags für SEO](https://geotoolbox.ai/blog/meta-tags-for-seo).
+
+### Sonderfall robots.txt
+
+Die meisten Überraschungen birgt die robots.txt. Google warnt: „Google kann URLs, die in der robots.txt-Datei nicht zugelassen sind, ohne ihren Inhalt indexieren.“
+
+Unsere URL `/app?page=scan` sendet den Header `x-robots-tag: noindex, nofollow`, aber die robots.txt sperrt `/app?`. Die URL-Prüfung meldet deshalb „Durch robots.txt-Datei blockiert“ (letzter Crawling-Versuch am 29. Juli 2026), und vom 4. Juli bis 3. Oktober 2026 erzielte die URL 67 Impressionen in der Search Console.
+
+Solange die Sperre besteht, kann Google die Seite nicht abrufen und weder ihr noindex noch ein Canonical lesen. Sperren oder lesen lassen: Dieselbe Abwägung bei KI-Bots beschreibt unser [Beitrag über KI-Crawler](https://geotoolbox.ai/blog/ai-crawlers).
+
+### Syndication und Paginierung
+
+**Syndication.** Domainübergreifende Canonicals sind nach [RFC 6596](https://www.rfc-editor.org/rfc/rfc6596.html) gültig. Googles Leitfaden zur Fehlerbehebung rät bei Syndication aber vom kanonischen Link-Element ab, weil sich die Seiten oft stark unterscheiden. Google empfiehlt einen anderen Weg: „Die effektivste Lösung besteht darin, dass Partner die Indexierung deiner Inhalte blockieren.“ Bitte deine Partner um ein noindex auf ihrer Kopie, damit in der Suche dein Original erscheint.
+
+**Paginierung.** Gib Seite 2, 3 und allen weiteren ein eigenes, selbstreferenzierendes Canonical. Googles Hinweise zur Paginierung behandeln jede Seite einer Folge als eigene Seite und sagen: „Verwende die erste Seite einer Folge von paginierten Seiten nicht als kanonische Seite.“
+
+Die Link-Elemente `rel="next"` und `rel="prev"` ersetzen kein eigenes Canonical: Google verwendet sie laut seinen Paginierungshinweisen nicht mehr, während andere Suchmaschinen sie möglicherweise noch nutzen.
+
+### Länderversionen mit hreflang: .de, .at und .ch
+
+Lass das Canonical jeder Sprachversion auf sich selbst zeigen, nie auf eine andere Sprache. Übersetzte Seiten sind dabei keine Duplikate: Lokalisierte Versionen gelten laut Google nur dann als Duplikate, wenn der Hauptinhalt nicht übersetzt wurde. Schwieriger sind regionale Versionen in derselben Sprache, wie sie viele Anbieter mit `.de`, `.at` und `.ch` betreiben. Sind sie im Wesentlichen identisch, wertet Google sie als Duplikate und schreibt:
+
+> „Verwende für regionale Varianten in derselben Sprache (z. B. Inhalte für die USA und das Vereinigte Königreich, die über unterschiedliche URLs, aber in derselben Sprache zugänglich sind) sowohl die Kanonisierung als auch hreflang, damit Google besser versteht, welche regionale URL in den Suchergebnissen angezeigt werden soll.“
+
+Googles Seite zu mehrsprachigen Websites rät, eine bevorzugte Version auszuwählen und das Canonical-Element mit hreflang zu kombinieren.
+
+Wir empfehlen trotzdem ein selbstreferenzierendes Canonical pro Länderversion plus vollständige hreflang-Verweise. Eine Vorgabe von Google ist das nicht, und Google kann die Versionen dennoch zusammenlegen. In Foren haben wir solche Fälle gefunden, etwa eine österreichische Version, die in der schweizerischen aufging, oder eine britische in der US-Version.
+
+Ein Verlust ist das nicht immer. In einem weiteren Fall aus Glenn Gabes oben genannter Fallstudie kanonisierte Google die gleichsprachigen Seiten eines zweiten Landes auf die US-Version. Dank hreflang erschien in jedem Land dennoch die richtige URL, und die Search Console schrieb die Klicks der kanonischen URL zu. Bevor du eine Zusammenlegung als Fehler behandelst, prüf die Ergebnisse auf Länderebene.
+
+## Häufige Fehler und Mythen rund um Canonical Tags
+
+Diese Fehler tauchen immer wieder auf:
+
+- Ein Canonical, das auf eine Weiterleitung, eine 404-Seite oder eine Seite zeigt, die ihrerseits auf eine andere URL kanonisiert
+- Zwei Canonical Tags auf einer Seite, oft aus Theme und Plugin
+- Ein Canonical im Body oder nach einem ungültigen Element im Head
+- Relative Canonical-URLs, die auf den falschen Host oder ein Staging-System zeigen
+- Canonical und Sitemap, die für dieselbe Seite verschiedene URLs nennen
+- Paginierte Seiten, die alle auf Seite 1 zeigen
+
+Auch einige verbreitete Ratschläge passen nicht zu Googles Dokumentation.
+
+**„Stell die bevorzugte Domain in der Search Console ein.“** Google hat am 18. Juni 2019 angekündigt, die Einstellung abzuschaffen (Blogbeitrag „Abschied von der Einstellung ‚Bevorzugte Domain‘“). Diese Aufgabe übernehmen heute Weiterleitungen und Canonicals.
+
+**„Canonical Tags helfen beim Tracking.“** Nur in der Search Console. In deren Leistungsbericht werden Klick- und Impressionsdaten laut Google „der kanonischen URL zugewiesen, die Google für jede Seite auswählt“, mit einigen Ausnahmen. GA4 erfasst weiterhin die URL, auf der der Besucher gelandet ist.
+
+**„Duplicate Content wird abgestraft.“** Google schreibt: „Eine gewisse Menge an Duplicate Content auf einer Website ist normal und stellt keinen Verstoß gegen die Spamrichtlinien von Google dar.“ Duplikate führen zu verteilten Signalen und verschwendetem Crawling, aber nicht zu einer Abstrafung.
+
+## Was du zuerst prüfen solltest
+
+Beginne mit einem kurzen Canonical-Check. Prüf deine wichtigsten URLs aus der Liste „Duplikat – Google hat eine andere Seite als der Nutzer als kanonische Seite bestimmt“. Stell sicher, dass jedes Template genau ein absolutes Canonical ausgibt, und lass in der Sitemap nur URLs stehen, die du als kanonisch angibst. Für die ganze Website hilft ein SEO-Crawler: Im Tab „Canonicals“ des Screaming Frog SEO Spider siehst du pro gecrawlter URL alle Canonicals aus Link-Element und HTTP-Header, auch mehrere pro Seite. Die Filter „Self Referencing“ und „Canonicalised“ zeigen URLs, deren Canonical auf sie selbst oder auf eine andere URL zeigt. Unser Rat: Wiederhole den Crawl nach Änderungen an Theme, Plugins oder Templates, die das Canonical ausgeben. Diese Prüfung gehört zum Indexierungsschritt in einem vollständigen [SEO-Audit](https://geotoolbox.ai/blog/seo-audit) und ist ein Kernstück von [technischem SEO](https://geotoolbox.ai/blog/technical-seo).
+
+Welche deiner URLs die einzelnen KI-Engines zitieren, zeigt dir die Search Console nicht. Der [AI Visibility Tracker](https://geotoolbox.ai/features/ai-visibility-tracker) von geotoolbox lässt deine Prompts nach Zeitplan durch KI-Engines laufen und speichert die URLs, die jede Antwort zitiert (3 Engines im Starter-Tarif, alle 8 im Pro-Tarif). Eine zitierte Variante ist ein Hinweis, dem du nachgehen solltest, aber kein Beweis für widersprüchliche Signale.
+
+## Häufige Fragen
+
+### Ist ein Canonical Tag wichtig für SEO?
+
+Am wichtigsten ist er auf Websites, die über Filter, Tracking-Parameter oder syndizierte und lokalisierte Inhalte doppelte URLs erzeugen. Er sagt Google, welche URL die Links sammeln und in den Ergebnissen erscheinen soll. Eine kleine Website mit sauberen URLs kommt auch ohne ihn aus.
+
+### Nutzen KI-Suchmaschinen rel=canonical?
+
+Indirekt, wo sie sich auf einen Suchindex stützen: Googles KI-Funktionen nutzen Googles kanonisierten Index, und Bing schreibt, dass Duplikate sein Vertrauen bei der Wahl einer URL für Grounding und Quellenangaben verringern. OpenAI und Perplexity dokumentieren keine Regel. In unserem eintägigen Test mit 181 Quellenangaben zitierte ChatGPT oft nicht kanonische URLs.
+
+### Was ist eine nicht kanonische URL?
+
+Jede URL in einem Duplikat-Cluster, die Google nicht als kanonisch ausgewählt hat. Sie kann weiterhin als Alternative erreichbar sein oder weiterleiten, und für den Cluster zeigt Google in der Regel die kanonische URL an, die es ausgewählt hat.
+
+## Quellen
+
+- Google Search Central - Was ist URL-Kanonisierung? (aktualisiert am 8. Dezember 2026) - `developers.google.com/search/docs/crawling-indexing/canonicalization?hl=de`
+- Google Search Central - Kanonische URL mit rel="canonical" und anderen Methoden angeben (aktualisiert am 8. Dezember 2026) - `developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls?hl=de`
+- Google Search Central - Probleme mit der Kanonisierung beheben (aktualisiert am 8. Dezember 2026) - `developers.google.com/search/docs/crawling-indexing/canonicalization-troubleshooting?hl=de`
+- Google Search Central - Leitfaden von Google zur Optimierung für generative KI-Funktionen in der Google Suche (aktualisiert am 3. Dezember 2026) - `developers.google.com/search/docs/fundamentals/ai-optimization-guide?hl=de`
+- Google Search Central - Best Practices für die Paginierung bei Google (aktualisiert am 4. Dezember 2026) - `developers.google.com/search/docs/specialty/ecommerce/pagination-and-incremental-page-loading?hl=de`
+- Google Search Central - Gültige Seitenmetadaten für die Google Suche (aktualisiert am 4. Dezember 2026) - `developers.google.com/search/docs/crawling-indexing/valid-page-metadata?hl=de`
+- Google Search Central - Multiregionale und mehrsprachige Websites verwalten (aktualisiert am 8. Dezember 2026) - `developers.google.com/search/docs/specialty/international/managing-multi-regional-sites?hl=de`
+- Google Search Central Blog - Abschied von der Einstellung „Bevorzugte Domain“ (18. Juni 2019) - `developers.google.com/search/blog/2019/06/bye-bye-preferred-domain-setting?hl=de`
+- Google Search Console API - Usage Limits (aktualisiert am 28. August 2025) - `developers.google.com/webmaster-tools/limits`
+- Search Console-Hilfe - Bericht zur Seitenindexierung (gelesen am 8. Dezember 2026) - `support.google.com/webmasters/answer/7440203?hl=de`
+- Search Console-Hilfe - URL-Prüftool (gelesen am 8. Dezember 2026) - `support.google.com/webmasters/answer/9012289?hl=de`
+- Search Console-Hilfe - Was sind Impressionen, Position und Klicks? (gelesen am 8. Dezember 2026) - `support.google.com/webmasters/answer/7042828?hl=de`
+- Google Search Central-Community - Fremde Domain als Canonical oder falscher Seitenname / Favicon: Ursachen & Lösung (Community-Leitfaden eines Product Experts, Anfang Dezember 2026) - `support.google.com/webmasters/community-guide/480135511/fremde-domain-als-canonical-oder-falscher-seitenname-favicon-ursachen-lösung?hl=de`
+- Microsoft Bing - Bing Webmaster Guidelines (gelesen am 8. Dezember 2026) - `bing.com/webmasters/help/webmaster-guidelines-30fba23a`
+- Search Engine Roundtable - Microsoft Updates Bing Webmaster Guidelines (A Bit) (26. Februar 2026) - `seroundtable.com/bing-webmaster-guidelines-updated-41002.html`
+- GSQi (Glenn Gabe) - Rel Canonical Is Just A Hint, Fallstudien (16. Februar 2026) - `gsqi.com/marketing-blog/rel-canonical-hint-cascade-chatgpt/`
+- IETF - RFC 6596, The Canonical Link Relation (April 2012) - `rfc-editor.org/rfc/rfc6596.html`
+- OpenAI Help Center - Publishers and Developers FAQ (archivierte Fassung vom 4. Oktober 2026; die Live-URL leitet inzwischen um) - `web.archive.org/web/20261004224023/https://help.openai.com/en/articles/12627856-publishers-and-developers-faq`
+- Perplexity - Perplexity Crawlers (aktualisiert am 12. November 2026) - `docs.perplexity.ai/docs/resources/perplexity-crawlers`
+- Next.js - Functions: generateMetadata (aktualisiert am 1. Dezember 2026) - `nextjs.org/docs/app/api-reference/functions/generate-metadata`
+- Shopify - Add SEO metadata to your theme (gelesen am 4. Oktober 2026) - `shopify.dev/docs/storefronts/themes/seo/metadata`
+- Shopify - Liquid filters: within (gelesen am 4. Oktober 2026) - `shopify.dev/docs/api/liquid/filters/within`
+- Shopware Dokumentation - Produkte anlegen (aktualisiert am 30. November 2026) - `docs.shopware.com/de/shopware-6/konfiguration/kataloge/produkte/`
+- WordPress Developer Resources - rel_canonical() (gelesen am 4. Oktober 2026) - `developer.wordpress.org/reference/functions/rel_canonical/`
+- Wix Hilfe-Center - Die kanonischen Tags für die Seiten deiner Website ändern (gelesen am 8. Dezember 2026) - `support.wix.com/de/article/kanonische-tags-zu-deiner-website-hinzufügen`
+- HTTP Archive - Web Almanac 2025, Kapitel SEO (veröffentlicht am 15. Januar 2026, aktualisiert am 9. Juni 2026) - `almanac.httparchive.org/en/2025/seo`
+- Screaming Frog - SEO Spider User Guide: Tabs, Canonicals (aktualisiert am 3. November 2026) - `screamingfrog.co.uk/seo-spider/user-guide/tabs/`
+- Google Search Central - Lokalisierte Versionen deiner Seiten (aktualisiert am 8. Dezember 2026) - `developers.google.com/search/docs/specialty/international/localized-versions?hl=de`
+- Yoast - How to change the canonical URL in Yoast SEO for WordPress (aktualisiert am 29. September 2026) - `yoast.com/help/canonical-urls-in-yoast-seo/`
+- geotoolbox - Test der KI-Quellenangaben: OpenAI API, ChatGPT, Gemini, Perplexity und Claude über DataForSEO, 181 Quellenangaben (4. Oktober 2026) - eigener Test
