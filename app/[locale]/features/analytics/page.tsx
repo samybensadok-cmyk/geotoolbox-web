@@ -40,7 +40,7 @@ export async function generateMetadata({
 }
 
 type Viz = "bars" | "sparkDown" | "sparkUp" | "gauge" | "rows" | "dots" | "scatter" | "cloud" | "clusters" | "grid" | "compare"
-type Cat = "Core" | "Opportunity" | "Diagnostic" | "Deep dive"
+type Cat = "Overview" | "Opportunities" | "Decay & Health" | "Content Map" | "AI Crossover"
 type Outcome = { tag: string; title: string; body: string }
 type Faq = { question: string; answer: string }
 type Zone = { label: string; subtitle: string }
@@ -48,19 +48,22 @@ type Zone = { label: string; subtitle: string }
 // Structural map only — the tab name (product UI, EN) drives the localized
 // description lookup; category + viz drive zone grouping and the pictogram.
 const subDashboards: { tag: string; cat: Cat; viz: Viz }[] = [
-  { tag: "Overview",        cat: "Core",        viz: "grid" },
-  { tag: "Compare",         cat: "Core",        viz: "compare" },
-  { tag: "Quick Wins",      cat: "Opportunity", viz: "gauge" },
-  { tag: "Content Decay",   cat: "Opportunity", viz: "sparkDown" },
-  { tag: "Click Potential", cat: "Opportunity", viz: "sparkUp" },
-  { tag: "Cannibalization", cat: "Diagnostic",  viz: "scatter" },
-  { tag: "Health",          cat: "Diagnostic",  viz: "dots" },
-  { tag: "Trajectory",      cat: "Diagnostic",  viz: "sparkUp" },
-  { tag: "Pages",           cat: "Deep dive",   viz: "rows" },
-  { tag: "Sections",        cat: "Deep dive",   viz: "bars" },
-  { tag: "Keywords",        cat: "Deep dive",   viz: "rows" },
-  { tag: "Keyword Cloud",   cat: "Deep dive",   viz: "cloud" },
-  { tag: "Clusters",        cat: "Deep dive",   viz: "clusters" },
+  // Mirrors the app's Search Console groups (Analytics > Search Console, 2026-12-09).
+  { tag: "Overview",          cat: "Overview",       viz: "grid" },
+  { tag: "Quick Wins",        cat: "Opportunities",  viz: "gauge" },
+  { tag: "Questions",         cat: "Opportunities",  viz: "rows" },
+  { tag: "Click Potential",   cat: "Opportunities",  viz: "sparkUp" },
+  { tag: "Cannibalization",   cat: "Opportunities",  viz: "scatter" },
+  { tag: "Content Decay",     cat: "Decay & Health", viz: "sparkDown" },
+  { tag: "Health",            cat: "Decay & Health", viz: "dots" },
+  { tag: "Trajectory",        cat: "Decay & Health", viz: "sparkUp" },
+  { tag: "Compare",           cat: "Decay & Health", viz: "compare" },
+  { tag: "Pages",             cat: "Content Map",    viz: "rows" },
+  { tag: "Sections",          cat: "Content Map",    viz: "bars" },
+  { tag: "Keywords",          cat: "Content Map",    viz: "rows" },
+  { tag: "Keyword Cloud",     cat: "Content Map",    viz: "cloud" },
+  { tag: "Clusters",          cat: "Content Map",    viz: "clusters" },
+  { tag: "AI Overview check", cat: "AI Crossover",   viz: "sparkDown" },
 ]
 
 // Illustrative mockup sample data — depicts the English product UI, so engine
@@ -288,29 +291,31 @@ export default async function AnalyticsPage({
         </figure>
       </FeatureHero>
 
-      {/* 13 sub-dashboards */}
+      {/* 15 Search Console views in the app's 5 groups */}
       <FxSection id="dashboards">
         <FxHead eyebrow={t("dashboards.eyebrow")} title={t("dashboards.h2")} lead={t("dashboards.intro")} leadSide />
 
-        {/* Grouped by intent as 4 bento zones. Each zone has its own tinted
+        {/* Grouped like the app: 5 bento zones. Each zone has its own tinted
             panel + dot accent + subtitle, making the category coding
             genuinely visual instead of a 3px left border. Cards inside use
             white tiles with per-card mini-pictograms that hint at what the
             view actually looks like (bars/sparkline/gauge/dots/etc). */}
         <div className="space-y-6">
-          {(["Core", "Opportunity", "Diagnostic", "Deep dive"] as const).map((cat) => {
+          {(["Overview", "Opportunities", "Decay & Health", "Content Map", "AI Crossover"] as const).map((cat) => {
             const items = subDashboards.filter((d) => d.cat === cat)
             const zone = {
-              Core:         { bg: "bg-accent-50/50",   border: "border-accent-100",   dot: "bg-accent-500",   text: "text-accent-700",   pictoHex: "var(--accent)" },
-              Opportunity:  { bg: "bg-emerald-50/50",  border: "border-emerald-100",  dot: "bg-emerald-500",  text: "text-emerald-700",  pictoHex: "var(--subtle)" },
-              Diagnostic:   { bg: "bg-amber-50/60",    border: "border-amber-100",    dot: "bg-amber-500",    text: "text-amber-700",    pictoHex: "var(--subtle)" },
-              "Deep dive":  { bg: "bg-slate-100/50",   border: "border-slate-200",    dot: "bg-slate-500",    text: "text-slate-700",    pictoHex: "var(--subtle)" },
+              Overview:         { bg: "bg-accent-50/50",   border: "border-accent-100",   dot: "bg-accent-500",   text: "text-accent-700",   pictoHex: "var(--accent)" },
+              Opportunities:    { bg: "bg-emerald-50/50",  border: "border-emerald-100",  dot: "bg-emerald-500",  text: "text-emerald-700",  pictoHex: "var(--subtle)" },
+              "Decay & Health": { bg: "bg-amber-50/60",    border: "border-amber-100",    dot: "bg-amber-500",    text: "text-amber-700",    pictoHex: "var(--subtle)" },
+              "Content Map":    { bg: "bg-slate-100/50",   border: "border-slate-200",    dot: "bg-slate-500",    text: "text-slate-700",    pictoHex: "var(--subtle)" },
+              "AI Crossover":   { bg: "bg-sky-50/60",      border: "border-sky-100",      dot: "bg-sky-500",      text: "text-sky-700",      pictoHex: "var(--accent)" },
             }[cat]
             const gridCols = {
-              Core:        "sm:grid-cols-2",
-              Opportunity: "sm:grid-cols-2 lg:grid-cols-3",
-              Diagnostic:  "sm:grid-cols-2 lg:grid-cols-3",
-              "Deep dive": "sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5",
+              Overview:         "sm:grid-cols-2",
+              Opportunities:    "sm:grid-cols-2 lg:grid-cols-4",
+              "Decay & Health": "sm:grid-cols-2 lg:grid-cols-4",
+              "Content Map":    "sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5",
+              "AI Crossover":   "sm:grid-cols-2",
             }[cat]
             return (
               <div
