@@ -1,14 +1,49 @@
-/* In-article tool slab (2026-12-10). Square, 1px ruled, dark kit tokens from .page/.tools.
-   The kit's .page sets overflow-x: clip and the star-field background; both are wanted here. */
-.slab.slab {
-  /* doubled class beats the kit's .page star-field without !important */
-  background-image: none;
-  background-color: var(--surface);
+/* In-article tool panel, LIGHT (v2, 2026-12-10; operator: the dark slab on the white article "is
+   definitely not great"). The widgets were built on the /tools dark kit and read its tokens; this
+   class re-maps every token they use to a light set, so no widget file changes:
+   - strongest text (--white) = near-black ink; body/muted/subtle = greys checked >= 4.5:1 on white
+   - --accent = black (text, fills, borders), --accent-ink = lime: buttons read as the in-article
+     CTA grammar (black button, lime label); lime never appears as text on white
+   - pass tint and lime rules keep a light lime wash (highlighter), status tones darkened for white
+   Square corners, 1px rules, no shadows. */
+.light {
+  --bg: #f7f8f6; --surface: #ffffff; --surface-2: #f3f5f1; --surface-hover: #eef1eb;
+  --line: #e4e6e3; --line-strong: #d2d6cf; --line-lime: #b5d300;
+  --text: #2f352e; --white: #0f110f; --muted: #555c52; --subtle: #6b7268;
+  --accent: #0a0b0a; --accent-hover: #000000; --accent-ink: #cdff00; --accent-rgb: 205, 255, 0;
+  --pass-bg: rgba(205, 255, 0, 0.16);
+  --fail: #b42318; --fail-bg: #fdf0ee; --fail-bg-strong: #fbe1dd; --fail-line: #f0b6ae;
+  --warn: #8a5a00; --warn-bg: #fdf6e7; --warn-bg-strong: #faecc8; --warn-line: #e9cf8f;
+  --warn-strong: #a6420a; --warn-strong-bg: #fdf1ea; --warn-strong-line: #f0bf9f;
+  --cat-indigo: #3b45a8; --cat-indigo-bg: #eef0fb; --cat-indigo-line: #c4c9ef;
+  --cat-mint: #0f6b52; --cat-mint-bg: #eaf7f2; --cat-mint-line: #b3e2d2;
+  --cat-sky: #11618a; --cat-sky-bg: #eaf5fb; --cat-sky-line: #b5dcef;
+  --code-bg: #f1f3ef; --focus-ring: rgba(10, 11, 10, 0.14);
+  --mono: var(--font-mono), ui-monospace, Menlo, monospace;
+  --display: var(--font-display), var(--font-body), system-ui, sans-serif;
+  /* the AI Crawler Checker reads only --tk-* aliases (with old teal fallbacks): point them here */
+  --tk-accent: var(--accent); --tk-accent-hover: var(--accent-hover); --tk-accent-ink: var(--accent-ink); --tk-bg: var(--bg);
+  --tk-code-bg: var(--code-bg); --tk-fail: var(--fail); --tk-fail-bg: var(--fail-bg); --tk-fail-line: var(--fail-line);
+  --tk-focus-ring: var(--focus-ring); --tk-line: var(--line); --tk-line-lime: var(--line-lime); --tk-line-strong: var(--line-strong);
+  --tk-muted: var(--muted); --tk-pass-bg: var(--pass-bg); --tk-subtle: var(--subtle); --tk-surface: var(--surface);
+  --tk-surface-2: var(--surface-2); --tk-text: var(--text); --tk-warn: var(--warn); --tk-warn-bg: var(--warn-bg);
+  --tk-warn-line: var(--warn-line); --tk-white: var(--white);
+  --tool-r-card: 0px; --tool-r-panel: 0px; --tool-r-btn: 0px;
+  color-scheme: light;
+  accent-color: #0a0b0a;
+  color: var(--text);
 }
+.light :focus-visible { outline: 2px solid #0a0b0a; outline-offset: 2px; }
+.light ::selection { background: rgba(205, 255, 0, 0.55); color: #0f110f; }
+
 .slab {
+  /* A widget's min-content (e.g. the crawler badge's whitespace-pre embed code) must never widen the
+     article column: size the panel from its container, let wide inner rows scroll themselves. */
+  contain: inline-size;
+  min-width: 0;
   margin: 2.5rem 0;
   border: 1px solid var(--line-strong);
-  border-radius: 0;
+  background: var(--bg);
   font-family: var(--font-body), system-ui, sans-serif;
 }
 .bar {
@@ -17,8 +52,9 @@
   align-items: center;
   justify-content: space-between;
   gap: 8px 16px;
-  padding: 12px 18px;
+  padding: 11px 18px;
   border-bottom: 1px solid var(--line-strong);
+  background: var(--surface);
 }
 .kicker {
   display: inline-flex;
@@ -32,18 +68,23 @@
   text-transform: uppercase;
   color: var(--muted);
 }
-.dot { width: 6px; height: 6px; background: var(--accent); flex-shrink: 0; }
-.pipe { color: #4a5248; }
+.kicker strong { color: var(--white); font-weight: 600; }
+.dot { width: 7px; height: 7px; background: #cdff00; outline: 1px solid #0a0b0a; flex-shrink: 0; }
+.pipe { color: var(--line-strong); }
 .open {
   font-family: var(--mono);
   font-size: 11.5px;
   letter-spacing: 0.06em;
-  color: var(--accent);
-  text-decoration: none;
+  color: var(--white);
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 4px;
   white-space: nowrap;
 }
-.open:hover { text-decoration: underline; text-underline-offset: 3px; }
+.open:hover { text-decoration-color: #0a0b0a; background: rgba(205, 255, 0, 0.55); }
 .body { padding: 18px; }
+/* The widget's own outer card sits flush in the panel: one frame, not a box in a box. */
+.body > div > :first-child { border-color: transparent; box-shadow: none; padding-left: 0; padding-right: 0; padding-top: 0; background: transparent; }
 @media (max-width: 480px) {
   .bar { padding: 10px 14px; }
   .body { padding: 14px; }

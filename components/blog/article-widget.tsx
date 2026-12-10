@@ -2,7 +2,6 @@
 
 import Link from "next/link"
 import type { ComponentType } from "react"
-import kit from "@/components/brand/dark-kit.module.css"
 import tk from "@/components/tools/tools-dark.module.css"
 import dynamic from "next/dynamic"
 import { ToolPlacementProvider } from "@/components/tools/tool-placement"
@@ -11,10 +10,9 @@ import { trackEvent } from "@/lib/analytics"
 import s from "./article-widget.module.css"
 
 /**
- * A live free tool inside a blog post (2026-12-10). The article column is light; the tool keeps the
- * dark /tools look it was built and QA'd in, framed as a slab so it reads as "the tool itself,
- * dropped into the page". No h1-h3 here: the label is a <p>, so the post's heading outline and TOC
- * stay untouched.
+ * A live free tool inside a blog post (2026-12-10, v2 light). The widgets read the /tools dark-kit
+ * tokens; `.light` (article-widget.module.css) re-maps them to the article's light palette. No h1-h3
+ * here: the label is a <p>, so the post's heading outline and TOC stay untouched.
  */
 // Lazy: a post without a widget must not download any widget code (they share one route bundle).
 const AiCrawlerCheckerWidget = dynamic(() => import("@/components/tools/ai-crawler-checker-widget").then((m) => m.AiCrawlerCheckerWidget))
@@ -27,6 +25,14 @@ const TOOLS: Record<ArticleWidgetTool, { Widget: ComponentType; href: string; na
   "ai-crawler-checker": { Widget: AiCrawlerCheckerWidget, href: "/tools/ai-crawler-checker", name: "AI Crawler Checker" },
   "llms-txt-checker": { Widget: LlmsTxtCheckerWidget, href: "/tools/llms-txt-checker", name: "llms.txt Checker" },
   "agent-readiness-scanner": { Widget: AgentReadinessScannerWidget, href: "/tools/agent-readiness-scanner", name: "Agent Readiness Scanner" },
+}
+
+// Same breadcrumb format as InlineCta's refParam (components/blog/inline-cta.tsx): `ref=<base>:<slug>`,
+// sanitised and capped at the PHP allowlist's 120 chars, with its own base so GA4 can split the two.
+const REF_BASE = "blog-widget"
+function widgetRef(slug: string): string {
+  const v = slug.replace(/[^A-Za-z0-9._-]/g, "").slice(0, 120 - REF_BASE.length - 1)
+  return v ? `ref=${REF_BASE}:${v}` : `ref=${REF_BASE}`
 }
 
 const CHROME: Record<string, { kicker: string; open: string }> = {
@@ -43,17 +49,17 @@ export function ArticleWidget({ tool, locale = "en", slug = "" }: { tool: Articl
   const { Widget } = t
   return (
     <aside
-      className={`not-prose ${kit.page} ${tk.tools} ${s.slab}`}
+      className={`not-prose ${s.light} ${s.slab}`}
       aria-label={`${c.kicker}: ${t.name}`}
       data-article-widget={tool}
     >
       <div className={s.bar}>
         <p className={s.kicker}>
           <span className={s.dot} aria-hidden="true" />
-          {c.kicker} <span className={s.pipe} aria-hidden="true">|</span> {t.name}
+          {c.kicker} <span className={s.pipe} aria-hidden="true">|</span> <strong>{t.name}</strong>
         </p>
         <Link
-          href={`${t.href}?ref=article-${slug}`}
+          href={`${t.href}?${widgetRef(slug)}`}
           prefetch={false}
           className={s.open}
           onClick={() => trackEvent("blog_cta_click", { placement: "article_widget", cta_target: tool, article: slug, locale })}
