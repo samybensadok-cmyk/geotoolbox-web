@@ -28,18 +28,19 @@ const TOOLS: Record<ArticleWidgetTool, { Widget: ComponentType; href: string; na
 }
 
 // Same breadcrumb format as InlineCta's refParam (components/blog/inline-cta.tsx): `ref=<base>:<slug>`,
-// sanitised and capped at the PHP allowlist's 120 chars, with its own base so GA4 can split the two.
+// sanitised to the signup allowlist (inc/signup_provenance.php:191), with its own base so the two split.
 const REF_BASE = "blog-widget"
 function widgetRef(slug: string): string {
-  const v = slug.replace(/[^A-Za-z0-9._-]/g, "").slice(0, 120 - REF_BASE.length - 1)
+  // signup_provenance.php keeps a ref only if it matches ^(blog|tools|…)[a-z0-9:_-]*$ and fits 64 chars.
+  const v = slug.toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 64 - REF_BASE.length - 1)
   return v ? `ref=${REF_BASE}:${v}` : `ref=${REF_BASE}`
 }
 
 const CHROME: Record<string, { kicker: string; open: string }> = {
-  en: { kicker: "Free tool", open: "Open the full tool" },
-  fr: { kicker: "Outil gratuit", open: "Ouvrir l'outil complet" },
-  es: { kicker: "Herramienta gratuita", open: "Abrir la herramienta completa" },
-  de: { kicker: "Kostenloses Tool", open: "Vollständiges Tool öffnen" },
+  en: { kicker: "Free tool", open: "Standalone page" },
+  fr: { kicker: "Outil gratuit", open: "Page de l'outil" },
+  es: { kicker: "Herramienta gratuita", open: "Página de la herramienta" },
+  de: { kicker: "Kostenloses Tool", open: "Eigene Tool-Seite" },
 }
 
 export function ArticleWidget({ tool, locale = "en", slug = "" }: { tool: ArticleWidgetTool; locale?: string; slug?: string }) {
@@ -55,22 +56,26 @@ export function ArticleWidget({ tool, locale = "en", slug = "" }: { tool: Articl
     >
       <div className={s.bar}>
         <p className={s.kicker}>
-          <span className={s.dot} aria-hidden="true" />
-          {c.kicker} <span className={s.pipe} aria-hidden="true">|</span> <strong>{t.name}</strong>
+          <span className={s.mark}>{c.kicker}</span>
+          <strong className={s.name}>{t.name}</strong>
         </p>
+      </div>
+      {/* In an article the tool's own brochure bridge (.bridgeIn) gives way to the trial bridge. */}
+      <style>{`[data-article-widget] .${tk.bridgeIn}{display:none}`}</style>
+      <div className={`${tk.mount} ${s.body}`}>
+        <ToolPlacementProvider value={{ placement: "article", article: slug, locale }}>
+          <Widget />
+        </ToolPlacementProvider>
+      </div>
+      <div className={s.foot}>
         <Link
           href={`${t.href}?${widgetRef(slug)}`}
           prefetch={false}
           className={s.open}
           onClick={() => trackEvent("blog_cta_click", { placement: "article_widget", cta_target: tool, article: slug, locale })}
         >
-          {c.open} <span aria-hidden="true">→</span>
+          {c.open}: geotoolbox.ai{t.href} <span aria-hidden="true">→</span>
         </Link>
-      </div>
-      <div className={`${tk.mount} ${s.body}`}>
-        <ToolPlacementProvider value={{ placement: "article", article: slug, locale }}>
-          <Widget />
-        </ToolPlacementProvider>
       </div>
     </aside>
   )

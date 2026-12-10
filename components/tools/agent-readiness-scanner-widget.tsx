@@ -19,6 +19,7 @@ import {
 } from "@/lib/agent-readiness-scan"
 import { trackEvent } from "@/lib/analytics"
 import { useToolPlacement } from "@/components/tools/tool-placement"
+import { TrialBridge } from "@/components/tools/trial-bridge"
 import { ToolResultCapture } from "@/components/tools/tool-result-capture"
 import tk from "./tools-dark.module.css"
 import { ToolArrow } from "./tool-arrow"
@@ -145,6 +146,7 @@ export function AgentReadinessScannerWidget() {
   const [nowTs, setNowTs] = useState<number>(() => Date.now())
 
   const reqIdRef = useRef(0)
+  const [lastTarget, setLastTarget] = useState("")
   const controllersRef = useRef<AbortController[]>([])
 
   // One ticker drives both the staged elapsed copy and the 429 cooldown counter.
@@ -169,6 +171,7 @@ export function AgentReadinessScannerWidget() {
   const runScan = useCallback(
     async (target: string) => {
       const value = target.trim()
+      setLastTarget(value)
       if (!value) {
         setFormError(ERROR_COPY.url_required)
         return
@@ -392,7 +395,9 @@ export function AgentReadinessScannerWidget() {
 
       {/* The scored report. */}
       {scanData && <ScanReport data={scanData} />}
-      {scanData && <ToolResultCapture slug="agent-readiness-scanner" what="agent readiness report" />}
+      {scanData && (toolPlacement.placement === "article"
+        ? <TrialBridge result={{ tool: "agent-readiness-scanner", host: lastTarget, score: scanData.overallScore }} />
+        : <ToolResultCapture slug="agent-readiness-scanner" what="agent readiness report" />)}
 
       {scan.status === "timeout" && (
         <div className="mt-4 rounded-[4px] border border-[color:var(--warn-line)] bg-[color:var(--warn-bg)] px-4 py-3 text-[14px] leading-relaxed text-[color:var(--warn)]">

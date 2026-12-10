@@ -8,12 +8,12 @@
    Square corners, 1px rules, no shadows. */
 .light {
   --bg: #f7f8f6; --surface: #ffffff; --surface-2: #f3f5f1; --surface-hover: #eef1eb;
-  --line: #e4e6e3; --line-strong: #d2d6cf; --line-lime: #b5d300;
-  --text: #2f352e; --white: #0f110f; --muted: #555c52; --subtle: #6b7268;
+  --line: #e4e6e3; --line-strong: #d2d6cf; --line-lime: #7a9100; /* 3.6:1 on white */
+  --text: #2f352e; --white: #0f110f; --muted: #555c52; --subtle: #5d645a; /* >= 5.4:1 on every tinted surface */
   --accent: #0a0b0a; --accent-hover: #000000; --accent-ink: #cdff00; --accent-rgb: 205, 255, 0;
   --pass-bg: rgba(205, 255, 0, 0.16);
   --fail: #b42318; --fail-bg: #fdf0ee; --fail-bg-strong: #fbe1dd; --fail-line: #f0b6ae;
-  --warn: #8a5a00; --warn-bg: #fdf6e7; --warn-bg-strong: #faecc8; --warn-line: #e9cf8f;
+  --warn: #8a5a00; --warn-bg: #fff3d6; --warn-bg-strong: #faecc8; --warn-line: #e9cf8f;
   --warn-strong: #a6420a; --warn-strong-bg: #fdf1ea; --warn-strong-line: #f0bf9f;
   --cat-indigo: #3b45a8; --cat-indigo-bg: #eef0fb; --cat-indigo-line: #c4c9ef;
   --cat-mint: #0f6b52; --cat-mint-bg: #eaf7f2; --cat-mint-line: #b3e2d2;
@@ -37,13 +37,14 @@
 .light ::selection { background: rgba(205, 255, 0, 0.55); color: #0f110f; }
 
 .slab {
+  /* v3: white working surface + 1px INK frame, so it reads as neither the grey CTA box nor a figure. */
   /* A widget's min-content (e.g. the crawler badge's whitespace-pre embed code) must never widen the
      article column: size the panel from its container, let wide inner rows scroll themselves. */
   contain: inline-size;
   min-width: 0;
   margin: 2.5rem 0;
-  border: 1px solid var(--line-strong);
-  background: var(--bg);
+  border: 1px solid #0f110f;
+  background: var(--surface);
   font-family: var(--font-body), system-ui, sans-serif;
 }
 .bar {
@@ -53,11 +54,12 @@
   justify-content: space-between;
   gap: 8px 16px;
   padding: 11px 18px;
-  border-bottom: 1px solid var(--line-strong);
-  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+  background: var(--surface-2);
 }
 .kicker {
   display: inline-flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 8px;
   margin: 0;
@@ -84,8 +86,24 @@
 .open:hover { text-decoration-color: #0a0b0a; background: rgba(205, 255, 0, 0.55); }
 .body { padding: 18px; }
 /* The widget's own outer card sits flush in the panel: one frame, not a box in a box. */
-.body > div > :first-child { border-color: transparent; box-shadow: none; padding-left: 0; padding-right: 0; padding-top: 0; background: transparent; }
+.body > div > :first-child { border: 0; box-shadow: none; padding: 0; background: transparent; }
+/* Widgets hard-code Tailwind text-white on the heading under a result; on the light panel it must be ink. */
+.light :global(.text-white) { color: var(--white); }
+/* House style is square: only llms.txt / agent-readiness ignore --tool-r-*, so flatten radii here
+   (round status dots keep rounded-full). */
+.light .body :where(*):not([class*="rounded-full"]) { border-radius: 0; }
+/* Text fields need a >= 3:1 boundary on white (#858b82 = 3.49:1), and a readable placeholder. */
+.light .body input:is([type="text"], [type="url"], [type="search"], :not([type])) { border-color: #858b82; background-color: var(--surface); }
+.light .body input::placeholder { color: var(--subtle); opacity: 1; }
 @media (max-width: 480px) {
   .bar { padding: 10px 14px; }
   .body { padding: 14px; }
 }
+
+/* v3 bar: lime highlighter mark + readable tool name (not tracked mono caps). */
+.mark { display: inline-block; padding: 2px 6px; background: #cdff00; color: #0f110f; font-family: var(--mono); font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; }
+.name { color: var(--white); font-family: var(--font-body), system-ui, sans-serif; font-size: 16px; font-weight: 600; letter-spacing: -0.01em; text-transform: none; }
+/* Footer rail: the way out sits after the work, never above the input. */
+.foot { padding: 10px 18px; border-top: 1px solid var(--line); }
+@media (max-width: 480px) { .foot { padding: 10px 14px; } }
+.foot .open { white-space: normal; overflow-wrap: anywhere; }

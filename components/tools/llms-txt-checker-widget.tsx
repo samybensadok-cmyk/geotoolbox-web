@@ -4,6 +4,7 @@ import { useState } from "react"
 
 import { trackEvent } from "@/lib/analytics"
 import { useToolPlacement } from "@/components/tools/tool-placement"
+import { TrialBridge } from "@/components/tools/trial-bridge"
 import Link from "next/link"
 import { ToolResultCapture } from "@/components/tools/tool-result-capture"
 import tk from "./tools-dark.module.css"
@@ -224,7 +225,9 @@ export function LlmsTxtCheckerWidget() {
       )}
 
       {result && !loading && <ResultCard result={result} copyFix={copyFix} copied={copied} />}
-      {result && !loading && <ToolResultCapture slug="llms-txt-checker" what="llms.txt report" />}
+      {result && !loading && (toolPlacement.placement === "article"
+        ? result.validity ? <TrialBridge result={{ tool: "llms-txt-checker", host: result.input?.host ?? "", validity: result.validity }} /> : null
+        : <ToolResultCapture slug="llms-txt-checker" what="llms.txt report" />)}
     </div>
   )
 }

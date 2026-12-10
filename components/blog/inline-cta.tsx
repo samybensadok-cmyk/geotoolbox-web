@@ -86,6 +86,13 @@ function signupHref(locale: string, slug?: string): string {
   return `${SIGNUP_BASE}${currencyParam(locale)}&${refParam(slug)}${offerSuffix()}`
 }
 
+/** Same signup URL (interval, checkout currency, live campaign suffix) with a caller-built `ref=`
+ *  value, e.g. the in-article tool bridge (`blog-widget:<slug>`). The ref must already match the
+ *  signup allowlist (inc/signup_provenance.php: ^(blog|tools|…)[a-z0-9:_-]*$, 64 chars). */
+export function signupHrefWithRef(locale: string, ref: string, extra = ""): string {
+  return `${SIGNUP_BASE}${currencyParam(locale)}&ref=${ref}${extra}${offerSuffix()}`
+}
+
 const variants: Record<string, Record<InlineCtaTarget, Variant>> = {
   en: {
     signup: {

@@ -1,0 +1,77 @@
+"use client"
+
+import Link from "next/link"
+import { signupHrefWithRef } from "@/components/blog/inline-cta"
+import { trackEvent } from "@/lib/analytics"
+import { useToolPlacement } from "@/components/tools/tool-placement"
+import s from "./trial-bridge.module.css"
+
+/**
+ * Result → trial bridge (2026-12-10). Replaces the newsletter capture and the brochure bridge
+ * when a tool runs inside an article. The free check answers "can AI READ this site"; the paid
+ * product answers "do AI answers RECOMMEND it", so the bridge states the reader's own result and
+ * hands them to the trial page with their domain attached.
+ *
+ * Copy rules: one sentence from the reader's result, no causal claim we can't back, and the money
+ * line copied from the live trial page (geotoolbox.ai/app/?page=signup, read 2026-12-10).
+ * Shown only for a domain the reader typed: the example chips get no "your site" ask.
+ */
+export type BridgeResult =
+  | { tool: "ai-crawler-checker"; host: string; blocked: number; total: number }
+  | { tool: "llms-txt-checker"; host: string; validity: "valid" | "invalid" | "not_found" }
+  | { tool: "agent-readiness-scanner"; host: string; score: number }
+
+const EXAMPLE_HOSTS = new Set([
+  "nytimes.com", "stripe.com", "docs.stripe.com", "cloudflare.com", "developers.cloudflare.com", "anthropic.com",
+])
+
+export function cleanHost(raw: string | undefined | null): string {
+  const h = (raw ?? "").trim().toLowerCase().replace(/^https?:\/\//, "").replace(/\/.*$/, "").replace(/^www\./, "")
+  return /^[a-z0-9.-]{3,253}$/.test(h) && h.includes(".") ? h : ""
+}
+
+function line(r: BridgeResult): string {
+  switch (r.tool) {
+    case "ai-crawler-checker":
+      return r.blocked > 0
+        ? `${r.host} blocks ${r.blocked} of ${r.total} AI crawlers. Blocking decides who can read you, not who recommends you.`
+        : `All ${r.total} AI crawlers can read ${r.host}. Being readable is not the same as being recommended.`
+    case "llms-txt-checker":
+      return r.validity === "valid"
+        ? `${r.host} has a valid llms.txt. No AI engine has confirmed it reads one, so it can't tell you whether answers name you.`
+        : r.validity === "invalid"
+          ? `${r.host}'s llms.txt has errors. Even a perfect file can't tell you whether AI answers name you.`
+          : `${r.host} has no llms.txt. No AI engine has confirmed it reads one: what matters is whether answers name you.`
+    case "agent-readiness-scanner":
+      return r.score >= 80
+        ? `${r.host} scored ${r.score}/100: agents can read it. That doesn't tell you whether AI answers recommend it.`
+        : `${r.host} scored ${r.score}/100. The next question is whether AI answers mention it at all.`
+  }
+}
+
+export function TrialBridge({ result }: { result: BridgeResult }) {
+  const { article = "", locale = "en" } = useToolPlacement()
+  const host = cleanHost(result.host)
+  if (!host || EXAMPLE_HOSTS.has(host)) return null
+  const slug = article.toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 64 - "blog-widget:".length)
+  const ref = slug ? `blog-widget:${slug}` : "blog-widget"
+  const href = signupHrefWithRef(locale, ref, `&site=${encodeURIComponent(host)}`)
+  return (
+    <section className={s.bridge} data-trial-bridge={result.tool} aria-label="Next step">
+      <p className={s.kicker}>
+        <span className={s.mark}>Next question</span>
+      </p>
+      <p className={s.line}>{line({ ...result, host })}</p>
+      <Link
+        href={href}
+        prefetch={false}
+        className={s.cta}
+        onClick={() => trackEvent("blog_cta_click", { placement: "article_widget_bridge", cta_target: result.tool, article, locale })}
+      >
+        See how ChatGPT, Gemini and AI Overviews talk about {host}
+        <span aria-hidden="true"> →</span>
+      </Link>
+      <p className={s.money}>7-day free trial · $0 today · card required. We email you before the trial ends; cancel before then and you pay nothing.</p>
+    </section>
+  )
+}

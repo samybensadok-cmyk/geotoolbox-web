@@ -4,6 +4,7 @@ import { useState } from "react"
 
 import { trackEvent } from "@/lib/analytics"
 import { useToolPlacement } from "@/components/tools/tool-placement"
+import { TrialBridge } from "@/components/tools/trial-bridge"
 import Link from "next/link"
 import { siteConfig } from "@/lib/config"
 import { ToolResultCapture } from "@/components/tools/tool-result-capture"
@@ -195,7 +196,9 @@ export function AiCrawlerCheckerWidget() {
       )}
 
       {result && !loading && <ResultCard result={result} copy={copy} copied={copied} />}
-      {result && !loading && <ToolResultCapture slug="ai-crawler-checker" what="crawler report" />}
+      {result && !loading && (toolPlacement.placement === "article"
+        ? result.summary ? <TrialBridge result={{ tool: "ai-crawler-checker", host: result.input?.host ?? "", blocked: result.summary.blocked, total: result.summary.total }} /> : null
+        : <ToolResultCapture slug="ai-crawler-checker" what="crawler report" />)}
     </div>
   )
 }
