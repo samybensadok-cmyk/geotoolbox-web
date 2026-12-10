@@ -162,14 +162,19 @@ D'autres modèles à connaître :
 
 Le [classement français d'EuroEval](https://euroeval.com/leaderboards/french), consulté le 10 décembre 2026, compare les modèles sur des tâches en français ; ceux qui sont à égalité partagent le même rang. Plus le chiffre est petit, mieux le modèle est classé :
 
-| Modèle | Rang en français |
-|---|---|
-| Gemma 4 31B | 4 |
-| Qwen3.8 27B | 5 |
-| Gemma 4 12B | 7 |
-| Ministral 3 8B | 11 |
-| Gemma 4 E4B | 13 |
-| gpt-oss-20b | 15 |
+<table>
+<thead>
+<tr><th>Modèle</th><th>Rang en français</th></tr>
+</thead>
+<tbody>
+<tr><td>Gemma 4 31B</td><td>4</td></tr>
+<tr><td>Qwen3.8 27B</td><td>5</td></tr>
+<tr><td>Gemma 4 12B</td><td>7</td></tr>
+<tr><td>Ministral 3 8B</td><td>11</td></tr>
+<tr><td>Gemma 4 E4B</td><td>13</td></tr>
+<tr><td>gpt-oss-20b</td><td>15</td></tr>
+</tbody>
+</table>
 
 Ce test note les modèles tels qu'ils sont publiés, pas les fichiers 4 bits que vous ferez tourner.
 
@@ -179,11 +184,16 @@ En pratique, avec 16 Go et des textes à rédiger en français, essayez Gemma 4 
 
 Oui, mais pas ses plus gros modèles. Les dernières grandes versions de Mistral (Mistral Large 4), comme celles de DeepSeek (V4.1 Flash), sont des modèles pour serveurs : ces deux familles ne sont plus le choix évident pour débuter. Pour une machine modeste, il reste **Ministral 3**, sous licence Apache 2.0 et disponible sur Ollama :
 
-| Version | Téléchargement |
-|---|---|
-| Ministral 3 3B | 3,0 Go |
-| Ministral 3 8B (`ollama run ministral-3`) | 6,0 Go |
-| Ministral 3 14B | 9,1 Go |
+<table>
+<thead>
+<tr><th>Version</th><th>Téléchargement</th></tr>
+</thead>
+<tbody>
+<tr><td>Ministral 3 3B</td><td>3,0 Go</td></tr>
+<tr><td>Ministral 3 8B (<code>ollama run ministral-3</code>)</td><td>6,0 Go</td></tr>
+<tr><td>Ministral 3 14B</td><td>9,1 Go</td></tr>
+</tbody>
+</table>
 
 ## Installer une IA en local : votre premier modèle en 15 minutes
 
@@ -238,7 +248,7 @@ Restez réaliste. Un modèle de code local de 7B à 32B n'a pas le niveau des me
 
 ## Pourquoi votre IA locale est lente (et comment y remédier)
 
-La carte graphique est rarement en cause. Le coupable habituel est un débordement silencieux : le modèle ne tient pas entier en VRAM, le logiciel en place une partie dans la RAM, bien plus lente, et la génération se traîne.
+La carte graphique est rarement en cause. Le coupable habituel est un débordement silencieux dans la RAM (le cas décrit plus haut, dans « Capacité avant vitesse »), et la génération se traîne.
 
 Une commande suffit pour le savoir. Lancez `ollama ps` pendant qu'un modèle est chargé : si la colonne `PROCESSOR` affiche autre chose que 100 % GPU, une partie du modèle tourne sur le CPU. Dans ce cas :
 
@@ -264,15 +274,13 @@ Méfiez-vous aussi de l'effet falaise : un modèle à l'aise sur une courte disc
 
 ## Une IA locale vaut-elle le coup ?
 
-Oui pour la confidentialité, le travail hors ligne, les gros volumes répétitifs et votre propre apprentissage. Non comme remplaçant bon marché des meilleurs modèles sur vos tâches les plus exigeantes.
-
-Là où le local l'emporte nettement : les dossiers clients confidentiels, le code propriétaire, tout ce qu'une règle interne interdit de coller dans un outil cloud, et le travail sans internet. C'est aussi la meilleure façon de comprendre comment ces systèmes se comportent.
+Oui, surtout là où le local l'emporte nettement : les dossiers clients confidentiels, le code propriétaire et tout ce qu'une règle interne interdit de coller dans un outil cloud. Non comme remplaçant bon marché des meilleurs modèles sur vos tâches les plus exigeantes.
 
 ### Ce que ça coûte en euros
 
 Si vous avez déjà une bonne carte graphique ou un Mac riche en mémoire, il ne reste que l'électricité à payer, et en usage intensif la note descend vite sous celle d'une API facturée au token.
 
-Au [tarif Bleu d'EDF](https://particulier.edf.fr/content/dam/2-Actifs/Documents/Offres/Grille_prix_Tarif_Bleu.pdf) (option Base, 3 ou 6 kVA, depuis le 1er août 2026), le kilowattheure coûte 20,01 centimes TTC. Une RTX 5060 Ti, donnée pour 180 W, revient à environ 0,036 € par heure à pleine charge, soit 2,16 € par mois à raison de deux heures par jour. C'est notre calcul pour la carte seule, sans le reste du PC.
+Au [tarif Bleu d'EDF](https://particulier.edf.fr/content/dam/2-Actifs/Documents/Offres/Grille_prix_Tarif_Bleu.pdf) (option Base, 3 ou 6 kVA, depuis le 1er août 2026), le kilowattheure coûte 20,01 centimes TTC. Une RTX 5060 Ti, donnée pour 180 W, revient à environ 0,036 € par heure à pleine charge, soit 2,16 € par mois à raison de deux heures par jour. C'est le calcul de geotoolbox pour la carte seule, sans le reste du PC.
 
 L'achat pèse bien plus lourd. Le 10 décembre 2026, une Asus RTX 5060 Ti Dual OC 16 Go démarrait à 890,60 € livraison comprise [sur le comparateur leDénicheur](https://ledenicheur.fr/product.php?p=14604268) et coûtait 1 079,95 € chez Materiel.net.
 
