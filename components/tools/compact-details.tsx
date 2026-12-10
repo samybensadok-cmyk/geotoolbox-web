@@ -10,7 +10,7 @@ import { bridgeBeacon } from "@/components/tools/bridge-beacon"
  * behind one toggle, so the summary is followed directly by the trial bridge. On /tools pages
  * (no provider) the children render exactly as before.
  */
-export function CompactDetails({ children, tool }: { children: ReactNode; tool: string }) {
+export function CompactDetails({ children, tool, label = "full report" }: { children: ReactNode; tool: string; label?: string }) {
   const { placement } = useToolPlacement()
   const [open, setOpen] = useState(false)
   const counted = useRef(false)
@@ -26,7 +26,7 @@ export function CompactDetails({ children, tool }: { children: ReactNode; tool: 
         }}
         className="flex min-h-[44px] w-full items-center justify-between border border-[color:var(--line-strong)] bg-[color:var(--surface-2)] px-4 py-2.5 text-left font-mono text-[12px] font-semibold uppercase tracking-[0.1em] text-[color:var(--white)] hover:bg-[color:var(--surface-hover)]"
       >
-        <span>{open ? "Hide the full report" : "Show the full report"}</span>
+        <span>{open ? `Hide the ${label}` : `Show the ${label}`}</span>
         <span aria-hidden="true">{open ? "−" : "+"}</span>
       </button>
       {open && <div className="space-y-5">{children}</div>}

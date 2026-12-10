@@ -7,6 +7,7 @@ import { trackEvent } from "@/lib/analytics"
 import { useToolPlacement } from "@/components/tools/tool-placement"
 import { TrialBridge } from "@/components/tools/trial-bridge"
 import { CompactDetails } from "@/components/tools/compact-details"
+import { sitemapSiteHost } from "@/components/tools/clean-host"
 import tk from "./tools-dark.module.css"
 import { ToolArrow } from "./tool-arrow"
 
@@ -387,7 +388,7 @@ export function SitemapExtractorWidget() {
             </ul>
           )}
 
-          <CompactDetails tool="sitemap-extractor">
+          <CompactDetails tool="sitemap-extractor" label="extracted URLs and report">
           {/* Tabs */}
           <div
             className="mt-5 flex gap-1 border-b border-[color:var(--line-strong)]"
@@ -654,7 +655,7 @@ export function SitemapExtractorWidget() {
           )}
           </CompactDetails>
           {toolPlacement.placement === "article" && !pasteMode && (
-            <TrialBridge result={{ tool: "sitemap-extractor", host: hostOf(result.resolvedFrom), urls: result.urls.length }} />
+            <TrialBridge result={{ tool: "sitemap-extractor", host: sitemapSiteHost(result), urls: result.urls.length }} />
           )}
         </div>
       )}

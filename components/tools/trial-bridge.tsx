@@ -48,12 +48,12 @@ function line(r: BridgeResult): string {
         : `${r.host} scored ${r.score}/100. The next question is whether AI answers mention it at all.`
     case "ai-readiness":
       return r.pct >= 80
-        ? `${r.host} scores ${r.pct}% on the free AI-readiness checks. Being readable doesn't tell you whether AI answers recommend it.`
+        ? `${r.host} scores ${r.pct}% on the free AI-readiness checks. That score doesn't tell you whether AI answers recommend it.`
         : `${r.host} scores ${r.pct}% on the free AI-readiness checks. The next question is whether AI answers mention it at all.`
     case "sitemap-extractor":
       return r.urls > 0
-        ? `${r.host}'s sitemap lists ${r.urls.toLocaleString("en-US")} URLs. A sitemap helps crawlers find pages; it doesn't tell you whether AI answers cite any of them.`
-        : `We read ${r.host}'s sitemap. Being found by crawlers is not the same as being cited in AI answers.`
+        ? `We extracted ${r.urls.toLocaleString("en-US")} ${r.urls === 1 ? "URL" : "URLs"} from ${r.host}'s sitemap. A sitemap doesn't tell you whether AI answers cite any of them.`
+        : `We read ${r.host}'s sitemap. A sitemap doesn't tell you whether AI answers cite the site.`
   }
 }
 
