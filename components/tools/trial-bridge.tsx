@@ -1,6 +1,8 @@
 "use client"
 
 import Link from "next/link"
+import { useEffect, useRef } from "react"
+import { bridgeBeacon } from "@/components/tools/bridge-beacon"
 import { signupHrefWithRef } from "@/components/blog/inline-cta"
 import { trackEvent } from "@/lib/analytics"
 import { useToolPlacement } from "@/components/tools/tool-placement"
@@ -52,12 +54,28 @@ function line(r: BridgeResult): string {
 export function TrialBridge({ result }: { result: BridgeResult }) {
   const { article = "", locale = "en" } = useToolPlacement()
   const host = cleanHost(result.host)
-  if (!host || EXAMPLE_HOSTS.has(host)) return null
+  const shown = !!host && !EXAMPLE_HOSTS.has(host)
+  const ref = useRef<HTMLElement>(null)
+  const sentView = useRef(false)
+  useEffect(() => {
+    const el = ref.current
+    if (!shown || !el || sentView.current || typeof IntersectionObserver === "undefined") return
+    const io = new IntersectionObserver((entries) => {
+      if (entries.some((x) => x.isIntersecting) && !sentView.current) {
+        sentView.current = true
+        bridgeBeacon("view", result.tool)
+        io.disconnect()
+      }
+    }, { threshold: 0.5 })
+    io.observe(el)
+    return () => io.disconnect()
+  }, [shown, result.tool])
+  if (!shown) return null
   const slug = article.toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 64 - "blog-widget:".length)
-  const ref = slug ? `blog-widget:${slug}` : "blog-widget"
-  const href = signupHrefWithRef(locale, ref, `&site=${encodeURIComponent(host)}`)
+  const refTag = slug ? `blog-widget:${slug}` : "blog-widget"
+  const href = signupHrefWithRef(locale, refTag, `&site=${encodeURIComponent(host)}`)
   return (
-    <section className={s.bridge} data-trial-bridge={result.tool} aria-label="Next step">
+    <section ref={ref} className={s.bridge} data-trial-bridge={result.tool} aria-label="Next step">
       <p className={s.kicker}>
         <span className={s.mark}>Next question</span>
       </p>
@@ -66,7 +84,7 @@ export function TrialBridge({ result }: { result: BridgeResult }) {
         href={href}
         prefetch={false}
         className={s.cta}
-        onClick={() => trackEvent("blog_cta_click", { placement: "article_widget_bridge", cta_target: result.tool, article, locale })}
+        onClick={() => { bridgeBeacon("click", result.tool); trackEvent("blog_cta_click", { placement: "article_widget_bridge", cta_target: result.tool, article, locale }) }}
       >
         See how ChatGPT, Gemini and AI Overviews talk about {host}
         <span aria-hidden="true"> →</span>

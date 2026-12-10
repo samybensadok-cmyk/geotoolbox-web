@@ -3,6 +3,7 @@
 import { useState, type ReactNode } from "react"
 import { trackEvent } from "@/lib/analytics"
 import { useToolPlacement } from "@/components/tools/tool-placement"
+import { bridgeBeacon } from "@/components/tools/bridge-beacon"
 
 /**
  * Article compact view (2026-12-10, operator OK). Inside a blog post a full report ran 10-20 phone
@@ -20,6 +21,7 @@ export function CompactDetails({ children, tool }: { children: ReactNode; tool: 
         type="button"
         aria-expanded={open}
         onClick={() => {
+          if (!open) bridgeBeacon("details", tool)
           if (!open) trackEvent("blog_cta_click", { placement: "article_widget_details", cta_target: tool, article, locale })
           setOpen(!open)
         }}
