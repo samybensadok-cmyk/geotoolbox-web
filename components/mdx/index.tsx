@@ -9,7 +9,6 @@ import { BlogImage } from "./blog-image"
 import { VerdictBox } from "./verdict-box"
 import { AffiliatePicks } from "./affiliate-picks"
 import { ComparisonTable } from "./comparison-table"
-import { AiCrawlerCheckerWidget } from "@/components/tools/ai-crawler-checker-widget"
 import { slugify } from "@/lib/utils"
 import { makeLocalizer } from "@/lib/i18n/siblings"
 import { routing } from "@/i18n/routing"
@@ -39,7 +38,6 @@ function childrenToText(children: ReactNode): string {
 const baseComponents: MDXComponents = {
   Callout,
   YouTube,
-  AiCrawlerCheckerWidget,
   Image,
   BlogImage,
   h2: ({ children, ...props }) => (

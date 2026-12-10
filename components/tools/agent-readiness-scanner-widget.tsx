@@ -18,6 +18,7 @@ import {
   type Tone,
 } from "@/lib/agent-readiness-scan"
 import { trackEvent } from "@/lib/analytics"
+import { useToolPlacement } from "@/components/tools/tool-placement"
 import { ToolResultCapture } from "@/components/tools/tool-result-capture"
 import tk from "./tools-dark.module.css"
 import { ToolArrow } from "./tool-arrow"
@@ -133,6 +134,7 @@ type Slot<T> = { status: "pending" | "ok" | "error" | "timeout"; data: T | null;
 const PENDING = { status: "pending", data: null, error: null } as const
 
 export function AgentReadinessScannerWidget() {
+  const toolPlacement = useToolPlacement()
   const [url, setUrl] = useState("")
   const [phase, setPhase] = useState<Phase>("idle")
   const [scan, setScan] = useState<Slot<ScanData>>({ ...PENDING })
@@ -261,7 +263,7 @@ export function AgentReadinessScannerWidget() {
           setScan({ status: "error", data: null, error: "malformed" })
           return
         }
-        trackEvent("free_tool_used", { tool: "agent_readiness_scanner" })
+        trackEvent("free_tool_used", { tool: "agent_readiness_scanner", ...toolPlacement })
         setScan({ status: "ok", data, error: null })
       })
 
@@ -269,7 +271,7 @@ export function AgentReadinessScannerWidget() {
       if (!fresh()) return
       setPhase("settled")
     },
-    [running, cooldownLeft],
+    [running, cooldownLeft, toolPlacement],
   )
 
   const scanData = scan.data

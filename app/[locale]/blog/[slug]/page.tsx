@@ -20,6 +20,8 @@ import { RelatedPosts } from "@/components/blog/related-posts"
 import { InlineCta } from "@/components/blog/inline-cta"
 import { ArticleEndCta } from "@/components/blog/article-end-cta"
 import { injectInlineCta, isCommercialIntentPost } from "@/lib/inline-cta"
+import { injectArticleWidget } from "@/lib/article-widgets"
+import { ArticleWidget } from "@/components/blog/article-widget"
 import { Avatar } from "@/components/ui/avatar"
 import { ReportCta } from "@/components/services/report-cta"
 import { geist } from "@/components/landing/v3/geist"
@@ -222,7 +224,10 @@ export default async function BlogPost({
   const faqs = extractFaq(post.content)
   const relatedPosts = getRelatedPosts(slug, 3, locale)
   const relatedFeatures = RELATED_FEATURES[locale] ?? RELATED_FEATURES.en
-  const { source: mdxSource } = injectInlineCta(post)
+  // A live tool placement replaces the mid-article CTA: both would ask the reader to run a tool.
+  const widget = injectArticleWidget(post, post.content)
+  const hasWidget = widget.injected || /<[A-Z][A-Za-z]*Widget\b/.test(post.content)
+  const { source: mdxSource } = hasWidget ? widget : injectInlineCta(post)
 
   return (
     <>
@@ -389,6 +394,11 @@ export default async function BlogPost({
                   InlineCta: (props: { target?: Parameters<typeof InlineCta>[0]["target"] }) => (
                     <InlineCta {...props} locale={locale} slug={slug} />
                   ),
+                  ArticleWidget: (props: { tool: Parameters<typeof ArticleWidget>[0]["tool"] }) => (
+                    <ArticleWidget {...props} locale={locale} slug={slug} />
+                  ),
+                  // Hand-embedded tag in 3 older posts: same slab as injected placements.
+                  AiCrawlerCheckerWidget: () => <ArticleWidget tool="ai-crawler-checker" locale={locale} slug={slug} />,
                 }}
                 options={{
                   mdxOptions: {

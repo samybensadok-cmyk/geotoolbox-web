@@ -3,6 +3,7 @@
 import { useState } from "react"
 
 import { trackEvent } from "@/lib/analytics"
+import { useToolPlacement } from "@/components/tools/tool-placement"
 import Link from "next/link"
 import { ToolResultCapture } from "@/components/tools/tool-result-capture"
 import tk from "./tools-dark.module.css"
@@ -108,6 +109,7 @@ const BUCKET_LABELS: Record<string, string> = {
 }
 
 export function LlmsTxtCheckerWidget() {
+  const toolPlacement = useToolPlacement()
   const [url, setUrl] = useState("")
   const [loading, setLoading] = useState(false)
   const [result, setResult] = useState<CheckResult | null>(null)
@@ -135,7 +137,7 @@ export function LlmsTxtCheckerWidget() {
       } else {
         // SG_GA4_EVENTS_V1: tracked, NOT a key event — free-tool usage is
         // engagement, not a conversion; counting it would swamp the ROI number.
-        trackEvent("free_tool_used", { tool: "llms_txt_checker" })
+        trackEvent("free_tool_used", { tool: "llms_txt_checker", ...toolPlacement })
         setResult(data)
       }
     } catch {

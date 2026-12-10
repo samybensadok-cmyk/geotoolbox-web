@@ -3,6 +3,7 @@
 import { useState } from "react"
 
 import { trackEvent } from "@/lib/analytics"
+import { useToolPlacement } from "@/components/tools/tool-placement"
 import Link from "next/link"
 import { siteConfig } from "@/lib/config"
 import { ToolResultCapture } from "@/components/tools/tool-result-capture"
@@ -84,6 +85,7 @@ function accessTone(allowed: number, total: number): { text: string; ring: strin
 }
 
 export function AiCrawlerCheckerWidget() {
+  const toolPlacement = useToolPlacement()
   const [url, setUrl] = useState("")
   const [loading, setLoading] = useState(false)
   const [result, setResult] = useState<CheckResult | null>(null)
@@ -111,7 +113,7 @@ export function AiCrawlerCheckerWidget() {
       } else {
         // SG_GA4_EVENTS_V1: tracked, NOT a key event — free-tool usage is
         // engagement, not a conversion; counting it would swamp the ROI number.
-        trackEvent("free_tool_used", { tool: "ai_crawler_checker" })
+        trackEvent("free_tool_used", { tool: "ai_crawler_checker", ...toolPlacement })
         setResult(data)
       }
     } catch {
