@@ -9,9 +9,9 @@ import type { Post } from "./content"
  * the end of the previous section. scripts/check-article-widgets.mjs fails the build when a mapped
  * post or heading no longer exists, so a renamed heading cannot silently drop a widget.
  *
- * Locales: the widgets' own UI is English. A placement renders only in the locales listed for its
- * tool (twins resolve through `post.donorSlug`); add a locale here once that widget's UI is
- * translated.
+ * Locales: a placement renders only in the locales listed for its tool. Twins take the TOOL from the
+ * donor (`post.donorSlug`) and the HEADING from TWIN_WIDGET_HEADINGS (wave 3, 2026-12-10). The widget
+ * UI is translated per locale (components/tools/widget-i18n.ts).
  */
 export type ArticleWidgetTool =
   | "ai-crawler-checker"
@@ -23,10 +23,11 @@ export type ArticleWidgetTool =
   | "query-fanout"
 
 export const WIDGET_LOCALES: Record<ArticleWidgetTool, readonly string[]> = {
-  "ai-crawler-checker": ["en"],
-  "llms-txt-checker": ["en"],
-  "agent-readiness-scanner": ["en"],
-  "ai-readiness": ["en"],
+  "ai-crawler-checker": ["en", "fr", "es", "de"],
+  "llms-txt-checker": ["en", "fr", "es", "de"],
+  // es/de server text for the full scan had no native read and no ES/DE article uses this tool.
+  "agent-readiness-scanner": ["en", "fr"],
+  "ai-readiness": ["en", "fr", "es", "de"],
   "sitemap-extractor": ["en"],
   "keyword-to-prompts": ["en"],
   "query-fanout": ["en"],
@@ -102,10 +103,74 @@ export const ARTICLE_WIDGETS: Record<string, ArticleWidgetPlacement> = {
   "xml-sitemap": { tool: "sitemap-extractor", beforeHeading: "Validating a Sitemap: Two Things \"Valid\" Means" },
 }
 
+/** Twin placements (wave 3, 2026-12-10): `<locale>/<slug>` -> the twin's own (translated) H2. A twin's
+ *  headings are translated and often shifted by a locale-only section, so the EN `beforeHeading` cannot
+ *  match; each entry was aligned by hand to the donor's placement (run folder `bin/wave3_map.py`). The
+ *  TOOL always comes from the donor's EN entry. */
+export const TWIN_WIDGET_HEADINGS: Record<string, string> = {
+  "de/canonical-tag": "Canonical Tag setzen",
+  "de/geo-agentur": "Belegen, dass GEO Anfragen und Umsatz bringt",
+  "de/geo-tools": "So triffst du deine Wahl",
+  "de/geo-vs-seo": "Welches solltest du priorisieren?",
+  "de/google-ai-overviews": "Wie zuverlässig sind AI Overviews?",
+  "de/google-ki-ausschalten": "Google ohne KI auf iPhone und Android",
+  "de/google-ki-modus": "Ist der Google KI-Modus kostenlos?",
+  "de/javascript-seo": "Welche KI-Crawler führen JavaScript aus?",
+  "de/ki-modus-seo": "Die Traffic-Realität: mehr Impressionen, weniger Klicks",
+  "de/ki-seo": "Von KI-Engines zitiert werden: die eigentliche Arbeit",
+  "de/llms-txt": "llms.txt, robots.txt und Sitemap im Vergleich",
+  "de/technisches-seo": "Google vs. KI-Crawler: die Anforderungsmatrix",
+  "de/was-ist-geo": "Die GEO-Taktiken, die tatsächlich funktionieren",
+  "es/agencia-geo": "Demostrar que de verdad generó pipeline",
+  "es/ai-overviews-seo": "Cómo eligen las AI Overviews sus fuentes",
+  "es/como-funciona-la-busqueda-con-ia": "Cómo funcionan las Vistas creadas con IA de Google",
+  "es/geo-vs-seo": "Cuál deberías priorizar",
+  "es/herramientas-aeo": "Un vistazo a los precios",
+  "es/herramientas-geo": "Cómo elegir",
+  "es/llm-seo": "¿Funciona de verdad el LLM SEO? Una mirada honesta a las pruebas",
+  "es/llms-txt": "llms.txt frente a robots.txt y el sitemap",
+  "es/medir-visibilidad-en-ia": "El método gratuito, paso a paso",
+  "es/modo-ia-google": "¿El Modo IA es gratis?",
+  "es/que-es-aeo": "Cómo hacer AEO: qué consigue que te citen",
+  "es/que-es-geo": "Las tácticas de GEO que sí funcionan",
+  "es/seguimiento-de-ai-overviews": "Con qué frecuencia medir y sobre qué alertar",
+  "es/seo-con-ia": "Que la IA te cite: el trabajo de verdad",
+  "es/seo-para-chatgpt": "Qué hace que una marca sea citada en ChatGPT",
+  "es/seo-para-ia": "Paso 2: Elige las páginas por las que empezar",
+  "es/seo-tecnico": "Google frente a los rastreadores de IA: la matriz de requisitos",
+  "fr/aeo": "Comment faire de l'AEO : ce qui vous fait citer",
+  "fr/agence-geo": "Prouver que ça a généré du pipeline",
+  "fr/apercus-ia-google": "Les Aperçus IA sont-ils fiables ?",
+  "fr/chunking": "Ce que les preuves confirment vraiment",
+  "fr/comment-fonctionne-la-recherche-ia": "Comment fonctionnent les Aperçus IA de Google",
+  "fr/commerce-agentique": "Ce que le commerce agentique change pour votre SEO et votre GEO",
+  "fr/desactiver-ia-google": "Désactiver les Aperçus IA sur iPhone et Android",
+  "fr/e-e-a-t": "Comment mesurer votre E-E-A-T sans outil payant",
+  "fr/generative-engine-optimization": "Les tactiques GEO qui fonctionnent vraiment",
+  "fr/geo-vs-seo": "Lequel prioriser ?",
+  "fr/llms-txt": "llms.txt, robots.txt et sitemap : trois fichiers, trois rôles",
+  "fr/mode-ia-google": "Le Mode IA est-il gratuit ?",
+  "fr/outils-aeo": "Un point sur les prix",
+  "fr/outils-geo": "Comment choisir",
+  "fr/outils-suivi-claude": "Le comparatif des meilleurs outils de suivi Claude",
+  "fr/outils-suivi-copilot": "Les meilleurs trackers Copilot, comparés",
+  "fr/outils-suivi-grok": "Les meilleurs trackers Grok, comparés",
+  "fr/outils-visibilite-ia": "Quels outils suivent quels moteurs (matrice de couverture)",
+  "fr/referencement-ia": "Étape 2 : choisissez les pages par lesquelles commencer",
+  "fr/seo-technique": "Google et robots IA : la matrice des exigences",
+  "fr/site-agent-ready": "Agent-ready, le nouveau prérequis",
+  "fr/suivi-des-apercus-ia": "À quelle fréquence suivre, et sur quoi déclencher une alerte",
+  "fr/visibilite-ia": "Comment mesurer la visibilité IA ?",
+}
+
 export function articleWidgetFor(post: Pick<Post, "slug" | "locale" | "donorSlug">): ArticleWidgetPlacement | undefined {
-  const enSlug = post.locale === "en" ? post.slug : post.donorSlug
-  if (!enSlug) return undefined
-  const p = ARTICLE_WIDGETS[enSlug]
+  let p: ArticleWidgetPlacement | undefined
+  if (post.locale === "en") p = ARTICLE_WIDGETS[post.slug]
+  else {
+    const donor = post.donorSlug ? ARTICLE_WIDGETS[post.donorSlug] : undefined
+    const heading = TWIN_WIDGET_HEADINGS[`${post.locale}/${post.slug}`]
+    p = donor && heading ? { tool: donor.tool, beforeHeading: heading } : undefined
+  }
   if (!p || !WIDGET_LOCALES[p.tool].includes(post.locale)) return undefined
   return p
 }

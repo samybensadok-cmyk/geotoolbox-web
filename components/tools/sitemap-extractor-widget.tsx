@@ -388,7 +388,7 @@ export function SitemapExtractorWidget() {
             </ul>
           )}
 
-          <CompactDetails tool="sitemap-extractor" label="extracted URLs and report">
+          <CompactDetails tool="sitemap-extractor" what="urls">
           {/* Tabs */}
           <div
             className="mt-5 flex gap-1 border-b border-[color:var(--line-strong)]"

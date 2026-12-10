@@ -8,6 +8,7 @@ import { ToolPlacementProvider } from "@/components/tools/tool-placement"
 import type { ArticleWidgetTool } from "@/lib/article-widgets"
 import { trackEvent } from "@/lib/analytics"
 import s from "./article-widget.module.css"
+import { l10n, widgetLocale, type L10n } from "@/components/tools/widget-i18n"
 
 /**
  * A live free tool inside a blog post (2026-12-10, v2 light). The widgets read the /tools dark-kit
@@ -44,17 +45,18 @@ function widgetRef(slug: string): string {
   return v ? `ref=${REF_BASE}:${v}` : `ref=${REF_BASE}`
 }
 
-const CHROME: Record<string, { kicker: string; open: string }> = {
+// The /tools pages exist in English only, so the footer link says so in FR/ES/DE.
+const CHROME: L10n<{ kicker: string; open: string }> = l10n({
   en: { kicker: "Free tool", open: "Standalone page" },
-  fr: { kicker: "Outil gratuit", open: "Page de l'outil" },
-  es: { kicker: "Herramienta gratuita", open: "Página de la herramienta" },
-  de: { kicker: "Kostenloses Tool", open: "Eigene Tool-Seite" },
-}
+  fr: { kicker: "Outil gratuit", open: "Page de l'outil (en anglais)" },
+  es: { kicker: "Herramienta gratuita", open: "Página de la herramienta (en inglés)" },
+  de: { kicker: "Kostenloses Tool", open: "Zur Tool-Seite (auf Englisch)" },
+})
 
 export function ArticleWidget({ tool, locale = "en", slug = "" }: { tool: ArticleWidgetTool; locale?: string; slug?: string }) {
   const t = TOOLS[tool]
   if (!t) return null
-  const c = CHROME[locale] ?? CHROME.en
+  const c = CHROME[widgetLocale(locale)]
   const { Widget } = t
   return (
     <aside
