@@ -59,7 +59,8 @@ export function injectArticleWidget(
     const m = /^##\s+(.+?)\s*$/.exec(lines[i])
     if (m && m[1] === p.beforeHeading) {
       const out = [...lines]
-      out.splice(i, 0, `<ArticleWidget tool="${p.tool}" />`, "")
+      // Blank lines on both sides: MDX must parse the tag as a block, never inside the previous <p>.
+      out.splice(i, 0, "", `<ArticleWidget tool="${p.tool}" />`, "")
       return { source: out.join("\n"), injected: true, tool: p.tool }
     }
   }

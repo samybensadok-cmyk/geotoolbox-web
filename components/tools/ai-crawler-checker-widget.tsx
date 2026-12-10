@@ -198,7 +198,7 @@ export function AiCrawlerCheckerWidget() {
 
       {result && !loading && <ResultCard result={result} copy={copy} copied={copied} />}
       {result && !loading && (toolPlacement.placement === "article"
-        ? result.summary ? <TrialBridge result={{ tool: "ai-crawler-checker", host: result.input?.host ?? "", blocked: result.summary.blocked, total: result.summary.total }} /> : null
+        ? result.summary ? <TrialBridge result={{ tool: "ai-crawler-checker", host: result.input?.host ?? "", blocked: result.summary.blocked, allowed: result.summary.allowed, total: result.summary.total }} /> : null
         : <ToolResultCapture slug="ai-crawler-checker" what="crawler report" />)}
     </div>
   )

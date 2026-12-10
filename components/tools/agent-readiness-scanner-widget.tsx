@@ -172,7 +172,6 @@ export function AgentReadinessScannerWidget() {
   const runScan = useCallback(
     async (target: string) => {
       const value = target.trim()
-      setLastTarget(value)
       if (!value) {
         setFormError(ERROR_COPY.url_required)
         return
@@ -269,6 +268,7 @@ export function AgentReadinessScannerWidget() {
         }
         trackEvent("free_tool_used", { tool: "agent_readiness_scanner", ...toolPlacement })
         setScan({ status: "ok", data, error: null })
+        setLastTarget(value) // the domain this result belongs to (Gemini r1: never set it before the result)
       })
 
       await Promise.allSettled([crawlerRun, scanRun])

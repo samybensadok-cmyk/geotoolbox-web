@@ -1,12 +1,12 @@
 "use client"
 
-import Link from "next/link"
 import { useEffect, useRef } from "react"
 import { bridgeBeacon } from "@/components/tools/bridge-beacon"
 import { signupHrefWithRef } from "@/components/blog/inline-cta"
 import { trackEvent } from "@/lib/analytics"
 import { useToolPlacement } from "@/components/tools/tool-placement"
 import s from "./trial-bridge.module.css"
+import { cleanHost } from "./clean-host"
 
 /**
  * Result → trial bridge (2026-12-10). Replaces the newsletter capture and the brochure bridge
@@ -19,25 +19,21 @@ import s from "./trial-bridge.module.css"
  * Shown only for a domain the reader typed: the example chips get no "your site" ask.
  */
 export type BridgeResult =
-  | { tool: "ai-crawler-checker"; host: string; blocked: number; total: number }
+  | { tool: "ai-crawler-checker"; host: string; blocked: number; allowed: number; total: number }
   | { tool: "llms-txt-checker"; host: string; validity: "valid" | "invalid" | "not_found" }
   | { tool: "agent-readiness-scanner"; host: string; score: number }
 
 const EXAMPLE_HOSTS = new Set([
-  "nytimes.com", "stripe.com", "docs.stripe.com", "cloudflare.com", "developers.cloudflare.com", "anthropic.com",
+  "nytimes.com", "www.nytimes.com", "stripe.com", "docs.stripe.com", "cloudflare.com", "developers.cloudflare.com",
+  "anthropic.com", "www.anthropic.com",
 ])
-
-export function cleanHost(raw: string | undefined | null): string {
-  const h = (raw ?? "").trim().toLowerCase().replace(/^https?:\/\//, "").replace(/\/.*$/, "").replace(/^www\./, "")
-  return /^[a-z0-9.-]{3,253}$/.test(h) && h.includes(".") ? h : ""
-}
 
 function line(r: BridgeResult): string {
   switch (r.tool) {
     case "ai-crawler-checker":
-      return r.blocked > 0
-        ? `${r.host} blocks ${r.blocked} of ${r.total} AI crawlers. Blocking decides who can read you, not who recommends you.`
-        : `All ${r.total} AI crawlers can read ${r.host}. Being readable is not the same as being recommended.`
+      if (r.blocked > 0) return `${r.host} blocks ${r.blocked} of ${r.total} AI crawlers. Blocking decides who can read you, not who recommends you.`
+      if (r.total > 0 && r.allowed === r.total) return `${r.host}'s robots.txt lets all ${r.total} AI crawlers in. Being allowed in is not the same as being recommended.`
+      return `We checked ${r.host}'s robots.txt. Being allowed in is not the same as being recommended.`
     case "llms-txt-checker":
       return r.validity === "valid"
         ? `${r.host} has a valid llms.txt. No AI engine has confirmed it reads one, so it can't tell you whether answers name you.`
@@ -46,7 +42,7 @@ function line(r: BridgeResult): string {
           : `${r.host} has no llms.txt. No AI engine has confirmed it reads one: what matters is whether answers name you.`
     case "agent-readiness-scanner":
       return r.score >= 80
-        ? `${r.host} scored ${r.score}/100: agents can read it. That doesn't tell you whether AI answers recommend it.`
+        ? `${r.host} scored ${r.score}/100 on agent readiness. That doesn't tell you whether AI answers recommend it.`
         : `${r.host} scored ${r.score}/100. The next question is whether AI answers mention it at all.`
   }
 }
@@ -54,14 +50,15 @@ function line(r: BridgeResult): string {
 export function TrialBridge({ result }: { result: BridgeResult }) {
   const { article = "", locale = "en" } = useToolPlacement()
   const host = cleanHost(result.host)
-  const shown = !!host && !EXAMPLE_HOSTS.has(host)
+  // EN only: the copy and the money line are English/USD (locale twins get no bridge until translated).
+  const shown = locale === "en" && !!host && !EXAMPLE_HOSTS.has(host)
   const ref = useRef<HTMLElement>(null)
   const sentView = useRef(false)
   useEffect(() => {
     const el = ref.current
     if (!shown || !el || sentView.current || typeof IntersectionObserver === "undefined") return
     const io = new IntersectionObserver((entries) => {
-      if (entries.some((x) => x.isIntersecting) && !sentView.current) {
+      if (entries.some((x) => x.isIntersecting && x.intersectionRatio >= 0.5) && !sentView.current) {
         sentView.current = true
         bridgeBeacon("view", result.tool)
         io.disconnect()
@@ -80,15 +77,15 @@ export function TrialBridge({ result }: { result: BridgeResult }) {
         <span className={s.mark}>Next question</span>
       </p>
       <p className={s.line}>{line({ ...result, host })}</p>
-      <Link
+      {/* Plain <a>: /app is the PHP app behind a rewrite, not a Next route (a <Link> would fetch it twice). */}
+      <a
         href={href}
-        prefetch={false}
         className={s.cta}
         onClick={() => { bridgeBeacon("click", result.tool); trackEvent("blog_cta_click", { placement: "article_widget_bridge", cta_target: result.tool, article, locale }) }}
       >
         See how ChatGPT, Gemini and AI Overviews talk about {host}
         <span aria-hidden="true"> →</span>
-      </Link>
+      </a>
       <p className={s.money}>7-day free trial · $0 today · card required. We email you before the trial ends; cancel before then and you pay nothing.</p>
     </section>
   )
