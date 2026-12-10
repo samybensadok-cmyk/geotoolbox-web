@@ -77,7 +77,7 @@ Un modèle de 7 milliards de paramètres demande en gros 5 à 6 Go au total : un
 </tbody>
 </table>
 
-Ces vitesses sont des ordres de grandeur, sur GPU ou Apple Silicon ; elles varient selon la puce et le modèle. Dès une dizaine de tokens par seconde, la discussion devient confortable. Les très gros modèles sacrifient la vitesse à la qualité, c'est normal.
+Ces vitesses sont des ordres de grandeur, sur GPU ou Apple Silicon ; elles varient selon la puce et le modèle. Les très gros modèles sacrifient la vitesse à la qualité, c'est normal.
 
 <figure>
   <BlogImage src="/blog/ia-locale/ia-locale-memoire-fr.png" alt="Graphique en barres des tailles de téléchargement sur Ollama : Gemma 4 E2B 4,6 Go, E4B 6,6 Go, 12B 8,0 Go, gpt-oss-20b 14 Go, Gemma 4 26B A4B 16 à 19 Go, Qwen3.8 27B 18 Go, Gemma 4 31B 20 Go, Qwen3.6 35B-A3B 23 Go et gpt-oss-120b 65 Go, face aux paliers de 8, 12, 16 et 24 Go de mémoire." w="1240" h="835" sizes="(min-width: 768px) 768px, 100vw" className="w-full h-auto rounded-2xl border border-[var(--surface-warm-border)]" />
@@ -107,12 +107,9 @@ Une demi-douzaine d'outils promettent de faire tourner un modèle local, et c'es
 </tbody>
 </table>
 
-Deux autres méritent d'être cités, sans être des points de départ :
+Un autre outil mérite d'être cité, sans être un point de départ : **vLLM** sert à répondre à de nombreux utilisateurs en même temps, en regroupant leurs requêtes. Ollama, lui, est pensé pour une personne sur une machine.
 
-- **Open WebUI** ajoute au-dessus d'Ollama une interface dans le navigateur, façon ChatGPT.
-- **vLLM** sert à répondre à de nombreux utilisateurs en même temps, en regroupant leurs requêtes. Ollama est pensé pour une personne sur une machine.
-
-**Notre conseil :** Ollama si le terminal ne vous fait pas peur ou si vous voulez brancher d'autres outils dessus (son application suffit pour discuter), LM Studio si vous voulez tout faire à la souris. Les deux sont gratuits, font tourner les mêmes modèles, et vous pourrez changer plus tard sans rien perdre. Pour une confidentialité maximale, Jan va le plus loin : il fonctionne hors ligne par défaut.
+**Notre conseil :** Ollama si le terminal ne vous fait pas peur ou si vous voulez brancher d'autres outils dessus, LM Studio si vous voulez tout faire à la souris. Les deux sont gratuits, font tourner les mêmes modèles, et vous pourrez changer plus tard sans rien perdre. Pour une confidentialité maximale, Jan va le plus loin : il fonctionne hors ligne par défaut.
 
 ## Quantification et GGUF : comprendre les fichiers de modèles
 
@@ -197,7 +194,7 @@ Oui, mais pas ses plus gros modèles. Les dernières grandes versions de Mistral
 
 ## Installer une IA en local : votre premier modèle en 15 minutes
 
-Avec Ollama, tout va vite. Le téléchargement du modèle occupe l'essentiel de ce quart d'heure.
+Pour installer une IA en local, Ollama est le chemin le plus court. Le téléchargement du modèle occupe l'essentiel de ce quart d'heure.
 
 1. **Installez Ollama** depuis ollama.com/download : une ligne de commande suffit (macOS, Linux ou PowerShell sous Windows) ; sinon, passez par l'installeur classique via « Download manually ». Un service tourne alors en arrière-plan et la commande `ollama` devient disponible.
 2. **Lancez un modèle** en tapant `ollama run gemma4` dans un terminal. Au premier lancement, Ollama le télécharge puis ouvre une discussion. Vous pouvez remplacer `gemma4` par n'importe quel modèle de sa bibliothèque.
@@ -248,7 +245,7 @@ Restez réaliste. Un modèle de code local de 7B à 32B n'a pas le niveau des me
 
 ## Pourquoi votre IA locale est lente (et comment y remédier)
 
-La carte graphique est rarement en cause. Le coupable habituel est un débordement silencieux dans la RAM (le cas décrit plus haut, dans « Capacité avant vitesse »), et la génération se traîne.
+La carte graphique est rarement en cause. Le coupable habituel est un débordement silencieux : une partie du modèle passe dans la RAM (le cas décrit plus haut, dans « Capacité avant vitesse ») et la génération se traîne.
 
 Une commande suffit pour le savoir. Lancez `ollama ps` pendant qu'un modèle est chargé : si la colonne `PROCESSOR` affiche autre chose que 100 % GPU, une partie du modèle tourne sur le CPU. Dans ce cas :
 
@@ -274,7 +271,7 @@ Méfiez-vous aussi de l'effet falaise : un modèle à l'aise sur une courte disc
 
 ## Une IA locale vaut-elle le coup ?
 
-Oui, surtout là où le local l'emporte nettement : les dossiers clients confidentiels, le code propriétaire et tout ce qu'une règle interne interdit de coller dans un outil cloud. Non comme remplaçant bon marché des meilleurs modèles sur vos tâches les plus exigeantes.
+Oui, d'abord pour ce qui ne doit pas quitter votre machine : les dossiers clients confidentiels, le code propriétaire et tout ce qu'une règle interne interdit de coller dans un outil cloud. Non comme remplaçant bon marché des meilleurs modèles sur vos tâches les plus exigeantes.
 
 ### Ce que ça coûte en euros
 
