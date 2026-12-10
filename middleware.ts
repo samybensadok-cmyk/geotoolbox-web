@@ -5,6 +5,7 @@ import { reportAiBotHit } from "./lib/agent-traffic-edge"
 import { routing, contentLocales } from "./i18n/routing"
 import { isDefinitelyUnknownPath, prefersNonHtml } from "./lib/known-routes"
 import { GLOSSARY_REDIRECTS } from "./lib/glossary-redirects"
+import { RETIRED_BLOG_PATHS } from "./lib/retired-blog-urls"
 
 const handleI18nRouting = createMiddleware(routing)
 
@@ -72,6 +73,57 @@ function retiredGlossaryResponse(request: NextRequest): NextResponse | undefined
     "",
   ].join("\n")
   return new NextResponse(md, { status: 410, headers: { "content-type": "text/markdown; charset=utf-8", "cache-control": "public, max-age=3600", vary: "Accept" } })
+}
+
+function retiredBlogResponse(request: NextRequest): NextResponse | undefined {
+  const { pathname } = request.nextUrl
+  const isMd = pathname.endsWith(".md")
+  const key = pathname.replace(/\.md$/, "").replace(/\/+$/, "")
+  if (!RETIRED_BLOG_PATHS.has(key)) return
+  const loc = /^\/(fr|de|es)\//.exec(key)?.[1] ?? "en"
+  const localePrefix = loc === "en" ? "" : `/${loc}`
+  const blog = new URL(`${localePrefix}/blog`, request.url).toString()
+  const wantsHtml = !isMd && (request.headers.get("accept") ?? "").includes("text/html")
+  if (wantsHtml) {
+    const copy: Record<string, { title: string; body: string }> = {
+      fr: {
+        title: "410 — Cette page a été retirée",
+        body: `Cet article a été retiré. <a href="${blog}">Parcourir les articles</a>.`,
+      },
+      de: {
+        title: "410 — Diese Seite wurde entfernt",
+        body: `Dieser Artikel wurde entfernt. <a href="${blog}">Alle Artikel ansehen</a>.`,
+      },
+      es: {
+        title: "410 — Esta página fue retirada",
+        body: `Este artículo fue retirado. <a href="${blog}">Explorar los artículos</a>.`,
+      },
+      en: {
+        title: "410 — This page has been retired",
+        body: `This article has been retired. <a href="${blog}">Browse the articles</a>.`,
+      },
+    }
+    const c = copy[loc] ?? copy.en
+    const html = `<!doctype html><html lang="${loc}"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>410 Gone</title><style>body{font-family:system-ui,sans-serif;max-width:40rem;margin:4rem auto;padding:0 1rem;color:#111}a{color:#1d4ed8}</style></head><body><h1>${c.title}</h1><p>${c.body}</p></body></html>`
+    return new NextResponse(html, {
+      status: 410,
+      headers: { "content-type": "text/html; charset=utf-8", "cache-control": "public, max-age=3600", vary: "Accept" },
+    })
+  }
+  const md = [
+    "# 410 Gone",
+    "",
+    `\`${key}\` has been permanently retired — do not retry it.`,
+    "",
+    `- Articles: ${blog}`,
+    `- Site index: ${new URL("/llms.txt", request.url)}`,
+    `- Sitemap: ${new URL("/sitemap.xml", request.url)}`,
+    "",
+  ].join("\n")
+  return new NextResponse(md, {
+    status: 410,
+    headers: { "content-type": "text/markdown; charset=utf-8", "cache-control": "public, max-age=3600", vary: "Accept" },
+  })
 }
 
 // SG_EDGE_CLIENT_IP_V1 (2026-09-21): every path next.config.ts rewrites to the Replit
@@ -226,6 +278,9 @@ export default function middleware(request: NextRequest, event: NextFetchEvent) 
 
   const retired = retiredGlossaryResponse(request)
   if (retired) return retired
+
+  const retiredBlog = retiredBlogResponse(request)
+  if (retiredBlog) return retiredBlog
 
   const twin = MD_TWIN.exec(pathname)
   if (twin) {
