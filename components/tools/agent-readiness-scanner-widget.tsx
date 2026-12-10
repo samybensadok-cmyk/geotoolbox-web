@@ -20,6 +20,7 @@ import {
 import { trackEvent } from "@/lib/analytics"
 import { useToolPlacement } from "@/components/tools/tool-placement"
 import { TrialBridge } from "@/components/tools/trial-bridge"
+import { CompactDetails } from "@/components/tools/compact-details"
 import { ToolResultCapture } from "@/components/tools/tool-result-capture"
 import tk from "./tools-dark.module.css"
 import { ToolArrow } from "./tool-arrow"
@@ -631,6 +632,7 @@ function ScanReport({ data }: { data: ScanData }) {
         )}
       </div>
 
+      <CompactDetails tool="agent-readiness-scanner">
       {/* Pillars */}
       {data.pillars.length > 0 && (
         <div className="rounded-[8px] border border-[color:var(--line-strong)] bg-[color:var(--surface)] p-5 sm:p-6">
@@ -762,6 +764,7 @@ function ScanReport({ data }: { data: ScanData }) {
           </li>
         </ul>
       </div>
+      </CompactDetails>
     </div>
   )
 }

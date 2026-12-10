@@ -5,6 +5,7 @@ import { useState } from "react"
 import { trackEvent } from "@/lib/analytics"
 import { useToolPlacement } from "@/components/tools/tool-placement"
 import { TrialBridge } from "@/components/tools/trial-bridge"
+import { CompactDetails } from "@/components/tools/compact-details"
 import Link from "next/link"
 import { siteConfig } from "@/lib/config"
 import { ToolResultCapture } from "@/components/tools/tool-result-capture"
@@ -272,6 +273,7 @@ function ResultCard({
         )}
       </div>
 
+      <CompactDetails tool="ai-crawler-checker">
       {/* Blocked bots — surfaced FIRST, red, with the blocking rule */}
       {blocked.length > 0 && (
         <div className="rounded-[var(--tool-r-card,1rem)] border border-[color:var(--tk-fail-line,#ffcaca)] bg-[color:var(--tk-surface,#fff)] p-5 sm:p-6">
@@ -369,6 +371,8 @@ function ResultCard({
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={badgeUrl} alt={`AI crawler access for ${host} — checked by GEO Toolbox`} height={20} className="mt-3 h-5" />
       </div>
+
+      </CompactDetails>
 
       {/* Bridge CTA → Agent Readiness (paid live probe) */}
       <div className={`rounded-[var(--tool-r-card,1rem)] border border-[color:var(--tk-line-strong,#111827)] bg-[color:var(--tk-code-bg,#030712)] p-6 sm:p-7 ${tk.bridgeIn}`}>

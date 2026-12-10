@@ -5,6 +5,7 @@ import { useState } from "react"
 import { trackEvent } from "@/lib/analytics"
 import { useToolPlacement } from "@/components/tools/tool-placement"
 import { TrialBridge } from "@/components/tools/trial-bridge"
+import { CompactDetails } from "@/components/tools/compact-details"
 import Link from "next/link"
 import { ToolResultCapture } from "@/components/tools/tool-result-capture"
 import tk from "./tools-dark.module.css"
@@ -319,6 +320,7 @@ function ResultCard({
         </div>
       </div>
 
+      <CompactDetails tool="llms-txt-checker">
       {/* Score rubric (transparent) */}
       {result.buckets && score != null && (
         <div className="rounded-[8px] border border-[color:var(--line-strong)] bg-[color:var(--surface)] p-5 sm:p-6">
@@ -422,6 +424,8 @@ function ResultCard({
           </span>
         </div>
       )}
+
+      </CompactDetails>
 
       {/* Funnel CTA → Agent Readiness */}
       <div className={`rounded-[8px] border border-[color:var(--line-strong)] bg-[color:var(--code-bg)] p-6 sm:p-7 ${tk.bridgeIn}`}>
