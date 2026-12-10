@@ -17,7 +17,7 @@ Pick **Ollama** for MIT-licensed code, Docker deployments, or scriptable pipelin
 Both tools now run llama.cpp and Apple MLX locally for free, so the real choice comes down to open-source server ergonomics versus a visual desktop workbench.
 
 <figure className="not-prose my-6">
-  <BlogImage src="/blog/ollama-vs-lm-studio/ollama-vs-lm-studio-scorecard.png" alt="Comparison scorecard of Ollama v0.40.21 and LM Studio v0.4.31 across seven criteria: MIT open-source license and Docker plus Modelfiles favor Ollama; visual tuning UI, built-in RAG and MCP host, and Hugging Face GGUF and MLX folder storage favor LM Studio; same-file GGUF speed is similar on llama.cpp and both offer $0 local use with $20 optional cloud tiers." w="1200" h="780" sizes="(min-width: 768px) 768px, 100vw" className="w-full h-auto rounded-2xl border border-[var(--surface-warm-border)]" />
+  <BlogImage src="/blog/ollama-vs-lm-studio/ollama-vs-lm-studio-scorecard.png" alt="Comparison scorecard of Ollama v0.40.21 and LM Studio v0.4.31 across seven criteria: MIT open-source license and Docker plus Modelfiles favor Ollama; visual tuning UI, built-in RAG and MCP host, and in-app Hugging Face browsing with folder storage favor LM Studio; same-file GGUF speed was not benchmarked, and both offer $0 local use with $20 optional cloud tiers." w="1200" h="780" sizes="(min-width: 768px) 768px, 100vw" className="w-full h-auto rounded-2xl border border-[var(--surface-warm-border)]" />
   <figcaption className="mt-3 text-center text-sm text-gray-500">Where Ollama and LM Studio diverge and tie, based on official docs checked December 10, 2026.</figcaption>
 </figure>
 
@@ -27,7 +27,7 @@ Both tools now run llama.cpp and Apple MLX locally for free, so the real choice 
 </thead>
 <tbody>
 <tr><td><strong>Workflow</strong></td><td>CLI, daemon, lightweight desktop app</td><td>Desktop workbench + headless daemon</td></tr>
-<tr><td><strong>Engines</strong></td><td>llama.cpp, Go/GGML engine, Apple MLX</td><td>llama.cpp (GGUF) + Apple MLX (hot-swappable)</td></tr>
+<tr><td><strong>Engines</strong></td><td>llama.cpp (GGUF), Apple MLX</td><td>llama.cpp (GGUF) + Apple MLX (hot-swappable)</td></tr>
 <tr><td><strong>License</strong></td><td>MIT core runtime (v0.40.21)</td><td>Proprietary app (v0.4.31); MIT <code>lms</code> CLI</td></tr>
 <tr><td><strong>Local cost</strong></td><td>$0 personal and commercial</td><td>$0 personal and internal workplace</td></tr>
 <tr><td><strong>Local API</strong></td><td><code>127.0.0.1:11434</code> (OpenAI + Anthropic)</td><td><code>localhost:1234</code> (OpenAI + Anthropic)</td></tr>
@@ -39,36 +39,36 @@ Both tools now run llama.cpp and Apple MLX locally for free, so the real choice 
 
 ## Architecture and Inference Engines
 
-LM Studio is not built on Ollama. Both sit independently above [llama.cpp](https://github.com/ggml-org/llama.cpp) for cross-platform GGUF weights and [Apple's MLX framework](https://ml-explore.github.io/mlx/build/html/index.html) on Apple Silicon. Ollama also maintains a Go-backed GGML engine for multimodal models and fused Metal kernels in its MLX backend, so code paths are no longer identical, though daily differences still live in the wrapper.
+LM Studio is not built on Ollama. Both sit independently above [llama.cpp](https://github.com/ggml-org/llama.cpp) for cross-platform GGUF weights and [Apple's MLX framework](https://ml-explore.github.io/mlx/build/html/index.html) on Apple Silicon. Ollama's MLX engine fuses several operations into single Metal kernels, though daily differences still live in the wrapper.
 
 Ollama runs as a lightweight Go background service with a CLI and a minimal desktop chat window. Modeled on Docker, it pulls tagged manifests and keeps models loaded for 5 minutes by default before evicting them to free idle RAM.
 
-LM Studio packages a desktop interface with hot-swappable `llama.cpp` and MLX runtimes you can upgrade independently. Context length, KV cache, flash attention, and speculative decoding sit behind UI controls, whereas Ollama exposes its supported parameters via env vars and `Modelfile` specs. New to quantization? Start with our [guide to running an LLM locally](https://geotoolbox.ai/blog/run-llm-locally).
+LM Studio packages a desktop interface with hot-swappable `llama.cpp` and MLX runtimes you can upgrade independently. Context length, flash attention, and speculative decoding sit behind UI controls, whereas Ollama exposes its supported parameters via env vars and `Modelfile` specs. New to quantization? Start with our [guide to running an LLM locally](https://geotoolbox.ai/blog/run-llm-locally).
 
 ## Speed, Memory, and Apple Silicon MLX Performance
 
-We did not run a head-to-head benchmark; because both execute GGUF weights via `llama.cpp`, default context length, quantization, GPU offload, and runtime build versions usually matter more than the wrapper.
+Because both execute GGUF weights via `llama.cpp`, default context length, quantization, GPU offload, and runtime build versions can matter more than the wrapper.
 
 ### Apple Silicon MLX and NVFP4
 
-LM Studio runs Apple MLX builds alongside `llama.cpp`, and Ollama added preview MLX, NVIDIA NVFP4, and cache snapshots on March 30, 2026, then followed with its <a href="https://ollama.com/blog/mlx-performance" rel="nofollow noopener noreferrer" target="_blank">June 2026 MLX update</a> adding fused Metal kernels, model-optimized NVFP4, and expanded state snapshots for agent loops.
+LM Studio runs Apple MLX builds alongside `llama.cpp`, and Ollama added preview MLX, NVIDIA NVFP4, and cache snapshots on March 30, 2026. Ollama's <a href="https://ollama.com/blog/mlx-performance" rel="nofollow noopener noreferrer" target="_blank">June 2026 MLX update</a> added fused Metal kernels, model-optimized NVFP4, and expanded state snapshots for agent loops.
 
-In Ollama's June 2026 charts, NVFP4 averaged 55 tok/s vs 46 tok/s for Q4_K_M across 10 runs (8,300-token prompt), with 17.95 vs 18.36 perplexity on Gemma 4 12B (17.54 BF16 baseline, lower is better). That vendor test never benchmarks LM Studio and compares two 4-bit formats.
+In Ollama's June 2026 charts, NVFP4 averaged 55 tok/s vs 46 tok/s for Q4_K_M across 10 runs (8,300-token prompt), with 17.95 vs 18.36 perplexity on Gemma 4 12B (17.54 BF16 baseline, lower is better). That vendor test compares two 4-bit formats and does not include LM Studio.
 
 On Mac workflows, LM Studio can browse and download compatible `mlx-community` builds from Hugging Face, whereas Ollama offers curated NVFP4/MLX tags and state snapshots that reuse prior prompt work. Separately, LM Studio's documented continuous batching runs on `llama.cpp` (v2.0.0+), with MLX listed as coming soon.
 
 ### VRAM-Scaled Context Defaults
 
-Context length is the setting most people overlook. Ollama now scales its default context length by available VRAM, allocating 4k tokens under 24 GiB, 32k between 24 and 48 GiB, and 256k at 48 GiB or more.
+Ollama now scales its default context length by available VRAM, allocating 4k tokens under 24 GiB, 32k between 24 and 48 GiB, and 256k at 48 GiB or more.
 
-<a href="https://docs.ollama.com/context-length" rel="nofollow noopener noreferrer" target="_blank">Ollama's context-length docs</a> recommend at least 64,000 tokens for coding agents via the app slider or `OLLAMA_CONTEXT_LENGTH=64000 ollama serve`, then verifying `100% GPU` with `ollama ps`. Two practical traps: do not rely on per-request `num_ctx` on Ollama's OpenAI-compatible endpoint (configure it on the server, in a `Modelfile`, or via the native API's `options.num_ctx`), and background services require `launchctl`, `systemctl`, or Windows env vars plus a restart.
+<a href="https://docs.ollama.com/context-length" rel="nofollow noopener noreferrer" target="_blank">Ollama's context-length docs</a> recommend at least 64,000 tokens for coding agents via the app slider or `OLLAMA_CONTEXT_LENGTH=64000 ollama serve`, then verifying `100% GPU` with `ollama ps`. Two caveats: do not rely on per-request `num_ctx` on Ollama's OpenAI-compatible endpoint (configure it on the server, in a `Modelfile`, or via the native API's `options.num_ctx`), and background services require `launchctl`, `systemctl`, or Windows env vars plus a restart.
 
 <figure className="not-prose my-6">
-  <BlogImage src="/blog/ollama-vs-lm-studio/ollama-context-length-docs.png" alt="Annotated screenshot of docs.ollama.com/context-length showing Ollama's VRAM-scaled context defaults (4k under 24 GiB, 32k for 24-48 GiB, 256k for 48 GiB+), the OLLAMA_CONTEXT_LENGTH=64000 serve override, and ollama ps reporting 100% GPU processor allocation." w="1160" h="1797" sizes="(min-width: 768px) 768px, 100vw" className="w-full h-auto rounded-2xl border border-[var(--surface-warm-border)]" />
+  <BlogImage src="/blog/ollama-vs-lm-studio/ollama-context-length-docs.png" alt="Annotated screenshot of docs.ollama.com/context-length showing Ollama's VRAM-scaled context defaults (4k under 24 GiB, 32k for 24-48 GiB, 256k for 48 GiB+), the OLLAMA_CONTEXT_LENGTH=64000 serve override, and ollama ps reporting 100% GPU processor allocation." w="1160" h="1805" sizes="(min-width: 768px) 768px, 100vw" className="w-full h-auto rounded-2xl border border-[var(--surface-warm-border)]" />
   <figcaption className="mt-3 text-center text-sm text-gray-500">Ollama context-length docs (docs.ollama.com/context-length), logged out, direct en-US capture on Dec 10, 2026.</figcaption>
 </figure>
 
-Memory decides what fits in either app. Plan for 0.6 to 0.7 GB per billion total parameters at 4-bit Q4_K_M, plus KV cache and OS headroom (as a rough planning rule on Apple Silicon Macs, reserve ~25% of unified RAM for macOS; see the geotoolbox [local LLM hardware guide](https://geotoolbox.ai/blog/local-llm-hardware)).
+Plan for 0.6 to 0.7 GB per billion total parameters at 4-bit Q4_K_M, plus KV cache and OS headroom (as a rough planning rule on Apple Silicon Macs, reserve ~25% of unified RAM for macOS; see the geotoolbox [local LLM hardware guide](https://geotoolbox.ai/blog/local-llm-hardware)).
 
 <table>
 <thead>
@@ -78,18 +78,18 @@ Memory decides what fits in either app. Plan for 0.6 to 0.7 GB per billion total
 <tr><td><strong>8 GB</strong></td><td><strong>16 GB</strong></td><td>3B to 8B</td><td>Light chat, drafts, basic code completion</td></tr>
 <tr><td><strong>16 GB</strong></td><td><strong>24 GB</strong></td><td>8B to 14B dense</td><td>Daily coding; verify KV-cache fit at longer context</td></tr>
 <tr><td><strong>24 GB</strong></td><td><strong>36–48 GB</strong></td><td>14B to 27B (32B short ctx)</td><td>Stronger reasoning; check fit for 64k+ agents</td></tr>
-<tr><td><strong>48 GB</strong></td><td><strong>64 GB</strong></td><td>32B long ctx (70B only below 4-bit or tight)</td><td>Verify GPU placement at configured context</td></tr>
+<tr><td><strong>48 GB</strong></td><td><strong>64 GB</strong></td><td>32B long ctx (70B: sub-4-bit, or tight at 4-bit)</td><td>Verify GPU placement at configured context</td></tr>
 <tr><td><strong>96 GB+</strong></td><td><strong>128 GB</strong></td><td>70B long ctx or 120B MoE</td><td>Large MoE models or 64k+ agent sessions</td></tr>
 </tbody>
 </table>
 
-On Ollama, VRAM defaults pull against this table: under 24 GiB you get 4k context (raise it for coding), while 48 GiB+ defaults to 256k, which can push large models onto CPU unless you cap `OLLAMA_CONTEXT_LENGTH` and check `ollama ps`. Note on macOS: LM Studio requires Apple Silicon (no Intel Macs), while Ollama runs on macOS 14+ across Apple Silicon and Intel x86 (CPU-only).
+On Ollama, the 256k default at 48 GiB or more can push large models onto CPU, so cap `OLLAMA_CONTEXT_LENGTH` and check `ollama ps`. On macOS, LM Studio requires Apple Silicon (no Intel Macs), while Ollama runs on macOS 14+ across Apple Silicon and Intel x86 (CPU-only).
 
 ## Model Discovery, Storage, and Sharing Weights
 
 Ollama behaves like a container registry: `ollama run gemma4:e2b` downloads a tagged model with prompt templates ready. You can also download Hugging Face GGUF repos directly via `ollama run hf.co/{username}/{repository}:{quantization}`, as covered in the [Hugging Face Hub integration guide](https://huggingface.co/docs/hub/en/ollama).
 
-LM Studio puts Hugging Face search inside its desktop interface for both GGUF and community MLX builds. Results flag memory fit before you download, and teams can share load configs via `model.yaml` or LM Studio Hub.
+LM Studio puts Hugging Face search inside its desktop interface for both GGUF and community MLX builds. Teams can share load configs via `model.yaml` or LM Studio Hub.
 
 ### Storage Format and Disk Overhead
 
@@ -99,7 +99,7 @@ LM Studio keeps files in readable `~/.lmstudio/models/publisher/model/` folders 
 
 ## Developer APIs, CLI, and Headless Serving
 
-Both expose local OpenAI and Anthropic Messages endpoints (`127.0.0.1:11434` on Ollama, `localhost:1234` on LM Studio), offer Python and JS/TS SDKs, connect to Claude Code and Codex, and can auto-unload idle models (5-minute `keep_alive` in Ollama; Idle TTL for JIT-loaded models in LM Studio).
+Both expose local OpenAI and Anthropic Messages endpoints (`127.0.0.1:11434` on Ollama, `localhost:1234` on LM Studio), offer Python and JS/TS SDKs, connect to Claude Code and Codex, and can auto-unload idle models (`keep_alive` in Ollama; Idle TTL for JIT-loaded models in LM Studio).
 
 Ollama fits CI/CD and container fleets better thanks to its MIT codebase, Git-friendly `Modelfile` specs, and official `ollama/ollama` Docker images covering NVIDIA (`nvidia-container-toolkit`), AMD ROCm (`ollama/ollama:rocm`), and bundled Vulkan (macOS Docker Desktop lacks GPU passthrough). For local agents, `ollama launch` wires models directly into Claude Code, Codex CLI, and OpenCode.
 
@@ -110,15 +110,15 @@ LM Studio no longer requires an open desktop window to serve models: its standal
   <figcaption className="mt-3 text-center text-sm text-gray-500">LM Studio headless docs (lmstudio.ai/docs/developer/core/headless), logged out, direct en-US capture on Dec 10, 2026.</figcaption>
 </figure>
 
-Control `llmster` via the MIT-licensed `lms` CLI (`lms daemon up`, `lms server start`) or Linux `systemctl`. Unlike Ollama, LM Studio has no official Docker image, and its Linux AppImage warns Ubuntu >22 is not well tested. It also adds **"Chat with Documents"** Q&amp;A and native [Model Context Protocol (MCP)](https://modelcontextprotocol.io/docs/2026-07-28/getting-started/intro) hosting via `mcp.json`.
+Control `llmster` via the MIT-licensed `lms` CLI (`lms daemon up`, `lms server start`) or Linux `systemctl`. LM Studio's docs list no official Docker image, and its Linux AppImage is not well tested on Ubuntu versions newer than 22. It also adds **"Chat with Documents"** Q&amp;A and native [Model Context Protocol (MCP)](https://modelcontextprotocol.io/docs/2026-07-28/getting-started/intro) hosting via `mcp.json`.
 
-Watch two MCP cautions from LM Studio's docs: local servers can run arbitrary code, access local files, and use your network, and servers built for Claude, ChatGPT, or Gemini can consume excessive tokens and trigger local context overflows. For remote MCP servers, also check which tool arguments and file excerpts leave your machine.
+LM Studio's docs add two MCP cautions: local servers can run arbitrary code, access local files, and use your network, and servers built for Claude, ChatGPT, or Gemini can consume excessive tokens and trigger local context overflows. For remote MCP servers, also check which tool arguments and file excerpts leave your machine.
 
 ## Licensing, Pricing, and Privacy
 
-Running local models costs $0 in both apps for personal and internal workplace use, but licenses differ. Ollama's core runtime is MIT open source (as of `v0.40.21`), while LM Studio's desktop app is proprietary closed-source software (its `lms` CLI is MIT-licensed).
+Running local models costs $0 in both apps for personal and internal workplace use, but licenses differ. Ollama's core runtime is MIT open source (as of `v0.40.21`), while LM Studio's desktop app is proprietary software (its `lms` CLI is MIT-licensed).
 
-Because LM Studio's desktop source is not public for code review, security teams cannot inspect it directly, and Element Labs' app terms prohibit redistribution or SaaS/service-bureau hosting. For internal company work, Element Labs made LM Studio <a href="https://lmstudio.ai/blog/free-for-work" rel="nofollow noopener noreferrer" target="_blank">free for workplace use</a> on July 8, 2025, dropping the separate commercial-license request. (See our [open-weights vs open-source AI](https://geotoolbox.ai/blog/open-weights-vs-open-source) guide for model-weight licenses.)
+LM Studio's desktop app is closed source, so security teams cannot review its code, and Element Labs' app terms prohibit redistribution, service bureau use, or SaaS hosting. For internal company work, Element Labs made LM Studio <a href="https://lmstudio.ai/blog/free-for-work" rel="nofollow noopener noreferrer" target="_blank">free for workplace use</a> on July 8, 2025, dropping the separate commercial-license request. (See our [open-weights vs open-source AI](https://geotoolbox.ai/blog/open-weights-vs-open-source) guide for model-weight licenses.)
 
 Both vendors also offer optional no-logging, no-training cloud tiers alongside their free local runners (LM Studio advertises US zero-data-retention Bionic inference; Ollama states cloud prompts are not logged or trained on and requires partner ZDR):
 
@@ -130,22 +130,22 @@ Both vendors also offer optional no-logging, no-training cloud tiers alongside t
 <tr><td><strong>Free local</strong></td><td>$0 local; pay-as-you-go cloud base</td><td>$0 local; LM Link (5 devices), limited web search</td></tr>
 <tr><td><strong>Individual</strong></td><td>Pro: $20/mo ($200/yr billed annually), $60/mo credits</td><td>Bionic+: $20/mo (US-hosted open models, 20 devices)</td></tr>
 <tr><td><strong>Power</strong></td><td>Max: $100/mo, $300/mo credits (10 concurrent)</td><td>Pro: $100/mo (5× usage limits, 100 devices, included GPT Sol 6.1 &amp; Claude Opus 5.5)</td></tr>
-<tr><td><strong>Team / Enterprise</strong></td><td>Team (early access): $500/mo (unlimited users sharing $1,000/mo credits); Enterprise (access controls, budgets)</td><td>Organizations (pooled credits or seats); Enterprise (custom)</td></tr>
+<tr><td><strong>Team / Enterprise</strong></td><td>Team (early access): $500/mo (unlimited users sharing $1,000/mo credits); Enterprise (access controls, budgets)</td><td>Organizations (pooled credits or seats)</td></tr>
 </tbody>
 </table>
 
-For local-only inference without networked tools, neither app requires an account, and both privacy policies state prompts and responses stay on-device (LM Studio includes local chats and documents). Cloud models, web search, and remote MCP tools can send selected context off-device, and air-gapped LM Studio installs must pre-bundle runtimes first.
+For local-only inference without networked tools, neither app requires an account, and both privacy policies state prompts and responses stay on-device (LM Studio includes local chats and documents). Cloud models, web search, and remote MCP tools can send selected context off-device, and LM Studio needs a connection to download or update its runtimes.
 
-Routine network calls still occur on update checks (LM Studio logs app version, OS, and IP; Ollama collects limited device/usage metadata such as app version and request counts), model search/downloads, and opt-in cloud features (disable Ollama cloud via `OLLAMA_NO_CLOUD=1`).
+Routine network calls still occur. LM Studio receives app version, OS, and IP on update checks, and Ollama may collect limited device and usage metadata such as app version and request counts. Model search, downloads, and opt-in cloud features also go online (disable Ollama cloud via `OLLAMA_NO_CLOUD=1`).
 
-Keep both APIs on loopback unless remote access is needed (use `-p 127.0.0.1:11434:11434` in Docker, since bare `-p 11434:11434` binds `0.0.0.0`). For remote access, front Ollama with an authenticated TLS reverse proxy and enable LM Studio 0.4.0+'s API tokens (**"Require Authentication"**, off by default). Restrict `OLLAMA_ORIGINS` to trusted extensions; CORS is not auth.
+Keep both APIs on loopback unless remote access is needed (use `-p 127.0.0.1:11434:11434` in Docker, since a bare `-p 11434:11434` also exposes the port beyond the host). For remote access, front Ollama with an authenticated TLS reverse proxy and enable LM Studio 0.4.0+'s API tokens (**"Require Authentication"**, off by default). Restrict `OLLAMA_ORIGINS` to trusted extensions; CORS is not auth.
 
 ## When to Skip Both: llama.cpp, Open WebUI, Jan, and vLLM
 
 Neither Ollama nor LM Studio fits every setup. Most local AI confusion disappears once you separate the stack into four distinct layers: core inference engines, model runners, chat frontends, and multi-model routers.
 
 <figure className="not-prose my-6">
-  <BlogImage src="/blog/ollama-vs-lm-studio/local-llm-stack-decision-map.png" alt="Four-layer local LLM architecture map separating Layer 01 core inference engines (llama.cpp, Apple MLX, vLLM), Layer 02 model runners (Ollama, LM Studio, Jan), Layer 03 chat frontends (Open WebUI, Claude Code, MCP tools), and Layer 04 multi-model routers (llama-swap, API proxies), with an upgrade path footer." w="1160" h="570" sizes="(min-width: 768px) 768px, 100vw" className="w-full h-auto rounded-2xl border border-[var(--surface-warm-border)]" />
+  <BlogImage src="/blog/ollama-vs-lm-studio/local-llm-stack-decision-map.png" alt="Four-layer local LLM architecture map separating Layer 01 core inference engines (llama.cpp, Apple MLX, vLLM), Layer 02 model runners (Ollama, LM Studio, Jan), Layer 03 chat frontends (Open WebUI, Claude Code, Codex CLI), and Layer 04 multi-model routers (llama-swap, API proxies), with an upgrade path footer." w="1160" h="570" sizes="(min-width: 768px) 768px, 100vw" className="w-full h-auto rounded-2xl border border-[var(--surface-warm-border)]" />
   <figcaption className="mt-3 text-center text-sm text-gray-500">How Ollama and LM Studio fit alongside llama.cpp, Open WebUI, Jan, and vLLM across the four layers of a local AI stack.</figcaption>
 </figure>
 
@@ -154,7 +154,7 @@ Reach beyond a single desktop runner in four common cases:
 - **Direct engine control:** Run `llama.cpp`'s built-in `llama-server` (or pair it with `llama-swap` for multi-model switching) to use upstream model and backend support without waiting for a runner update
 - **Shared team web chat (add, do not replace):** Put [Open WebUI](https://docs.openwebui.com/) in front of Ollama, `llmster`, `llama-server`, or `vLLM` for a self-hosted browser interface with web search and per-user environments
 - **Open-source desktop workbench:** Choose Jan (Apache 2.0) for an LM Studio-style visual model manager under an open-source license
-- **High-concurrency production serving:** Evaluate [vLLM](https://docs.vllm.ai/en/stable/) on Linux NVIDIA or AMD servers if Ollama (`OLLAMA_NUM_PARALLEL`) or LM Studio's `llama.cpp` runtime (continuous batching, 4 concurrent predictions by default on `llama.cpp` v2.0.0+; MLX coming soon) misses your multi-user throughput or tail-latency targets
+- **High-concurrency production serving:** Evaluate [vLLM](https://docs.vllm.ai/en/stable/) on Linux NVIDIA or AMD servers if Ollama (`OLLAMA_NUM_PARALLEL`) or LM Studio's `llama.cpp` runtime (continuous batching, 4 concurrent predictions by default) misses your multi-user throughput or tail-latency targets
 
 For engine and quantization choices on a very large model, see [how to run Kimi K3 locally](https://geotoolbox.ai/blog/how-to-run-kimi-k3-locally).
 
@@ -176,7 +176,7 @@ No. They are independent apps from Element Labs and Ollama. Both run GGUF and Ap
 
 ### What Do r/LocalLLaMA Users Prefer: Ollama or LM Studio?
 
-We did not run a formal survey of `r/LocalLLaMA`, so there is no single community verdict. Recurring discussions mirror these trade-offs: LM Studio for browsing community MLX/GGUF builds and visual tuning, Ollama for Docker, scripting, and MIT licensing (with complaints about blob duplication), and raw `llama.cpp` for maximum control.
+We did not run a formal survey of `r/LocalLLaMA`, so there is no single community verdict. Recurring discussions mirror these trade-offs: LM Studio for browsing community MLX/GGUF builds and visual tuning, Ollama for Docker, scripting, and MIT licensing (with complaints about its blob storage), and raw `llama.cpp` for maximum control.
 
 ### Is LM Studio as Good as ChatGPT?
 
@@ -184,7 +184,7 @@ Locally on a consumer laptop, no. Local 8B to 27B models handle private drafting
 
 ### How Much RAM Does LM Studio Need?
 
-LM Studio recommends at least 16 GB of RAM (plus 4 GB+ dedicated VRAM on Windows), noting 8 GB Apple Silicon Macs may still run smaller models with modest context. On unified-memory Macs, macOS and KV cache share that pool, so check the sizing table above first (Ollama follows the same math, plus Intel Mac CPU support).
+LM Studio recommends at least 16 GB of RAM (plus 4 GB+ dedicated VRAM on Windows), noting 8 GB Apple Silicon Macs may still run smaller models with modest context. On unified-memory Macs, macOS and KV cache share that pool, so check the sizing table above first.
 
 ## Sources
 
@@ -192,7 +192,6 @@ LM Studio recommends at least 16 GB of RAM (plus 4 GB+ dedicated VRAM on Windows
 - MLX performance - Ollama, 2026-06-11 - `ollama.com/blog/mlx-performance`
 - MLX preview - Ollama, 2026-03-30 - `ollama.com/blog/mlx`
 - GGUF & llama.cpp (0.30) - Ollama, 2026-06-05 - `ollama.com/blog/improved-performance-and-model-support-with-gguf`
-- Multimodal engine - Ollama, 2025-05-15 - `ollama.com/blog/multimodal-models`
 - Local FAQ - Ollama, 2026-12-10 - `docs.ollama.com/faq`
 - Quickstart - Ollama, 2026-12-10 - `docs.ollama.com/quickstart`
 - macOS docs - Ollama, 2026-12-10 - `docs.ollama.com/macos`
@@ -220,6 +219,8 @@ LM Studio recommends at least 16 GB of RAM (plus 4 GB+ dedicated VRAM on Windows
 - llama.cpp - ggml-org, 2026-12-10 - `github.com/ggml-org/llama.cpp`
 - Apple MLX - ml-explore, 2026-12-10 - `ml-explore.github.io/mlx/build/html/index.html`
 - HF Ollama guide - Hugging Face, 2026-12-10 - `huggingface.co/docs/hub/en/ollama`
+- r/LocalLLaMA thread "Why do people like Ollama more than LM Studio?" - Reddit, 2025-01-29 - `reddit.com/r/LocalLLaMA/comments/1icta5y`
+- r/LocalLLaMA thread on llama-swap vs Ollama/LM Studio - Reddit, captured 2026-12-10 - `reddit.com/r/LocalLLaMA/comments/1rm7nq1`
 - MCP spec - MCP, 2026-07-28 - `modelcontextprotocol.io/docs/2026-07-28/getting-started/intro`
 - Jan (Apache 2.0) - Menlo Research, 2026-12-10 - `github.com/janhq/jan`
 - Open WebUI - Open WebUI, 2026-12-10 - `docs.openwebui.com/`
