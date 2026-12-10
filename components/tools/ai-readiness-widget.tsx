@@ -5,6 +5,10 @@ import Link from "next/link"
 import { siteConfig } from "@/lib/config"
 import { badgeColor, badgeSvg } from "@/lib/ai-readiness-badge"
 import { ToolResultCapture } from "@/components/tools/tool-result-capture"
+import { useToolPlacement } from "@/components/tools/tool-placement"
+import { TrialBridge } from "@/components/tools/trial-bridge"
+import { CompactDetails } from "@/components/tools/compact-details"
+import { trackEvent } from "@/lib/analytics"
 import tk from "./tools-dark.module.css"
 import { ToolArrow } from "./tool-arrow"
 
@@ -104,6 +108,7 @@ export function AiReadinessWidget() {
   const [result, setResult] = useState<ReadinessResult | null>(null)
   const [errorMsg, setErrorMsg] = useState<string | null>(null)
   const [copied, setCopied] = useState(false)
+  const toolPlacement = useToolPlacement()
 
   async function runCheck(target: string) {
     const value = target.trim()
@@ -120,7 +125,7 @@ export function AiReadinessWidget() {
       })
       const data: ReadinessResult = await res.json()
       if (!data.success) setErrorMsg(ERROR_COPY[data.error ?? "internal_error"] ?? "Something went wrong. Try again.")
-      else setResult(data)
+      else { setResult(data); trackEvent("free_tool_used", { tool: "ai_readiness", ...toolPlacement }) }
     } catch {
       setErrorMsg("The check timed out or the network failed. Try again.")
     } finally {
@@ -189,7 +194,9 @@ export function AiReadinessWidget() {
       )}
 
       {result && !loading && <ResultCard result={result} copied={copied} setCopied={setCopied} />}
-      {result && !loading && <ToolResultCapture slug="ai-readiness" what="readiness score" />}
+      {result && !loading && (toolPlacement.placement === "article"
+        ? result.composite ? <TrialBridge result={{ tool: "ai-readiness", host: result.input?.host ?? "", pct: result.composite.pct }} /> : null
+        : <ToolResultCapture slug="ai-readiness" what="readiness score" />)}
     </div>
   )
 }
@@ -253,6 +260,7 @@ function ResultCard({ result, copied, setCopied }: { result: ReadinessResult; co
         </div>
       </div>
 
+      <CompactDetails tool="ai-readiness">
       {/* Core checks — these make up the score */}
       <div className="rounded-[8px] border border-[color:var(--line-strong)] bg-[color:var(--surface)] p-5 sm:p-6">
         <p className="font-mono text-[11px] font-semibold uppercase tracking-widest text-[color:var(--muted)]">
@@ -309,6 +317,7 @@ function ResultCard({ result, copied, setCopied }: { result: ReadinessResult; co
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={badgePreview} alt={`AI-Readiness score for ${host}`} height={20} className="mt-3 h-5" />
       </div>
+      </CompactDetails>
 
       {/* Funnel CTA */}
       <div className={`rounded-[8px] border border-[color:var(--line-strong)] bg-[color:var(--code-bg)] p-6 sm:p-7 ${tk.bridgeIn}`}>

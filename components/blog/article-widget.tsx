@@ -20,11 +20,19 @@ const LlmsTxtCheckerWidget = dynamic(() => import("@/components/tools/llms-txt-c
 const AgentReadinessScannerWidget = dynamic(() =>
   import("@/components/tools/agent-readiness-scanner-widget").then((m) => m.AgentReadinessScannerWidget)
 )
+const AiReadinessWidget = dynamic(() => import("@/components/tools/ai-readiness-widget").then((m) => m.AiReadinessWidget))
+const SitemapExtractorWidget = dynamic(() => import("@/components/tools/sitemap-extractor-widget").then((m) => m.SitemapExtractorWidget))
+const KeywordToPromptsWidget = dynamic(() => import("@/components/tools/keyword-to-prompts-widget").then((m) => m.KeywordToPromptsWidget))
+const QueryFanoutWidget = dynamic(() => import("@/components/tools/query-fanout-widget").then((m) => m.QueryFanoutWidget))
 
 const TOOLS: Record<ArticleWidgetTool, { Widget: ComponentType; href: string; name: string }> = {
   "ai-crawler-checker": { Widget: AiCrawlerCheckerWidget, href: "/tools/ai-crawler-checker", name: "AI Crawler Checker" },
   "llms-txt-checker": { Widget: LlmsTxtCheckerWidget, href: "/tools/llms-txt-checker", name: "llms.txt Checker" },
   "agent-readiness-scanner": { Widget: AgentReadinessScannerWidget, href: "/tools/agent-readiness-scanner", name: "Agent Readiness Scanner" },
+  "ai-readiness": { Widget: AiReadinessWidget, href: "/tools/ai-readiness", name: "AI-Readiness Score" },
+  "sitemap-extractor": { Widget: SitemapExtractorWidget, href: "/tools/sitemap-extractor", name: "Sitemap URL Extractor" },
+  "keyword-to-prompts": { Widget: KeywordToPromptsWidget, href: "/tools/keyword-to-prompts", name: "Keyword → AI Prompts" },
+  "query-fanout": { Widget: QueryFanoutWidget, href: "/tools/query-fanout", name: "AI Query Fan-Out" },
 }
 
 // Same breadcrumb format as InlineCta's refParam (components/blog/inline-cta.tsx): `ref=<base>:<slug>`,

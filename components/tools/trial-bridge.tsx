@@ -22,6 +22,8 @@ export type BridgeResult =
   | { tool: "ai-crawler-checker"; host: string; blocked: number; allowed: number; total: number }
   | { tool: "llms-txt-checker"; host: string; validity: "valid" | "invalid" | "not_found" }
   | { tool: "agent-readiness-scanner"; host: string; score: number }
+  | { tool: "ai-readiness"; host: string; pct: number }
+  | { tool: "sitemap-extractor"; host: string; urls: number }
 
 const EXAMPLE_HOSTS = new Set([
   "nytimes.com", "www.nytimes.com", "stripe.com", "docs.stripe.com", "cloudflare.com", "developers.cloudflare.com",
@@ -44,6 +46,14 @@ function line(r: BridgeResult): string {
       return r.score >= 80
         ? `${r.host} scored ${r.score}/100 on agent readiness. That doesn't tell you whether AI answers recommend it.`
         : `${r.host} scored ${r.score}/100. The next question is whether AI answers mention it at all.`
+    case "ai-readiness":
+      return r.pct >= 80
+        ? `${r.host} scores ${r.pct}% on the free AI-readiness checks. Being readable doesn't tell you whether AI answers recommend it.`
+        : `${r.host} scores ${r.pct}% on the free AI-readiness checks. The next question is whether AI answers mention it at all.`
+    case "sitemap-extractor":
+      return r.urls > 0
+        ? `${r.host}'s sitemap lists ${r.urls.toLocaleString("en-US")} URLs. A sitemap helps crawlers find pages; it doesn't tell you whether AI answers cite any of them.`
+        : `We read ${r.host}'s sitemap. Being found by crawlers is not the same as being cited in AI answers.`
   }
 }
 

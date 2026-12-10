@@ -4,6 +4,9 @@ import { useDeferredValue, useMemo, useRef, useState } from "react"
 import type { ExtractResult } from "@/lib/sitemap-extract"
 import type { AuditResult } from "@/lib/sitemap-audit"
 import { trackEvent } from "@/lib/analytics"
+import { useToolPlacement } from "@/components/tools/tool-placement"
+import { TrialBridge } from "@/components/tools/trial-bridge"
+import { CompactDetails } from "@/components/tools/compact-details"
 import tk from "./tools-dark.module.css"
 import { ToolArrow } from "./tool-arrow"
 
@@ -104,6 +107,7 @@ export function SitemapExtractorWidget() {
   // error panel, which sits above the results and offers "paste the file instead".
   const [statusErr, setStatusErr] = useState<string | null>(null)
   const fileRef = useRef<HTMLInputElement>(null)
+  const toolPlacement = useToolPlacement()
 
   async function run(e?: React.FormEvent) {
     e?.preventDefault()
@@ -124,7 +128,7 @@ export function SitemapExtractorWidget() {
       })
       const data: Payload = await res.json()
       if (!data.ok) setErr(data.error ?? "Couldn't read that sitemap.")
-      else trackEvent("free_tool_used", { tool: "sitemap_extractor" })
+      else trackEvent("free_tool_used", { tool: "sitemap_extractor", ...toolPlacement })
       setResult(data)
     } catch {
       setErr("Network error — the request didn't complete.")
@@ -383,6 +387,7 @@ export function SitemapExtractorWidget() {
             </ul>
           )}
 
+          <CompactDetails tool="sitemap-extractor">
           {/* Tabs */}
           <div
             className="mt-5 flex gap-1 border-b border-[color:var(--line-strong)]"
@@ -646,6 +651,10 @@ export function SitemapExtractorWidget() {
                 ))}
               </ul>
             </div>
+          )}
+          </CompactDetails>
+          {toolPlacement.placement === "article" && !pasteMode && (
+            <TrialBridge result={{ tool: "sitemap-extractor", host: hostOf(result.resolvedFrom), urls: result.urls.length }} />
           )}
         </div>
       )}

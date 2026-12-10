@@ -5,6 +5,7 @@ import { useState } from "react"
 import { trackEvent } from "@/lib/analytics"
 import Link from "next/link"
 import { ToolResultCapture } from "@/components/tools/tool-result-capture"
+import { useToolPlacement } from "@/components/tools/tool-placement"
 import tk from "./tools-dark.module.css"
 import { ToolArrow } from "./tool-arrow"
 
@@ -94,6 +95,7 @@ function trackerImportHref(prompts: PromptRow[], keyword: string): string {
 }
 
 export function KeywordToPromptsWidget() {
+  const toolPlacement = useToolPlacement()
   const [keyword, setKeyword] = useState("")
   const [brand, setBrand] = useState("")
   const [showBrand, setShowBrand] = useState(false)
@@ -127,7 +129,7 @@ export function KeywordToPromptsWidget() {
       } else {
         // SG_GA4_EVENTS_V1: tracked, NOT a key event — free-tool usage is
         // engagement, not a conversion; counting it would swamp the ROI number.
-        trackEvent("free_tool_used", { tool: "keyword_to_prompts" })
+        trackEvent("free_tool_used", { tool: "keyword_to_prompts", ...toolPlacement })
         setResult(data)
       }
     } catch {
@@ -230,7 +232,7 @@ export function KeywordToPromptsWidget() {
       )}
 
       {result && !loading && <ResultDeck result={result} />}
-      {result && !loading && <ToolResultCapture slug="keyword-to-prompts" what="prompt set" />}
+      {result && !loading && toolPlacement.placement !== "article" && <ToolResultCapture slug="keyword-to-prompts" what="prompt set" />}
     </div>
   )
 }

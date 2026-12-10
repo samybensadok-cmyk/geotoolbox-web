@@ -3,6 +3,8 @@
 import { useState } from "react"
 import Link from "next/link"
 import { ToolResultCapture } from "@/components/tools/tool-result-capture"
+import { useToolPlacement } from "@/components/tools/tool-placement"
+import { trackEvent } from "@/lib/analytics"
 import tk from "./tools-dark.module.css"
 import { ToolArrow } from "./tool-arrow"
 
@@ -234,6 +236,7 @@ async function clusterQueries(key: string, seed: string, queries: FanQuery[]): P
 /* ------------------------------------------------------------------ view -- */
 
 export function QueryFanoutWidget() {
+  const toolPlacement = useToolPlacement()
   const [geminiKey, setGeminiKey] = useState("")
   const [pplxKey, setPplxKey] = useState("")
   const [showPplx, setShowPplx] = useState(false)
@@ -274,6 +277,7 @@ export function QueryFanoutWidget() {
       const clusters = await clusterQueries(geminiKey.trim(), value, queries)
 
       setResult({ seed: value, engines, queries, clusters, tookMs: Date.now() - started })
+      trackEvent("free_tool_used", { tool: "query_fanout", ...toolPlacement })
     } catch (e) {
       setError(friendlyError(e))
     } finally {
@@ -422,7 +426,7 @@ export function QueryFanoutWidget() {
       )}
 
       {result && !loading && <FanResultView result={result} />}
-      {result && !loading && <ToolResultCapture slug="query-fanout" what="fan-out" />}
+      {result && !loading && toolPlacement.placement !== "article" && <ToolResultCapture slug="query-fanout" what="fan-out" />}
     </div>
   )
 }
