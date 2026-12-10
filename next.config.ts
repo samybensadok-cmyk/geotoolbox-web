@@ -91,6 +91,16 @@ const nextConfig: NextConfig = {
         ["fr/blog/grok-4-6", "fr/blog/cest-quoi-grok"],
         ["es/blog/grok-4-6", "es/blog/que-es-grok"],
         ["fr/blog/gpt-5-6", "fr/blog/prix-chatgpt"],
+        // Duplicate consolidation 2026-12-10: low/zero-signal duplicates 301 to the ranking same-intent pillar.
+        ["google-ai-overviews-seo", "what-are-google-ai-overviews"],
+        ["es/blog/google-ai-mode-seo", "es/blog/modo-ia-google"],
+        ["es/blog/visibilidad-en-ia", "es/blog/medir-visibilidad-en-ia"],
+        ["fr/blog/suivre-visibilite-ia", "fr/blog/visibilite-ia"],
+        ["how-does-claude-work", "what-is-claude-ai"],
+        ["fr/blog/quest-ce-que-claude", "fr/blog/comment-fonctionne-claude"],
+        ["what-is-kimi-k3", "what-is-kimi-ai"],
+        ["es/blog/que-es-kimi-k3", "es/blog/que-es-kimi"],
+        ["fr/blog/kimi-k3", "fr/blog/cest-quoi-kimi"],
       ] as const).flatMap(([from, to]) => {
         const src = from.includes("/") ? `/${from}` : `/blog/${from}`
         const dst = to.includes("/") ? `/${to}` : `/blog/${to}`
