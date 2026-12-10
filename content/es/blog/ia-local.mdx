@@ -1,0 +1,347 @@
+---
+title: "IA local: cómo instalar un LLM en tu PC (guía 2026)"
+description: "Instala una IA local en tu PC o Mac: cuánta memoria necesitas, Ollama o LM Studio, qué modelo descargar, cómo programar con él y cuánto te cuesta en España."
+date: "2026-12-10"
+updated: "2026-12-10"
+recheckBy: "2026-12-22"
+author: "Samy BEN SADOK"
+tags: ["local-llm", "run-llm-locally", "ollama", "open-source-llm", "llm"]
+draft: false
+locale: "es"
+donorSlug: "run-llm-locally"
+donorCommit: "8be4250d"
+noindex: false
+---
+
+Montar una IA local ya no exige pasarte el fin de semana compilando código. En 2026 basta con un comando y unos quince minutos, y te sirve el portátil que ya tienes.
+
+En esta guía verás cómo instalar un LLM en local: qué PC hace falta, qué programa elegir, qué significan esos nombres de archivo tan raros, cómo conectarlo a tu editor de código y si de verdad te compensa.
+
+Está pensada para desarrolladores y gente de marketing que quieren un modelo privado, sin conexión y sin pagar por token. No necesitas saber de machine learning.
+
+## Lo que debes saber
+
+- **Una IA local es un modelo de pesos abiertos que se ejecuta en tu propio equipo**, y con Ollama se instala en unos quince minutos.
+- La memoria decide qué puedes usar: 8 GB dan para modelos de 7B a 8B, 16 GB para unos 20B y 24 GB para los de 27B a 31B.
+- Ollama es la opción cómoda si usas la terminal; LM Studio, si prefieres una app con botones. Los dos son gratis para uso local.
+- En diciembre de 2026, tres apuestas seguras son Gemma 4 E4B (gráfica de 8 GB), gpt-oss-20b (16 GB) y Qwen3.8 27B (24 GB).
+- En local no mandas los datos a un proveedor, pero si son datos personales de clientes, el RGPD se sigue aplicando.
+
+## Qué significa ejecutar una IA en local
+
+Una IA local es un modelo de lenguaje de pesos abiertos que funciona por completo en tu propio equipo, en lugar de recurrir a un servicio en la nube como ChatGPT o Claude. Lo descargas una vez y, a partir de ahí, cada respuesta la genera tu hardware.
+
+Con un modelo local, tus mensajes no llegan a ningún proveedor ni quedan registrados en un servidor ajeno, y el modelo sigue funcionando con el wifi apagado.
+
+Hay dos excepciones que conviene conocer desde el principio:
+
+- **Conexiones de la propia app.** Algunos programas se conectan a internet para actualizarse o para búsquedas web opcionales.
+- **Modelos en la nube.** Ollama también ofrece modelos que terminan en `:cloud`. Con ellos, lo que escribes se procesa en los servidores de Ollama. Si quieres impedirlo, define `OLLAMA_NO_CLOUD=1` o añade `"disable_ollama_cloud": true` en `~/.ollama/server.json`, y reinicia Ollama.
+
+Y una precaución más: si abres el servidor local a tu red, otros dispositivos podrán usarlo. Déjalo accesible solo desde tu propia máquina.
+
+### Lo que un modelo local no es
+
+No es una copia gratis de ChatGPT. Comparte la forma de conversar, pero es otra herramienta. Rinde bien en tareas privadas, repetitivas o sin conexión, y sirve de maravilla para entender [cómo razonan los modelos de IA](https://geotoolbox.ai/blog/how-ai-models-think).
+
+En los razonamientos más difíciles o con documentos muy largos no igualará a un modelo puntero en la nube. Y los modelos abiertos gigantes juegan en otra liga: mira lo que exige [ejecutar Kimi K3 en local](https://geotoolbox.ai/blog/how-to-run-kimi-k3-locally), con sus 2,8 billones de parámetros.
+
+Un modelo local no es tonto: es más pequeño, y el tamaño lo eliges tú. Te quedan tres decisiones: hasta dónde llega tu equipo, qué programa instalas y qué archivo de modelo descargas.
+
+## ¿Qué PC necesitas para una IA local?
+
+La memoria manda. Antes que la velocidad de la tarjeta gráfica, la pregunta es si el modelo cabe: cuando entra entero en la memoria rápida responde varias veces más deprisa que cuando una parte se va a la memoria lenta.
+
+Hay tres tipos de memoria, y a ti solo te interesa uno:
+
+- **VRAM**: la memoria de una tarjeta gráfica (GPU) dedicada, de NVIDIA o AMD. En un PC con Windows o Linux, esta es la cifra que cuenta.
+- **RAM del sistema**: la memoria principal. Un modelo puede ejecutarse ahí solo con el procesador, pero despacio.
+- **Memoria unificada**: en los Mac con Apple Silicon, procesador y gráfica comparten la misma memoria. Si es abundante, un Mac carga modelos que en un PC pedirían una GPU cara, y por eso un Mac de gama media suele ser la forma más cómoda de empezar. Si apuntas alto, echa un vistazo al [Mac Studio M5 Max para IA local](https://geotoolbox.ai/blog/mac-studio-m5-max-local-ai).
+
+Para saber qué tarjetas y qué Mac llegan a cada nivel, tienes nuestra [guía de hardware para modelos locales](https://geotoolbox.ai/blog/local-llm-hardware).
+
+### Cuánta memoria pide cada tamaño de modelo
+
+La regla rápida, con la compresión habitual Q4_K_M (la explicamos más abajo): unos dos tercios de gigabyte por cada mil millones de parámetros, más un margen para el programa y la conversación.
+
+Las descargas de Ollama lo confirman (en geotoolbox las revisamos el 10 de diciembre de 2026): Gemma 4 12B ocupa 8,0 GB y Gemma 4 31B ocupa 20 GB en Q4_K_M, y la versión por defecto de Qwen3.8 27B pesa 18 GB. Un modelo de 7B necesita entre 5 y 6 GB en total y va holgado en una gráfica de 8 GB. Un 8B también cabe, con menos margen para charlas largas.
+
+<table>
+<thead>
+<tr><th>Tu memoria</th><th>Modelo más grande (Q4_K_M)</th><th>Qué esperar</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>8 GB</strong> de RAM o VRAM</td><td>7B a 8B</td><td>Entre 30 y 50 tokens por segundo con GPU; solo con procesador, menos de 10, lo que resulta lento</td></tr>
+<tr><td><strong>16 GB</strong> de RAM o VRAM</td><td>13B a 20B con contexto corto o medio (unos 14B si es largo)</td><td>El punto ideal para el día a día (gpt-oss-20b ocupa 14 GB); entre 20 y 40 tokens por segundo con GPU</td></tr>
+<tr><td><strong>24 GB</strong> de VRAM (RTX 3090 o 4090)</td><td>Hasta 32B</td><td>Casi lo mejor que puedes ejecutar en casa (Qwen3.8 27B: 18 GB; Gemma 4 31B: 20 GB); entre 15 y 30 tokens por segundo</td></tr>
+<tr><td><strong>48 GB o más</strong> (dos GPU de 24 GB o un Mac de 64 GB en adelante)</td><td>Hasta 70B, muy justo</td><td>La mayor calidad local, con contexto corto (Llama 3.1 70B en Q4_K_M pesa 43,1 GB); entre 8 y 15 tokens por segundo</td></tr>
+</tbody>
+</table>
+
+Toma las velocidades como orientación: suponen que el modelo se ejecuta en una GPU o en Apple Silicon, y cambian según el chip y el modelo. Para chatear sin impacientarte, la velocidad debería llegar a las dos cifras de tokens por segundo.
+
+<figure>
+  <BlogImage src="/blog/ia-local/ia-local-memoria-es.png" alt="Gráfico de barras con el tamaño de descarga en Ollama: Gemma 4 E2B 4,6 GB, E4B 6,6 GB, 12B 8,0 GB, gpt-oss-20b 14 GB, Gemma 4 26B A4B de 16 a 19 GB, Qwen3.8 27B 18 GB, Gemma 4 31B 20 GB, Qwen3.6 35B-A3B 23 GB y gpt-oss-120b 65 GB, con líneas en 8, 12, 16 y 24 GB de memoria." w="1240" h="835" sizes="(min-width: 768px) 768px, 100vw" className="w-full h-auto rounded-2xl border border-[var(--surface-warm-border)]" />
+  <figcaption className="mt-3 text-center text-sm text-gray-500">Cómo encajan los modelos abiertos actuales en los niveles de memoria habituales. Tamaños de la biblioteca de Ollama, comprobados el 10 de diciembre de 2026.</figcaption>
+</figure>
+
+### Capacidad antes que potencia, y qué pasa sin GPU
+
+Con un modelo grande, una RTX 3090 antigua de 24 GB gana a una RTX 4080 más nueva de 16 GB, porque en sus 24 GB el modelo entra entero.
+
+¿Sin tarjeta gráfica dedicada? Los modelos pequeños funcionan con el procesador, aunque un 7B solo genera aproximadamente entre 3 y 8 tokens por segundo. Vale para una tarea en segundo plano, no para una conversación fluida.
+
+## Ollama, LM Studio y compañía: cuál elegir
+
+Muchas aplicaciones prometen lo mismo, y ahí es donde la gente se atasca. Elige según lo que necesites: un motor ligero con una API sobre la que desarrollar, o un programa de escritorio completo en el que todo se hace con clics.
+
+<table>
+<thead>
+<tr><th>Programa</th><th>Interfaz</th><th>Para quién</th><th>Qué conviene saber</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>Ollama</strong></td><td>Terminal y API, más una app sencilla para macOS y Windows</td><td>Desarrolladores que quieren un modelo detrás de una API</td><td>Un comando para instalar y ejecutar; ofrece por defecto un endpoint compatible con la API de OpenAI</td></tr>
+<tr><td><strong>LM Studio</strong></td><td>App de escritorio</td><td>Principiantes que prefieren hacer clic</td><td>Busca y descarga modelos desde la propia app; el uso local entra en el plan gratuito</td></tr>
+<tr><td><strong>Jan</strong></td><td>App de escritorio</td><td>Quien pone la privacidad por delante</td><td>Código abierto, funciona sin conexión, con una ventana al estilo ChatGPT</td></tr>
+<tr><td><strong>GPT4All</strong></td><td>App de escritorio</td><td>Quien tiene un equipo antiguo o modesto</td><td>Su última versión en GitHub (v3.10.0) es de febrero de 2025, y los modelos nuevos pueden no cargar. Para ellos, mejor Jan o LM Studio</td></tr>
+<tr><td><strong>llama.cpp</strong></td><td>Terminal (es un motor)</td><td>Quien quiere controlarlo todo</td><td>La base de muchas otras herramientas. Ollama lo usa para los modelos GGUF y, en Apple Silicon, ejecuta con MLX los modelos compatibles</td></tr>
+</tbody>
+</table>
+
+La página de descarga de LM Studio ofrece ahora también LM Studio Bionic, su aplicación de agente. Para chatear con un modelo en tu equipo, la que buscas es LM Studio a secas.
+
+Hay otras dos herramientas que se mencionan mucho, aunque no son el punto de partida. Open WebUI añade a Ollama una interfaz de chat en el navegador. vLLM es un motor pensado para dar servicio con un mismo modelo a muchas personas a la vez, algo muy distinto de usarlo tú solo en tu equipo.
+
+**Nuestro consejo si dudas:** instala Ollama si te manejas con la terminal o quieres usarlo desde tu propio código (su app ya basta para chatear), y LM Studio si prefieres no ver una línea de comandos. Los dos son gratis, ejecutan los mismos modelos y puedes cambiar más adelante sin perder nada.
+
+Si lo que más te importa es no dejar rastro, Jan está pensado para funcionar sin conexión desde el primer momento.
+
+## Cuantización y GGUF: cómo leer los nombres de los modelos
+
+Vas a descargar un modelo y te encuentras con varias versiones etiquetadas como Q2_K, Q4_K_M, Q5_K_M o Q8_0. Es el paso en el que más gente se bloquea, aunque es más sencillo de lo que parece.
+
+Son niveles de **cuantización**. Los pesos de un modelo se guardan en origen con 16 bits cada uno; cuantizar es redondearlos a menos bits para que el archivo ocupe menos y el modelo responda más rápido.
+
+Con Q4_K_M la memoria baja alrededor de un 70 % frente a los 16 bits (en Llama 3.1 8B, de 14,96 a 4,58 GiB). En la medición original de llama.cpp con un modelo de 7B, la perplejidad (una medida de error: cuanto más baja, mejor) subió solo un 0,9 %. Ese equilibrio es lo que permite que un modelo de 8.000 millones de parámetros quepa en un portátil.
+
+**GGUF** es el formato habitual de esos archivos cuantizados, el que usan Ollama, LM Studio, llama.cpp y Jan. Cuando busques un modelo en [Hugging Face](https://huggingface.co/), elige su versión GGUF.
+
+### Qué versión descargar
+
+- **Q4_K_M**, casi siempre. Es el equilibrio que da por bueno todo el mundo.
+- **Q5_K_M o Q6_K** si te sobra memoria y quieres un poco más de calidad.
+- **Q2 y Q3**, solo para meter un modelo donde no cabe: la pérdida de calidad se nota a simple vista.
+
+El panorama de modelos abiertos cambia cada mes, pero la regla se mantiene: elige una familia, el tamaño que quepa y el archivo Q4_K_M. Para comparar opciones tienes nuestra selección de [los mejores LLM de código abierto](https://geotoolbox.ai/blog/best-open-source-llms) y el repaso a [los modelos de IA chinos](https://geotoolbox.ai/blog/chinese-ai-models-compared), donde están Qwen y DeepSeek.
+
+## Qué modelo descargar ahora mismo
+
+En diciembre de 2026, tres familias cubren bien los equipos domésticos de hasta 24 GB, y sus fichas indican licencia Apache 2.0: Gemma 4 de Google, Qwen de Alibaba y gpt-oss de OpenAI. Los tamaños son los de descarga en Ollama. Y si un modelo roza tu límite, recuerda que también necesita sitio para el contexto.
+
+<table>
+<thead>
+<tr><th>Modelo</th><th>Descarga</th><th>Memoria</th><th>Para qué sirve</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>Gemma 4 E4B</strong> (<code>gemma4:e4b</code>)</td><td>6,6 GB</td><td>8 GB</td><td>Chat diario en un equipo pequeño; entiende imágenes</td></tr>
+<tr><td><strong>Gemma 4 12B</strong></td><td>8,0 GB</td><td>12 GB</td><td>Un salto de calidad, con 256k de contexto</td></tr>
+<tr><td><strong>gpt-oss-20b</strong></td><td>14 GB</td><td>16 GB</td><td>Razonamiento y uso de herramientas; OpenAI indica que funciona con 16 GB</td></tr>
+<tr><td><strong>Qwen3.8 27B</strong> (<code>qwen3.8</code>)</td><td>18 GB</td><td>24 GB</td><td>Uso general y programación con agentes; entiende imágenes</td></tr>
+<tr><td><strong>Gemma 4 31B</strong></td><td>20 GB</td><td>24 GB</td><td>El Gemma 4 denso más grande, con 256k de contexto</td></tr>
+</tbody>
+</table>
+
+Los 6,6 GB de E4B corresponden a la versión Q4_K_M. En un Mac con Apple Silicon, Ollama usa MLX en los modelos compatibles, y la versión MLX de E4B ocupa 9,5 GB; no hemos comprobado qué versión descarga un Mac con la etiqueta `gemma4:e4b`.
+
+### Otros nombres que vas a ver
+
+- **Gemma 4 26B A4B** activa en cada token solo 3.800 millones de sus 25.200 millones de parámetros. Genera más rápido de lo que su tamaño sugiere, pero los 16 a 19 GB tienen que caber enteros.
+- **Muse Glimmer 30B** es el modelo abierto más reciente de Meta en este tamaño (no es un Llama). Tiene licencia Apache 2.0, pesa 18 GB en Ollama y entra en 24 GB.
+- **Inkling 2 Mini**, del 20 de noviembre de 2026, ocupa de 19 a 20 GB, aunque su creador recomienda 32 GB.
+- **Qwen4-35B-A3B**, de principios de diciembre, pesa entre 36 y 37 GB en Ollama. Unsloth propone empezar con su propia versión de 4 bits en una gráfica o un Mac de 24 GB, dejando en el SSD la tabla de n-gramas del modelo (son sus cifras, no las hemos probado).
+- **Mistral y DeepSeek** ya no son la primera opción: sus últimos modelos grandes, Mistral Large 4 y DeepSeek V4.1 Flash, están pensados para servidores.
+
+### ¿Cuál escribe mejor en español?
+
+La clasificación en español de [EuroEval](https://euroeval.com/leaderboards/spanish), consultada el 10 de diciembre de 2026, da una pista. EuroEval agrupa los modelos por niveles (los empates comparten nivel y cuanto más bajo, mejor):
+
+<table>
+<thead>
+<tr><th>Modelo</th><th>Nivel en español</th></tr>
+</thead>
+<tbody>
+<tr><td>Qwen3.8 27B</td><td>4</td></tr>
+<tr><td>Gemma 4 31B</td><td>6</td></tr>
+<tr><td>gpt-oss-20b (razonamiento medio)</td><td>12</td></tr>
+<tr><td>Gemma 4 12B</td><td>13</td></tr>
+<tr><td>Gemma 4 E4B</td><td>16</td></tr>
+</tbody>
+</table>
+
+Ojo: EuroEval mide los modelos tal como se publican, no los archivos de 4 bits que vas a ejecutar. Antes de quedarte con uno, pásale cinco tareas tuyas en español.
+
+¿Y ALIA o Salamandra, los modelos públicos del Barcelona Supercomputing Center? Hoy no son la mejor opción para empezar: el propio BSC desaconseja usarlos con Ollama, y en esa clasificación Salamandra 7B rinde peor que Gemma 4 E4B.
+
+## Cómo instalar una IA en local en 15 minutos
+
+Con Ollama el proceso es corto, y casi todo el tiempo se va en la descarga del modelo.
+
+1. **Instala Ollama.** En `ollama.com/download` tienes un comando de una línea para macOS, Linux o PowerShell en Windows, y un instalador clásico si lo prefieres. Ollama queda funcionando en segundo plano y añade el comando `ollama` a tu terminal.
+2. **Descarga y ejecuta un modelo.** Escribe `ollama run gemma4`. La primera vez, Ollama descarga el modelo y después abre un chat en la propia terminal. Puedes cambiar `gemma4` por cualquier modelo de la biblioteca de Ollama.
+3. **Pregunta algo.** Escribe y pulsa Enter. Ya tienes un modelo de lenguaje respondiéndote desde tu máquina, sin cuenta y sin internet.
+
+¿Vas justo, con 8 GB? Para una primera prueba sin sorpresas, usa `gemma4:e2b`. Su versión Q4_K_M ocupa 4,6 GB, aunque la guía de inicio de Ollama habla de una descarga de unos 7,2 GB y recomienda 8 GB disponibles de VRAM o de memoria unificada. Cuando te funcione, en una gráfica de 8 GB ya puedes pasar a E4B.
+
+<figure>
+  <BlogImage src="/blog/ia-local/ia-local-flujo-datos-es.png" alt="Flujo de datos de una IA local: tu prompt pasa al programa, que carga el modelo en la memoria de tu equipo, y la respuesta vuelve a tu pantalla sin que nada se envíe a la nube." w="1240" h="594" sizes="(min-width: 768px) 768px, 100vw" className="w-full h-auto rounded-2xl border border-[var(--surface-warm-border)]" />
+  <figcaption className="mt-3 text-center text-sm text-gray-500">Con un modelo local, todo el recorrido se queda en tu equipo.</figcaption>
+</figure>
+
+### ¿Prefieres una ventana en vez de la terminal?
+
+La app de Ollama para macOS y Windows permite chatear y arrastrar archivos de texto o PDF para preguntar sobre ellos, y LM Studio trae su propio chat con documentos. Si quieres una interfaz en el navegador, con historial, conecta Open WebUI a Ollama.
+
+<Callout type="tip">
+Las descargas pesan. Un modelo pequeño ocupa unos pocos gigas, uno de 30B puede pasar de veinte, y el archivo de un 70B, por sí solo, puede superar los 40 GB. Usa un SSD y deja espacio libre. Con `ollama list` ves lo que tienes y con `ollama rm <modelo>` borras lo que ya no uses.
+</Callout>
+
+## Usa tu modelo local para programar
+
+Ollama y LM Studio ofrecen en tu equipo una **API compatible con la de OpenAI**. Casi cualquier herramienta que sepa hablar con OpenAI puede hablar con tu modelo si le cambias la dirección.
+
+En Ollama esa dirección es `http://localhost:11434/v1`. La petición no sale de tu equipo y la clave de API no se comprueba: sirve cualquier texto.
+
+En un editor que admita un proveedor compatible con OpenAI, los pasos son tres:
+
+1. Añade un proveedor de modelos.
+2. Pon como URL base la dirección local.
+3. Elige un modelo que ya hayas descargado. Las fichas de Qwen3.8 27B y Qwen3.6 35B-A3B incluyen resultados de programación con agentes.
+
+Si pensabas en Continue, la opción abierta de siempre, debes saber que ya no se mantiene: su repositorio quedó en solo lectura y Cursor compró el proyecto.
+
+El camino más corto hoy es `ollama launch`, que deja configuradas herramientas como [Claude Code](https://geotoolbox.ai/blog/what-is-claude-code), OpenCode o Codex con un modelo local, sin variables ni archivos de configuración. Si buscas más alternativas, mantenemos una lista de [herramientas de código abierto para Claude Code](https://geotoolbox.ai/blog/claude-code-open-source-tools).
+
+### Claude Code con Ollama: la trampa que te hace perder una hora
+
+Claude Code habla el formato de mensajes de Anthropic, no el de OpenAI, así que no usa la dirección `/v1`. Ollama tiene otro endpoint, compatible con Anthropic, y lo más fácil es dejar que él mismo lo conecte todo:
+
+```bash
+ollama launch claude
+```
+
+La <a href="https://docs.ollama.com/integrations/claude-code" rel="nofollow noopener noreferrer" target="_blank">documentación de Ollama para Claude Code</a> recomienda un contexto de 64k o más. Si prefieres configurarlo a mano, exporta estas variables (la URL va sin `/v1`, el token admite cualquier valor y la clave queda vacía) y añádelas a tu perfil de shell para que se mantengan:
+
+```bash
+export ANTHROPIC_BASE_URL=http://localhost:11434
+export ANTHROPIC_AUTH_TOKEN=ollama
+export ANTHROPIC_API_KEY=""
+```
+
+Atención a un detalle: los ajustes propios de Claude Code pueden imponerse a esas variables. Si allí ya hay una URL base o una credencial, cámbiala y comprueba la conexión con `/status`.
+
+No esperes magia. Un modelo local de 7B a 32B no es un modelo puntero. Sirve para autocompletar, escribir código repetitivo y trabajar con repositorios que no puedes subir a la nube, y, una vez pagado el equipo, no pagas nada por token. Tómalo como un segundo asistente para lo privado o lo que haces sin conexión.
+
+## ¿Por qué va tan lenta tu IA local? Cómo arreglarlo
+
+La queja más común es la velocidad, y casi nunca la culpa es de una GPU floja: lo normal es que una parte del modelo se haya ido a la RAM, mucho más lenta, sin avisarte. No hace falta cambiar de hardware: basta con que el modelo quepa.
+
+Se diagnostica con un comando. Ejecuta `ollama ps` con el modelo cargado y mira la columna `PROCESSOR`: si todo va bien, verás el 100 % en la GPU. Si aparece un reparto entre CPU y GPU, una parte del modelo está en la RAM del sistema; si pone solo CPU, está entero ahí. En cualquiera de los dos casos:
+
+- **Elige un modelo o una cuantización más pequeños** para que entre completo.
+- **Baja la longitud de contexto**, con el control deslizante de la app de Ollama o con la variable `OLLAMA_CONTEXT_LENGTH`. Junto con [ajustes como la temperatura](https://geotoolbox.ai/blog/ai-temperature), es una de las principales opciones que tienes a tu alcance.
+- **Mantén el modelo cargado** para que no se recargue en cada petición.
+
+Como referencia, por encima de unos 15 tokens por segundo el chat resulta fluido y por debajo de 5 se hace desesperante. Si un modelo de 7B a 32B que debería caber va a menos de 10 en una buena GPU, casi seguro que una parte está en la RAM. Los de la clase 70B son lentos de por sí.
+
+### Si la GPU no se usa en Windows
+
+El error clásico, sobre todo con WSL2, es instalar los controladores de NVIDIA **dentro** de WSL2. Eso rompe el acceso a la tarjeta: el controlador de Windows ya da ese acceso a WSL2, y no hace falta un segundo.
+
+En AMD, el soporte con ROCm está menos maduro que el de NVIDIA. Si te peleas con AMD o con WSL, un Mac con Apple Silicon es, con diferencia, el camino más tranquilo.
+
+### Por qué «olvida» lo que le dijiste
+
+Ollama arranca con 4.096 tokens de contexto si tienes menos de 24 GiB de VRAM (32k entre 24 y 48 GiB y 256k a partir de 48 GiB), y por eso un modelo local parece olvidar antes que ChatGPT. Puedes ampliarlo con el control de la app, con `OLLAMA_CONTEXT_LENGTH` o con el parámetro `num_ctx` en la API nativa o en un Modelfile. La API compatible con OpenAI no permite cambiarlo.
+
+Ampliarlo tiene un precio: más memoria y menos velocidad. De ahí el **precipicio del contexto**: un modelo que va perfecto en una charla corta puede quedarse sin memoria cuando pegas un documento largo.
+
+En la tabla de memoria, el tope de 32B supone contextos cortos o medios, y el de 70B, solo cortos. Si el modelo falla únicamente con textos largos, recorta el texto o deja más memoria libre.
+
+## ¿Vale la pena una IA local?
+
+Sí, si quieres proteger tu privacidad, trabajar sin conexión, quitarte de encima tareas repetitivas a gran escala o aprender cómo funcionan estos sistemas. No, si lo que quieres es un sustituto barato de un modelo puntero para tus tareas más difíciles.
+
+### Cuánto cuesta en España
+
+Si ya tienes una buena GPU o un Mac con mucha memoria, usar un modelo local no te cuesta más que la luz, y con un uso intenso pronto sale más barato que pagar una API por token.
+
+La luz, en cifras: para un hogar que consume entre 2.500 y 4.999 kWh al año, [Eurostat](https://ec.europa.eu/eurostat/databrowser/view/nrg_pc_204/default/table) sitúa el precio medio en España en 0,2509 € por kWh con impuestos (primer semestre de 2026; tu tarifa puede ser otra). Con una gráfica de 180 W, como la RTX 5060 Ti, a pleno rendimiento:
+
+- Una hora cuesta unos 4,5 céntimos.
+- Dos horas al día durante un mes son 10,8 kWh, unos 2,70 €.
+
+Es solo la gráfica; el resto del PC también consume.
+
+¿Y comprar una gráfica para esto? El 10 de diciembre de 2026, una INNO3D RTX 5060 Ti de 16 GB costaba 899,99 € en PcComponentes. Es un pago único que solo le gana a una [suscripción a ChatGPT o a su API](https://geotoolbox.ai/blog/chatgpt-pricing) si le das mucho uso. Para algo ocasional, la nube sale más barata. Compra hardware por privacidad y control, no para ahorrar.
+
+### Privacidad y datos de clientes: qué dicen la AEPD y el RGPD
+
+Donde el modelo local gana sin discusión es en lo que no deberías mandar a un proveedor (archivos confidenciales de clientes, código propio, cualquier cosa que tu empresa prohíba pegar en la nube) y en las tareas que tienes que hacer sin internet.
+
+Para tu uso personal, la AEPD va en la misma línea: su [decálogo para usuarios de asistentes de IA](https://www.aepd.es/guias/decalogo-usuarios-asistentes-agentes-ia.pdf), del 27 de octubre de 2026, aconseja dar prioridad a los que procesen tus datos «en tu propio dispositivo», sin enviarlos a servidores externos. Es un consejo para personas usuarias, no una norma para empresas, y un modelo local lo cumple.
+
+Eso no te saca del RGPD. Si tratas datos personales de clientes o empleados, la norma se sigue aplicando aunque el modelo se ejecute en tu PC. La excepción para particulares solo cubre las [actividades exclusivamente personales o domésticas](https://www.boe.es/buscar/doc.php?id=DOUE-L-2016-80807) (artículo 2.2.c).
+
+### Si trabajas en marketing o SEO
+
+Los modelos abiertos que caben en un portátil coinciden cada vez más con los que responden preguntas sobre marcas en los buscadores con IA. Ejecutar uno es una forma barata de ver cómo leen y resumen tu contenido.
+
+## Preguntas frecuentes
+
+### ¿Cuánta RAM necesito para una IA local?
+
+Con unos 8 GB (de VRAM en un PC, de memoria unificada en un Mac) mueves modelos de 7B a 8B, con 16 GB llegas a unos 20B y a partir de 24 GB entran los de 27B a 31B; la tabla del apartado sobre qué PC necesitas detalla cada nivel.
+
+### ¿Hace falta tarjeta gráfica?
+
+No, aunque ayuda mucho: solo con el procesador, un modelo pequeño genera aproximadamente entre 3 y 8 tokens por segundo, suficiente para tareas en segundo plano y lento para chatear, como vimos en el apartado sobre qué PC necesitas.
+
+### ¿Qué portátil sirve para ejecutar un LLM en local?
+
+Cualquier portátil con 16 GB de memoria puede ejecutar, como mínimo, modelos útiles de 7B a 8B, y los MacBook con Apple Silicon van especialmente bien gracias a la memoria unificada que explicamos más arriba.
+
+### ¿Con qué modelo empiezo?
+
+Guíate por tu memoria, no por el número de versión más alto: Gemma 4 E4B en una gráfica de 8 GB, gpt-oss-20b con 16 GB y Qwen3.8 27B con 24 GB. Este último es, además, una buena opción para programar.
+
+En un Mac de 8 GB quédate con modelos pequeños y empieza por `gemma4:e2b`, con la salvedad que vimos al instalarlo: Ollama recomienda 8 GB disponibles. Cuando uno funcione, prueba un tamaño mayor de la misma familia.
+
+## Por dónde seguir
+
+La forma más rápida de entender un modelo local es ejecutarlo. Instala Ollama o LM Studio, descarga uno que quepa en tu memoria y dale hoy una tarea de verdad. En un cuarto de hora sabrás más de sus límites que leyendo tablas de resultados.
+
+Después, si tienes un sitio web, la pregunta natural es otra: ¿pueden los asistentes de IA encontrarlo y citarlo? Para eso existe geotoolbox. Empieza por comprobar con nuestro [verificador gratuito de rastreadores de IA](https://geotoolbox.ai/tools/ai-crawler-checker) si pueden entrar en tus páginas.
+
+## Fuentes
+
+- Ollama: guía de inicio, longitud de contexto, preguntas frecuentes y compatibilidad con la API de OpenAI, consultadas el 10 de diciembre de 2026 - `docs.ollama.com/quickstart`, `docs.ollama.com/context-length`, `docs.ollama.com/faq`, `docs.ollama.com/api/openai-compatibility`
+- Ollama: integración con Claude Code - `docs.ollama.com/integrations/claude-code`
+- Ollama: biblioteca de modelos y descarga - `ollama.com/library`, `ollama.com/download`
+- Ollama: anuncio de la app de escritorio, 30 de julio de 2025 - `ollama.com/blog/new-app`
+- LM Studio, descarga y precios - `lmstudio.ai/download`, `lmstudio.ai/pricing`
+- Jan - `github.com/janhq/jan`
+- GPT4All, versión v3.10.0 del 25 de febrero de 2025 - `github.com/nomic-ai/gpt4all/releases`
+- llama.cpp: cuantización y medición de las variantes K - `github.com/ggml-org/llama.cpp/pull/1684`, `github.com/ggml-org/llama.cpp/blob/master/tools/quantize/README.md`
+- Ollama, versión v0.40.0 (soporte de MLX) - `github.com/ollama/ollama/releases/tag/v0.40.0`
+- NVIDIA, guía de CUDA en WSL - `docs.nvidia.com/cuda/wsl-user-guide/index.html`
+- Continue, repositorio sin mantenimiento y anuncio de la compra por Cursor - `github.com/continuedev/continue`, `continue.dev`
+- Open WebUI y vLLM - `docs.openwebui.com`, `github.com/vllm-project/vllm`
+- Fichas de modelos en Hugging Face: Gemma 4, Qwen3.8 27B, gpt-oss-20b, Muse Glimmer 30B, Inkling 2 Mini - `huggingface.co/google/gemma-4-31B-it`, `huggingface.co/google/gemma-4-26B-A4B-it`, `huggingface.co/Qwen/Qwen3.8-27B`, `huggingface.co/openai/gpt-oss-20b`, `huggingface.co/meta-models/Muse-Glimmer-30B`, `huggingface.co/thinkingmachines/Inkling-2-Mini`
+- Unsloth, guía de Qwen4 - `unsloth.ai/docs/models/qwen4`
+- Salamandra 7B instruct, ficha del Barcelona Supercomputing Center - `huggingface.co/BSC-LT/salamandra-7b-instruct-2606`
+- EuroEval, clasificación en español, consultada el 10 de diciembre de 2026 - `euroeval.com/leaderboards/spanish`
+- Eurostat, precios de la electricidad para hogares (nrg_pc_204), primer semestre de 2026 - `ec.europa.eu/eurostat/databrowser/view/nrg_pc_204/default/table`
+- NVIDIA, especificaciones de la familia RTX 5060 - `nvidia.com/es-es/geforce/graphics-cards/50-series/rtx-5060-family/`
+- PcComponentes, INNO3D RTX 5060 Ti Twin X2 16 GB, precio del 10 de diciembre de 2026 - `pccomponentes.com/tarjeta-grafica-inno3d-geforce-rtx-5060-ti-twin-x2-16gb-gddr7-reflex-2-rtx-ai-dlss4`
+- AEPD, Asistentes y agentes de IA: decálogo para personas usuarias, 27 de octubre de 2026 - `aepd.es/guias/decalogo-usuarios-asistentes-agentes-ia.pdf`
+- Reglamento (UE) 2016/679 (RGPD), BOE - `boe.es/buscar/doc.php?id=DOUE-L-2016-80807`
