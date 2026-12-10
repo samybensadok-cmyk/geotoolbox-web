@@ -76,14 +76,14 @@ function retiredGlossaryResponse(request: NextRequest): NextResponse | undefined
 }
 
 function retiredBlogResponse(request: NextRequest): NextResponse | undefined {
-  const { pathname } = request.nextUrl
-  const isMd = pathname.endsWith(".md")
-  const key = pathname.replace(/\.md$/, "").replace(/\/+$/, "")
+  const trimmed = request.nextUrl.pathname.replace(/\/+$/, "")
+  const isMd = trimmed.endsWith(".md")
+  const key = trimmed.replace(/\.md$/, "")
   if (!RETIRED_BLOG_PATHS.has(key)) return
   const loc = /^\/(fr|de|es)\//.exec(key)?.[1] ?? "en"
   const localePrefix = loc === "en" ? "" : `/${loc}`
   const blog = new URL(`${localePrefix}/blog`, request.url).toString()
-  const wantsHtml = !isMd && (request.headers.get("accept") ?? "").includes("text/html")
+  const wantsHtml = !isMd && !prefersNonHtml(request.headers.get("accept"))
   if (wantsHtml) {
     const copy: Record<string, { title: string; body: string }> = {
       fr: {
@@ -104,10 +104,15 @@ function retiredBlogResponse(request: NextRequest): NextResponse | undefined {
       },
     }
     const c = copy[loc] ?? copy.en
-    const html = `<!doctype html><html lang="${loc}"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>410 Gone</title><style>body{font-family:system-ui,sans-serif;max-width:40rem;margin:4rem auto;padding:0 1rem;color:#111}a{color:#1d4ed8}</style></head><body><h1>${c.title}</h1><p>${c.body}</p></body></html>`
+    const html = `<!doctype html><html lang="${loc}"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>${c.title}</title><style>body{font-family:system-ui,sans-serif;max-width:40rem;margin:4rem auto;padding:0 1rem;color:#111}a{color:#1d4ed8}</style></head><body><h1>${c.title}</h1><p>${c.body}</p></body></html>`
     return new NextResponse(html, {
       status: 410,
-      headers: { "content-type": "text/html; charset=utf-8", "cache-control": "public, max-age=3600", vary: "Accept" },
+      headers: {
+        "content-type": "text/html; charset=utf-8",
+        "cache-control": "public, max-age=3600",
+        "x-robots-tag": "noindex",
+        vary: "Accept",
+      },
     })
   }
   const md = [
@@ -122,7 +127,12 @@ function retiredBlogResponse(request: NextRequest): NextResponse | undefined {
   ].join("\n")
   return new NextResponse(md, {
     status: 410,
-    headers: { "content-type": "text/markdown; charset=utf-8", "cache-control": "public, max-age=3600", vary: "Accept" },
+    headers: {
+      "content-type": "text/markdown; charset=utf-8",
+      "cache-control": "public, max-age=3600",
+      "x-robots-tag": "noindex",
+      vary: "Accept",
+    },
   })
 }
 
