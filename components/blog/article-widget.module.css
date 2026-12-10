@@ -84,6 +84,9 @@
 }
 .open:hover { text-decoration-color: #0a0b0a; background: rgba(205, 255, 0, 0.55); }
 .body { padding: 18px; }
+/* The article's global `.prose ul/ol` (disc + 1.5em indent, app/globals.css) leaks into the widget:
+   `not-prose` only stops the typography plugin. No widget list wants a marker (2026-12-10). */
+.light .body :is(ul, ol) { list-style: none; padding-left: 0; }
 /* The widget's own outer card sits flush in the panel: one frame, not a box in a box. */
 .body > div > :first-child { border: 0; box-shadow: none; padding: 0; background: transparent; }
 /* Widgets hard-code Tailwind text-white on the heading under a result; on the light panel it must be ink. */
