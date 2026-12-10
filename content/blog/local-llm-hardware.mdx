@@ -27,7 +27,6 @@ Memory (VRAM on a GPU) decides which models load, and bandwidth decides inferenc
   <figcaption className="mt-3 text-center text-sm text-gray-500">Specs from NVIDIA, AMD, Apple, GMKtec and NVIDIA DGX Spark pages; US prices read December 4, 2026.</figcaption>
 </figure>
 
-
 Prices are what US stores listed on December 4, 2026, from a US connection. Treat them as a snapshot.
 
 <table>
@@ -59,7 +58,6 @@ Count about 0.6GB per billion parameters for a model at 4-bit quantization, then
   <figcaption className="mt-3 text-center text-sm text-gray-500">Approximate 4-bit weight sizes; KV cache from our own test on a 16GB M1 Pro MacBook Pro.</figcaption>
 </figure>
 
-
 <table>
 <thead>
 <tr><th>Model size (4-bit quantization)</th><th>Weights alone</th><th>Memory to buy</th><th>Hardware that fits</th></tr>
@@ -90,21 +88,20 @@ If you are new to quantization and file formats, start with our guide to [runnin
 
 Pick the card by VRAM first. For most buyers the best GPU for local LLMs is still NVIDIA, because every local inference tool supports CUDA first, but AMD and Intel now sell 32GB cards for less.
 
-<AffiliateDisclosure>
-  Retailer links in this guide go through our redirect and may earn us a commission. We have not tested any of these devices; our only test machine is a 16GB M1 Pro MacBook Pro.
-</AffiliateDisclosure>
+<Callout>
+  We have not tested any of these devices; our only test machine is a 16GB M1 Pro MacBook Pro.
+</Callout>
 
 ### NVIDIA RTX 5090: Fastest Card for Models up to 32GB
 
 The RTX 5090 is the fastest consumer card for models that fit in its 32GB of VRAM. Its 1,792 GB/s of bandwidth is about twice a used RTX 3090's, which roughly doubles decode speed on the same model.
 
-On December 4, 2026, the cheapest in-stock 5090 cards at <a href="/go/newegg-rtx-5090?ref=local-llm-hardware" target="_blank" rel="sponsored nofollow noopener noreferrer">Newegg</a> started at $6,999.99.
+On December 4, 2026, the cheapest in-stock 5090 cards at <a href="https://www.newegg.com/p/pl?d=rtx+5090" target="_blank" rel="nofollow noopener noreferrer">Newegg</a> started at $6,999.99.
 
 <figure className="not-prose my-6">
   <BlogImage src="/blog/local-llm-hardware/newegg-rtx-5090-us-price.png" alt="Newegg US search results for RTX 5090 with a Los Angeles 90013 delivery address, showing an MSI Ventus 3X OC at $6,999.99 and a Gigabyte Gaming OC at $7,099.99. Captured logged out from a US connection on December 4, 2026." w="1160" h="1183" sizes="(min-width: 768px) 680px, 100vw" className="mx-auto w-full max-w-[680px] h-auto rounded-2xl border border-[var(--surface-warm-border)]" />
   <figcaption className="mt-3 text-center text-sm text-gray-500">Newegg US search, logged out, US connection, captured December 4, 2026.</figcaption>
 </figure>
-
 
 At that price, the watch-out is capacity. A 70B model at 4-bit quantization does not fit, and 32GB leaves little room for long contexts on 32B models. Budget a 1,000W-class power supply too: NVIDIA rates the card at 575W total graphics power (TGP).
 
@@ -119,12 +116,11 @@ A used RTX 3090 still gives you 24GB of fast VRAM for well under the price of a 
   <figcaption className="mt-3 text-center text-sm text-gray-500">GPU Dojo RTX 3090 page, logged out, US connection, captured December 4, 2026.</figcaption>
 </figure>
 
-
 The risks are the usual used-GPU ones: no warranty, worn fans and thermal pads, and cards that spent years mining. Two 3090s in a multi-GPU build give you 48GB for a 70B model at short contexts, but you need a motherboard with two PCIe slots, a case and a power supply that take both.
 
 ### RTX 5060 Ti 16GB: The Budget Entry Point
 
-The RTX 5060 Ti is the cheapest new 16GB NVIDIA card, enough VRAM for 8B to 14B models. On December 4 it started at <a href="/go/newegg-rtx-5060-ti-16gb?ref=local-llm-hardware" target="_blank" rel="sponsored nofollow noopener noreferrer">$789.99 at Newegg</a>.
+The RTX 5060 Ti is the cheapest new 16GB NVIDIA card, enough VRAM for 8B to 14B models. On December 4 it started at <a href="https://www.newegg.com/p/pl?d=rtx+5060+ti+16gb" target="_blank" rel="nofollow noopener noreferrer">$789.99 at Newegg</a>.
 
 Its 448 GB/s is less than half a 3090's, and 16GB stops short of 27B models without offloading part of the model to system RAM. Buy the 16GB version only: the 8GB card cannot hold a 14B model at 4-bit.
 
@@ -135,10 +131,9 @@ The RTX 5070 Ti and RTX 5080 also carry 16GB of GDDR7 VRAM, at 896 GB/s and 960 
   <figcaption className="mt-3 text-center text-sm text-gray-500">Newegg US search, logged out, US connection, captured December 4, 2026.</figcaption>
 </figure>
 
-
 ### AMD Radeon AI PRO R9700 or Intel Arc Pro B70: 32GB Without NVIDIA
 
-The Radeon AI PRO R9700 gives you 32GB for less than an RTX 5090. Newegg listed it from <a href="/go/newegg-radeon-r9700?ref=local-llm-hardware" target="_blank" rel="sponsored nofollow noopener noreferrer">$1,999.99</a> on December 4, and its 32GB of VRAM keeps a 27B model fully on the card.
+The Radeon AI PRO R9700 gives you 32GB for less than an RTX 5090. Newegg listed it from <a href="https://www.newegg.com/p/pl?d=radeon+ai+pro+r9700" target="_blank" rel="nofollow noopener noreferrer">$1,999.99</a> on December 4, and its 32GB of VRAM keeps a 27B model fully on the card.
 
 In Back2Gaming's tests on Linux with ROCm 7.2.4, it generated 31.7 tokens per second on a 27B model in llama.cpp, ahead of an RTX 5070 Ti at 30.3, which had to offload part of that model from its 16GB; on a 9B model the 5070 Ti was 49% faster.
 
@@ -146,7 +141,6 @@ In Back2Gaming's tests on Linux with ROCm 7.2.4, it generated 31.7 tokens per se
   <BlogImage src="/blog/local-llm-hardware/newegg-radeon-ai-pro-r9700-us-price.png" alt="Newegg US search results for Radeon AI PRO R9700 delivering to Los Angeles 90013, with Gigabyte AI TOP and ASRock Creator 32GB cards at $1,999.99. Captured logged out from a US connection on December 4, 2026." w="1160" h="1846" sizes="(min-width: 768px) 680px, 100vw" className="mx-auto w-full max-w-[680px] h-auto rounded-2xl border border-[var(--surface-warm-border)]" />
   <figcaption className="mt-3 text-center text-sm text-gray-500">Newegg US search, logged out, US connection, captured December 4, 2026.</figcaption>
 </figure>
-
 
 Intel's Arc Pro B70 also has 32GB, at 608 GB/s. It no longer sells near its list price: on October 27 the cheapest B70 sold directly by a US store was $1,499.99 at Micro Center, and Newegg marketplace listings ran up to $2,399, per Notebookcheck, against a $949 list price.
 
@@ -180,7 +174,6 @@ On Apple's US store on December 4:
   <figcaption className="mt-3 text-center text-sm text-gray-500">Apple Store US configurator, logged out, US connection, captured December 4, 2026.</figcaption>
 </figure>
 
-
 ### Mac Studio M5 Max 128GB: Big Models, Fast Decode
 
 The 128GB Mac Studio M5 Max is the configuration to buy for local AI. It cost $5,099 on Apple's US store on December 4, with a 40-core GPU and 614 GB/s. Past 128GB, the M5 Ultra Mac Studio offers 256GB or 512GB; its base 96GB build started at $5,499.
@@ -192,18 +185,16 @@ The watch-outs: macOS gives the GPU about 75 percent of memory by default (about
   <figcaption className="mt-3 text-center text-sm text-gray-500">Apple Store US configurator, logged out, US connection, captured December 4, 2026.</figcaption>
 </figure>
 
-
 That bandwidth makes it the fastest 128GB machine on this list at generating answers. Our [Mac Studio M5 Max guide](https://geotoolbox.ai/blog/mac-studio-m5-max-local-ai) covers it in depth.
 
 ### Ryzen AI Max+ 395 Mini PCs: The Cheapest 128GB
 
-For 128GB of shared memory at the lowest price, a Ryzen AI Max+ 395 (AMD "Strix Halo") machine is the best mini PC for AI. GMKtec listed its EVO-X2 with 128GB and 1TB of SSD storage at <a href="/go/gmktec-evo-x2?ref=local-llm-hardware" target="_blank" rel="sponsored nofollow noopener noreferrer">$3,499.99</a> on December 4, down from a $3,999.99 list price.
+For 128GB of shared memory at the lowest price, a Ryzen AI Max+ 395 (AMD "Strix Halo") machine is the best mini PC for AI. GMKtec listed its EVO-X2 with 128GB and 1TB of SSD storage at <a href="https://www.gmktec.com/products/amd-ryzen%E2%84%A2-ai-max-395-evo-x2-ai-mini-pc" target="_blank" rel="nofollow noopener noreferrer">$3,499.99</a> on December 4, down from a $3,999.99 list price.
 
 <figure className="not-prose my-6">
   <BlogImage src="/blog/local-llm-hardware/gmktec-evo-x2-128gb-us-price.png" alt="GMKtec store page for the EVO-X2 Ryzen AI Max+ 395 mini PC with 128GB RAM and a 1TB SSD selected, US plug, at $3,499.99 against a $3,999.99 list price. Captured logged out from a US connection on December 4, 2026." w="1160" h="1301" sizes="(min-width: 768px) 680px, 100vw" className="mx-auto w-full max-w-[680px] h-auto rounded-2xl border border-[var(--surface-warm-border)]" />
   <figcaption className="mt-3 text-center text-sm text-gray-500">GMKtec store, logged out, US connection, captured December 4, 2026.</figcaption>
 </figure>
-
 
 At 256 GB/s it suits mixture-of-experts models best. [ComputingForGeeks' roundup of published benchmarks](https://computingforgeeks.com/dgx-spark-vs-strix-halo-vs-mac-studio/) puts gpt-oss-120b at about 50 tokens per second on these boxes.
 
@@ -217,7 +208,6 @@ NVIDIA's own US store listed the 128GB DGX Spark at $6,950 on December 4, the pr
   <BlogImage src="/blog/local-llm-hardware/nvidia-dgx-spark-marketplace-price.png" alt="NVIDIA's US marketplace page for the DGX Spark listing 128GB of unified memory and a 4TB SSD at $6,950.00. Captured logged out from a US connection on December 4, 2026." w="1160" h="1021" sizes="(min-width: 768px) 680px, 100vw" className="mx-auto w-full max-w-[680px] h-auto rounded-2xl border border-[var(--surface-warm-border)]" />
   <figcaption className="mt-3 text-center text-sm text-gray-500">NVIDIA marketplace US, logged out, US connection, captured December 4, 2026.</figcaption>
 </figure>
-
 
 You pay for the software and the prompt speed. The Spark runs the same CUDA stack as NVIDIA's data center GPUs, and the benchmarks ComputingForGeeks compiled show it reading prompts about five times faster than Strix Halo. That gap matters most when a team or several agents share one home server.
 
@@ -302,14 +292,12 @@ If the model does the job, buy for its size.
   <figcaption className="mt-3 text-center text-sm text-gray-500">US prices read December 4, 2026.</figcaption>
 </figure>
 
-
 Prices are the second reason to slow down. Memory costs rose all year, and hardware prices show it:
 
 <figure className="not-prose my-6">
   <BlogImage src="/blog/local-llm-hardware/gpu-msrp-vs-street-price-december-2026.png" alt="Bar chart of launch price against US price on December 4, 2026: RTX 5090 $1,999 vs $6,999.99, DGX Spark 128GB $3,999 vs $6,950, Mac mini M5 Pro 24GB base $1,699 vs $1,699." w="1100" h="704" sizes="(min-width: 768px) 768px, 100vw" className="w-full h-auto rounded-2xl border border-[var(--surface-warm-border)]" />
   <figcaption className="mt-3 text-center text-sm text-gray-500">Launch prices from NVIDIA, Tom's Hardware and Apple; US prices read December 4, 2026.</figcaption>
 </figure>
-
 
 Waiting for new GPUs is a gamble. NVIDIA has not confirmed an RTX 50 Super refresh; a June Benchlife report, relayed by Club386, put one at CES 2027 with 24GB versions of the 5070 Ti and 5080. Tom's Hardware reported in February that the RTX 60 series will likely debut in 2028.
 
