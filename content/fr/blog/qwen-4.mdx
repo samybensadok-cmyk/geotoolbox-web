@@ -195,7 +195,7 @@ Les poids d'une version limitée au texte sont aussi en libre téléchargement s
 <tr><td>Licence</td><td>Apache 2.0</td></tr>
 <tr><td>Paramètres</td><td>35 milliards, dont 3 milliards actifs par token, plus 20 milliards d'embeddings N-gram</td></tr>
 <tr><td>Fenêtre de contexte</td><td>1 048 576 tokens</td></tr>
-<tr><td>Poids</td><td>BF16 et FP8 par Alibaba ; versions GGUF par ggml-org</td></tr>
+<tr><td>Poids</td><td>BF16 et FP8 par Alibaba ; versions GGUF par ggml-org et Unsloth</td></tr>
 <tr><td>API Alibaba</td><td><code>qwen4-35b-a3b</code>, 0,06 $ / 0,36 $ par million de tokens (International)</td></tr>
 <tr><td>Intelligence Index</td><td>25 (Artificial Analysis)</td></tr>
 </tbody>
@@ -209,9 +209,29 @@ Quant au Max, Alibaba a déjà ouvert un modèle de ce rang : les poids d'une ve
 
 ### Peut-on faire tourner Qwen4-35B-A3B en local ?
 
-Oui. Dès le premier jour, il fonctionnait avec Transformers, llama.cpp, vLLM et SGLang, et des versions MLX existaient pour les Mac à puce Apple.
+**Oui. Pour une version 4 bits, prévoyez 24 Go : Unsloth, qui publie des versions compressées du modèle, conseille de commencer avec une carte graphique de 24 Go ou un Mac doté de 24 Go de mémoire unifiée.** Des versions plus légères conviennent à des machines plus modestes. Ces chiffres sont ceux d'Unsloth, nous ne les avons pas testés.
 
-Prévoyez de la place : la version GGUF quantifiée en 4 bits pèse environ 33 Go. Pour un serveur, les guides de déploiement de Hugging Face font tourner la version BF16 sur un GPU NVIDIA H200 et la version FP8 sur un H100 de 80 Go. Ce sont des exemples, pas une configuration minimale.
+Côté logiciels, Transformers, llama.cpp, vLLM et SGLang prenaient le modèle en charge dès le premier jour, avec des versions MLX pour les Mac à puce Apple.
+
+<table>
+<thead><tr><th>Votre machine</th><th>Version GGUF d'Unsloth à essayer</th><th>Téléchargement</th></tr></thead>
+<tbody>
+<tr><td>Carte graphique de 24 Go (RTX 4090, RX 7900 XTX) ou Mac de 24 Go</td><td>4 bits (UD-IQ4_XS)</td><td>32 Go</td></tr>
+<tr><td>Carte graphique de 16 Go, par exemple une RTX 5080</td><td>2 bits, ou 3 bits avec une partie en RAM</td><td>23 à 31 Go</td></tr>
+<tr><td>18 Go de mémoire au total</td><td>3 bits (UD-IQ3_XXS), avec un contexte court</td><td>29 Go</td></tr>
+</tbody>
+</table>
+
+Les fichiers à télécharger pèsent plus lourd que la mémoire nécessaire, car la table n-gram du modèle peut rester sur le SSD. L'application de bureau d'Unsloth s'en charge ; avec llama.cpp, ajoutez `--load-mode mmap --lazy-mode on -ot per_layer_token_embd=CPU`. Avec ce réglage, comptez 21 à 25 Go en 4 bits, en additionnant RAM et VRAM, ou en mémoire unifiée sur Mac.
+
+Les autres solutions ont leurs propres tailles :
+
+- **Ollama :** `ollama run qwen4:35b-a3b` télécharge 36 à 37 Go. Sa page n'indique pas la mémoire nécessaire.
+- **MLX sur Mac :** la version MLX 4 bits d'Unsloth (34 Go de poids) tourne avec 24 Go dans son application de bureau, selon Unsloth. Lors du test d'Unsloth avec la bibliothèque MLX sur un M5 Max de 128 Go, elle a atteint un pic de 35 à 36 Go et généré 69 à 75 tokens par seconde (prompts de 512 à 4 096 tokens).
+- **ggml-org pour llama.cpp :** les fichiers Q4_K_M totalisent environ 33 Go.
+- **Serveur :** les exemples de Hugging Face font tourner la version BF16 sur un GPU NVIDIA H200 et la version FP8 sur un H100 de 80 Go. Ce n'est pas une configuration minimale.
+
+Avec Ollama, augmentez la taille du contexte avant de coder ou de lancer un agent. Sous 48 Gio de VRAM, il est par défaut de 4k ou 32k tokens, alors que ces usages en demandent au moins 64 000 selon la documentation : `OLLAMA_CONTEXT_LENGTH=64000 ollama serve`. Un contexte plus long consomme plus de mémoire.
 
 ### Et en français ?
 
@@ -297,6 +317,9 @@ Tout dépend de la tâche. Au 8 décembre 2026, Vals classe Qwen4-Max 18e sur 55
 - Fiche Qwen4 Max (tarifs du cache) - QwenCloud (Alibaba), consulté le 10 décembre 2026 - `qwencloud.com/models/qwen4-max`
 - Fiches Qwen4-35B-A3B, Qwen3.8-Flash-Next et Qwen3.8-2.4T-A95B - Hugging Face - `huggingface.co/Qwen`
 - Welcome Qwen 4 (billet de lancement de Qwen4-35B-A3B) - Hugging Face, 4 décembre 2026 - `huggingface.co/blog/qwen4`
+- Qwen4 35B-A3B: How to Run Locally (mémoire nécessaire, mesure MLX) - Unsloth, consulté le 10 décembre 2026 - `unsloth.ai/docs/models/qwen4`
+- Listes des fichiers GGUF de Qwen4-35B-A3B et fiche du modèle MLX d'Unsloth - Hugging Face, consulté le 10 décembre 2026 - `huggingface.co/unsloth/Qwen4-35B-A3B-GGUF`, `huggingface.co/unsloth/Qwen4-35B-A3B-MLX-4bit`, `huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF`
+- Page qwen4 de la bibliothèque et documentation sur la longueur de contexte - Ollama, consulté le 10 décembre 2026 - `ollama.com/library/qwen4`, `docs.ollama.com/context-length`
 - Ticket n° 15, qualité des réponses hors anglais - GitHub QwenLM/Qwen4, ouvert le 4 décembre 2026 - `github.com/QwenLM/Qwen4/issues/15`
 - Les questions-réponses de la CNIL sur l'utilisation d'un système d'IA générative - CNIL, 18 juillet 2024 - `cnil.fr/fr/les-questions-reponses-de-la-cnil-sur-lutilisation-dun-systeme-dia-generative`
 - Analyse d'impact des transferts de données (guide AITD) - CNIL, 9 juillet 2025 - `cnil.fr/fr/analyse-dimpact-des-transferts-des-donnees-la-cnil-publie-la-version-finale-de-son-guide-aitd`

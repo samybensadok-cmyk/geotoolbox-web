@@ -19,7 +19,7 @@ Qwen 4 kommt in Etappen. Alibaba hat Qwen4-Max am 16. November 2026 regulär fre
 - **Qwen4-Max ist seit dem 16. November 2026 verfügbar:** 2,4 Billionen Parameter, davon 71 Milliarden aktiv pro Token, ein Kontextfenster von einer Million Token und keine offenen Gewichte.
 - Die API kostet am International-Endpunkt 1,50 US-Dollar pro Million Eingabe-Token und 4,50 US-Dollar pro Million Ausgabe-Token, 25 % weniger als Qwen3.8-Max.
 - In unabhängigen Messungen landet Qwen4-Max im Vals Index mit 61,66 % auf Platz 15 von 47, gleichauf mit MiniMax-M4; im Intelligence Index von Artificial Analysis kommt es auf 43 Punkte und liegt hinter MiniMax-M4 und Kimi K3.1 Pro (je 47).
-- Die Gewichte von Qwen4-35B-A3B stehen seit dem 4. Dezember 2026 unter Apache 2.0 frei zur Verfügung: 35 Milliarden Parameter, davon 3 Milliarden aktiv, als 4-Bit-Download rund 33 GB.
+- Die Gewichte von Qwen4-35B-A3B stehen seit dem 4. Dezember 2026 unter Apache 2.0 frei zur Verfügung: 35 Milliarden Parameter, davon 3 Milliarden aktiv, als 4-Bit-Version laut Unsloth schon mit einer 24-GB-Grafikkarte nutzbar.
 - In der Region Frankfurt bietet Alibaba beide Qwen-4-Modelle nur im Global-Scope an, und laut Dokumentation kann die Inferenz dort auch in Festlandchina laufen. Wer personenbezogene Daten verarbeitet, sollte das in der DSGVO-Prüfung berücksichtigen.
 
 ## Was ist Qwen 4?
@@ -169,17 +169,41 @@ Kostenlos ist die API nur über das Startkontingent. Die Liste nennt 1 Million G
 <tr><td>Lizenz</td><td>Apache 2.0</td></tr>
 <tr><td>Parameter</td><td>35 Milliarden, davon 3 Milliarden aktiv pro Token, dazu 20 Milliarden N-Gram-Embedding</td></tr>
 <tr><td>Kontextfenster</td><td>1.048.576 Token</td></tr>
-<tr><td>Gewichte</td><td>BF16 und FP8 von Alibaba, GGUF-Versionen von ggml-org</td></tr>
+<tr><td>Gewichte</td><td>BF16 und FP8 von Alibaba, GGUF-Versionen von ggml-org und Unsloth</td></tr>
 <tr><td>Alibaba-API</td><td><code>qwen4-35b-a3b</code>, 0,06 $ / 0,36 $ pro 1 Million Token (International)</td></tr>
 <tr><td>Intelligence Index</td><td>25 (Artificial Analysis)</td></tr>
 </tbody>
 </table>
 
-Die technischen Daten stammen aus der offiziellen [Modellkarte von Qwen4-35B-A3B](https://huggingface.co/Qwen/Qwen4-35B-A3B), der Preis aus Alibabas Preisliste. Laut dem [Launch-Beitrag von Hugging Face](https://huggingface.co/blog/qwen4) läuft das Modell vom ersten Tag an mit Transformers, llama.cpp, vLLM und SGLang, dazu gibt es MLX-Versionen für Apple Silicon. In den Beispielkonfigurationen dort läuft der BF16-Checkpoint auf einer NVIDIA H200 und der FP8-Checkpoint auf einer H100 mit 80 GB. Der Download der 4-Bit-GGUF-Version ist rund 33 GB groß.
+Die technischen Daten stammen aus der offiziellen [Modellkarte von Qwen4-35B-A3B](https://huggingface.co/Qwen/Qwen4-35B-A3B), der Preis aus Alibabas Preisliste. Laut dem [Launch-Beitrag von Hugging Face](https://huggingface.co/blog/qwen4) läuft das Modell vom ersten Tag an mit Transformers, llama.cpp, vLLM und SGLang, dazu gibt es MLX-Versionen für Apple Silicon.
 
 [Artificial Analysis](https://artificialanalysis.ai/models/qwen4-35b-a3b) vergibt 25 Punkte, deutlich mehr als der Median von 11 für Modelle mit offenen Gewichten und 4 bis 40 Milliarden Parametern, aber weit unter den 43 von Qwen4-Max. Wie es sich neben anderen Modellen mit offenen Gewichten schlägt, zeigt unser Überblick der [besten Open-Source-LLMs](https://geotoolbox.ai/blog/best-open-source-llms).
 
 Ein Max-Modell hat Alibaba schon einmal geöffnet: Die reinen Text-Gewichte von Qwen3.8-Max kamen wenige Tage nach dem API-Start auf Hugging Face, unter einer eigenen Lizenz. Die Ankündigung von Qwen4-Max stellt nichts Vergleichbares in Aussicht. Warum es auf die Lizenz ankommt, erklärt unser Ratgeber zu [Open Weights und Open Source](https://geotoolbox.ai/blog/open-weights-vs-open-source).
+
+### Auf welchem PC oder Mac läuft Qwen4-35B-A3B?
+
+**Für eine 4-Bit-Version solltest du 24 GB einplanen: Unsloth, ein Anbieter komprimierter Versionen des Modells, empfiehlt zum Einstieg eine Grafikkarte mit 24 GB oder einen Mac mit 24 GB Unified Memory.** Kleinere Versionen laufen auf kleinerer Hardware. Die Angaben stammen von Unsloth, selbst getestet haben wir sie nicht.
+
+<table>
+<thead><tr><th>Deine Hardware</th><th>GGUF-Version von Unsloth</th><th>Download</th></tr></thead>
+<tbody>
+<tr><td>Grafikkarte mit 24 GB (RTX 4090, RX 7900 XTX) oder Mac mit 24 GB</td><td>4 Bit (UD-IQ4_XS)</td><td>32 GB</td></tr>
+<tr><td>Grafikkarte mit 16 GB, etwa RTX 5080</td><td>2 Bit, oder 3 Bit mit Auslagerung in den RAM</td><td>23 bis 31 GB</td></tr>
+<tr><td>18 GB Speicher insgesamt</td><td>3 Bit (UD-IQ3_XXS), mit kurzem Kontext</td><td>29 GB</td></tr>
+</tbody>
+</table>
+
+Die Downloads sind größer als der Speicherbedarf, weil die N-Gram-Tabelle des Modells auf der SSD bleiben kann. Unsloths Desktop-App macht das automatisch, bei llama.cpp ergänzt du `--load-mode mmap --lazy-mode on -ot per_layer_token_embd=CPU`. So brauchen die 4-Bit-Versionen 21 bis 25 GB aus RAM und Grafikspeicher zusammen oder aus dem Unified Memory eines Mac.
+
+Für andere Wege gelten andere Größen:
+
+- **Ollama:** `ollama run qwen4:35b-a3b` lädt 36 bis 37 GB herunter. Einen Speicherbedarf nennt die Bibliotheksseite nicht.
+- **MLX auf dem Mac:** Unsloths 4-Bit-Version für MLX (34 GB Gewichte) läuft laut Unsloth in der Desktop-App mit 24 GB. In Unsloths Test mit der MLX-Bibliothek auf einem M5 Max mit 128 GB belegte sie in der Spitze 35 bis 36 GB und erzeugte 69 bis 75 Token pro Sekunde (Prompts von 512 bis 4.096 Token).
+- **ggml-org für llama.cpp:** Die Q4_K_M-Dateien sind zusammen rund 33 GB groß.
+- **Server:** In den Beispielen von Hugging Face läuft der BF16-Checkpoint auf einer NVIDIA H200 und der FP8-Checkpoint auf einer H100 mit 80 GB. Mindestanforderungen sind das nicht.
+
+Nutzt du Ollama zum Programmieren oder für Agenten, vergrößere zuerst den Kontext. Unter 48 GiB Grafikspeicher sind nur 4k oder 32k Token voreingestellt. Laut Dokumentation brauchen solche Aufgaben mindestens 64.000: `OLLAMA_CONTEXT_LENGTH=64000 ollama serve`. Ein längerer Kontext braucht mehr Speicher. Die Einrichtung erklärt unser Ratgeber zu [lokaler KI](https://geotoolbox.ai/blog/run-llm-locally).
 
 ## Qwen 4 in Deutschland nutzen: Frankfurt, DSGVO und Self-Hosting
 
@@ -239,6 +263,9 @@ Das hängt von der Aufgabe ab. [Vals führt Qwen4-Max](https://www.vals.ai/model
 - Qwen: Qwen4 Max Anbieter und Durchsatz - OpenRouter, abgerufen am 10. Dezember 2026 - `openrouter.ai/qwen/qwen4-max`
 - Modellkarten von Qwen4-35B-A3B, Qwen3.8-Flash-Next und Qwen3.8-2.4T-A95B - Hugging Face - `huggingface.co/Qwen`
 - Welcome Qwen 4: Launch-Beitrag zu Qwen4-35B-A3B - Hugging Face, 4. Dezember 2026 - `huggingface.co/blog/qwen4`
+- Qwen4 35B-A3B: How to Run Locally (Speicherbedarf, MLX-Messung) - Unsloth, abgerufen am 10. Dezember 2026 - `unsloth.ai/docs/models/qwen4`
+- Dateilisten der GGUF-Versionen von Qwen4-35B-A3B und MLX-Modellkarte von Unsloth - Hugging Face, abgerufen am 10. Dezember 2026 - `huggingface.co/unsloth/Qwen4-35B-A3B-GGUF`, `huggingface.co/unsloth/Qwen4-35B-A3B-MLX-4bit`, `huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF`
+- Bibliotheksseite zu qwen4 und Dokumentation zur Kontextlänge - Ollama, abgerufen am 10. Dezember 2026 - `ollama.com/library/qwen4`, `docs.ollama.com/context-length`
 - Kosten pro Aufgabe von GPT-6.2 Sol - Artificial Analysis, abgerufen am 18. November 2026 - `artificialanalysis.ai/models/gpt-6-2-sol`
 - Preisseiten von GPT-6.1 Sol, Kimi K3.1 Pro und Claude Opus 5.5 - OpenAI, Moonshot AI, Anthropic, abgerufen am 16. November 2026 - `developers.openai.com/api/docs/models/gpt-6.1-sol`, `platform.kimi.ai/docs/pricing/chat`, `platform.claude.com/docs/en/about-claude/pricing`
 - Angemessenheitsbeschlüsse - Europäische Kommission - `commission.europa.eu/law/law-topic/data-protection/international-dimension-data-protection/adequacy-decisions_en`
