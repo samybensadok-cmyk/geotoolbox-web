@@ -29,7 +29,7 @@ export const TOPICS: Topic[] = [
       "claude-vs-copilot", "github-copilot", "copilot",
       "gemini-flash-vs-flash-lite", "kimi-k3-vs-claude", "llm-comparison", "best-ai-model", "llm-rankings",
       "claude-models-compared", "sonnet-vs-opus", "perplexity-vs-claude", "claude-vs-perplexity",
-      "semrush-vs-ahrefs", "seo-tools", "okf-vs-rag",
+      "semrush-vs-ahrefs", "seo-tools", "okf-vs-rag", "ollama-vs-lm-studio",
       "ai seo agency", "geo agency", "generative engine optimization", "seo-agency", "saas seo agency",
     ],
   },
