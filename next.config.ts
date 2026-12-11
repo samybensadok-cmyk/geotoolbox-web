@@ -61,6 +61,7 @@ const nextConfig: NextConfig = {
       { source: "/affiliate-disclosure", destination: "/review-methodology", permanent: true },
       { source: "/affiliate-disclosure.md", destination: "/review-methodology", permanent: true },
       { source: "/:locale(fr|de|es)/affiliate-disclosure", destination: "/review-methodology", permanent: true },
+      { source: "/:locale(fr|de|es)/affiliate-disclosure.md", destination: "/review-methodology", permanent: true },
       // ES: retargeted geo-seo → que-es-geo (better head term "que es geo", KD16/1,060). 2026-08-13.
       { source: "/es/blog/geo-seo", destination: "/es/blog/que-es-geo", permanent: true },
       // The glossary index was retired 2026-09-19 (see lib/glossary-redirects.ts). This URL was

@@ -63,5 +63,7 @@ export const GO_REDIRECTS: Record<string, string> = {
 }
 
 export function getGoRedirect(slug: string): string | undefined {
-  return GO_REDIRECTS[slug.toLowerCase()]
+  const key = slug.toLowerCase()
+  // Own keys only: "/go/constructor" must 404, not resolve to Object.prototype.
+  return Object.hasOwn(GO_REDIRECTS, key) ? GO_REDIRECTS[key] : undefined
 }
