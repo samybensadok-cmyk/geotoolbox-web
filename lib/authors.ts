@@ -46,7 +46,6 @@ export const authors: Record<string, Author> = {
     ],
     links: [
       { label: "LinkedIn", href: "https://www.linkedin.com/in/samy-ben-sadok-senior-seo/" },
-      { label: "Hire me", href: "https://en.malt.fr/profile/samybensadok" },
       // Kept in Person.sameAs for E-E-A-T, but not shown as a visible link.
       { label: "Semrush", href: "https://www.semrush.com/blog/user/171920913/", hidden: true },
     ],

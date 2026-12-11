@@ -58,7 +58,7 @@ export const siteConfig = {
   // geocaching/GIS/geodetics meanings in search. Restore a handle here only
   // after claiming one we control.
   //
-  // The FOUNDER's profiles (LinkedIn, Malt, Semrush) are not Organization
+  // The FOUNDER's profiles (LinkedIn, Semrush) are not Organization
   // identity — they live on the Person node via lib/authors.ts.
   links: {
     github: "https://github.com/samybensadok-cmyk/geotoolbox-web",
