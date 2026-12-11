@@ -29,8 +29,8 @@ export default function ReviewMethodologyPage() {
           <h2 className="text-lg font-semibold text-gray-900">What we do before publishing a review</h2>
           <ul className="mt-2 list-disc pl-5 space-y-1">
             <li>
-              <strong className="text-gray-900">We use the tool.</strong> Every tool we review gets a
-              real account (trial or paid) and a real task — a benchmark query set, a live page to
+              <strong className="text-gray-900">We use the tool.</strong> Every tool we review in depth
+              gets a real account (trial or paid) and a real task — a benchmark query set, a live page to
               optimize, an outreach campaign, or an export we can inspect.
             </li>
             <li>
@@ -62,7 +62,7 @@ export default function ReviewMethodologyPage() {
           <h2 className="text-lg font-semibold text-gray-900">How the articles are written</h2>
           <p className="mt-2">
             This site&apos;s blog is written by AI pipelines we built. Original articles are
-            researched, drafted and fact-checked by a 14-phase Claude skill; editions in other
+            researched, drafted and fact-checked by a 14-phase AI skill; editions in other
             languages are adapted from them by a separate localization skill. Reviewers from other AI
             model families check both before they are published.
           </p>
