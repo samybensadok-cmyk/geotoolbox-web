@@ -2,12 +2,8 @@
  * ComparisonTable — the designed, responsive, clickable "at a glance" table for
  * listicles. Replaces the static by-job PNG: crisp on every screen, encodes the
  * decisive column as status chips (Included / Add-on / None / Built in), puts a
- * CTA pill only on rows we monetize, highlights our own tool, and collapses to
+ * CTA pill only on rows with a link, highlights our own tool, and collapses to
  * cards on mobile. The PNG can't do any of that.
- *
- * Like AffiliatePicks and VerdictBox, this sets rel="sponsored nofollow noopener
- * noreferrer" + builds ?ref itself on affiliate rows, so a glance table can't
- * ship an untagged link or a missing rel.
  *
  * IMPORTANT — plain STRING props only in MDX. next-mdx-remote/rsc strips JSX
  * *expression* attributes ({...}) before render, so `rows` is a quoted string.
@@ -19,15 +15,13 @@
  * - status ∈ ok | addon | none | ours  → chip color + auto label (localized).
  *   `ours` also highlights the row, accents the name, and adds an "Our tool" tag.
  * - statusNote: the small grey detail under the chip ("$99/mo per domain"); "" = none.
- * - goSlug: affiliate `/go/<slug>` slug → href `/go/<slug>?ref=<refBase>-<slug>`,
- *   opened in a new tab with the sponsored rel. A value starting with "/" is used
- *   verbatim as an internal link (e.g. `/pricing` for our own tool, no ?ref, same
- *   tab, no sponsored rel). Empty goSlug → no button (renders a muted "—").
+ * - goSlug: an internal path starting with "/" (e.g. `/pricing` for our own tool),
+ *   used verbatim as a same-tab link. Any other value, or empty, renders no
+ *   button (a muted "—"). The blog has no affiliate links since 2026-12-11.
  * - ctaLabel: button text; empty → "<Visit> <name>" in the row's locale.
  * - priceSub: small second line under the price ("$117.33 annual"); "" = none.
  *
  *   <ComparisonTable
- *     refBase="ahrefs-alternatives-glance"
  *     rows="Semrush | Broadest all-in-one | $139/mo | $117.33 annual | addon | $99/mo per domain | semrush-seo ;; geotoolbox | AI / GEO visibility | $99/mo | $79 annual | ours | + checks crawler access | /pricing | Try geotoolbox ;; Majestic | Backlinks on a budget | $49.99/mo | | none | | |"
  *   />
  *
@@ -40,34 +34,30 @@ const CHROME = {
     tool: "Tool", job: "Best job", price: "Entry price", vis: "AI-search visibility",
     ok: "Included", addon: "Add-on", none: "None", builtin: "Built in",
     visit: "Visit", ours: "Our tool",
-    note: "Affiliate links may earn us a commission at no cost to you — it never changes the picks. Our own tool is labelled.",
   },
   es: {
     tool: "Herramienta", job: "Mejor trabajo", price: "Precio de entrada", vis: "Visibilidad en IA",
     ok: "Incluida", addon: "Módulo", none: "Ninguna", builtin: "Integrada",
     visit: "Ver", ours: "Nuestra",
-    note: "Los enlaces de afiliado pueden darnos una comisión sin coste para ti; nunca cambian la selección. Nuestra herramienta está señalada.",
   },
   fr: {
     tool: "Outil", job: "Idéal pour", price: "Prix d'entrée", vis: "Visibilité IA",
     ok: "Incluse", addon: "Module", none: "Aucune", builtin: "Intégrée",
     visit: "Voir", ours: "Le nôtre",
-    note: "Les liens affiliés peuvent nous rémunérer sans surcoût pour vous — cela ne change jamais la sélection. Notre outil est signalé.",
   },
   de: {
     tool: "Tool", job: "Beste Aufgabe", price: "Einstiegspreis", vis: "KI-Sichtbarkeit",
     ok: "Inklusive", addon: "Add-on", none: "Keine", builtin: "Eingebaut",
     visit: "Jetzt zu", ours: "Unser Tool",
-    note: "Affiliate-Links können uns eine Provision einbringen, ohne Mehrkosten für dich: Das ändert nie unsere Auswahl. Unser eigenes Tool ist gekennzeichnet.",
   },
 } as const
 
 type ComparisonTableProps = {
-  /** Affiliate ref prefix; affiliate rows link to /go/<slug>?ref=<refBase>-<slug>. */
-  refBase: string
+  /** Legacy prop from the affiliate era; ignored. */
+  refBase?: string
   /** One row per `;;` (or newline): name|job|price|priceSub|status|statusNote|goSlug|ctaLabel? */
   rows: string
-  /** Optional footer note; defaults to the locale disclosure. Pass "" to omit. */
+  /** Optional footer note; none by default. */
   note?: string
   /** Optional header for the status column; defaults to the locale "AI-search
    *  visibility". Override for pages whose last column is a different axis
@@ -114,11 +104,11 @@ function chipClasses(status: Status): string {
   }
 }
 
-export function ComparisonTable({ refBase, rows, note, visLabel, locale }: ComparisonTableProps) {
+export function ComparisonTable({ rows, note, visLabel, locale }: ComparisonTableProps) {
   const t = CHROME[locale as keyof typeof CHROME] ?? CHROME.en
   const data = parseRows(rows)
   if (data.length === 0) return null
-  const footer = note === undefined ? t.note : note
+  const footer = note ?? ""
   const visHeader = visLabel || t.vis
   const chipLabel = (s: Status) => (s === "ok" ? t.ok : s === "addon" ? t.addon : s === "ours" ? t.builtin : t.none)
 
@@ -130,14 +120,12 @@ export function ComparisonTable({ refBase, rows, note, visLabel, locale }: Compa
   )
 
   const Cta = ({ r }: { r: Row }) => {
-    if (!r.goSlug) return <span className="text-[12.5px] text-gray-500">—</span>
-    const affiliate = !r.goSlug.startsWith("/")
-    const href = affiliate ? `/go/${r.goSlug}?ref=${refBase}-${r.goSlug}` : r.goSlug
+    if (!r.goSlug || !r.goSlug.startsWith("/")) return <span className="text-[12.5px] text-gray-500">—</span>
+    const href = r.goSlug
     const label = r.ctaLabel || `${t.visit} ${r.name}`
     return (
       <a
         href={href}
-        {...(affiliate ? { target: "_blank", rel: "sponsored nofollow noopener noreferrer" } : {})}
         className="inline-flex items-center gap-1.5 rounded-full bg-accent-900 px-4 py-2 text-[13px] font-semibold text-white transition-all duration-200 hover:bg-accent-800 hover:shadow-lg hover:shadow-accent-900/25 active:translate-y-[1px] focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-600 focus-visible:ring-offset-2"
       >
         {label}

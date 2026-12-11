@@ -78,12 +78,6 @@ export type AnalyticsEvent =
   // path is the same for all three.
   | "book_call_click"
   | "service_buy_click"
-  // SG_AFFILIATE_CLICKS_V1 (2026-12-03): a reader clicked an affiliate redirect (/go/<slug>). NOT a key event.
-  // Fired by the same delegated listener (cta-click-tracker.tsx). Partner dashboards count every hit on the
-  // redirect, bots and link checkers included; this event only fires in a real browser that ran our JS and
-  // accepted analytics, so it is the human floor. The raw server-side count is the `go_click` log line in
-  // app/go/[slug]/route.ts. Params: slug, ref (the ?ref= placement tag, "" if none), placement, page_path.
-  | "affiliate_click"
   // SG_HOME_FILTER_AB_V1 (2026-11-30): the homepage's two engine filters (orbit + sources workbench). NOT key events.
   // A/B test: half of page views get a one-pass slideshow on top of the static hints (components/landing/v3/
   // engine-autoplay.tsx; assignment per page view, nothing stored on the device).

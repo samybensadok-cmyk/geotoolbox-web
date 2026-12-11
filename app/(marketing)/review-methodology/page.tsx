@@ -71,12 +71,8 @@ export default function ReviewMethodologyPage() {
         <section>
           <h2 className="text-lg font-semibold text-gray-900">Independence</h2>
           <p className="mt-2">
-            Some links are affiliate links — see our{" "}
-            <a href="/affiliate-disclosure" className="text-accent-700 underline hover:text-accent-800">
-              affiliate disclosure
-            </a>
-            . A commission never decides our verdict or ordering, and we include strong tools with no
-            affiliate program when they win, competitors of GEO Toolbox included. When GEO Toolbox
+            The blog has no affiliate links. We include strong tools when they win, competitors of
+            GEO Toolbox included. When GEO Toolbox
             belongs in a roundup, we label it as our own product and list it last. If we ever get
             something wrong, email{" "}
             <a href="mailto:samy@geotoolbox.ai" className="text-accent-700 underline hover:text-accent-800">

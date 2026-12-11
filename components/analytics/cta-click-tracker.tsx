@@ -22,25 +22,10 @@ import { trackEvent } from "@/lib/analytics"
  */
 
 const ITEM_RE = /^[a-z0-9_-]{1,32}$/
-// SG_AFFILIATE_CLICKS_V1 (2026-12-03): /go/<slug> affiliate redirects (see lib/analytics.ts `affiliate_click`).
-const GO_RE = /^\/go\/([a-z0-9-]{1,64})\/?$/i
-const REF_RE = /^[A-Za-z0-9._:-]{1,120}$/
 
-type Hit =
-  | { event: "book_call_click" | "service_buy_click"; item?: string }
-  | { event: "affiliate_click"; slug: string; ref: string }
-
-function classify(url: URL): Hit | null {
+function classify(url: URL): { event: "book_call_click" | "service_buy_click"; item?: string } | null {
   const host = url.hostname.toLowerCase()
   if (host === "calendly.com" || host.endsWith(".calendly.com")) return { event: "book_call_click" }
-
-  if (url.origin === window.location.origin) {
-    const go = GO_RE.exec(url.pathname)
-    if (go) {
-      const ref = url.searchParams.get("ref") ?? ""
-      return { event: "affiliate_click", slug: go[1].toLowerCase(), ref: REF_RE.test(ref) ? ref : "" }
-    }
-  }
 
   // Same-origin only: the checkout lives behind the Vercel rewrite /app/* -> backend.
   if (url.origin === window.location.origin && url.pathname.replace(/\/+$/, "") === "/app") {
@@ -56,21 +41,13 @@ export function CtaClickTracker() {
   useEffect(() => {
     const onClick = (e: MouseEvent) => {
       try {
-        // auxclick also fires for the right button; only a middle-click opens the link.
-        if (e.type === "auxclick" && e.button !== 1) return
         const el = e.target instanceof Element ? e.target : null
         const a = el?.closest("a[href]") as HTMLAnchorElement | null
         if (!a) return
         const url = new URL(a.href, window.location.href)
         const hit = classify(url)
         if (!hit) return
-        // Middle-click counts only for affiliate links, so book_call/service_buy keep their pre-12-03 definition.
-        if (e.type === "auxclick" && hit.event !== "affiliate_click") return
         const placement = a.closest("[data-cta-placement]")?.getAttribute("data-cta-placement") || "unlabelled"
-        if (hit.event === "affiliate_click") {
-          trackEvent("affiliate_click", { slug: hit.slug, ref: hit.ref, placement, page_path: window.location.pathname })
-          return
-        }
         const external = url.origin !== window.location.origin
         trackEvent(hit.event, {
           placement,
@@ -83,12 +60,7 @@ export function CtaClickTracker() {
       }
     }
     document.addEventListener("click", onClick, { capture: true, passive: true })
-    // Middle-click (open in a new tab) fires auxclick, not click.
-    document.addEventListener("auxclick", onClick, { capture: true, passive: true })
-    return () => {
-      document.removeEventListener("click", onClick, { capture: true })
-      document.removeEventListener("auxclick", onClick, { capture: true })
-    }
+    return () => document.removeEventListener("click", onClick, { capture: true })
   }, [])
 
   return null

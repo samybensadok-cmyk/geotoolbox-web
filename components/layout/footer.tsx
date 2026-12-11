@@ -105,7 +105,6 @@ export function Footer({
               {/* SG_LEGAL_V2: refund policy + legal notice (LCEN mentions légales) */}
               <li><Link href={L("/refund-policy")} className="text-sm text-gray-600 hover:text-gray-900 transition-colors">{footer?.refundPolicy ?? "Cancellation & Refunds"}</Link></li>
               <li><Link href={L("/legal")} className="text-sm text-gray-600 hover:text-gray-900 transition-colors">{footer?.legalNotice ?? "Legal Notice"}</Link></li>
-              <li><Link href={L("/affiliate-disclosure")} className="text-sm text-gray-600 hover:text-gray-900 transition-colors">{footer?.affiliateDisclosure ?? "Affiliate Disclosure"}</Link></li>
             </ul>
           </div>
         </div>

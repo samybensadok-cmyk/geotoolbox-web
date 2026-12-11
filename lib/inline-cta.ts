@@ -23,8 +23,7 @@ export type InlineCtaTarget =
  * these get a signup CTA (mid-article and end-block extras) instead of the
  * generic free-tool ask. Deliberately an explicit allowlist, not a slug
  * pattern: "grok-vs-claude" is a model comparison, not tool-shopping, and
- * pattern-matching "-vs-"/"best-" would hijack those. semrush-vs-ahrefs is
- * excluded on purpose — it monetizes via the affiliate route.
+ * pattern-matching "-vs-"/"best-" would hijack those.
  *
  * EN slugs ONLY. Localized twins resolve through `post.donorSlug` (see
  * `isCommercialIntentPost`), not through hand-maintained twin entries — the

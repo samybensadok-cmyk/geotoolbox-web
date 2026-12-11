@@ -213,7 +213,7 @@ export function articleSchema(post: {
 }
 
 /**
- * Review schema — product-review posts (e.g. /blog/semrush-review). Drives
+ * Review schema — product-review posts. Drives
  * review-star rich results on the SERP. Emitted alongside Article schema when
  * a post carries a `review:` frontmatter block. itemReviewed is a third-party
  * SoftwareApplication (never our own product — self-serving reviews are
