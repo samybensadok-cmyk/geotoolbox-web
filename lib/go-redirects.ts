@@ -21,7 +21,6 @@ export const GO_REDIRECTS: Record<string, string> = {
   instantly: "https://instantly.ai/",
   adsy: "https://adsy.com/",
   getfluence: "https://www.getfluence.com/",
-  postaga: "https://postaga.com/",
   smartlead: "https://www.smartlead.ai/",
   lemlist: "https://www.lemlist.com/",
   brand24: "https://brand24.com/",
