@@ -94,7 +94,8 @@ export function PlanPickerWidget() {
             <p className={s.plan}>{typo(r.plan)}</p>
             {r.price ? (
               <p className={s.priceRow}>
-                <span className={s.price}>{typo(r.price)}</span>
+                {/* Inner inline span: a flex item is blockified, so the marker must sit on an inline box to follow each line (wave 4b long prices). */}
+                <span className={s.price}><span className={s.priceText}>{typo(r.price)}</span></span>
                 {r.price2 && !r.price2Label && <span className={s.price2}>{typo(r.price2)}</span>}
               </p>
             ) : r.kind === "note" ? null : (

@@ -110,6 +110,11 @@ export const ARTICLE_WIDGETS: Record<string, ArticleWidgetPlacement> = {
   "chatgpt-pricing": { tool: "plan-picker", beforeHeading: "ChatGPT Free: What $0 Gets You (and the New Ads)" },
   "gemini-pricing": { tool: "plan-picker", beforeHeading: "Is Gemini Free? What the Free Tier Actually Gives You" },
   "grok-pricing": { tool: "plan-picker", beforeHeading: "Is Grok Free? What the Free Tier Actually Gives You" },
+  // Wave 4b (2026-12-11): right after each post's glance table, like wave 4.
+  "perplexity-pricing": { tool: "plan-picker", beforeHeading: "Is Perplexity Free? What You Get Without Paying" },
+  "copilot-pricing": { tool: "plan-picker", beforeHeading: "Is Microsoft Copilot Free? What the Free Tier Actually Gives You" },
+  "kimi-pricing": { tool: "plan-picker", beforeHeading: "What Each Kimi Plan Actually Includes" },
+  "deepseek-pricing": { tool: "plan-picker", beforeHeading: "Is DeepSeek Free? What the App Actually Gives You" },
 }
 
 /** Twin placements (wave 3, 2026-12-10): `<locale>/<slug>` -> the twin's own (translated) H2. A twin's
@@ -183,6 +188,17 @@ export const TWIN_WIDGET_HEADINGS: Record<string, string> = {
   "fr/abonnement-grok": "Grok est-il gratuit ? Ce que donne vraiment la formule gratuite",
   "es/precio-grok": "Precio de Grok en euros (España) y en dólares (Latinoamérica)",
   "de/grok-kosten": "Grok-Preise in Euro: Was xAI anzeigt und was in Deutschland dazukommen kann",
+  "fr/prix-perplexity": "Combien allez-vous vraiment payer en euros ?",
+  "es/precio-perplexity": "Por qué el precio aparece en dólares y cómo eliges euros",
+  "de/perplexity-kosten": "Was du in Deutschland wirklich zahlst: Dollar, MwSt. und Euro",
+  "fr/prix-copilot": "Microsoft Copilot est-il gratuit ? Ce que la formule gratuite offre vraiment",
+  "es/precio-copilot": "¿Microsoft Copilot es gratis? Lo que incluye la versión gratuita",
+  "de/copilot-kosten": "Ist Microsoft Copilot kostenlos? Was die Gratis-Version kann",
+  "fr/prix-kimi": "Ce que chaque formule Kimi contient vraiment",
+  "de/kimi-kosten": "Was jeder Kimi-Tarif enthält",
+  "fr/prix-deepseek": "DeepSeek est-il gratuit ? Ce que comprend l'app",
+  "es/precio-deepseek": "¿Es gratis DeepSeek? La app sí; la API, no",
+  "de/deepseek-kosten": "Ist DeepSeek kostenlos? Was die App wirklich bietet",
 }
 
 export function articleWidgetFor(post: Pick<Post, "slug" | "locale" | "donorSlug">): ArticleWidgetPlacement | undefined {
