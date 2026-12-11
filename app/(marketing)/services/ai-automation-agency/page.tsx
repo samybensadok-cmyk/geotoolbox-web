@@ -171,7 +171,7 @@ const faqs = [
   {
     question: "Why you and not a dev shop?",
     answer:
-      `Proof of work. I built geotoolbox.ai solo — scan engine, tracker, billing, admin — and the AI systems that run it: a 14-phase skill that has written all ${contentCounts.en + contentCounts.fr} of its published articles, plus the QA pipeline that reviews them. Dev shops show you a portfolio of other people's logos; I can show you the systems, running, on the site you're reading. Scope is deliberately narrow — I take on the builds I can personally lead, with a small senior team on delivery.`,
+      `Proof of work. I built geotoolbox.ai solo — scan engine, tracker, billing, admin — and the AI systems that run it: the 14-phase writing skill and its localization skill, which have written all ${contentCounts.totalArticles} of its published articles in four languages, plus the QA pipeline that reviews them. Dev shops show you a portfolio of other people's logos; I can show you the systems, running, on the site you're reading. Scope is deliberately narrow — I take on the builds I can personally lead, with a small senior team on delivery.`,
   },
 ]
 

@@ -158,7 +158,7 @@ export default async function SharedReportPage({ params }: { params: Promise<{ i
               <p className="mt-1 text-[13px] text-gray-500">{c.points_awarded} of {c.points_possible} core points · grade {c.grade}</p>
               {report.percentile && (
                 <p className="mt-1 text-[12px] text-gray-500">
-                  Better than <span className="font-semibold text-gray-700">{report.percentile.better_than_pct}%</span> of {report.percentile.sample_size.toLocaleString()} sites scanned
+                  <span className="font-semibold text-gray-700">{report.percentile.better_than_pct}%</span> of {report.percentile.sample_size.toLocaleString("en-US")} scanned sites scored lower.{c.pct === 100 && " Sites tied at 100% are not counted as lower."}
                 </p>
               )}
             </div>

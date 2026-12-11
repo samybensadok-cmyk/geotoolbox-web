@@ -1,0 +1,22 @@
+# Weekly heartbeat for the proof numbers shown on the home, about and service
+# pages. Fails (and GitHub emails the repo owner) when the oldest shown read
+# date is more than 35 days old, or when the check cannot read its inputs.
+# The 48h refresh workflow (update-proof-stats.yml) is still paused; this job
+# makes a stalled refresh loud instead of silent.
+name: Proof stats heartbeat
+on:
+  schedule:
+    - cron: "23 7 * * 1" # Mondays 07:23 UTC
+  workflow_dispatch: {}
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check proof-stats age
+        run: node scripts/check-proof-stats-age.mjs

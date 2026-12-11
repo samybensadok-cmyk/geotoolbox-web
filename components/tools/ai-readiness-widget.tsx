@@ -82,6 +82,7 @@ type ReadinessCopy = {
   betterThan: string
   pct: (p: number) => string
   sitesScanned: (n: string) => string
+  tieNote: string
   freeScoreLead: (free: number, total: number) => string
   freeScoreRest: (total: number) => string
   checksRun: (free: number, total: number) => string
@@ -135,9 +136,10 @@ const COPY: L10n<ReadinessCopy> = l10n<ReadinessCopy>({
     loadingNote: "Fetching robots.txt + sitemap and scoring 5 checks…",
     readinessFor: (h) => `AI-Readiness for ${h}`,
     corePoints: (a, p, g) => `${a} of ${p} core points · grade ${g}`,
-    betterThan: "Better than ",
+    betterThan: "",
     pct: (p) => `${p}%`,
-    sitesScanned: (n) => ` of ${n} sites scanned`,
+    sitesScanned: (n) => ` of ${n} scanned sites scored lower.`,
+    tieNote: " Sites tied at 100% are not counted as lower.",
     freeScoreLead: (f, t) => `Free score · ${f} of ${t} checks.`,
     freeScoreRest: (t) => `This covers the foundations. The full Agent Readiness scan runs all ${t}.`,
     checksRun: (f, t) => `${f} of ${t} readiness checks run`,
@@ -193,9 +195,10 @@ const COPY: L10n<ReadinessCopy> = l10n<ReadinessCopy>({
     loadingNote: "Récupération du robots.txt et du sitemap, calcul des 5 contrôles…",
     readinessFor: (h) => `AI-Readiness de ${h}`,
     corePoints: (a, p, g) => `${a} ${a > 1 ? "points essentiels" : "point essentiel"} sur ${p} · note ${g}`,
-    betterThan: "Mieux que ",
+    betterThan: "",
     pct: (p) => `${p} %`,
-    sitesScanned: (n) => ` des ${n} sites analysés`,
+    sitesScanned: (n) => ` des ${n} sites analysés ont un score plus bas.`,
+    tieNote: " Les sites à égalité à 100 % ne comptent pas comme plus bas.",
     freeScoreLead: (f, t) => `Score gratuit · ${f} contrôles sur ${t}.`,
     freeScoreRest: (t) => `Il couvre les fondamentaux. L'analyse complète Agent Readiness lance les ${t}.`,
     checksRun: (f, t) => `${f} contrôles sur ${t} effectués`,
@@ -251,9 +254,10 @@ const COPY: L10n<ReadinessCopy> = l10n<ReadinessCopy>({
     loadingNote: "Leyendo robots.txt y el sitemap, puntuando 5 comprobaciones…",
     readinessFor: (h) => `AI-Readiness de ${h}`,
     corePoints: (a, p, g) => `${a} de ${p} puntos principales · nota ${g}`,
-    betterThan: "Mejor que el ",
+    betterThan: "El ",
     pct: (p) => `${p} %`,
-    sitesScanned: (n) => ` de ${n} sitios analizados`,
+    sitesScanned: (n) => ` de los ${n} sitios analizados obtuvo una puntuación más baja.`,
+    tieNote: " Los sitios empatados al 100 % no cuentan como más bajos.",
     freeScoreLead: (f, t) => `Puntuación gratuita · ${f} de ${t} comprobaciones.`,
     freeScoreRest: (t) => `Esta puntuación cubre lo básico. El análisis completo de Agent Readiness ejecuta las ${t}.`,
     checksRun: (f, t) => `${f} de ${t} comprobaciones realizadas`,
@@ -309,9 +313,10 @@ const COPY: L10n<ReadinessCopy> = l10n<ReadinessCopy>({
     loadingNote: "robots.txt und Sitemap werden abgerufen, 5 Checks werden bewertet…",
     readinessFor: (h) => `AI-Readiness von ${h}`,
     corePoints: (a, p, g) => `${a} von ${p} Kernpunkten · Note ${g}`,
-    betterThan: "Besser als ",
+    betterThan: "",
     pct: (p) => `${p} %`,
-    sitesScanned: (n) => ` von ${n} gescannten Websites`,
+    sitesScanned: (n) => ` von ${n} gescannten Websites erzielten einen niedrigeren Score.`,
+    tieNote: " Websites, die ebenfalls 100 % erreichen, zählen nicht als niedriger.",
     freeScoreLead: (f, t) => `Kostenloser Score · ${f} von ${t} Checks.`,
     freeScoreRest: (t) => `Er deckt die Grundlagen ab. Der vollständige Agent-Readiness-Scan führt alle ${t} aus.`,
     checksRun: (f, t) => `${f} von ${t} Checks ausgeführt`,
@@ -520,7 +525,7 @@ function ResultCard({ result, copied, setCopied }: { result: ReadinessResult; co
               <p className="mt-1 text-[13px] text-[color:var(--muted)]">{t.corePoints(c.points_awarded, c.points_possible, c.grade)}</p>
               {result.percentile && (
                 <p className="mt-1 text-[12px] text-[color:var(--muted)]">
-                  {t.betterThan}<span className="font-semibold text-[color:var(--text)]">{t.pct(result.percentile.better_than_pct)}</span>{t.sitesScanned((wl === "en" ? result.percentile.sample_size.toLocaleString() : result.percentile.sample_size.toLocaleString(NUMBER_LOCALE[wl])))}
+                  {t.betterThan}<span className="font-semibold text-[color:var(--text)]">{t.pct(result.percentile.better_than_pct)}</span>{t.sitesScanned((wl === "en" ? result.percentile.sample_size.toLocaleString() : result.percentile.sample_size.toLocaleString(NUMBER_LOCALE[wl])))}{c.pct === 100 && t.tieNote}
                 </p>
               )}
             </div>

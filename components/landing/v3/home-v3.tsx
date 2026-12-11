@@ -3,7 +3,7 @@ import Link from "next/link"
 import { getLocale, getTranslations } from "next-intl/server"
 import { PLANS, BOOK_CALL, doneWithYouMonthly } from "@/lib/plans"
 import { isEuroLocale, currencyParam } from "@/lib/i18n/currency"
-import { proofStats } from "@/lib/proof-stats"
+import { proofStats, proofFreshness } from "@/lib/proof-stats"
 import { GEO_SERVICE_PRICES as GSP, usd } from "@/lib/service-offers"
 import { siteConfig } from "@/lib/config"
 import { tools } from "@/lib/tools"
@@ -265,7 +265,7 @@ export async function HomeV3() {
             </div>
             <dl className={s.proofStamp}>
               <div><dt>{t("results.site")}</dt><dd>geotoolbox.ai</dd></div>
-              <div><dt>{t("results.read")}</dt><dd>{dateOf(g.asOf, locale)}</dd></div>
+              <div><dt>{t(proofFreshness.isHistorical ? "results.readHistorical" : "results.read")}</dt><dd>{dateOf(proofFreshness.oldestRead + "T00:00:00Z", locale)}</dd></div>
               <div><dt>{t("results.since")}</dt><dd>{t("results.sinceValue")}</dd></div>
             </dl>
           </div>

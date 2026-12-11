@@ -8,11 +8,9 @@ import { GEO_SERVICE_PRICES as GSP, usd } from "@/lib/service-offers"
 
 const PAGE_URL = `${siteConfig.url}/services/generative-engine-optimization`
 const CALL_HREF = "https://calendly.com/samy-bensadok/30min-call"
-// The $1,250 Report, the Flagship citable article, and the Content cluster
-// sprint are direct purchases — same live Stripe checkout handler as the
+// The $1,250 Report and the Content cluster sprint are direct purchases — same live Stripe checkout handler as the
 // flagship /services/ai-seo-agency page. Everything else books a call.
 const CHECKOUT_REPORT = "/app/?action=service_checkout&item=report"
-const CHECKOUT_ARTICLE = "/app/?action=service_checkout&item=article"
 const CHECKOUT_CLUSTER_SPRINT = "/app/?action=service_checkout&item=cluster_sprint"
 
 export const metadata: Metadata = {
@@ -135,13 +133,6 @@ const tiers: Tier[] = [
 // page conceptually — keep the two lists identical when editing either.
 const addons = [
   {
-    name: "Authority placements",
-    price: "From $450",
-    unit: "per secured placement",
-    detail:
-      "A mention or citation on a source AI engines actually quote in your market — sourced, negotiated, verified live before it's billed. Priced by niche: competitive verticals (finance, crypto, legal) run higher.",
-  },
-  {
     name: "Citable page pack",
     price: "$1,500",
     unit: "per 5 pages",
@@ -161,14 +152,6 @@ const addons = [
     unit: "/mo",
     detail:
       "We run the campaigns under your brand — delivery, dashboards and reports included. Our platform and process, your client relationship.",
-  },
-  {
-    name: "Flagship citable article",
-    price: "$450",
-    unit: "per article",
-    detail:
-      `The exact pipeline behind our own blog — ~${proofStats.aiCitations.total.toLocaleString("en-US")} AI-citation appearances in Bing’s AI Performance sample over ${proofStats.aiCitations.windowLabel}. One revenue keyword per article: AI research depth (multi-engine fact panel, SERP and competitor analysis), human editorial gates on every claim. 48-hour minimum turnaround — the QA is not skippable — then tracked for 90 days.`,
-    cta: { label: "Buy — $450", href: CHECKOUT_ARTICLE },
   },
   {
     name: "Content cluster sprint",

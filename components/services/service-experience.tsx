@@ -6,7 +6,7 @@ import { StickyServiceCta } from "./sticky-cta"
 import { RelatedServices } from "./related-services"
 import { GrowthCharts } from "./growth-charts"
 import { PRIMARY_AUTHOR } from "@/lib/authors"
-import { proofStats } from "@/lib/proof-stats"
+import { proofStats, proofFreshness } from "@/lib/proof-stats"
 import s from "./service-experience.module.css"
 import { BfRetainerNote, BfServiceLabel, BfServicePrice, BfServicesBand } from "./black-friday-services"
 
@@ -186,7 +186,7 @@ export function ServiceExperience(p: Props) {
             </div>
           </dl>
           <div className={s.charts}><GrowthCharts variant="kit" /></div>
-          <p className={s.source}>Charts: unique Google queries per calendar month (Search Console API, as of {asOf}). The two AI figures come from different reports and windows and are never added together.</p>
+          <p className={s.source}>{proofFreshness.isHistorical ? "Historical figures, oldest read " : "Figures read "}{new Date(proofFreshness.oldestRead + "T00:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" })}. Charts: unique Google queries per calendar month (Search Console API, as of {asOf}). The two AI figures come from different reports and windows and are never added together.</p>
           <section className={s.evidence} aria-label="Client results and measurement notes"><div className={s.clientProof}>
             <h3 className={s.clientTitle}>Client work before GEO Toolbox</h3>
             <p className={s.clientLead}>Two guides on one unnamed client’s site, led by Samy before GEO Toolbox. Historical public scans from an earlier seven-engine version of GEO Scan; these are citation results for the specific prompts shown.</p>

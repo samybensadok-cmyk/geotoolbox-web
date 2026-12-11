@@ -13,7 +13,7 @@ export default function ReviewMethodologyPage() {
   return (
     <LegalFrame><div className="mx-auto max-w-3xl px-6 py-16 sm:py-24">
       <h1 className="text-3xl font-bold tracking-tight text-gray-900">Review Methodology</h1>
-      <p className="mt-2 text-sm text-gray-600">Last updated: June 26, 2026</p>
+      <p className="mt-2 text-sm text-gray-600">Last updated: December 11, 2026</p>
 
       <div className="mt-10 space-y-8 text-[15px] leading-relaxed text-gray-600">
         <section>
@@ -59,15 +59,26 @@ export default function ReviewMethodologyPage() {
         </section>
 
         <section>
+          <h2 className="text-lg font-semibold text-gray-900">How the articles are written</h2>
+          <p className="mt-2">
+            This site&apos;s blog is written by AI pipelines we built. Original articles are
+            researched, drafted and fact-checked by a 14-phase Claude skill; editions in other
+            languages are adapted from them by a separate localization skill. Reviewers from other AI
+            model families check both before they are published.
+          </p>
+        </section>
+
+        <section>
           <h2 className="text-lg font-semibold text-gray-900">Independence</h2>
           <p className="mt-2">
             Some links are affiliate links — see our{" "}
             <a href="/affiliate-disclosure" className="text-accent-700 underline hover:text-accent-800">
               affiliate disclosure
             </a>
-            . A commission never decides our verdict or ordering, we include strong tools with no
-            affiliate program when they win, and we never recommend a product that competes with GEO
-            Toolbox. If we ever get something wrong, email{" "}
+            . A commission never decides our verdict or ordering, and we include strong tools with no
+            affiliate program when they win, competitors of GEO Toolbox included. When GEO Toolbox
+            belongs in a roundup, we label it as our own product and list it last. If we ever get
+            something wrong, email{" "}
             <a href="mailto:samy@geotoolbox.ai" className="text-accent-700 underline hover:text-accent-800">
               samy@geotoolbox.ai
             </a>{" "}

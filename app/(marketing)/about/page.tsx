@@ -9,7 +9,7 @@ import { HomeAction } from "@/components/landing/home-action"
 import { aboutPageSchema, authorProfileSchema, organizationSchema } from "@/lib/seo-schema"
 import { PLANS, BOOK_CALL, doneWithYouMonthly } from "@/lib/plans"
 import { PRIMARY_AUTHOR } from "@/lib/authors"
-import { proofStats } from "@/lib/proof-stats"
+import { proofStats, proofFreshness } from "@/lib/proof-stats"
 import { siteConfig } from "@/lib/config"
 import { tools } from "@/lib/tools"
 import s from "./about.module.css"
@@ -253,7 +253,7 @@ export default function AboutPage() {
 
           <div className={s.ledgerHead} data-reveal="">
             <p className={s.ledgerTitle}>{r.index}: geotoolbox.ai</p>
-            <p className={s.ledgerStamp}>{r.read} {dateOf(g.asOf)} · {r.since} {r.sinceValue}</p>
+            <p className={s.ledgerStamp}>{proofFreshness.isHistorical ? r.readHistorical : r.read} {dateOf(proofFreshness.oldestRead + "T00:00:00Z")} · {r.since} {r.sinceValue}</p>
           </div>
           <div className={s.ledger}>
             <div className={s.cell} data-reveal="" style={{ ["--rd" as string]: 0 }}>

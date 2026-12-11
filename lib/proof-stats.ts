@@ -3,10 +3,14 @@
  * the service pages. Every surface (ProofResults band, GrowthCharts, hero
  * phrasing, case study, FAQ, OG images) reads from here so no number can drift.
  *
- * AS OF 2026-07-31 the Google figures are AUTOMATED: a 48h GitHub Action
- * (`.github/workflows/update-proof-stats.yml` → `scripts/update-proof-stats.mjs`)
- * regenerates `proof-stats.generated.json` from the Search Console API and the
- * push redeploys the site. DO NOT hand-edit the Google numbers here — they come
+ * The Google figures come from `scripts/update-proof-stats.mjs`, which
+ * regenerates `proof-stats.generated.json` from the Search Console API. Its 48h
+ * GitHub Action (`.github/workflows/update-proof-stats.yml`) is PAUSED (the
+ * GSC_SA_KEY secret is not set), so the script is run by hand for now.
+ * Freshness is enforced instead: `proofFreshness` below labels the stamps
+ * "historical" on any build where the oldest shown read date is past
+ * MAX_PROOF_AGE_DAYS, and `.github/workflows/proof-stats-heartbeat.yml` fails
+ * weekly on the same rule (`lib/proof-stamps.mjs`). DO NOT hand-edit the Google numbers here — they come
  * from the JSON. Manual fields (Bing AI-citations, weeksToResult) remain below
  * with their own "as of" stamp.
  *
@@ -39,6 +43,7 @@
  */
 import generated from "./proof-stats.generated.json"
 import contentGenerated from "./content-counts.generated.json"
+import { freshness } from "./proof-stamps.mjs"
 
 // The API window ends 3 days before the run (GSC lag) — see
 // scripts/update-proof-stats.mjs. `asOf` is the RUN date, so surfaces that
@@ -47,7 +52,7 @@ const windowEnd = new Date(Date.parse(generated.generatedAt) - 3 * 86400e3)
   .toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" })
 
 export const proofStats = {
-  // Automated — regenerated every 48h from the Search Console API.
+  // From the Search Console API via scripts/update-proof-stats.mjs (run date).
   asOf: generated.asOf,
   google: {
     rankedKeywords: generated.google.rankedKeywords,
@@ -67,15 +72,15 @@ export const proofStats = {
   // update `asOf` here in the same edit. Since 2026-10-07 this is the report's
   // "3 M" view (operator call: the 3-month total, not the 30 D view). The
   // window is stated on every surface via `windowLabel`; never call it trailing
-  // 30 days. Read 3 Nov 2026: 3 M view = 3 Aug – 1 Nov 2026 (91 days).
+  // 30 days. Read 11 Dec 2026: 3 M view = 11 Sep – 9 Dec 2026 (90 days).
   aiCitations: {
-    total: 325100,
-    avgCitedPages: 67,
-    windowDays: 91,
-    windowLabel: "3 months (3 Aug – 1 Nov 2026)",
+    total: 260800,
+    avgCitedPages: 78,
+    windowDays: 90,
+    windowLabel: "3 months (11 Sep – 9 Dec 2026)",
     source: "Microsoft Copilot and partners",
     sampled: true,
-    asOf: "3 Nov 2026",
+    asOf: "11 Dec 2026",
   },
   // Manual — Google Search Console "Generative AI features" (Beta) report:
   // impressions where a geotoolbox.ai link appeared INSIDE a Google AI answer
@@ -90,38 +95,16 @@ export const proofStats = {
   //     dimension returns no AI-feature rows for this property (verified
   //     2026-08-28), so the automation script cannot pick it up. Hand-read from
   //     the GSC UI; bump `asOf` in the same edit, like the Bing field.
-  //   - Since 2026-10-07 this is the report's "3 months" view (read 3 Nov
-  //     2026: 2 Aug – 1 Nov 2026, tile shows "1.29m", stored rounded). The report gives no comparable preceding 3-month figure, so no
+  //   - Since 2026-10-07 this is the report's "3 months" view (read 11 Dec
+  //     2026: 10 Sep – 9 Dec 2026, tile shows "2.39m", stored rounded). The report gives no comparable preceding 3-month figure, so no
   //     growth multiple is published (the old 28-day `prevImpressions` is gone).
   googleAiFeatures: {
-    impressions: 1290000,
-    windowDays: 92,
-    windowLabel: "3 months (2 Aug – 1 Nov 2026)",
+    impressions: 2390000,
+    windowDays: 91,
+    windowLabel: "3 months (10 Sep – 9 Dec 2026)",
     surfaces: "AI Overviews + AI Mode",
     source: "Google Search Console · Generative AI features (Beta)",
-    asOf: "3 Nov 2026",
-  },
-  // Top buying-intent grounding query from Bing WMT "AI Performance" — an
-  // appearance count in Bing's AI Performance report, NOT unique citations.
-  topGroundingQuery: {
-    query: "evaluate AI visibility tracking platforms",
-    appearances: 13400,
-    windowLabel: "3 months (3 Aug – 1 Nov 2026)",
-    source: "Bing WMT AI Performance",
-  },
-  // Manual — Google Analytics 4 Home card for geotoolbox.ai, "Last 30 days"
-  // against the preceding 30 days (the comparison GA4 itself renders). SITE
-  // ANALYTICS, not Search Console: `activeUsers` is all traffic sources, so it
-  // is never presented as organic, as Google-only, or next to the GSC figures
-  // as if it were the same funnel. Read by hand off the dashboard with the
-  // receipt screenshot; bump `asOf` and swap the PNG in the same edit.
-  ga4: {
-    activeUsers: "5.4k",
-    activeUsersChangePct: 114.3,
-    events: "24k",
-    keyEvents: 17,
-    windowDays: 30,
-    asOf: "28 Aug 2026",
+    asOf: "11 Dec 2026",
   },
   // TIME TO FIRST MEANINGFUL AI CITATION only — NOT a label for the Bing total.
   weeksToResult: 7,
@@ -129,16 +112,27 @@ export const proofStats = {
 
 export type ProofStats = typeof proofStats
 
+// Age of the proof figures, evaluated at build time (server components only;
+// never import this into a client component, or server and browser clocks
+// could disagree). Every stamp a proof surface prints comes from one of these
+// three reads, so the oldest of them dates the whole block.
+export const proofFreshness = freshness({
+  googleSearch: generated.generatedAt,
+  googleAiFeatures: proofStats.googleAiFeatures.asOf,
+  bingAiPerformance: proofStats.aiCitations.asOf,
+})
+
 // Published content counts — AUTOMATED as of 2026-08-28: `scripts/count-content
 // .mjs` runs on npm `prebuild` (so every Vercel build recounts) and writes
 // `content-counts.generated.json`. Counting rule mirrors `getAllPosts()`:
 // .mdx minus draft minus noindex — what a visitor can actually reach.
 // DO NOT hand-edit these numbers; fix the script if a count looks wrong.
-// `totalArticles` is the blog total across the three counted locales.
+// `totalArticles` is the blog total across the four counted locales.
 export const contentCounts = {
   en: contentGenerated.en,
   fr: contentGenerated.fr,
   es: contentGenerated.es,
-  totalArticles: contentGenerated.en + contentGenerated.fr + contentGenerated.es,
+  de: contentGenerated.de,
+  totalArticles: contentGenerated.en + contentGenerated.fr + contentGenerated.es + contentGenerated.de,
   asOf: contentGenerated.asOf,
 } as const

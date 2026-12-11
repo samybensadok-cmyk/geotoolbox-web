@@ -10,13 +10,11 @@ import { proofStats } from "@/lib/proof-stats"
 const PAGE_URL = `${siteConfig.url}/services/ai-seo-agency`
 // Every call books an intro/teardown call — no free-tool CTA anywhere on this page.
 const TEARDOWN_HREF = "https://calendly.com/samy-bensadok/30min-call"
-// The $1,250 Report, the Flagship citable article, and the Content cluster
-// sprint are direct purchases — wired to the live Stripe checkout endpoint
+// The $1,250 Report and the Content cluster sprint are direct purchases — wired to the live Stripe checkout endpoint
 // (Vercel rewrites /app/* to the Replit app; the handler 303-redirects to
 // Stripe Checkout). The 30-Day Sprint/retainer stay book-a-call (variable scope).
 const CHECKOUT = {
   report: "/app/?action=service_checkout&item=report",
-  article: "/app/?action=service_checkout&item=article",
   clusterSprint: "/app/?action=service_checkout&item=cluster_sprint",
 }
 
@@ -121,13 +119,6 @@ const tiers: Tier[] = [
 // carries the same list — mirror any change there.
 const addons = [
   {
-    name: "Authority placements",
-    price: "From $450",
-    unit: "per secured placement",
-    detail:
-      "A mention or citation on a source AI engines actually quote in your market — sourced, negotiated, verified live before it's billed. Priced by niche: competitive verticals (finance, crypto, legal) run higher.",
-  },
-  {
     name: "Citable page pack",
     price: "$1,500",
     unit: "per 5 pages",
@@ -147,14 +138,6 @@ const addons = [
     unit: "/mo",
     detail:
       "We run the campaigns under your brand — delivery, dashboards and reports included. Our platform and process, your client relationship.",
-  },
-  {
-    name: "Flagship citable article",
-    price: "$450",
-    unit: "per article",
-    detail:
-      `The exact pipeline behind our own blog — ~${proofStats.aiCitations.total.toLocaleString("en-US")} AI-citation appearances in Bing’s AI Performance sample over ${proofStats.aiCitations.windowLabel}. One revenue keyword per article: AI research depth (multi-engine fact panel, SERP and competitor analysis), human editorial gates on every claim. 48-hour minimum turnaround — the QA is not skippable — then tracked for 90 days.`,
-    cta: { label: "Buy — $450", href: CHECKOUT.article },
   },
   {
     name: "Content cluster sprint",
