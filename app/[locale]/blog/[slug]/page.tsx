@@ -21,6 +21,7 @@ import { InlineCta } from "@/components/blog/inline-cta"
 import { ArticleEndCta } from "@/components/blog/article-end-cta"
 import { injectInlineCta, isCommercialIntentPost } from "@/lib/inline-cta"
 import { injectArticleWidget } from "@/lib/article-widgets"
+import { PLAN_PICKER_PAGES, planPickerReady } from "@/lib/plan-picker-data"
 import { ArticleWidget } from "@/components/blog/article-widget"
 import { Avatar } from "@/components/ui/avatar"
 import { ReportCta } from "@/components/services/report-cta"
@@ -225,9 +226,16 @@ export default async function BlogPost({
   const relatedPosts = getRelatedPosts(slug, 3, locale)
   const relatedFeatures = RELATED_FEATURES[locale] ?? RELATED_FEATURES.en
   // A live tool placement replaces the mid-article CTA: both would ask the reader to run a tool.
-  const widget = injectArticleWidget(post, post.content)
+  const widget = injectArticleWidget(post, post.content, planPickerReady)
   const hasWidget = widget.injected || /<[A-Z][A-Za-z]*Widget\b/.test(post.content)
-  const { source: mdxSource } = hasWidget ? widget : injectInlineCta(post)
+  // The plan picker (wave 4) is not a "run a tool" ask, so pricing posts keep their mid-article CTA too
+  // (injectInlineCta never places it right after the widget).
+  const { source: mdxSource } =
+    widget.injected && widget.tool === "plan-picker"
+      ? injectInlineCta({ ...post, content: widget.source })
+      : hasWidget
+        ? widget
+        : injectInlineCta(post)
 
   return (
     <>
@@ -395,7 +403,12 @@ export default async function BlogPost({
                     <InlineCta {...props} locale={locale} slug={slug} />
                   ),
                   ArticleWidget: (props: { tool: Parameters<typeof ArticleWidget>[0]["tool"] }) => (
-                    <ArticleWidget {...props} locale={locale} slug={slug} />
+                    <ArticleWidget
+                      {...props}
+                      locale={locale}
+                      slug={slug}
+                      checkedAt={props.tool === "plan-picker" ? PLAN_PICKER_PAGES[`${locale}/${slug}`]?.checkedAt : undefined}
+                    />
                   ),
                   // Hand-embedded tag in 3 older posts: same slab as injected placements.
                   AiCrawlerCheckerWidget: () => <ArticleWidget tool="ai-crawler-checker" locale={locale} slug={slug} />,

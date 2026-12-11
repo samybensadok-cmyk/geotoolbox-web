@@ -21,6 +21,7 @@ export type ArticleWidgetTool =
   | "sitemap-extractor"
   | "keyword-to-prompts"
   | "query-fanout"
+  | "plan-picker"
 
 export const WIDGET_LOCALES: Record<ArticleWidgetTool, readonly string[]> = {
   "ai-crawler-checker": ["en", "fr", "es", "de"],
@@ -31,6 +32,8 @@ export const WIDGET_LOCALES: Record<ArticleWidgetTool, readonly string[]> = {
   "sitemap-extractor": ["en"],
   "keyword-to-prompts": ["en"],
   "query-fanout": ["en"],
+  // wave 4: per-page data in lib/plan-picker-data.ts; a page without fresh data gets no placement.
+  "plan-picker": ["en", "fr", "es", "de"],
 }
 
 export type ArticleWidgetPlacement = { tool: ArticleWidgetTool; beforeHeading: string }
@@ -101,6 +104,12 @@ export const ARTICLE_WIDGETS: Record<string, ArticleWidgetPlacement> = {
   "prompt-research": { tool: "keyword-to-prompts", beforeHeading: "What Our ChatGPT Test Showed about Wording, Fan-Outs and Search" },
   "query-fan-out": { tool: "query-fanout", beforeHeading: "The Ways a Query Fans Out" },
   "xml-sitemap": { tool: "sitemap-extractor", beforeHeading: "Validating a Sitemap: Two Things \"Valid\" Means" },
+  // Wave 4 (2026-12-11): plan picker on pricing posts, right after the "every plan at a glance" table
+  // (operator pick A over the post's own plan-choice section).
+  "claude-pricing": { tool: "plan-picker", beforeHeading: "Is Claude Free? What the $0 Plan Gives You" },
+  "chatgpt-pricing": { tool: "plan-picker", beforeHeading: "ChatGPT Free: What $0 Gets You (and the New Ads)" },
+  "gemini-pricing": { tool: "plan-picker", beforeHeading: "Is Gemini Free? What the Free Tier Actually Gives You" },
+  "grok-pricing": { tool: "plan-picker", beforeHeading: "Is Grok Free? What the Free Tier Actually Gives You" },
 }
 
 /** Twin placements (wave 3, 2026-12-10): `<locale>/<slug>` -> the twin's own (translated) H2. A twin's
@@ -161,6 +170,19 @@ export const TWIN_WIDGET_HEADINGS: Record<string, string> = {
   "fr/site-agent-ready": "Agent-ready, le nouveau prérequis",
   "fr/suivi-des-apercus-ia": "À quelle fréquence suivre, et sur quoi déclencher une alerte",
   "fr/visibilite-ia": "Comment mesurer la visibilité IA ?",
+  // wave 4 plan picker
+  "fr/prix-claude": "Prix de Claude en euros : TTC à l'affichage comme sur votre relevé",
+  "es/precio-claude": "Dónde compras Claude cambia lo que pagas",
+  "de/claude-kosten": "Ist Claude kostenlos? Was der Gratis-Tarif bietet",
+  "fr/prix-chatgpt": "ChatGPT gratuit : ce que 0 € vous donne (et les nouvelles publicités)",
+  "es/precio-chatgpt": "Por qué el precio que ves no es el mismo que el de tu vecino",
+  "de/chatgpt-kosten": "ChatGPT Free: Was du für 0\u00a0€ bekommst (und die neue Werbung)",
+  "fr/prix-gemini": "Gemini est-il gratuit ? Ce que donne vraiment l'offre gratuite",
+  "es/precio-gemini": "Por qué el precio que ves depende de tu país",
+  "de/gemini-kosten": "Ist Gemini kostenlos? Was der Gratis-Tarif wirklich bietet",
+  "fr/abonnement-grok": "Grok est-il gratuit ? Ce que donne vraiment la formule gratuite",
+  "es/precio-grok": "Precio de Grok en euros (España) y en dólares (Latinoamérica)",
+  "de/grok-kosten": "Grok-Preise in Euro: Was xAI anzeigt und was in Deutschland dazukommen kann",
 }
 
 export function articleWidgetFor(post: Pick<Post, "slug" | "locale" | "donorSlug">): ArticleWidgetPlacement | undefined {
@@ -179,10 +201,14 @@ export function articleWidgetFor(post: Pick<Post, "slug" | "locale" | "donorSlug
  *  post has no placement, the heading is missing, or the post already embeds a widget by hand. */
 export function injectArticleWidget(
   post: Pick<Post, "slug" | "locale" | "donorSlug">,
-  source: string
+  source: string,
+  /** Extra per-tool gate (the page passes lib/plan-picker-data `planPickerReady`). Passed in, not imported,
+   *  so scripts/check-article-widgets.mjs can load this file with Node's type stripping. */
+  ready?: (tool: ArticleWidgetTool, post: Pick<Post, "slug" | "locale">, source: string) => boolean
 ): { source: string; injected: boolean; tool?: ArticleWidgetTool } {
   const p = articleWidgetFor(post)
   if (!p || /<(ArticleWidget|[A-Z][A-Za-z]*Widget)\b/.test(source)) return { source, injected: false }
+  if (ready && !ready(p.tool, post, source)) return { source, injected: false }
   const lines = source.split("\n")
   let inFence = false
   for (let i = 0; i < lines.length; i++) {
@@ -198,3 +224,4 @@ export function injectArticleWidget(
   }
   return { source, injected: false }
 }
+

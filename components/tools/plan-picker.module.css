@@ -1,0 +1,45 @@
+/* Plan picker (wave 4, 2026-12-11). Lives inside the article widget frame (.light tokens), so it uses
+   the same grammar: square corners, 1px rules, ink text, lime only as a highlighter behind ink.
+   Options are full-width ruled rows (one tap); the result is a receipt: mono label, plan, price, what
+   you get, a dashed rule, then where and when the price was checked. */
+.picker { display: grid; gap: 14px; }
+.q { margin: 0; font-family: var(--mono); font-size: 11.5px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.opts { display: grid; margin: 0; padding: 0; border: 0; min-width: 0; }
+.opts > legend { padding: 0; margin: 0 0 14px; }
+.opts > label:first-of-type { border-top: 1px solid var(--line-strong); }
+.opt {
+  display: grid; grid-template-columns: 16px minmax(0, 1fr); gap: 12px; align-items: start;
+  width: 100%; min-height: 44px; padding: 11px 4px; margin: 0;
+  border: 0; border-bottom: 1px solid var(--line-strong); background: transparent;
+  font: inherit; font-size: 15.5px; line-height: 1.45; color: var(--text); text-align: left; cursor: pointer;
+}
+.opt:hover { background: var(--surface-2); }
+.opt:has(.radio:focus-visible) { outline: 2px solid #0a0b0a; outline-offset: -2px; }
+/* the native radio, drawn square (house style) */
+.radio { appearance: none; -webkit-appearance: none; width: 14px; height: 14px; margin: 4px 0 0; border: 1.5px solid #0a0b0a; border-radius: 0; background: var(--surface); cursor: pointer; }
+.radio:checked { background: #cdff00; box-shadow: inset 0 0 0 3px var(--surface); }
+.radio:focus-visible { outline: none; }
+.opt[data-checked] { color: var(--white); font-weight: 600; }
+.receipt { border: 1px solid #0f110f; padding: 16px 18px 14px; background: var(--surface); }
+.rk { margin: 0; font-family: var(--mono); font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+.plan { margin: 6px 0 0; font-family: var(--display); font-size: 24px; line-height: 1.2; font-weight: 700; letter-spacing: -0.02em; color: var(--white); }
+.priceRow { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin: 8px 0 0; }
+.price2 { font-family: var(--mono); font-size: 13.5px; line-height: 1.7; color: var(--muted); }
+.price {
+  font-family: var(--mono); font-size: 15px; line-height: 1.7; font-weight: 600; color: var(--white);
+  background: linear-gradient(transparent 55%, #cdff00 55%, #cdff00 92%, transparent 92%);
+  -webkit-box-decoration-break: clone; box-decoration-break: clone; padding: 0 2px;
+}
+.priceMissing { margin: 6px 0 0; font-size: 14px; line-height: 1.5; color: var(--muted); }
+.price2Inline { font-family: var(--mono); font-weight: 600; color: var(--white); }
+.note { margin: 8px 0 0; font-size: 14.5px; line-height: 1.55; color: var(--white); font-weight: 500; }
+.detail { margin: 6px 0 0; font-size: 14.5px; line-height: 1.55; color: var(--text); }
+.src { margin: 14px 0 0; padding-top: 10px; border-top: 1px dashed var(--line-strong); font-size: 12.5px; line-height: 1.5; color: var(--muted); }
+.brand { display: inline-block; margin-top: 10px; font-size: 14px; font-weight: 600; color: var(--white); text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 4px; }
+.brand:hover { text-decoration-color: #0a0b0a; background: rgba(205, 255, 0, 0.55); }
+@media (max-width: 480px) {
+  .opt { font-size: 15px; padding: 10px 2px; }
+  .receipt { padding: 14px 14px 12px; }
+  .plan { font-size: 21px; }
+  .price { font-size: 14px; }
+}

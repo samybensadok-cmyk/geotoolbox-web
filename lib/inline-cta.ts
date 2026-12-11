@@ -136,6 +136,8 @@ export function injectInlineCta(post: Post): { source: string; injected: boolean
     const before = paragraphAround(h2.line, -1)
     const after = paragraphAround(h2.line, 1)
     if (CTA_LINK.test(before) || CTA_LINK.test(after)) continue
+    // never directly under an in-article widget (plan picker pages keep both, wave 4)
+    if (/<ArticleWidget\b/.test(before) || /<ArticleWidget\b/.test(after)) continue
 
     const target = pickTarget(post)
     const out = [...lines]

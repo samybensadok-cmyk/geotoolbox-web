@@ -1,7 +1,7 @@
 "use client"
 
 import Link from "next/link"
-import type { ComponentType } from "react"
+import { useEffect, useState, type ComponentType } from "react"
 import tk from "@/components/tools/tools-dark.module.css"
 import dynamic from "next/dynamic"
 import { ToolPlacementProvider } from "@/components/tools/tool-placement"
@@ -11,6 +11,7 @@ import s from "./article-widget.module.css"
 import { l10n, widgetLocale, type L10n } from "@/components/tools/widget-i18n"
 import { ARTICLE_WIDGET_INTROS } from "@/lib/article-widget-intros"
 import { frenchTypography } from "@/lib/french-typography"
+import { PLAN_PICKER_MAX_AGE_DAYS, planPickerFreshDate } from "@/lib/plan-picker-fresh"
 
 /**
  * A live free tool inside a blog post (2026-12-10, v2 light). The widgets read the /tools dark-kit
@@ -27,6 +28,7 @@ const AiReadinessWidget = dynamic(() => import("@/components/tools/ai-readiness-
 const SitemapExtractorWidget = dynamic(() => import("@/components/tools/sitemap-extractor-widget").then((m) => m.SitemapExtractorWidget))
 const KeywordToPromptsWidget = dynamic(() => import("@/components/tools/keyword-to-prompts-widget").then((m) => m.KeywordToPromptsWidget))
 const QueryFanoutWidget = dynamic(() => import("@/components/tools/query-fanout-widget").then((m) => m.QueryFanoutWidget))
+const PlanPickerWidget = dynamic(() => import("@/components/tools/plan-picker-widget").then((m) => m.PlanPickerWidget))
 
 const TOOLS: Record<ArticleWidgetTool, { Widget: ComponentType; href: string; name: string }> = {
   "ai-crawler-checker": { Widget: AiCrawlerCheckerWidget, href: "/tools/ai-crawler-checker", name: "AI Crawler Checker" },
@@ -36,6 +38,13 @@ const TOOLS: Record<ArticleWidgetTool, { Widget: ComponentType; href: string; na
   "sitemap-extractor": { Widget: SitemapExtractorWidget, href: "/tools/sitemap-extractor", name: "Sitemap URL Extractor" },
   "keyword-to-prompts": { Widget: KeywordToPromptsWidget, href: "/tools/keyword-to-prompts", name: "Keyword → AI Prompts" },
   "query-fanout": { Widget: QueryFanoutWidget, href: "/tools/query-fanout", name: "AI Query Fan-Out" },
+  // Article-only (no /tools page): no footer link; the name is translated (NAME_L10N).
+  "plan-picker": { Widget: PlanPickerWidget, href: "", name: "Plan picker" },
+}
+
+// Tools without a /tools page carry a translated name (the others keep their English product name).
+const NAME_L10N: Partial<Record<ArticleWidgetTool, L10n<string>>> = {
+  "plan-picker": l10n({ en: "Plan picker", fr: "Choix de formule", es: "Elige tu plan", de: "Tarif-Finder" }),
 }
 
 // Same breadcrumb format as InlineCta's refParam (components/blog/inline-cta.tsx): `ref=<base>:<slug>`,
@@ -55,11 +64,41 @@ const CHROME: L10n<{ kicker: string; open: string }> = l10n({
   de: { kicker: "Kostenloses Tool", open: "Zur Tool-Seite (auf Englisch):" },
 })
 
-export function ArticleWidget({ tool, locale = "en", slug = "" }: { tool: ArticleWidgetTool; locale?: string; slug?: string }) {
+export function ArticleWidget({
+  tool,
+  locale = "en",
+  slug = "",
+  checkedAt,
+}: {
+  tool: ArticleWidgetTool
+  locale?: string
+  slug?: string
+  /** Plan picker only: the date its prices were checked (passed by the server page, so the frame never bundles the price data). */
+  checkedAt?: string
+}) {
   const t = TOOLS[tool]
-  if (!t) return null
+  // Plan picker: prices expire PLAN_PICKER_MAX_AGE_DAYS after their check. The build only places a fresh
+  // picker; a page served longer than that without a rebuild hides it in the browser.
+  const [expired, setExpired] = useState(false)
+  useEffect(() => {
+    if (tool !== "plan-picker") return
+    const check = () => setExpired(!planPickerFreshDate(checkedAt, Date.now()))
+    check()
+    // A tab left open across the expiry date (Sol r1/r2): re-check hourly, at the exact deadline, and
+    // whenever the tab comes back.
+    const id = window.setInterval(check, 3_600_000)
+    const deadline = checkedAt ? Date.parse(`${checkedAt}T00:00:00Z`) + (PLAN_PICKER_MAX_AGE_DAYS * 86_400_000) + 1 : NaN
+    const wait = deadline - Date.now()
+    const t = Number.isFinite(wait) && wait > 0 && wait < 2_147_000_000 ? window.setTimeout(check, wait) : undefined
+    const onVis = () => { if (document.visibilityState === "visible") check() }
+    document.addEventListener("visibilitychange", onVis)
+    window.addEventListener("pageshow", check) // bfcache restore / wake from sleep (Neon r2)
+    return () => { window.clearInterval(id); if (t) window.clearTimeout(t); document.removeEventListener("visibilitychange", onVis); window.removeEventListener("pageshow", check) }
+  }, [tool, checkedAt])
+  if (!t || expired) return null
   const wl = widgetLocale(locale)
   const c = CHROME[wl]
+  const name = NAME_L10N[tool]?.[wl] ?? t.name
   // Only the locales the tool is enabled for have a line (build check); none = no line, never English.
   const raw = ARTICLE_WIDGET_INTROS[tool]?.[wl]
   const intro = raw && wl === "fr" ? { ask: frenchTypography(raw.ask), get: frenchTypography(raw.get) } : raw
@@ -67,13 +106,13 @@ export function ArticleWidget({ tool, locale = "en", slug = "" }: { tool: Articl
   return (
     <aside
       className={`not-prose ${s.light} ${s.slab}`}
-      aria-label={`${c.kicker}: ${t.name}`}
+      aria-label={`${c.kicker}: ${name}`}
       data-article-widget={tool}
     >
       <div className={s.bar}>
         <p className={s.kicker}>
           <span className={s.mark}>{c.kicker}</span>
-          <strong className={s.name}>{t.name}</strong>
+          <strong className={s.name}>{name}</strong>
         </p>
         {intro && (
           <p className={s.intro}>
@@ -88,7 +127,7 @@ export function ArticleWidget({ tool, locale = "en", slug = "" }: { tool: Articl
           <Widget />
         </ToolPlacementProvider>
       </div>
-      <div className={s.foot}>
+      {t.href && <div className={s.foot}>
         <Link
           href={`${t.href}?${widgetRef(slug)}`}
           prefetch={false}
@@ -97,7 +136,7 @@ export function ArticleWidget({ tool, locale = "en", slug = "" }: { tool: Articl
         >
           {c.open} geotoolbox.ai{t.href} <span aria-hidden="true">→</span>
         </Link>
-      </div>
+      </div>}
     </aside>
   )
 }

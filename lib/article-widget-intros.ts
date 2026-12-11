@@ -93,4 +93,22 @@ export const ARTICLE_WIDGET_INTROS: Record<ArticleWidgetTool, Partial<Record<"en
       get: "See the searches it runs, grouped by intent.",
     },
   },
+  "plan-picker": {
+    en: {
+      ask: "Not sure which plan to pay for?",
+      get: "Pick the line that sounds like you: you get the plan this article recommends, its price and when we last checked it.",
+    },
+    fr: {
+      ask: "Vous hésitez entre les formules ?",
+      get: "Choisissez la phrase qui vous ressemble : vous obtenez la formule que recommande cet article, son prix et la date de notre dernière vérification.",
+    },
+    es: {
+      ask: "¿No sabes qué plan pagar?",
+      get: "Elige la frase que más se parezca a ti: verás el plan que recomienda este artículo, su precio y cuándo lo comprobamos por última vez.",
+    },
+    de: {
+      ask: "Unsicher, welchen Tarif du nehmen sollst?",
+      get: "Wähl den Satz, der am besten zu dir passt: Du siehst den Tarif, den dieser Artikel empfiehlt, seinen Preis und wann wir ihn zuletzt geprüft haben.",
+    },
+  },
 }

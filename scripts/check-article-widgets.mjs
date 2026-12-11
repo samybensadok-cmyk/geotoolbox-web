@@ -4,6 +4,7 @@ import { readFileSync, existsSync, readdirSync } from "node:fs"
 import { join } from "node:path"
 import { ARTICLE_WIDGETS, TWIN_WIDGET_HEADINGS, WIDGET_LOCALES, injectArticleWidget } from "../lib/article-widgets.ts"
 import { ARTICLE_WIDGET_INTROS } from "../lib/article-widget-intros.ts"
+import { PLAN_PICKER_PAGES, planPickerFresh, planPickerMissingStrings } from "../lib/plan-picker-data.ts"
 
 const root = join(import.meta.dirname, "..")
 const errors = []
@@ -37,6 +38,29 @@ for (const [tool, locales] of Object.entries(WIDGET_LOCALES)) {
     if (!i || !i.ask?.trim() || !i.get?.trim()) errors.push(`intro: ${tool} has no ${l} line in lib/article-widget-intros.ts`)
   }
 }
+// Plan picker (wave 4): data per placed page. A stale capture or an article price edit only WARNS here (other
+// sessions refresh pricing posts and must not be blocked); the render gate then ships that picker dark.
+const pickerPlaced = [
+  ...Object.entries(ARTICLE_WIDGETS).filter(([, p]) => p.tool === "plan-picker").map(([slug]) => `en/${slug}`),
+  ...Object.keys(TWIN_WIDGET_HEADINGS).filter((k) => {
+    const [l, s] = k.split("/")
+    const src = existsSync(join(root, "content", l, "blog", `${s}.mdx`)) ? readFileSync(join(root, "content", l, "blog", `${s}.mdx`), "utf8") : ""
+    const d = /^donorSlug:\s*"?([a-z0-9-]+)"?/m.exec(src)?.[1]
+    return d && ARTICLE_WIDGETS[d]?.tool === "plan-picker"
+  }),
+]
+const pickerWarnings = []
+for (const key of pickerPlaced) {
+  const [l, s] = key.split("/")
+  const page = PLAN_PICKER_PAGES[key]
+  if (!page) { pickerWarnings.push(`${key}: placed but no PLAN_PICKER_PAGES entry (ships dark)`); continue }
+  if (!planPickerFresh(page, Date.now())) pickerWarnings.push(`${key}: prices checked ${page.checkedAt}, past the window (ships dark until re-checked)`)
+  const dir = l === "en" ? join(root, "content", "blog") : join(root, "content", l, "blog")
+  const miss = planPickerMissingStrings(page, readFileSync(join(dir, `${s}.mdx`), "utf8"))
+  if (miss.length) pickerWarnings.push(`${key}: ${miss.length} string(s) no longer in the post (ships dark): ${miss.map((m) => JSON.stringify(m.slice(0, 60))).join(", ")}`)
+}
+for (const key of Object.keys(PLAN_PICKER_PAGES)) if (!pickerPlaced.includes(key)) pickerWarnings.push(`${key}: data without a placement`)
+if (pickerWarnings.length) console.warn(`⚠ plan-picker: ${pickerWarnings.length} page(s) will not show\n  ` + pickerWarnings.join("\n  "))
 // Reverse check (WARNING only: it runs in prebuild, and other sessions ship new twins without knowing
 // this map): every FR/ES/DE twin of a mapped EN post whose tool is enabled for that locale should have
 // a twin placement or a hand-embedded widget.
