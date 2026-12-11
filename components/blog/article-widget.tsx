@@ -9,6 +9,8 @@ import type { ArticleWidgetTool } from "@/lib/article-widgets"
 import { trackEvent } from "@/lib/analytics"
 import s from "./article-widget.module.css"
 import { l10n, widgetLocale, type L10n } from "@/components/tools/widget-i18n"
+import { ARTICLE_WIDGET_INTROS } from "@/lib/article-widget-intros"
+import { frenchTypography } from "@/lib/french-typography"
 
 /**
  * A live free tool inside a blog post (2026-12-10, v2 light). The widgets read the /tools dark-kit
@@ -47,16 +49,20 @@ function widgetRef(slug: string): string {
 
 // The /tools pages exist in English only, so the footer link says so in FR/ES/DE.
 const CHROME: L10n<{ kicker: string; open: string }> = l10n({
-  en: { kicker: "Free tool", open: "Standalone page" },
-  fr: { kicker: "Outil gratuit", open: "Page de l'outil (en anglais)" },
-  es: { kicker: "Herramienta gratuita", open: "Página de la herramienta (en inglés)" },
-  de: { kicker: "Kostenloses Tool", open: "Zur Tool-Seite (auf Englisch)" },
+  en: { kicker: "Free tool", open: "Standalone page:" },
+  fr: { kicker: "Outil gratuit", open: "Page de l'outil (en anglais) :" },
+  es: { kicker: "Herramienta gratuita", open: "Página de la herramienta (en inglés):" },
+  de: { kicker: "Kostenloses Tool", open: "Zur Tool-Seite (auf Englisch):" },
 })
 
 export function ArticleWidget({ tool, locale = "en", slug = "" }: { tool: ArticleWidgetTool; locale?: string; slug?: string }) {
   const t = TOOLS[tool]
   if (!t) return null
-  const c = CHROME[widgetLocale(locale)]
+  const wl = widgetLocale(locale)
+  const c = CHROME[wl]
+  // Only the locales the tool is enabled for have a line (build check); none = no line, never English.
+  const raw = ARTICLE_WIDGET_INTROS[tool]?.[wl]
+  const intro = raw && wl === "fr" ? { ask: frenchTypography(raw.ask), get: frenchTypography(raw.get) } : raw
   const { Widget } = t
   return (
     <aside
@@ -69,6 +75,11 @@ export function ArticleWidget({ tool, locale = "en", slug = "" }: { tool: Articl
           <span className={s.mark}>{c.kicker}</span>
           <strong className={s.name}>{t.name}</strong>
         </p>
+        {intro && (
+          <p className={s.intro}>
+            <span className={s.ask}>{intro.ask}</span> {intro.get}
+          </p>
+        )}
       </div>
       {/* In an article the tool's own brochure bridge (.bridgeIn) gives way to the trial bridge. */}
       <style>{`[data-article-widget] .${tk.bridgeIn}{display:none}`}</style>
@@ -84,7 +95,7 @@ export function ArticleWidget({ tool, locale = "en", slug = "" }: { tool: Articl
           className={s.open}
           onClick={() => trackEvent("blog_cta_click", { placement: "article_widget", cta_target: tool, article: slug, locale })}
         >
-          {c.open}: geotoolbox.ai{t.href} <span aria-hidden="true">→</span>
+          {c.open} geotoolbox.ai{t.href} <span aria-hidden="true">→</span>
         </Link>
       </div>
     </aside>

@@ -3,6 +3,7 @@
 import { readFileSync, existsSync, readdirSync } from "node:fs"
 import { join } from "node:path"
 import { ARTICLE_WIDGETS, TWIN_WIDGET_HEADINGS, WIDGET_LOCALES, injectArticleWidget } from "../lib/article-widgets.ts"
+import { ARTICLE_WIDGET_INTROS } from "../lib/article-widget-intros.ts"
 
 const root = join(import.meta.dirname, "..")
 const errors = []
@@ -28,6 +29,13 @@ for (const [key, heading] of Object.entries(TWIN_WIDGET_HEADINGS)) {
   const r = injectArticleWidget({ slug, locale, donorSlug }, src)
   if (!r.injected) errors.push(`${key}: widget not injected (no H2 "${heading}" outside code fences, or a hand-embedded widget)`)
   twins++
+}
+// Intro line (2026-12-11): every locale a tool is enabled for has one (else the panel shows no line).
+for (const [tool, locales] of Object.entries(WIDGET_LOCALES)) {
+  for (const l of locales) {
+    const i = ARTICLE_WIDGET_INTROS[tool]?.[l]
+    if (!i || !i.ask?.trim() || !i.get?.trim()) errors.push(`intro: ${tool} has no ${l} line in lib/article-widget-intros.ts`)
+  }
 }
 // Reverse check (WARNING only: it runs in prebuild, and other sessions ship new twins without knowing
 // this map): every FR/ES/DE twin of a mapped EN post whose tool is enabled for that locale should have
