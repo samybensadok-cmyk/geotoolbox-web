@@ -236,7 +236,10 @@ export default function middleware(request: NextRequest, event: NextFetchEvent) 
     const isIp =
       /^(?:\d{1,3}\.){3}\d{1,3}$/.test(fwd) || (/^[0-9A-Fa-f:]+$/.test(fwd) && fwd.includes(":"))
     if (isIp) headers.set("x-sg-client-ip", fwd)
-    if (edgeSecret !== "" && isIp) headers.set("x-sg-edge", edgeSecret)
+    // x-sg-edge marks "came through this edge" and is sent whenever the secret exists, even when
+    // the client IP does not parse: the origin refuses un-edged requests, and PHP still treats a
+    // missing x-sg-client-ip as unidentifiable, so this grants no IP trust on its own.
+    if (edgeSecret !== "") headers.set("x-sg-edge", edgeSecret)
     return NextResponse.next({ request: { headers } })
   }
 

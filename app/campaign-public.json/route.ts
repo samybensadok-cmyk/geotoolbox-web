@@ -18,7 +18,7 @@ export async function GET(): Promise<Response> {
   let body: Record<string, unknown> = { live: false }
   try {
     const r = await fetch(UPSTREAM, {
-      headers: { Accept: "application/json" },
+      headers: { Accept: "application/json", ...(process.env.SG_EDGE_SECRET ? { "x-sg-edge": process.env.SG_EDGE_SECRET } : {}) },
       signal: AbortSignal.timeout(TIMEOUT_MS),
       next: { revalidate: 30 },
     })

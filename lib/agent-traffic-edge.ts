@@ -57,7 +57,7 @@ export function reportAiBotHit(request: NextRequest, event?: NextFetchEvent): vo
     event.waitUntil(
       fetch(INGEST_URL, {
         method: "POST",
-        headers: { "Content-Type": "application/json", "X-API-Key": key },
+        headers: { "Content-Type": "application/json", "X-API-Key": key, ...(process.env.SG_EDGE_SECRET ? { "x-sg-edge": process.env.SG_EDGE_SECRET } : {}) },
         body,
         signal: ctrl.signal,
       })
