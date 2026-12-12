@@ -13,8 +13,6 @@ export const RETIRED_BLOG_PATHS = new Set<string>([
   "/es/blog/semrush-precios",
   "/es/blog/alternativas-semrush",
   "/es/blog/semrush-vs-ahrefs",
-  "/blog/semrush-review",
-  "/blog/semrush-vs-ahrefs",
   "/blog/semrush-alternatives",
   "/blog/ahrefs-alternatives",
 ])
