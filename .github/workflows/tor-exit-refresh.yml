@@ -1,0 +1,33 @@
+name: Tor exit-node firewall refresh
+
+# Keeps the Vercel Firewall rule that denies Tor exit nodes in step with the Tor Project's
+# published exit list (scripts/tor-exit-refresh.py, stdlib only, Vercel REST API with a
+# project-scoped token). Schedule + manual only: never runs on pull requests, so the token is
+# never exposed to fork code. The script refuses to publish while any other firewall draft is
+# pending, and refuses to touch the rule if the list fails validation.
+
+on:
+  schedule:
+    - cron: "41 * * * *" # hourly at :41
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tor-exit-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Refresh Tor exit-node deny rule
+        env:
+          VERCEL_FIREWALL_TOKEN: ${{ secrets.VERCEL_FIREWALL_TOKEN }}
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+          RULE_ID: rule_deny_tor_exit_nodes_2026_12_12_t20_10_z_MLPtin
+        run: python3 scripts/tor-exit-refresh.py
