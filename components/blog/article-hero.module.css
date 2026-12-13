@@ -33,3 +33,18 @@
    reading column sits between two dark bands and the dark footer. */
 .next { color: #f4f6f2; background-color: #070808; background-image: radial-gradient(ellipse 60% 80% at 50% 120%, rgba(205, 255, 0, 0.07), transparent 70%); border-top: 1px solid #1e221e; }
 .nextTitle { font-family: var(--font-display), var(--font-body), system-ui, sans-serif; font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 600; line-height: 1.08; letter-spacing: -0.04em; color: #ffffff; }
+
+/* Cover art (2026-12-13). The art is generated with its left 42% empty, so the title sits on dark
+   ground; below 1024px the 16:9 card crop follows the byline instead. */
+.withArt .inner { position: relative; z-index: 1; }
+.art { margin: 28px auto 0; max-width: 64rem; }
+.artImg { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border: 1px solid #1e221e; }
+@media (min-width: 1024px) {
+  .withArt { min-height: 460px; }
+  .withArt .title, .withArt .lead, .withArt .byline { max-width: min(36rem, 56%); }
+  .withArt .title { font-size: clamp(2rem, 3.4vw, 3rem); }
+  .art { position: absolute; top: 0; right: 0; bottom: 0; width: 62%; margin: 0; max-width: none; }
+  .art::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #070808 0%, rgba(7, 8, 8, 0.55) 26%, rgba(7, 8, 8, 0) 48%); pointer-events: none; }
+  .art picture, .artImg { width: 100%; height: 100%; }
+  .artImg { aspect-ratio: auto; object-fit: cover; object-position: 100% 50%; border: 0; }
+}

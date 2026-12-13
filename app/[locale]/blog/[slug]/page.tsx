@@ -27,6 +27,8 @@ import { Avatar } from "@/components/ui/avatar"
 import { ReportCta } from "@/components/services/report-cta"
 import { geist } from "@/components/landing/v3/geist"
 import hero from "@/components/blog/article-hero.module.css"
+import { getImageProps } from "next/image"
+import { coverArt } from "@/lib/blog-hero"
 
 // Daily ISR. The blog is otherwise fully static, which would freeze the
 // $MONTH/$YEAR title tokens (lib/seo-tokens.ts) at whatever month the site was
@@ -237,10 +239,20 @@ export default async function BlogPost({
         ? widget
         : injectInlineCta(post)
 
+  // Cover art (2026-12-13): wide art behind the title on desktop, the card crop under the byline on
+  // smaller screens; one <picture>, so a visitor downloads one file. Posts without a cover are unchanged.
+  const art = coverArt(post)
+  const artImg = art ? (() => {
+    const common = { alt: "", sizes: "(min-width: 1024px) 62vw, 100vw", quality: 80 }
+    const desk = getImageProps({ ...common, src: art.hero, width: 1920, height: 1080 }).props.srcSet
+    const { props } = getImageProps({ ...common, src: art.card, width: art.cardW, height: art.cardH })
+    return { desk, props }
+  })() : null
+
   return (
     <>
       {/* Article hero: dark frame (2026-11-28 redesign); the body below keeps the light reading column */}
-      <section className={`${hero.hero} ${geist.variable}`}>
+      <section className={`${hero.hero} ${artImg ? hero.withArt : ""} ${geist.variable}`}>
         <JsonLd
           data={[
             articleSchema({
@@ -327,6 +339,15 @@ export default async function BlogPost({
             </div>
           </header>
         </div>
+        {artImg && (
+          <div className={hero.art} aria-hidden="true">
+            <picture>
+              <source media="(min-width: 1024px)" srcSet={artImg.desk} sizes="62vw" />
+              {/* eslint-disable-next-line jsx-a11y/alt-text -- art direction via getImageProps (alt="" in props); decorative */}
+              <img {...artImg.props} fetchPriority="high" loading="eager" className={hero.artImg} />
+            </picture>
+          </div>
+        )}
       </section>
 
       {/* Article body — 2-col layout with sticky TOC sidebar on desktop */}
