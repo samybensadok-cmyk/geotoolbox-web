@@ -19,7 +19,7 @@
 export const KNOWN_TOP_LEVEL: ReadonlySet<string> = new Set([
   // app/(marketing)/* — the route group adds no path segment
   "about", "affiliate-disclosure", "author", "contact", "legal", "newsletter",
-  "pricing", "privacy", "r", "refund-policy", "review-methodology", "scan",
+  "pricing", "privacy", "r", "refund-policy", "review-methodology", "sample-report", "scan",
   "search", "services", "terms", "tools",
   // app/[locale]/* — served at the root for the default locale
   "blog", "features", "glossary",
