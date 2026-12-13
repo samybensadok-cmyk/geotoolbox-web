@@ -1,5 +1,7 @@
 import type { Metadata } from "next"
 import Link from "next/link"
+import Image from "next/image"
+import ti from "./tool-icons.module.css"
 import { Breadcrumbs } from "@/components/features/breadcrumbs"
 import { siteConfig } from "@/lib/config"
 import { JsonLd } from "@/components/seo/json-ld"
@@ -52,8 +54,9 @@ export default function ToolsIndexPage() {
           <ol className={tk.dir}>
             {tools.map((t, i) => (
               <li key={t.slug} className={tk.dirItem}>
-                <Link href={`/tools/${t.slug}`} className={tk.dirRow}>
+                <Link href={`/tools/${t.slug}`} className={`${tk.dirRow} ${ti.row}`}>
                   <span className={tk.dirNum} aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+                  <Image src={`/tools/icons/${t.slug}.webp`} alt="" width={240} height={180} sizes="112px" className={ti.icon} />
                   <div className={tk.dirText}>
                     <h2 className={tk.dirName}>{t.name}</h2>
                     <p className={tk.dirDesc}>{t.desc}</p>

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react"
 import { usePathname } from "next/navigation"
+import Link from "next/link"
 import { trackEvent } from "@/lib/analytics"
 import { REPORT_OFFER } from "@/lib/report-offer"
 import r from "./report-cta.module.css"
@@ -65,6 +66,13 @@ export function ReportCta({ placement }: { placement: "article" | "tools" }) {
           </ul>
         </div>
         <div className={r.side}>
+          {placement === "tools" && (
+            <>
+              {/* eslint-disable-next-line @next/next/no-img-element -- static webp, sized below; no next/image in this shared client card */}
+              <img src="/sample-report/spread.webp" alt="" width={1000} height={625} loading="lazy" className={r.spread} />
+              <Link href="/sample-report" className={r.sample}>View sample report →</Link>
+            </>
+          )}
           <p className={r.price}>{REPORT_OFFER.price}</p>
           <p className={r.billing}>{REPORT_OFFER.billing} · no subscription</p>
           <a
