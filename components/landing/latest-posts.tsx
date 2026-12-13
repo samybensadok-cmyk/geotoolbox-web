@@ -2,16 +2,30 @@ import { getAllPosts } from "@/lib/content"
 import { formatDate } from "@/lib/utils"
 import Link from "next/link"
 import { getTranslations, getLocale } from "next-intl/server"
+import Image from "next/image"
+import { coverArt } from "@/lib/blog-hero"
+import { primaryTopic } from "@/lib/blog-topics"
+import c from "./latest-covers.module.css"
 
-export async function LatestPosts({ index }: { index?: string } = {}) {
+/** The part of a title before its colon or question mark: the cover's big words. */
+function shortTitle(title: string) {
+  const cut = title.search(/\s?[:?]/)
+  return (cut > 0 ? title.slice(0, cut) : title).trim()
+}
+
+export async function LatestPosts({ index, covers = false }: { index?: string; covers?: boolean } = {}) {
   const locale = await getLocale()
   const t = await getTranslations("home.latestPosts")
+  const topics = await getTranslations("blogTopics")
   const blogBase = locale === "en" ? "" : `/${locale}`
   const posts = getAllPosts(locale).slice(0, 3)
   if (posts.length === 0) return null
 
   const [featured, ...secondary] = posts
   const hasSecondary = secondary.length > 0
+  // Homepage v3 (2026-12-13): three equal cover cards when every one of the three posts has cover art.
+  const arts = posts.map(p => coverArt(p))
+  const coverGrid = covers && posts.length === 3 && arts.every(Boolean)
 
   return (
     <section className="bg-white px-5 py-[50px] sm:px-7 sm:py-[70px]">
@@ -37,7 +51,23 @@ export async function LatestPosts({ index }: { index?: string } = {}) {
           </Link>
         </div>
 
-        {hasSecondary ? (
+        {coverGrid ? (
+          <div className={c.grid}>
+            {posts.map((post, i) => (
+              <Link key={post.slug} href={`${blogBase}/blog/${post.slug}`} className={`group ${c.card}`}>
+                <div className={c.cover}>
+                  <Image src={arts[i]!.hero} alt="" width={1920} height={1080} sizes="(min-width: 1024px) 360px, 100vw" className={c.art} />
+                  <div className={c.copy} aria-hidden="true">
+                    <p className={c.kicker}>{topics(primaryTopic(post).slug)}</p>
+                    <p className={c.big}><mark>{shortTitle(post.title)}</mark></p>
+                  </div>
+                </div>
+                <h3 className="mt-4 text-[17px] font-semibold leading-snug tracking-tight text-gray-900 transition-colors">{post.title}</h3>
+                <p className="mt-2 font-mono text-[11px] text-gray-600"><time dateTime={post.date}>{formatDate(post.date, locale)}</time></p>
+              </Link>
+            ))}
+          </div>
+        ) : hasSecondary ? (
           /* Featured + secondary — asymmetric */
           <div className="mt-7 grid grid-cols-1 gap-10 sm:mt-11 lg:grid-cols-[7fr_5fr] lg:gap-16">
             <Link href={`${blogBase}/blog/${featured.slug}`} className="group block">

@@ -1,5 +1,7 @@
+import type React from "react"
 import { Fragment } from "react"
 import Link from "next/link"
+import Image from "next/image"
 import { getLocale, getTranslations } from "next-intl/server"
 import { PLANS, BOOK_CALL, doneWithYouMonthly } from "@/lib/plans"
 import { isEuroLocale, currencyParam } from "@/lib/i18n/currency"
@@ -79,6 +81,19 @@ export async function HomeV3() {
   const queryDate = dateOf(realQuery.runUtc, locale)
   const list = (items: readonly string[]) => new Intl.ListFormat(locale, { style: "long", type: "conjunction" }).format(items)
   const engineCount = Object.fromEntries(engines.map(e => [e.id, e.sources.length === 0 ? t("orbit.legendNone") : t("orbit.count", { sources: e.sources.length, domains: new Set(e.sources.map(x => x.domain)).size })])) as Record<EngineId, string>
+  // Orbit v2 copy: one verdict per filter state and each engine's pick, all counted from query-data.ts.
+  const bold = (c: React.ReactNode) => <b>{c}</b>
+  const orbitVerdicts = Object.fromEntries([
+    ["all", t.rich("orbit.verdictAll", { entries: realQuery.totals.entries, engines: engines.length, roundups: realQuery.totals.roundups, homepages: realQuery.totals.homepages, shared: list(realQuery.shared), b: bold })],
+    ...engines.map(e => {
+      const r = e.sources.filter(x => x.kind === "roundup").length, h = e.sources.filter(x => x.kind === "homepage").length
+      if (!e.sources.length) return [e.id, t.rich("orbit.verdictNone", { name: e.name, picks: list(e.picks), b: bold })]
+      const parts = r === e.sources.length ? t("orbit.allRoundups", { n: r })
+        : list([r ? t("orbit.partRoundups", { n: r }) : "", h ? t("orbit.partHomepages", { n: h }) : ""].filter(Boolean))
+      return [e.id, t.rich("orbit.verdictEngine", { name: e.name, count: e.sources.length, parts, named: t(e.picks.length === 1 ? "orbit.namedFirst" : "orbit.namedMany", { picks: list(e.picks) }), b: bold })]
+    }),
+  ]) as Record<"all" | EngineId, React.ReactNode>
+  const orbitTags = Object.fromEntries(engines.map(e => [e.id, e.picks.length > 2 ? t("orbit.tagDepends", { n: e.picks.length }) : t("orbit.tagPicked", { picks: e.picks.join(" + ") })])) as Record<EngineId, string>
   const engineBox = Object.fromEntries(engines.map(e => [e.id, t("orbit.boxCount", { count: e.sources.length })])) as Record<EngineId, string>
 
   const starter = PLANS.find(p => p.id === "starter")!
@@ -163,6 +178,8 @@ export async function HomeV3() {
             legendWinner: t("orbit.legendWinner"), legendShared: t("orbit.legendShared"), legendNone: t("orbit.legendNone"),
             stamp: t("orbit.stamp", { date: queryDate }), engineCount, engineBox,
             hint: t("sources.filter"), pause: t("sources.pause"), play: t("sources.play"),
+            kindRoundup: t("orbit.kindRoundup"), kindHomepage: t("orbit.kindHomepage"), verdicts: orbitVerdicts, tags: orbitTags,
+            ghostSite: t("orbit.ghostSite"), ghostLine: t("orbit.ghostLine"), ghostHref: freeScan("home-orbit-free"),
           }} />
           <p className={s.method}>{t("orbit.method")}{locale !== "en" && <> {t("orbit.capture")}</>}</p>
         </div>
@@ -396,6 +413,11 @@ export async function HomeV3() {
               <Link href={L("/services/generative-engine-optimization")} className={s.btnOutline}>{t("pricing.dfyCta")}<Arrow /></Link>
               <a href={BOOK_CALL} data-cta-placement="home_pricing_dfy" className={s.textLink} {...ext}>{t("bookCall")}<Arrow /></a>
             </div>
+            {/* The report itself, as a spread of its 3 pages (our own site's data), with a link to read them. */}
+            <div className={s.dfyArt}>
+              <Image src="/sample-report/spread.webp" alt="" width={1000} height={625} sizes="(min-width: 900px) 340px, 100vw" className={s.dfyImg} />
+              <Link href="/sample-report" className={s.dfySample}>{t("pricing.dfySample")}<Arrow /></Link>
+            </div>
             {/* Same rows in every column (label, price, name, terms) so the prices share one baseline. */}
             <ul className={s.dfyPrices}>
               <li><p className={s.dfyTop}>{t("pricing.dfyOneOff")}</p><p className={s.dfyVal}>{usd(GSP.report)}</p><p className={s.dfyName}>{t("pricing.dfyReportName")}</p></li>
@@ -426,7 +448,7 @@ export async function HomeV3() {
 
       <div className={s.darkTw}>
         <Playbook index="07" />
-        <LatestPosts index="08" />
+        <LatestPosts index="08" covers />
       </div>
 
       {/* ---------------- Close ---------------- */}

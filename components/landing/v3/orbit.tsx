@@ -1,3 +1,4 @@
+import type { ReactNode } from "react"
 import { realQuery } from "./query-data"
 import { EngineAutoplay } from "./engine-autoplay"
 import s from "./home-v3.module.css"
@@ -14,6 +15,10 @@ type Copy = {
   legendWinner: string; legendShared: string; legendNone: string; stamp: string
   engineCount: Record<EngineId, string>; engineBox: Record<EngineId, string>
   hint: string; pause: string; play: string
+  // 2026-12-13: source kind on every node, a verdict line per filter, each engine's pick, and the visitor's own (uncited) site
+  kindRoundup: string; kindHomepage: string
+  verdicts: Record<"all" | EngineId, ReactNode>; tags: Record<EngineId, string>
+  ghostSite: string; ghostLine: string; ghostHref: string
 }
 
 const W = 1160, H = 720, CX = 580, CY = 370, RX = 410, RY = 290
@@ -38,6 +43,19 @@ function domainsOf(id: EngineId) {
 function enginesCiting(domain: string): EngineId[] {
   return realQuery.engines.filter(e => e.sources.some(x => x.domain === domain)).map(e => e.id)
 }
+/** How one engine cited one domain: a "best tools" roundup page or the vendor's homepage. */
+function kindOf(domain: string, id?: EngineId) {
+  const e = realQuery.engines.find(x => x.id === (id ?? enginesCiting(domain)[0]))
+  return (e?.sources as readonly { domain: string; kind: string }[] | undefined)?.find(x => x.domain === domain)?.kind
+}
+function kindCounts(id: "all" | EngineId) {
+  type Src = { domain: string; kind: string }
+  const srcs: readonly Src[] = id === "all"
+    ? realQuery.engines.flatMap(e => [...e.sources] as Src[])
+    : ([...realQuery.engines.find(e => e.id === id)!.sources] as Src[])
+  return { r: srcs.filter(x => x.kind === "roundup").length, h: srcs.filter(x => x.kind === "homepage").length }
+}
+const GHOST = { x: 580, y: 660 }
 
 // Ring placement: shared domains on top, each engine's own domains on its side of the ring,
 // longest labels at the ends of an arc where the ring is narrowest.
@@ -101,6 +119,23 @@ export function Orbit({ copy }: { copy: Copy }) {
         </div>
       </div>
 
+      {/* One row per filter state; CSS shows the row for the checked radio (works with the slideshow too). */}
+      <div className={s.kindBar}>
+        {(["all", ...engines.map(e => e.id)] as ("all" | EngineId)[]).map(id => {
+          const k = kindCounts(id)
+          return (
+            <div key={id} data-v={id} className={s.kindRow}>
+              <p className={s.kindLegend}>
+                <span><i className={s.kSq} aria-hidden="true" />{copy.kindRoundup} · {k.r}</span>
+                <span><i className={s.kDot} aria-hidden="true" />{copy.kindHomepage} · {k.h}</span>
+                <span><i className={s.kRing} aria-hidden="true" />{copy.legendShared} · {realQuery.shared.length}</span>
+              </p>
+              <p className={s.verdict}>{copy.verdicts[id]}</p>
+            </div>
+          )
+        })}
+      </div>
+
       <div className={s.orbitStage}>
         <svg className={s.orbitSvg} viewBox={`0 0 ${W} ${H}`} aria-hidden="true" focusable="false">
           <defs>
@@ -132,9 +167,13 @@ export function Orbit({ copy }: { copy: Copy }) {
             return (
               <g key={n.d} data-e={n.engines.join(" ")} className={s.domainNode} style={{ ["--si" as string]: ni }}>
                 {win && <circle cx={n.x} cy={n.y} r={16} className={s.winHalo} />}
-                <circle cx={n.x} cy={n.y} r={win ? 7 : 5} className={win ? s.nodeWin : shared ? s.nodeShared : s.node} />
-                <text x={tx} y={ty} textAnchor={anchor} className={win ? s.labelWin : s.label}>{n.d}</text>
+                {shared && <circle cx={n.x} cy={n.y} r={11} className={s.nodeRing} />}
+                {!win && !shared && kindOf(n.d) === "roundup"
+                  ? <rect x={n.x - 5} y={n.y - 5} width={10} height={10} className={s.nodeSq} />
+                  : <circle cx={n.x} cy={n.y} r={win ? 7 : 5} className={win ? s.nodeWin : shared ? s.nodeShared : s.nodeHome} />}
+                <text x={tx} y={ty} textAnchor={anchor} className={win ? s.labelWin : shared ? s.labelShared : s.label}>{n.d}</text>
                 {win && <text x={tx} y={ty + 17} textAnchor={anchor} className={s.labelTag}>{copy.winner}</text>}
+                {shared && <text x={tx} y={n.side === "top" ? ty - 15 : ty + 15} textAnchor={anchor} className={s.labelTag}>{copy.legendShared}</text>}
               </g>
             )
           })}
@@ -153,10 +192,24 @@ export function Orbit({ copy }: { copy: Copy }) {
                 <circle cx={p.x + 63} cy={p.y - 13} r={3.4} className={s.pip} />
                 <text x={p.x} y={p.y - 3} textAnchor="middle" className={s.engineName}>{e.name}</text>
                 <text x={p.x} y={p.y + 15} textAnchor="middle" className={s.engineCount}>{copy.engineBox[e.id]}</text>
+                <text x={p.x} y={p.y + 42} textAnchor="middle" className={s.engineTag}>{copy.tags[e.id]}</text>
               </g>
             )
           })}
+
+          <g className={s.ghost}>
+            <circle cx={GHOST.x} cy={GHOST.y} r={9} />
+            <text x={GHOST.x + 18} y={GHOST.y - 3} className={s.ghostSite}>{copy.ghostSite}</text>
+            <text x={GHOST.x + 18} y={GHOST.y + 13} className={s.ghostLine}>{copy.ghostLine}</text>
+          </g>
         </svg>
+        {/* The uncited "your site" slot links to the free score (same geometry as the engine hit layer). */}
+        <div className={s.ghostLayer}>
+          <a href={copy.ghostHref} data-cta-placement="home_orbit_free" className={s.ghostHit}
+            style={{ left: `${((GHOST.x - 14) / W) * 100}%`, top: `${((GHOST.y - 18) / H) * 100}%`, width: `${(360 / W) * 100}%`, height: `${(38 / H) * 100}%` }}>
+            <span className={s.srOnly}>{copy.ghostSite}: {copy.ghostLine}</span>
+          </a>
+        </div>
 
         {/* The engine boxes as click targets: labels for the same radios, laid over the SVG (desktop only). */}
         <div className={s.hits} aria-hidden="true">
@@ -176,6 +229,7 @@ export function Orbit({ copy }: { copy: Copy }) {
                 <ul className={s.chips}>
                   {[...new Set(e.sources.map(x => x.domain))].map(d => (
                     <li key={d} className={d === WINNER ? s.chipWin : enginesCiting(d).length > 1 ? s.chipShared : s.chip}>
+                      <i className={kindOf(d, e.id) === "roundup" ? s.cgSq : s.cgDot} aria-hidden="true" />
                       {d}{d === WINNER ? ` · ${copy.winner}` : ""}
                     </li>
                   ))}
@@ -184,6 +238,7 @@ export function Orbit({ copy }: { copy: Copy }) {
               <label htmlFor={`orbit-engine-${e.id}`} className={s.cardHit} aria-hidden="true" />
             </li>
           ))}
+          <li className={s.ychip}><a href={copy.ghostHref} data-cta-placement="home_orbit_free"><b>{copy.ghostSite}</b> · {copy.ghostLine}</a></li>
         </ul>
       </div>
 
