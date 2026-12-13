@@ -88,7 +88,7 @@ export async function HomeV3() {
     ...engines.map(e => {
       const r = e.sources.filter(x => x.kind === "roundup").length, h = e.sources.filter(x => x.kind === "homepage").length
       if (!e.sources.length) return [e.id, t.rich("orbit.verdictNone", { name: e.name, picks: list(e.picks), b: bold })]
-      const parts = r === e.sources.length ? t("orbit.allRoundups", { n: r })
+      const parts = r === e.sources.length ? (r === 2 ? t("orbit.bothRoundups") : t("orbit.allRoundups", { n: r }))
         : list([r ? t("orbit.partRoundups", { n: r }) : "", h ? t("orbit.partHomepages", { n: h }) : ""].filter(Boolean))
       return [e.id, t.rich("orbit.verdictEngine", { name: e.name, count: e.sources.length, parts, named: t(e.picks.length === 1 ? "orbit.namedFirst" : "orbit.namedMany", { picks: list(e.picks) }), b: bold })]
     }),

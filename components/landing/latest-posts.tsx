@@ -9,7 +9,7 @@ import c from "./latest-covers.module.css"
 
 /** The part of a title before its colon or question mark: the cover's big words. */
 function shortTitle(title: string) {
-  const cut = title.search(/\s?[:?]/)
+  const cut = title.search(/\s?:/)
   return (cut > 0 ? title.slice(0, cut) : title).trim()
 }
 
@@ -56,7 +56,7 @@ export async function LatestPosts({ index, covers = false }: { index?: string; c
             {posts.map((post, i) => (
               <Link key={post.slug} href={`${blogBase}/blog/${post.slug}`} className={`group ${c.card}`}>
                 <div className={c.cover}>
-                  <Image src={arts[i]!.hero} alt="" width={1920} height={1080} sizes="(min-width: 1024px) 360px, 100vw" className={c.art} />
+                  <Image src={arts[i]!.hero} alt="" width={1920} height={1080} sizes="(min-width: 901px) 360px, 100vw" className={c.art} />
                   <div className={c.copy} aria-hidden="true">
                     <p className={c.kicker}>{topics(primaryTopic(post).slug)}</p>
                     <p className={c.big}><mark>{shortTitle(post.title)}</mark></p>

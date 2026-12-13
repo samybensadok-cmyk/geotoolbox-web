@@ -128,7 +128,7 @@ export function Orbit({ copy }: { copy: Copy }) {
               <p className={s.kindLegend}>
                 <span><i className={s.kSq} aria-hidden="true" />{copy.kindRoundup} · {k.r}</span>
                 <span><i className={s.kDot} aria-hidden="true" />{copy.kindHomepage} · {k.h}</span>
-                <span><i className={s.kRing} aria-hidden="true" />{copy.legendShared} · {realQuery.shared.length}</span>
+                <span><i className={s.kRing} aria-hidden="true" />{copy.legendShared} · {id === "all" ? realQuery.shared.length : realQuery.shared.filter(d => domainsOf(id).includes(d)).length}</span>
               </p>
               <p className={s.verdict}>{copy.verdicts[id]}</p>
             </div>
@@ -206,7 +206,7 @@ export function Orbit({ copy }: { copy: Copy }) {
         {/* The uncited "your site" slot links to the free score (same geometry as the engine hit layer). */}
         <div className={s.ghostLayer}>
           <a href={copy.ghostHref} data-cta-placement="home_orbit_free" className={s.ghostHit}
-            style={{ left: `${((GHOST.x - 14) / W) * 100}%`, top: `${((GHOST.y - 18) / H) * 100}%`, width: `${(360 / W) * 100}%`, height: `${(38 / H) * 100}%` }}>
+            style={{ left: `${((GHOST.x - 14) / W) * 100}%`, top: `${((GHOST.y - 18) / H) * 100}%`, width: `${(440 / W) * 100}%`, height: `${(38 / H) * 100}%` }}>
             <span className={s.srOnly}>{copy.ghostSite}: {copy.ghostLine}</span>
           </a>
         </div>
