@@ -16,7 +16,7 @@ import { CopyField } from "@/components/features/mcp/copy-field"
 import { mcpDemo } from "@/components/features/mcp/demo-data"
 import m from "@/components/features/mcp/mcp.module.css"
 
-// Free MCP connector page (2026-12-06): en at /features/mcp-connector, fr/es/de at
+// MCP connector page (2026-12-06): en at /features/mcp-connector, fr/es/de at
 // /<locale>/features/mcp-connector. Display copy lives in `featurePages.mcp-connector`.
 // The endpoint, the CLI command and the tool names are identifiers: constants here, never
 // translated. Tool facts come from the live server's tools/list; the hero result is a generated
@@ -33,6 +33,9 @@ const TOOLS = [
   { name: "check_agent_readiness", web: "/tools/ai-readiness", webName: "AI-Readiness Score" },
   { name: "create_agent_readiness_report", web: null, webName: null },
 ] as const
+
+// Signed-in, read-only tracker tools (paid plans and active trials). Order matches `account.items`.
+const ACCOUNT_TOOLS = ["list_brands", "get_visibility", "get_prompts", "get_prompt_detail", "get_cited_sources", "get_recommendations"] as const
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }))
@@ -71,6 +74,7 @@ export default async function McpConnectorPage({
 
   const clients = t.raw("setup.clients") as Client[]
   const toolCopy = t.raw("tools.items") as ToolCopy[]
+  const accountCopy = t.raw("account.items") as ToolCopy[]
   const trustItems = t.raw("trust.items") as TrustItem[]
   const faqs = t.raw("faqs") as Faq[]
   const cardDescriptions = c.raw("cardDescriptions") as Record<string, string>
@@ -180,6 +184,24 @@ export default async function McpConnectorPage({
               </li>
             )
           })}
+        </ol>
+      </FxSection>
+
+      <FxSection id="your-data" band>
+        <FxHead eyebrow={t("account.eyebrow")} title={t("account.h2")} lead={t("account.lead")} leadSide />
+        <ol className={m.tools} start={5}>
+          {ACCOUNT_TOOLS.map((name, i) => (
+            <li key={name} className={m.tool}>
+              <span className={m.toolNum} aria-hidden="true">{String(i + 5).padStart(2, "0")}</span>
+              <div>
+                <h3 className={m.toolName}>{name}</h3>
+                <p className={m.toolWhat}>{accountCopy[i].what}</p>
+              </div>
+              <div>
+                <p className={m.toolAsk} data-label={t("account.askLabel")}>{accountCopy[i].ask}</p>
+              </div>
+            </li>
+          ))}
         </ol>
       </FxSection>
 

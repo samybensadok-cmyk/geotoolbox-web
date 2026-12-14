@@ -20,7 +20,7 @@ export function extractHeadings(content: string): Heading[] {
     const m = /^(#{2,3})\s+(.+?)\s*$/.exec(line)
     if (!m) continue
     const level = (m[1].length as 2 | 3)
-    const text = m[2].replace(/[*_`]/g, "").trim()
+    const text = m[2].replace(/<[^>]+>/g, "").replace(/[*_`]/g, "").trim()
     if (!text) continue
     headings.push({ level, text, slug: slugify(text) })
   }

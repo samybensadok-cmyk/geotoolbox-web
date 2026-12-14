@@ -152,7 +152,7 @@ export function ComparisonTable({ rows, note, visLabel, locale }: ComparisonTabl
             {data.map((r, i) => (
               <tr
                 key={`${r.name}-${i}`}
-                className={`border-t border-[var(--surface-warm-border)] ${r.status === "ours" ? "bg-accent-50 shadow-[inset_3px_0_0_#134e4a]" : "hover:bg-gray-50"}`}
+                className={`border-t border-[var(--surface-warm-border)] ${r.status === "ours" ? "bg-accent-50 shadow-[inset_3px_0_0_#252e00]" : "hover:bg-gray-50"}`}
               >
                 <td className="px-5 py-4 align-middle">
                   <span className={`text-[15px] font-semibold ${r.status === "ours" ? "text-accent-900" : "text-gray-900"}`}>{r.name}</span>
@@ -181,7 +181,7 @@ export function ComparisonTable({ rows, note, visLabel, locale }: ComparisonTabl
         {data.map((r, i) => (
           <div
             key={`m-${r.name}-${i}`}
-            className={`border-t border-[var(--surface-warm-border)] px-4 py-4 first:border-t-0 ${r.status === "ours" ? "bg-accent-50 shadow-[inset_3px_0_0_#134e4a]" : ""}`}
+            className={`border-t border-[var(--surface-warm-border)] px-4 py-4 first:border-t-0 ${r.status === "ours" ? "bg-accent-50 shadow-[inset_3px_0_0_#252e00]" : ""}`}
           >
             <div className="flex items-baseline justify-between gap-3">
               <span className={`text-[16px] font-bold ${r.status === "ours" ? "text-accent-900" : "text-gray-900"}`}>

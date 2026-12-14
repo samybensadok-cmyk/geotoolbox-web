@@ -41,7 +41,7 @@ export function GET() {
     `- [llms.txt Checker](${base}/tools/llms-txt-checker)`,
     `- [Keyword to AI Prompts](${base}/tools/keyword-to-prompts)`,
     `- [Query Fan-Out Preview](${base}/tools/query-fanout)`,
-    `- MCP server: ${base}/api/mcp (the AI-Readiness, AI Crawler and llms.txt checks, no account needed). [Setup](${base}/features/mcp-connector)`,
+    `- MCP server: ${base}/api/mcp (AI-Readiness, AI Crawler and llms.txt checks with no account; six tracker tools for signed-in paid and trial accounts). [Setup](${base}/features/mcp-connector)`,
     "",
     "## Key links",
     "",

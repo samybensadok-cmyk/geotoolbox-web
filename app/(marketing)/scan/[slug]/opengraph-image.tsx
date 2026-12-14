@@ -15,7 +15,7 @@ export const runtime = "nodejs"
 const TONE_HEX: Record<ScoreTone, string> = {
   bad: "#be123c",
   mid: "#b45309",
-  good: "#0f766e",
+  good: "#3d4d00",
 }
 
 export default async function OGImage({ params }: { params: Promise<{ slug: string }> }) {
@@ -28,7 +28,7 @@ export default async function OGImage({ params }: { params: Promise<{ slug: stri
       ? clampPct(data.scores.composite)
       : null
   const band = composite != null ? scoreBand(composite) : null
-  const accent = band ? TONE_HEX[band.tone] : "#0d9488"
+  const accent = band ? TONE_HEX[band.tone] : "#4d6100"
 
   return new ImageResponse(
     (
@@ -38,7 +38,7 @@ export default async function OGImage({ params }: { params: Promise<{ slug: stri
           height: "100%",
           display: "flex",
           padding: "60px 80px",
-          background: "#effaf4",
+          background: "#f6f8f0",
           fontFamily: "system-ui, sans-serif",
         }}
       >
@@ -60,10 +60,10 @@ export default async function OGImage({ params }: { params: Promise<{ slug: stri
                 width: 40,
                 height: 40,
                 borderRadius: 10,
-                background: "#0d9488",
+                background: "#cdff00",
               }}
             >
-              <span style={{ fontSize: 20, fontWeight: 700, color: "#ffffff" }}>G</span>
+              <span style={{ fontSize: 20, fontWeight: 700, color: "#070808" }}>G</span>
             </div>
             <span style={{ fontSize: 22, fontWeight: 700, color: "#111827", letterSpacing: "-0.01em" }}>
               GEO Toolbox
@@ -76,7 +76,7 @@ export default async function OGImage({ params }: { params: Promise<{ slug: stri
               fontSize: 13,
               fontWeight: 700,
               letterSpacing: "0.12em",
-              color: "#0f766e",
+              color: "#3d4d00",
               textTransform: "uppercase",
               marginBottom: 16,
             }}
@@ -121,7 +121,7 @@ export default async function OGImage({ params }: { params: Promise<{ slug: stri
               alignItems: "center",
               padding: "44px 40px",
               background: "#ffffff",
-              border: "1px solid #d3ebde",
+              border: "1px solid #e3e8d5",
               borderRadius: 24,
               boxShadow: "0 20px 60px -20px rgba(15,23,42,0.12)",
               width: "100%",

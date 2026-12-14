@@ -27,7 +27,7 @@ import {
 const GAUGE_STROKE: Record<ScoreTone, string> = {
   bad: "#e11d48",
   mid: "#d97706",
-  good: "#0d9488",
+  good: "#4d6100",
 }
 
 const BAND_CHIP: Record<ScoreTone, string> = {

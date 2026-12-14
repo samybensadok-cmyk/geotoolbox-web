@@ -11,7 +11,7 @@ import { proofStats } from "@/lib/proof-stats"
  * series grows; the current month is flagged "to date" while partial.
  *
  * Colors: the "dark"/"light" variants use the validated categorical pair
- * (teal-600 #0d9488 / amber-600 #d97706, passes the six palette checks on the
+ * (lime ink #4d6100 / amber-600 #d97706, not re-run through the palette checks, on the
  * gray-950 band and on white). The "kit" variant (dark design kit) uses a
  * one-hue ordinal ramp read from the kit tokens: var(--accent) for positions
  * 1–3 and a 55% oklab mix of the accent into var(--surface) for 4–10 (for the
@@ -22,7 +22,8 @@ import { proofStats } from "@/lib/proof-stats"
  * Text never wears series colors; identity comes from the legend + swatches.
  */
 
-const TEAL = "#0d9488"
+const LIME_INK = "#4d6100"
+const LIME = "#cdff00" // dark surface
 const AMBER = "#d97706"
 
 type Variant = "dark" | "light" | "kit"
@@ -40,9 +41,9 @@ const theme = {
     grid: "rgba(255,255,255,.07)",
     axis: "rgba(255,255,255,.25)",
     tip: "border-white/10 bg-gray-900 text-gray-200",
-    bar: TEAL,
+    bar: LIME,
     top3: AMBER,
-    rest: TEAL,
+    rest: LIME,
   },
   light: {
     card: "rounded-xl border border-gray-200 bg-white p-6 pb-4",
@@ -56,9 +57,9 @@ const theme = {
     grid: "rgba(17,24,39,.08)",
     axis: "rgba(17,24,39,.3)",
     tip: "border-gray-200 bg-white text-gray-700 shadow-lg",
-    bar: TEAL,
+    bar: LIME_INK,
     top3: AMBER,
-    rest: TEAL,
+    rest: LIME_INK,
   },
   kit: {
     card: "rounded-lg border border-[#2d332d] bg-[#0d0f0e] p-4 pb-3 sm:p-6 sm:pb-4",

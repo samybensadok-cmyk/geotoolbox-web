@@ -4,18 +4,18 @@
   --font-sans: var(--font-body);
   --font-mono: var(--font-mono);
 
-  /* Teal — scanning, detection, differentiator from purple/blue competitors */
-  --color-accent-50: #f0fdfa;
-  --color-accent-100: #ccfbf1;
-  --color-accent-200: #99f6e4;
-  --color-accent-300: #5eead4;
-  --color-accent-400: #2dd4bf;
-  --color-accent-500: #14b8a6;
-  --color-accent-600: #0d9488;
-  --color-accent-700: #0f766e;
-  --color-accent-800: #115e59;
-  --color-accent-900: #134e4a;
-  --color-accent-950: #042f2e;
+  /* Lime (brand #cdff00). 600+ are dark olive inks so text stays readable on light pages. */
+  --color-accent-50: #f9ffe0;
+  --color-accent-100: #f0ffb8;
+  --color-accent-200: #e2ff6b;
+  --color-accent-300: #d9ff33;
+  --color-accent-400: #cdff00;
+  --color-accent-500: #8fb300;
+  --color-accent-600: #4d6100;
+  --color-accent-700: #3d4d00;
+  --color-accent-800: #303c00;
+  --color-accent-900: #252e00;
+  --color-accent-950: #141900;
 
   /* Atmospheric surfaces — per-feature mood without breaking brand */
   --surface-warm: #fdfbf4;      /* cream — editorial / Content Brief */
@@ -71,7 +71,7 @@ body {
 
 /* ——— Focus visibility (keyboard users) ——— */
 :focus-visible {
-  outline: 2px solid var(--color-accent-600);
+  outline: 2px solid #6e8800; /* >=3:1 on both white and #070808 */
   outline-offset: 2px;
   border-radius: 2px;
 }
@@ -247,6 +247,13 @@ button:not(:disabled),
     overscroll-behavior-x: contain;
   }
   .prose th, .prose td { min-width: 8.5rem; }
+}
+
+/* Wide hand-written <table>s (German compounds) must fit the reading column instead of
+   widening the page: allow breaking inside long words between phone and wide desktop. */
+@media (min-width: 641px) and (max-width: 1279px) {
+  .prose th, .prose td { overflow-wrap: anywhere; hyphens: auto; padding-left: 0.6em; padding-right: 0.6em; }
+  .prose td code, .prose th code { white-space: normal; }
 }
 
 .prose th {

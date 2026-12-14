@@ -384,7 +384,7 @@ export default async function BlogPost({
             </details>
           )}
 
-          <div className="grid grid-cols-1 gap-12 lg:grid-cols-[3fr_9fr] lg:gap-14">
+          <div className="grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,3fr)_minmax(0,9fr)] lg:gap-14">
             {/* Desktop sticky TOC sidebar */}
             {headings.length >= 4 && (
               <aside className="hidden lg:block">
@@ -415,7 +415,7 @@ export default async function BlogPost({
             )}
 
             {/* Article content */}
-            <article className="prose prose-gray max-w-none prose-headings:tracking-tight prose-a:text-accent-700 prose-a:underline-offset-4 prose-strong:text-gray-900 prose-code:text-accent-700">
+            <article className="prose prose-gray min-w-0 max-w-none prose-headings:tracking-tight prose-a:text-accent-700 prose-a:underline-offset-4 prose-strong:text-gray-900 prose-code:text-accent-700">
               <MDXRemote
                 source={mdxSource}
                 components={{

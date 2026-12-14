@@ -219,7 +219,7 @@ export const PLANS: Plan[] = [
       "Article writing — ~60 articles/mo",
       "Ask GeoToolBox (300 questions/mo) + white-label reports",
       "PR Coverage Tracker — which earned placements AI engines cite",
-      "API & MCP access (coming soon)",
+      "API access (coming soon)",
       "One-off GEO audit & strategy session (annual plans only)",
       "Priority support",
     ],
@@ -247,7 +247,7 @@ export const PLANS: Plan[] = [
       "Dedicated CSM + quarterly GEO strategy & QBR",
       "SSO / SAML, security review, DPA & 4-hour SLA",
       "Audit log, GDPR data export/erasure, per-tenant rate limits",
-      "Priority API & MCP access",
+      "Priority API access (coming soon)",
       "White-glove onboarding & team training",
       "Custom contract, invoicing, PO & net terms",
     ],
@@ -342,7 +342,8 @@ export const COMPARE_GROUPS: CompareGroup[] = [
   {
     group: "API & add-ons",
     rows: [
-      { label: "API & MCP access", values: [N, N, N, N, N, "Coming soon"] },
+      { label: "MCP access", values: [N, Y, Y, Y, Y, Y] },
+      { label: "API access", values: [N, N, N, N, N, "Coming soon"] },
       { label: "Daily automated scans", values: [N, N, N, N, N, "Add-on"] },
     ],
   },

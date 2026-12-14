@@ -32,8 +32,8 @@ async function getReport(id: string): Promise<ReportRecord | null> {
 
 function gradeBg(grade?: string): string {
   switch (grade) {
-    case "A": return "#0f766e"
-    case "B": return "#0d9488"
+    case "A": return "#3d4d00"
+    case "B": return "#4d6100"
     case "C": return "#b45309"
     case "D": return "#c2410c"
     default: return "#b91c1c"
@@ -65,13 +65,13 @@ export default async function OGImage({ params }: { params: Promise<{ id: string
         {/* Left: content */}
         <div style={{ display: "flex", flexDirection: "column", justifyContent: "center", flex: 1, paddingRight: 40 }}>
           <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 36 }}>
-            <div style={{ display: "flex", alignItems: "center", justifyContent: "center", width: 40, height: 40, borderRadius: 10, background: "#0d9488" }}>
-              <span style={{ fontSize: 20, fontWeight: 700, color: "#ffffff" }}>G</span>
+            <div style={{ display: "flex", alignItems: "center", justifyContent: "center", width: 40, height: 40, borderRadius: 10, background: "#cdff00" }}>
+              <span style={{ fontSize: 20, fontWeight: 700, color: "#070808" }}>G</span>
             </div>
             <span style={{ fontSize: 22, fontWeight: 700, color: "#111827", letterSpacing: "-0.01em" }}>GEO Toolbox</span>
           </div>
 
-          <div style={{ display: "flex", fontSize: 13, fontWeight: 700, letterSpacing: "0.12em", color: "#0f766e", textTransform: "uppercase", marginBottom: 16 }}>
+          <div style={{ display: "flex", fontSize: 13, fontWeight: 700, letterSpacing: "0.12em", color: "#3d4d00", textTransform: "uppercase", marginBottom: 16 }}>
             AI-Readiness Score
           </div>
           <div style={{ fontSize: 52, fontWeight: 700, lineHeight: 1.05, color: "#111827", letterSpacing: "-0.02em" }}>

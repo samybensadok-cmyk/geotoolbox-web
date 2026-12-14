@@ -358,7 +358,7 @@ const COPY: L10n<CrawlerCopy> = l10n({
 const TYPE_ORDER: BotType[] = ["search", "userQuery", "training", "other"]
 
 function accessTone(allowed: number, total: number): { text: string; ring: string; bg: string } {
-  if (total > 0 && allowed === total) return { text: "text-[color:var(--tk-accent,#0f766e)]", ring: "border-[color:var(--tk-line-lime,#99f6e4)]", bg: "bg-[color:var(--tk-pass-bg,#f0fdfa)]" }
+  if (total > 0 && allowed === total) return { text: "text-[color:var(--tk-accent,#3d4d00)]", ring: "border-[color:var(--tk-line-lime,#e2ff6b)]", bg: "bg-[color:var(--tk-pass-bg,#f9ffe0)]" }
   if (allowed === 0) return { text: "text-[color:var(--tk-fail,#bf000f)]", ring: "border-[color:var(--tk-fail-line,#ffcaca)]", bg: "bg-[color:var(--tk-fail-bg,#fef2f2)]" }
   return { text: "text-[color:var(--tk-warn,#953d00)]", ring: "border-[color:var(--tk-warn-line,#fee685)]", bg: "bg-[color:var(--tk-warn-bg,#fffbeb)]" }
 }
@@ -430,12 +430,12 @@ export function AiCrawlerCheckerWidget() {
             value={url}
             onChange={(e) => setUrl(e.target.value)}
             disabled={loading}
-            className="min-w-0 flex-1 rounded-[var(--tool-r-panel,0.75rem)] border border-[color:var(--tk-line-strong,#d1d5db)] bg-[color:var(--tk-bg,#fff)] px-4 py-3 text-[15px] text-[color:var(--tk-white,#111827)] outline-none transition-colors placeholder:text-[color:var(--tk-subtle,#9ca3af)] focus:border-[color:var(--tk-accent,#14b8a6)] focus:ring-2 focus:ring-[color:var(--tk-focus-ring,#99f6e4)] disabled:opacity-60"
+            className="min-w-0 flex-1 rounded-[var(--tool-r-panel,0.75rem)] border border-[color:var(--tk-line-strong,#d1d5db)] bg-[color:var(--tk-bg,#fff)] px-4 py-3 text-[15px] text-[color:var(--tk-white,#111827)] outline-none transition-colors placeholder:text-[color:var(--tk-subtle,#9ca3af)] focus:border-[color:var(--tk-accent,#4d6100)] focus:ring-2 focus:ring-[color:var(--tk-focus-ring,#8fb300)] disabled:opacity-60"
           />
           <button
             type="submit"
             disabled={loading}
-            className="inline-flex shrink-0 items-center justify-center gap-2 rounded-[var(--tool-r-btn,0.75rem)] bg-[color:var(--tk-accent,#134e4a)] px-6 py-3 text-[15px] font-semibold text-[color:var(--tk-accent-ink,#fff)] transition-all hover:bg-[color:var(--tk-accent-hover,#115e59)] active:translate-y-[1px] disabled:cursor-not-allowed disabled:opacity-60"
+            className="inline-flex shrink-0 items-center justify-center gap-2 rounded-[var(--tool-r-btn,0.75rem)] bg-[color:var(--tk-accent,#252e00)] px-6 py-3 text-[15px] font-semibold text-[color:var(--tk-accent-ink,#fff)] transition-all hover:bg-[color:var(--tk-accent-hover,#303c00)] active:translate-y-[1px] disabled:cursor-not-allowed disabled:opacity-60"
           >
             {loading ? (
               <>
@@ -456,7 +456,7 @@ export function AiCrawlerCheckerWidget() {
               type="button"
               disabled={loading}
               onClick={() => { setUrl(ex.url); runCheck(ex.url) }}
-              className={`rounded-[var(--tool-r-btn,9999px)] border border-[color:var(--tk-line-strong,#e5e7eb)] px-3 py-1 font-mono text-[12px] text-[color:var(--tk-muted,#4b5563)] transition-colors hover:border-[color:var(--tk-accent,#5eead4)] hover:text-[color:var(--tk-accent,#0f766e)] disabled:opacity-50 ${tk.chip}`}
+              className={`rounded-[var(--tool-r-btn,9999px)] border border-[color:var(--tk-line-strong,#e5e7eb)] px-3 py-1 font-mono text-[12px] text-[color:var(--tk-muted,#4b5563)] transition-colors hover:border-[color:var(--tk-accent,#4d6100)] hover:text-[color:var(--tk-accent,#3d4d00)] disabled:opacity-50 ${tk.chip}`}
             >
               {ex.label}
             </button>
@@ -591,7 +591,7 @@ function ResultCard({
                 <div key={t} className="rounded-[var(--tool-r-panel,0.75rem)] border border-[color:var(--tk-line,#f3f4f6)] bg-[color:var(--tk-surface-2,#f9fafb99)] p-3">
                   <p className="text-[12px] font-semibold text-[color:var(--tk-text,#374151)]">{c.types[t]}</p>
                   <p className="mt-1 font-mono text-[13px] tabular-nums text-[color:var(--tk-muted,#6b7280)]">
-                    <span className="text-[color:var(--tk-accent,#0f766e)]">{c.rowAllowed(row.allowed)}</span>
+                    <span className="text-[color:var(--tk-accent,#3d4d00)]">{c.rowAllowed(row.allowed)}</span>
                     {row.blocked > 0 && <span className="text-[color:var(--tk-fail,#e40014)]">{c.rowBlocked(row.blocked)}</span>}
                   </p>
                 </div>
@@ -610,7 +610,7 @@ function ResultCard({
           <div className="mt-4 grid grid-cols-1 gap-1.5 sm:grid-cols-2">
             {allowed.map((b) => (
               <div key={b.ua} className="flex items-center gap-2.5 text-[13px]">
-                <span className="font-mono text-[11px] font-semibold text-[color:var(--tk-accent,#0f766e)]">{c.ok}</span>
+                <span className="font-mono text-[11px] font-semibold text-[color:var(--tk-accent,#3d4d00)]">{c.ok}</span>
                 <span className="text-[color:var(--tk-text,#374151)]">{b.label}</span>
                 <span className="text-[11px] text-[color:var(--tk-muted,#9ca3af)]">{b.platform}</span>
                 {b.note && <span className="text-[11px] italic text-[color:var(--tk-warn,#b75000)]" title={b.note}>{c.mayIgnore}</span>}
@@ -641,7 +641,7 @@ function ResultCard({
           <button
             type="button"
             onClick={() => copy(badgeSnippet, "badge")}
-            className="shrink-0 rounded-[var(--tool-r-panel,0.5rem)] border border-[color:var(--tk-line-strong,#e5e7eb)] px-2.5 py-2 text-[11px] font-medium text-[color:var(--tk-muted,#4b5563)] transition-colors hover:border-[color:var(--tk-accent,#5eead4)] hover:text-[color:var(--tk-accent,#0f766e)]"
+            className="shrink-0 rounded-[var(--tool-r-panel,0.5rem)] border border-[color:var(--tk-line-strong,#e5e7eb)] px-2.5 py-2 text-[11px] font-medium text-[color:var(--tk-muted,#4b5563)] transition-colors hover:border-[color:var(--tk-accent,#4d6100)] hover:text-[color:var(--tk-accent,#3d4d00)]"
           >
             {copied === "badge" ? c.copied : c.copy}
           </button>
@@ -655,7 +655,7 @@ function ResultCard({
       {/* Bridge CTA → Agent Readiness (paid live probe) */}
       <div className={`rounded-[var(--tool-r-card,1rem)] border border-[color:var(--tk-line-strong,#111827)] bg-[color:var(--tk-code-bg,#030712)] p-6 sm:p-7 ${tk.bridgeIn}`}>
         <h3 className="text-lg font-bold tracking-tight text-white">
-          {c.bridgeTitle.pre}<em className="not-italic text-[color:var(--tk-accent,#5eead4)]">{c.bridgeTitle.mid}</em>{c.bridgeTitle.post}
+          {c.bridgeTitle.pre}<em className="not-italic text-[color:var(--tk-accent,#cdff00)]">{c.bridgeTitle.mid}</em>{c.bridgeTitle.post}
         </h3>
         <p className="mt-2 text-[14px] leading-relaxed text-[color:var(--tk-muted,#d1d5db)]">
           {c.bridgeText}

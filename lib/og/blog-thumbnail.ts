@@ -7,7 +7,7 @@ import { primaryTopic, TOPICS } from "@/lib/blog-topics"
 // arrangement is a deterministic function of the slug, so each article is
 // distinct inside its topic and rebuilds are stable.
 const PALETTES = [
-  ["#0f766e", "#5eead4"], // teal
+  ["#3d4d00", "#cdff00"], // lime
   ["#1d4ed8", "#93c5fd"], // blue
   ["#7c3aed", "#c4b5fd"], // violet
   ["#c2410c", "#fdba74"], // amber

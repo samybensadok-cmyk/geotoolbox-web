@@ -13,7 +13,7 @@ export default function AppleIcon() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: "#0d9488",
+          background: "#cdff00",
           borderRadius: 40,
         }}
       >
@@ -22,7 +22,7 @@ export default function AppleIcon() {
             fontFamily: "system-ui, -apple-system, sans-serif",
             fontSize: 80,
             fontWeight: 700,
-            color: "#ffffff",
+            color: "#070808",
           }}
         >
           G
