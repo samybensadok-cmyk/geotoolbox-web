@@ -18,7 +18,7 @@ export function RefundPolicyContent({ localeNote }: { localeNote?: React.ReactNo
         <section>
           <h2 className="text-lg font-semibold text-gray-900">How subscriptions work</h2>
           <ul className="mt-2 list-disc space-y-1 pl-5">
-            <li>Paid plans are <strong>subscriptions that renew automatically</strong>, monthly or annually, until you cancel. The card on file is charged at the start of each period. Annual plans are charged in full, in advance.</li>
+            <li>Paid plans are <strong>subscriptions that renew automatically</strong>, monthly or annually, until you cancel. The card on file is charged at the start of each period. Annual plans are charged in full, in advance. If that charge is declined, we may collect the same amount from business customers in 12 monthly payments (Terms §6.8).</li>
             <li>A <strong>free trial</strong> requires a card and <strong>converts automatically</strong> to the plan and billing interval you selected on the trial end date shown at checkout, unless you cancel before then. We email you when the trial starts (with the amount and date of the first charge) and again before the charge.</li>
             <li>Prices exclude VAT/sales tax, which is added at checkout where applicable.</li>
           </ul>

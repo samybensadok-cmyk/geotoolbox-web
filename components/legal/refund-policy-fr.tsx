@@ -20,7 +20,7 @@ export function RefundPolicyFr() {
         <section>
           <h2 className="text-lg font-semibold text-gray-900">Fonctionnement des abonnements</h2>
           <ul className="mt-2 list-disc space-y-1 pl-5">
-            <li>Les formules payantes sont des <strong>abonnements reconduits automatiquement</strong>, mensuels ou annuels, jusqu’à ce que vous les résiliiez. La carte enregistrée est débitée au début de chaque période. Les formules annuelles sont facturées en totalité, à l’avance.</li>
+            <li>Les formules payantes sont des <strong>abonnements reconduits automatiquement</strong>, mensuels ou annuels, jusqu’à ce que vous les résiliiez. La carte enregistrée est débitée au début de chaque période. Les formules annuelles sont facturées en totalité, à l’avance. Si ce débit est refusé, nous pouvons percevoir le même montant auprès des clients professionnels en 12 paiements mensuels (Conditions, §6.8).</li>
             <li>Un <strong>essai gratuit</strong> nécessite une carte et <strong>se convertit automatiquement</strong> en abonnement payant à la formule et selon la périodicité de facturation que vous avez choisies, à la date de fin d’essai indiquée lors du paiement, sauf si vous l’annulez avant cette date. Nous vous envoyons un e-mail au début de l’essai (avec le montant et la date du premier débit), puis un autre avant le débit.</li>
             <li>Les prix s’entendent hors TVA et autres taxes sur les ventes, qui sont ajoutées lors du paiement le cas échéant.</li>
           </ul>

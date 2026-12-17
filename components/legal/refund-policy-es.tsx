@@ -20,7 +20,7 @@ export function RefundPolicyEs() {
         <section>
           <h2 className="text-lg font-semibold text-gray-900">Cómo funcionan las suscripciones</h2>
           <ul className="mt-2 list-disc space-y-1 pl-5">
-            <li>Los planes de pago son <strong>suscripciones que se renuevan automáticamente</strong>, con periodicidad mensual o anual, hasta que el usuario las cancele. El cargo se realiza en la tarjeta registrada al inicio de cada periodo. Los planes anuales se cobran íntegramente y por adelantado.</li>
+            <li>Los planes de pago son <strong>suscripciones que se renuevan automáticamente</strong>, con periodicidad mensual o anual, hasta que el usuario las cancele. El cargo se realiza en la tarjeta registrada al inicio de cada periodo. Los planes anuales se cobran íntegramente y por adelantado. Si se rechaza ese cargo, podemos cobrar el mismo importe a los clientes profesionales en 12 pagos mensuales (Términos, §6.8).</li>
             <li>Una <strong>prueba gratuita</strong> requiere una tarjeta y <strong>se convierte automáticamente</strong> en el plan y la periodicidad de facturación que el usuario haya seleccionado, en la fecha de fin de la prueba indicada al contratar, salvo que la cancele antes de esa fecha. Enviamos un correo electrónico al usuario cuando comienza la prueba (con el importe y la fecha del primer cargo) y otro antes de realizar el cargo.</li>
             <li>Los precios no incluyen el IVA ni otros impuestos sobre las ventas, que se añaden al contratar cuando proceda.</li>
           </ul>

@@ -177,7 +177,7 @@ export function TermsEs() {
         <section>
           <H2 id="fees">6. Tarifas, facturación y renovación automática</H2>
           <P>
-            <strong>6.1 Las suscripciones se renuevan automáticamente.</strong> Los planes de pago se venden como suscripciones periódicas. <strong>La suscripción del Cliente se renueva automáticamente al final de cada periodo de facturación (mensual o anual, según lo seleccionado) por otro periodo de la misma duración, y al inicio de cada periodo se carga en el medio de pago registrado la tarifa vigente en ese momento para su plan, hasta que el Cliente cancele</strong> conforme al §7. Los planes anuales se cobran íntegramente y por adelantado por todo el año. En las suscripciones anuales enviamos por correo electrónico un recordatorio de renovación unas cinco semanas (entre 33 y 39 días) antes de la fecha de renovación, en el que se indican el importe de la renovación, la fecha y la forma de cancelar.
+            <strong>6.1 Las suscripciones se renuevan automáticamente.</strong> Los planes de pago se venden como suscripciones periódicas. <strong>La suscripción del Cliente se renueva automáticamente al final de cada periodo de facturación (mensual o anual, según lo seleccionado) por otro periodo de la misma duración, y al inicio de cada periodo se carga en el medio de pago registrado la tarifa vigente en ese momento para su plan, hasta que el Cliente cancele</strong> conforme al §7 (con sujeción al §6.8). Los planes anuales se cobran íntegramente y por adelantado por todo el año, salvo que se aplique el §6.8. En las suscripciones anuales enviamos por correo electrónico un recordatorio de renovación unas cinco semanas (entre 33 y 39 días) antes de la fecha de renovación, en el que se indican el importe de la renovación, la fecha y la forma de cancelar.
           </P>
           <P>
             <strong>6.2 Pago.</strong> Los pagos se procesan a través de Stripe. Al facilitar un medio de pago, el Cliente nos autoriza (a través de Stripe) a cobrar todas las tarifas adeudadas en virtud del Contrato, incluidas las tarifas de renovación, los impuestos aplicables y los paquetes de créditos o complementos que solicite. Las facturas y los recibos se emiten por correo electrónico y están disponibles en el portal de cliente.
@@ -196,6 +196,9 @@ export function TermsEs() {
           </P>
           <P>
             <strong>6.7 Promociones.</strong> Los cupones y los precios promocionales se aplican durante el periodo indicado y, a continuación, se vuelve al precio estándar mostrado en el momento del pago.
+          </P>
+          <P>
+            <strong>6.8 Planes anuales: 12 pagos mensuales si se rechaza el cargo anual.</strong> Si se rechaza el cargo de un plan anual (al convertirse un periodo de prueba o en una renovación), podemos cobrar <strong>la misma tarifa anual en 12 pagos mensuales iguales</strong>, de una doceava parte cada uno, en lugar de en un solo cargo. El total, el plan y el compromiso del Cliente para el año no cambian, y no añadimos comisiones ni intereses por ello. Comunicaremos al Cliente por correo electrónico el importe y las fechas al menos 7 días antes del primer pago mensual, y el Cliente puede pagar el resto en su totalidad en cualquier momento. El Cliente nos autoriza a cargar estos pagos en el medio de pago registrado. Una vez iniciados, dejamos de intentar cobrar el cargo anual completo, y el §6.5 se aplica únicamente a un pago mensual atrasado. La cancelación conforme al §7 impide la siguiente renovación; los pagos pendientes del año en curso siguen siendo exigibles, y el Cliente conserva el acceso durante ese año mientras los realice. Si el Contrato termina por un incumplimiento nuestro (§18.3), o en virtud del §18.4 o del §19, no son exigibles los pagos correspondientes al tiempo posterior a su terminación. Este §6.8 se aplica únicamente a los clientes profesionales, y no a los consumidores (§8.6), y solo si el importe mensual se mostró en el momento del pago y el Cliente lo aceptó allí, con la versión 2.1.2 o posterior de estos Términos.
           </P>
         </section>
 
@@ -292,14 +295,21 @@ export function TermsEs() {
           <P>El Cliente se compromete a no realizar, ni permitir que otros realicen, ninguna de las siguientes conductas:</P>
           <UL>
             <li>utilizar el Servicio de forma ilícita, o vulnerando derechos de terceros o las condiciones de cualquier servicio conectado o motor de IA;</li>
-            <li>intentar acceder sin autorización al Servicio, a otras cuentas o a nuestra infraestructura, o sondear, escanear o poner a prueba su vulnerabilidad sin nuestro consentimiento por escrito;</li>
+            <li>intentar acceder sin autorización al Servicio, a otras cuentas o a nuestra infraestructura;</li>
+            <li>sondear, escanear o poner a prueba la seguridad del Servicio, de nuestros sitios web, API o infraestructura, de forma manual o con herramientas automatizadas y con cualquier finalidad (incluida la investigación académica o comercial, o la búsqueda de vulnerabilidades a cambio de recompensa, «bug bounty»), sin nuestro consentimiento previo por escrito (el uso normal de las funciones que ponemos a disposición no se considera una prueba);</li>
             <li>interferir en el Servicio o perturbarlo, o eludir los límites de los planes, la medición de créditos, los límites de frecuencia o los controles de seguridad;</li>
-            <li>extraer mediante scraping, rastrear o extraer de forma masiva el Servicio o sus datos por medios distintos de las funciones que ponemos a disposición, o utilizar medios automatizados más allá del uso previsto;</li>
+            <li>extraer mediante scraping, rastrear o extraer de forma masiva el Servicio o sus datos por medios distintos de las funciones que ponemos a disposición o de lo permitido en el §12.1, o utilizar medios automatizados más allá del uso previsto;</li>
             <li>revender, sublicenciar o alquilar el Servicio, compartir credenciales de acceso a él u ofrecerlo como servicio a terceros (service bureau), o redistribuir nuestros datos o informes salvo en la medida permitida por el §11;</li>
             <li>aplicar ingeniería inversa al Servicio o copiarlo, o desarrollar un producto competidor aprovechando el acceso a él;</li>
             <li>cargar código malicioso o aportar contenidos ilícitos, difamatorios o que infrinjan derechos;</li>
-            <li>falsear su identidad, crear múltiples cuentas para obtener periodos de prueba o créditos de forma reiterada, o utilizar un medio de pago para cuyo uso no esté autorizado.</li>
+            <li>falsear su identidad, crear cuentas con datos falsos o por medios automatizados que no hayamos autorizado, crear múltiples cuentas para obtener periodos de prueba o créditos de forma reiterada, o utilizar un medio de pago para cuyo uso no esté autorizado.</li>
           </UL>
+          <P>
+            <strong>12.1 Sin autorización para realizar pruebas.</strong> No autorizamos a nadie, con o sin cuenta, a sondear, escanear o poner a prueba la seguridad o el inicio de sesión del Servicio, de nuestros sitios web, aplicaciones, API o infraestructura, ni a crear cuentas con datos falsos o por medios automatizados, sin nuestro consentimiento previo por escrito. Ofrecernos un mecanismo de exclusión (opt-out) no equivale a nuestro consentimiento. Para solicitarlo, es necesario escribirnos antes (§22). Los motores de búsqueda y los rastreadores de IA pueden rastrear nuestras páginas públicas según lo que permita nuestro archivo robots.txt. Nada de lo dispuesto en este §12 limita los derechos que la ley no nos permite excluir.
+          </P>
+          <P>
+            <strong>12.2 Medidas que podemos tomar.</strong> Podemos bloquear el tráfico que infrinja estas normas, suspender o cerrar las cuentas implicadas conforme al §18, denunciar actividades presuntamente ilícitas y reclamar una indemnización cuando la ley lo permita. Quien descubra por casualidad una posible vulnerabilidad debe detenerse ahí, no acceder a datos de otras personas y avisarnos en privado (§22), y debe darnos un plazo razonable para corregirla antes de publicar los detalles. Esto no limita las comunicaciones a las autoridades ni el asesoramiento jurídico.
+          </P>
         </section>
 
         <section>

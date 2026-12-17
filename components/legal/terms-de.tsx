@@ -175,7 +175,7 @@ export function TermsDe() {
         <section>
           <H2 id="fees">6. Gebühren, Abrechnung und automatische Verlängerung</H2>
           <P>
-            <strong>6.1 Abonnements verlängern sich automatisch.</strong> Kostenpflichtige Tarife werden als wiederkehrende Abonnements verkauft. <strong>Ihr Abonnement verlängert sich am Ende jedes Abrechnungszeitraums (monatlich oder jährlich, je nach Auswahl) automatisch um einen weiteren Zeitraum gleicher Länge, und das hinterlegte Zahlungsmittel wird zu Beginn jedes Zeitraums mit der dann geltenden Gebühr für Ihren Tarif belastet, bis Sie kündigen</strong> (§7). Jahrestarife werden vollständig im Voraus für das Jahr berechnet. Bei Jahresabonnements senden wir etwa fünf Wochen (33–39 Tage) vor dem Verlängerungsdatum eine Erinnerung per E-Mail mit dem Verlängerungsbetrag, dem Datum und Hinweisen zur Kündigung.
+            <strong>6.1 Abonnements verlängern sich automatisch.</strong> Kostenpflichtige Tarife werden als wiederkehrende Abonnements verkauft. <strong>Ihr Abonnement verlängert sich am Ende jedes Abrechnungszeitraums (monatlich oder jährlich, je nach Auswahl) automatisch um einen weiteren Zeitraum gleicher Länge, und das hinterlegte Zahlungsmittel wird zu Beginn jedes Zeitraums mit der dann geltenden Gebühr für Ihren Tarif belastet, bis Sie kündigen</strong> (§7, vorbehaltlich §6.8). Jahrestarife werden vollständig im Voraus für das Jahr berechnet, sofern nicht §6.8 gilt. Bei Jahresabonnements senden wir etwa fünf Wochen (33–39 Tage) vor dem Verlängerungsdatum eine Erinnerung per E-Mail mit dem Verlängerungsbetrag, dem Datum und Hinweisen zur Kündigung.
           </P>
           <P>
             <strong>6.2 Zahlung.</strong> Zahlungen werden von Stripe abgewickelt. Indem Sie ein Zahlungsmittel angeben, ermächtigen Sie uns (über Stripe), alle nach dem Vertrag fälligen Gebühren zu belasten, einschließlich Verlängerungsgebühren, anfallender Steuern sowie von Ihnen bestellter Credit-Pakete oder Add-ons. Rechnungen und Quittungen werden per E-Mail ausgestellt und sind im Kundenportal abrufbar.
@@ -194,6 +194,9 @@ export function TermsDe() {
           </P>
           <P>
             <strong>6.7 Aktionen.</strong> Gutscheine und Aktionspreise gelten für den angegebenen Zeitraum; danach gilt wieder der beim Checkout angezeigte Standardpreis.
+          </P>
+          <P>
+            <strong>6.8 Jahrestarife: 12 Monatszahlungen, wenn die Jahresabbuchung abgelehnt wird.</strong> Wird die Abbuchung für einen Jahrestarif abgelehnt (bei der Umwandlung eines Testzeitraums oder einer Verlängerung), können wir <strong>dieselbe Jahresgebühr in 12 gleichen Monatszahlungen</strong> von je einem Zwölftel statt in einer Summe einziehen. Gesamtbetrag, Tarif und Ihre Bindung für das Jahr ändern sich nicht, und wir berechnen dafür weder Zusatzgebühren noch Zinsen. Wir teilen Ihnen Betrag und Termine mindestens 7 Tage vor der ersten Monatszahlung per E-Mail mit, und Sie können den Restbetrag jederzeit vollständig bezahlen. Sie ermächtigen uns, das hinterlegte Zahlungsmittel mit diesen Zahlungen zu belasten. Sobald diese Zahlungen begonnen haben, versuchen wir nicht mehr, die gesamte Jahresgebühr abzubuchen, und §6.5 gilt nur für eine überfällige Monatszahlung. Eine Kündigung nach §7 verhindert die nächste Verlängerung; die verbleibenden Zahlungen für das laufende Jahr bleiben geschuldet, und Sie behalten für dieses Jahr Ihren Zugang, solange Sie sie leisten. Endet der Vertrag wegen einer Vertragsverletzung unsererseits (§18.3) oder nach §18.4 oder §19, sind Zahlungen für die Zeit nach seinem Ende nicht geschuldet. Dieser §6.8 gilt nur für Geschäftskunden, nicht für Verbraucher (§8.6), und nur, wenn der Monatsbetrag beim Checkout angezeigt wurde und Sie ihn dort unter Version 2.1.2 oder einer späteren Version dieser Bedingungen akzeptiert haben.
           </P>
         </section>
 
@@ -290,14 +293,21 @@ export function TermsDe() {
           <P>Sie verpflichten sich, Folgendes weder selbst zu tun noch anderen zu gestatten:</P>
           <UL>
             <li>den Dienst rechtswidrig oder unter Verletzung von Rechten Dritter oder der Bedingungen eines verbundenen Dienstes oder einer KI-Suchmaschine zu nutzen;</li>
-            <li>einen unbefugten Zugriff auf den Dienst, andere Konten oder unsere Infrastruktur zu versuchen oder den Dienst ohne unsere schriftliche Zustimmung zu sondieren, zu scannen oder auf Schwachstellen zu testen;</li>
+            <li>einen unbefugten Zugriff auf den Dienst, andere Konten oder unsere Infrastruktur zu versuchen;</li>
+            <li>die Sicherheit des Dienstes, unserer Websites, APIs oder Infrastruktur ohne unsere vorherige schriftliche Zustimmung zu sondieren, zu scannen oder zu testen, ob manuell oder mit automatisierten Werkzeugen und gleich zu welchem Zweck (auch zu wissenschaftlicher, kommerzieller oder Bug-Bounty-Forschung); die normale Nutzung der von uns bereitgestellten Funktionen gilt nicht als Test;</li>
             <li>den Dienst zu beeinträchtigen oder zu stören oder Tariflimits, die Credit-Abrechnung, Ratenbegrenzungen oder Sicherheitskontrollen zu umgehen;</li>
-            <li>den Dienst oder seine Daten auf anderem Wege als über die von uns bereitgestellten Funktionen zu scrapen, zu crawlen oder massenhaft zu extrahieren oder automatisierte Mittel über den vorgesehenen Gebrauch hinaus einzusetzen;</li>
+            <li>den Dienst oder seine Daten auf anderem Wege als über die von uns bereitgestellten Funktionen oder nach §12.1 zu scrapen, zu crawlen oder massenhaft zu extrahieren oder automatisierte Mittel über den vorgesehenen Gebrauch hinaus einzusetzen;</li>
             <li>den Dienst weiterzuverkaufen, unterzulizenzieren, zu vermieten, Zugangsdaten dafür zu teilen oder ihn als Servicebüro (Service Bureau) anzubieten oder unsere Daten oder Berichte anders als nach §11 gestattet weiterzuverbreiten;</li>
             <li>den Dienst zurückzuentwickeln (Reverse Engineering) oder zu kopieren oder unter Nutzung des Zugangs ein Konkurrenzprodukt zu entwickeln;</li>
             <li>Schadcode hochzuladen oder Inhalte zu übermitteln, die rechtswidrig, ehrverletzend oder rechtsverletzend sind;</li>
-            <li>über Ihre Identität zu täuschen, mehrere Konten zu erstellen, um wiederholt Testzeiträume oder Credits zu erhalten, oder ein Zahlungsmittel zu verwenden, zu dessen Nutzung Sie nicht berechtigt sind.</li>
+            <li>über Ihre Identität zu täuschen, Konten mit falschen Angaben oder mit von uns nicht gestatteten automatisierten Mitteln zu erstellen, mehrere Konten zu erstellen, um wiederholt Testzeiträume oder Credits zu erhalten, oder ein Zahlungsmittel zu verwenden, zu dessen Nutzung Sie nicht berechtigt sind.</li>
           </UL>
+          <P>
+            <strong>12.1 Keine Erlaubnis für Tests.</strong> Wir gestatten niemandem, ob mit oder ohne Konto, ohne unsere vorherige schriftliche Zustimmung die Sicherheit oder die Anmeldung des Dienstes, unserer Websites, Apps, APIs oder Infrastruktur zu sondieren, zu scannen oder zu testen oder Konten mit falschen Angaben oder mit automatisierten Mitteln zu erstellen. Uns eine Widerspruchsmöglichkeit (Opt-out) anzubieten, ersetzt unsere Zustimmung nicht. Wenn Sie eine Zustimmung wünschen, schreiben Sie uns vorher (§22). Suchmaschinen und KI-Crawler dürfen unsere öffentlichen Seiten crawlen, soweit unsere robots.txt dies erlaubt. Nichts in diesem §12 beschränkt Rechte, die wir gesetzlich nicht ausschließen dürfen.
+          </P>
+          <P>
+            <strong>12.2 Was wir tun können.</strong> Wir können Datenverkehr sperren, der gegen diese Regeln verstößt, die betroffenen Konten nach §18 sperren oder schließen, mutmaßlich rechtswidrige Aktivitäten melden und Schadensersatz verlangen, soweit das Gesetz dies zulässt. Wenn Sie zufällig auf eine mögliche Schwachstelle stoßen, brechen Sie an dieser Stelle ab, greifen Sie nicht auf Daten anderer zu und informieren Sie uns vertraulich (§22). Geben Sie uns angemessene Zeit zur Behebung, bevor Sie Einzelheiten veröffentlichen. Meldungen an Behörden und die Einholung von Rechtsrat bleiben davon unberührt.
+          </P>
         </section>
 
         <section>

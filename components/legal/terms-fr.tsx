@@ -180,7 +180,7 @@ export function TermsFr() {
         <section>
           <H2 id="fees">6. Prix, facturation et reconduction automatique</H2>
           <P>
-            <strong>6.1 Les abonnements sont reconduits automatiquement.</strong> Les formules payantes sont vendues sous forme d’abonnements récurrents. <strong>Votre abonnement est reconduit automatiquement (reconduction tacite) à la fin de chaque période de facturation (mensuelle ou annuelle, selon votre choix) pour une nouvelle période de même durée, et le moyen de paiement enregistré est débité, au début de chaque période, du prix alors en vigueur pour votre formule, jusqu’à votre résiliation</strong> conformément au §7. Les formules annuelles sont facturées en totalité, d’avance, pour l’année. Pour les abonnements annuels, nous envoyons par e-mail un rappel de renouvellement environ cinq semaines (33 à 39 jours) avant la date de renouvellement, indiquant le montant et la date du renouvellement ainsi que la manière de résilier.
+            <strong>6.1 Les abonnements sont reconduits automatiquement.</strong> Les formules payantes sont vendues sous forme d’abonnements récurrents. <strong>Votre abonnement est reconduit automatiquement (reconduction tacite) à la fin de chaque période de facturation (mensuelle ou annuelle, selon votre choix) pour une nouvelle période de même durée, et le moyen de paiement enregistré est débité, au début de chaque période, du prix alors en vigueur pour votre formule, jusqu’à votre résiliation</strong> conformément au §7 (sous réserve du §6.8). Les formules annuelles sont facturées en totalité, d’avance, pour l’année, sauf application du §6.8. Pour les abonnements annuels, nous envoyons par e-mail un rappel de renouvellement environ cinq semaines (33 à 39 jours) avant la date de renouvellement, indiquant le montant et la date du renouvellement ainsi que la manière de résilier.
           </P>
           <P>
             <strong>6.2 Paiement.</strong> Les paiements sont traités par Stripe. En fournissant un moyen de paiement, vous nous autorisez (par l’intermédiaire de Stripe) à débiter l’ensemble des frais dus au titre du Contrat, y compris les frais de renouvellement, les taxes applicables et les packs de crédits ou options que vous commandez. Les factures et les reçus sont envoyés par e-mail et disponibles dans le portail client.
@@ -199,6 +199,9 @@ export function TermsFr() {
           </P>
           <P>
             <strong>6.7 Promotions.</strong> Les codes promotionnels et les prix promotionnels s’appliquent pendant la durée indiquée, puis le prix standard affiché lors du paiement s’applique de nouveau.
+          </P>
+          <P>
+            <strong>6.8 Formules annuelles : 12 paiements mensuels si le débit annuel est refusé.</strong> Si le débit d’une formule annuelle est refusé (à la conversion d’un essai ou lors d’un renouvellement), nous pouvons percevoir <strong>le même prix annuel en 12 paiements mensuels égaux</strong>, d’un douzième chacun, au lieu d’un seul débit. Le total, votre formule et votre engagement pour l’année ne changent pas, et nous n’ajoutons ni frais ni intérêts à ce titre. Nous vous indiquerons par e-mail le montant et les dates au moins 7 jours avant le premier paiement mensuel, et vous pouvez régler le solde en totalité à tout moment. Vous nous autorisez à débiter le moyen de paiement enregistré pour ces paiements. Une fois ces paiements commencés, nous cessons de présenter le débit annuel total, et le §6.5 ne s’applique qu’à un paiement mensuel en retard. La résiliation prévue au §7 empêche le renouvellement suivant ; les paiements restants pour l’année en cours demeurent dus, et vous conservez votre accès pour cette année tant que vous les effectuez. Si le Contrat prend fin en raison d’un manquement de notre part (§18.3), ou en application du §18.4 ou du §19, les paiements correspondant à la période postérieure à sa fin ne sont pas dus. Le présent §6.8 s’applique uniquement aux clients professionnels, et non aux consommateurs (§8.6), et seulement si le montant mensuel a été affiché lors du paiement de la commande et que vous l’y avez accepté, sous la version 2.1.2 ou une version ultérieure des présentes Conditions.
           </P>
         </section>
 
@@ -295,14 +298,21 @@ export function TermsFr() {
           <P>Vous vous engagez à ne pas, et à ne pas permettre à des tiers de :</P>
           <UL>
             <li>utiliser le Service de manière illicite, ou en violation des droits de tiers ou des conditions de tout service connecté ou moteur d’IA ;</li>
-            <li>tenter d’accéder sans autorisation au Service, à d’autres comptes ou à notre infrastructure, ou en sonder, scanner ou tester la vulnérabilité sans notre accord écrit ;</li>
+            <li>tenter d’accéder sans autorisation au Service, à d’autres comptes ou à notre infrastructure ;</li>
+            <li>sonder, scanner ou tester la sécurité du Service, de nos sites, API ou infrastructures, manuellement ou à l’aide d’outils automatisés et quel qu’en soit le but (y compris la recherche universitaire ou commerciale, ou la recherche de vulnérabilités contre prime, « bug bounty »), sans notre accord écrit préalable (l’utilisation normale des fonctionnalités que nous fournissons n’est pas un test) ;</li>
             <li>entraver ou perturber le Service, ou contourner les limites des formules, le décompte des crédits, les limites de débit (rate limits) ou les contrôles de sécurité ;</li>
-            <li>aspirer (scraping), explorer (crawling) ou extraire en masse le Service ou ses données autrement que par les fonctionnalités que nous fournissons, ou recourir à des moyens automatisés au-delà de l’usage prévu ;</li>
+            <li>aspirer (scraping), explorer (crawling) ou extraire en masse le Service ou ses données autrement que par les fonctionnalités que nous fournissons ou que dans les conditions permises par le §12.1, ou recourir à des moyens automatisés au-delà de l’usage prévu ;</li>
             <li>revendre, sous-licencier ou louer le Service, partager des identifiants d’accès à celui-ci ou le proposer en tant que bureau de services (service bureau), ou redistribuer nos données ou rapports autrement que dans les conditions permises par le §11 ;</li>
             <li>procéder à l’ingénierie inverse du Service ou le copier, ou développer un produit concurrent en utilisant l’accès à celui-ci ;</li>
             <li>téléverser du code malveillant, ou soumettre des contenus illicites, diffamatoires ou contrefaisants ;</li>
-            <li>fournir de fausses informations sur votre identité, créer plusieurs comptes pour obtenir des essais ou des crédits à répétition, ou utiliser un moyen de paiement que vous n’êtes pas autorisé à utiliser.</li>
+            <li>fournir de fausses informations sur votre identité, créer des comptes avec de fausses informations ou par des moyens automatisés que nous n’avons pas autorisés, créer plusieurs comptes pour obtenir des essais ou des crédits à répétition, ou utiliser un moyen de paiement que vous n’êtes pas autorisé à utiliser.</li>
           </UL>
+          <P>
+            <strong>12.1 Aucune autorisation de test.</strong> Nous n’autorisons personne, avec ou sans compte, à sonder, scanner ou tester la sécurité ou le système de connexion du Service, de nos sites, applications, API ou infrastructures, ni à créer des comptes avec de fausses informations ou par des moyens automatisés, sans notre accord écrit préalable. Nous proposer une procédure d’exclusion (opt-out) ne vaut pas accord de notre part. Pour demander cet accord, écrivez-nous au préalable (§22). Les moteurs de recherche et les robots d’IA peuvent explorer nos pages publiques dans les conditions prévues par notre fichier robots.txt. Aucune disposition du présent §12 ne limite les droits que la loi ne nous permet pas d’exclure.
+          </P>
+          <P>
+            <strong>12.2 Mesures que nous pouvons prendre.</strong> Nous pouvons bloquer le trafic qui enfreint ces règles, suspendre ou fermer les comptes concernés conformément au §18, signaler les activités présumées illicites et demander réparation lorsque la loi le permet. Si vous découvrez par hasard une éventuelle faille, arrêtez-vous là, n’accédez pas aux données d’autrui et prévenez-nous en privé (§22). Laissez-nous un délai raisonnable pour la corriger avant d’en publier les détails. Cela ne limite ni les signalements aux autorités ni le recours à un conseil juridique.
+          </P>
         </section>
 
         <section>

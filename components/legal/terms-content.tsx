@@ -14,10 +14,10 @@
 //    (L215-4) → Annex A. Model withdrawal form (L221-5 7°) → Annex B.
 //  - Entity facts (SIREN 827472424, RNE, address, franchise TVA) filled 2026-08-15 from public records; médiateur pending designation.
 
-export const TERMS_VERSION = "2.1.1" // 2.1.1: §5.3 one trial reminder (about 3 days before the first charge); 2.1: §5.4 cancelling a trial ends it at once (PHP twin SG_TERMS_VERSION)
-export const TERMS_UPDATED = "December 4, 2026" // 2026-12-04: 2.1.1 §5.3/§5.5 one trial reminder. Before: // 2026-11-19: §5.1 + §7.2 aligned with §5.4 (cancelling a v2.1+ trial ends it at once); clarification, version unchanged
-export const TERMS_EFFECTIVE_NEW = "December 4, 2026" // new customers: on publication
-export const TERMS_EFFECTIVE_EXISTING = "January 3, 2027" // existing customers: 30 days' notice
+export const TERMS_VERSION = "2.1.2" // 2.1.2: §6.8 declined annual charge collected in 12 equal monthly payments; §12 no security testing without written consent (2.2 is reserved for the no-card trial); 2.1.1: §5.3 one trial reminder (about 3 days before the first charge); 2.1: §5.4 cancelling a trial ends it at once (PHP twin SG_TERMS_VERSION)
+export const TERMS_UPDATED = "December 17, 2026" // 2026-12-17: 2.1.2 §6.1, §6.8, §12. Before: // 2026-12-04: 2.1.1 §5.3/§5.5 one trial reminder. Before: // 2026-11-19: §5.1 + §7.2 aligned with §5.4 (cancelling a v2.1+ trial ends it at once); clarification, version unchanged
+export const TERMS_EFFECTIVE_NEW = "December 17, 2026" // new customers: on publication
+export const TERMS_EFFECTIVE_EXISTING = "January 17, 2027" // existing customers: 30 days' notice
 
 const link = "text-accent-700 underline hover:text-accent-800"
 
@@ -182,7 +182,7 @@ export function TermsContent({ localeNote }: { localeNote?: React.ReactNode }) {
         <section>
           <H2 id="fees">6. Fees, billing and automatic renewal</H2>
           <P>
-            <strong>6.1 Subscriptions renew automatically.</strong> Paid plans are sold as recurring subscriptions. <strong>Your subscription renews automatically at the end of each billing period (monthly or annually, as selected) for a further period of the same length, and the payment method on file is charged the then-current fee for your plan at the start of each period, until you cancel</strong> under §7. Annual plans are charged in full, in advance, for the year. For annual subscriptions we email a renewal reminder about five weeks (33–39 days) before the renewal date, stating the renewal amount, date and how to cancel.
+            <strong>6.1 Subscriptions renew automatically.</strong> Paid plans are sold as recurring subscriptions. <strong>Your subscription renews automatically at the end of each billing period (monthly or annually, as selected) for a further period of the same length, and the payment method on file is charged the then-current fee for your plan at the start of each period, until you cancel</strong> under §7 (subject to §6.8). Annual plans are charged in full, in advance, for the year, unless §6.8 applies. For annual subscriptions we email a renewal reminder about five weeks (33–39 days) before the renewal date, stating the renewal amount, date and how to cancel.
           </P>
           <P>
             <strong>6.2 Payment.</strong> Payments are processed by Stripe. By providing a payment method you authorise us (through Stripe) to charge all fees due under the Agreement, including renewal fees, applicable taxes, and any credit packs or add-ons you order. Invoices and receipts are issued by email and available in the customer portal.
@@ -201,6 +201,9 @@ export function TermsContent({ localeNote }: { localeNote?: React.ReactNode }) {
           </P>
           <P>
             <strong>6.7 Promotions.</strong> Coupons and promotional prices apply for the period stated and then revert to the standard price shown at checkout.
+          </P>
+          <P>
+            <strong>6.8 Annual plans: 12 monthly payments if the annual charge is declined.</strong> If the charge for an annual plan is declined (at a trial conversion or a renewal), we may collect <strong>the same annual fee in 12 equal monthly payments</strong>, one twelfth each, instead of in one charge. The total, your plan and your commitment for the year do not change, and we add no fee or interest for this. We will email you the amount and the dates at least 7 days before the first monthly payment, and you can pay the rest in full at any time. You authorise us to charge the payment method on file for these payments. Once they start, we stop trying to collect the full annual charge, and §6.5 applies only to a monthly payment that is late. Cancelling under §7 stops the next renewal; the payments left for the current year remain due, and you keep access for that year while you make them. If the Agreement ends because of our breach (§18.3), or under §18.4 or §19, payments for the time after it ends are not due. This section applies only to business customers, not to consumers (§8.6), and only if the monthly amount was shown at checkout and you accepted it there, under version 2.1.2 or later of these Terms.
           </P>
         </section>
 
@@ -297,14 +300,21 @@ export function TermsContent({ localeNote }: { localeNote?: React.ReactNode }) {
           <P>You agree not to, and not to allow others to:</P>
           <UL>
             <li>use the Service unlawfully, or in breach of third-party rights, or of the terms of any connected service or AI engine;</li>
-            <li>attempt unauthorised access to the Service, other accounts or our infrastructure, or probe, scan or test its vulnerability without our written consent;</li>
+            <li>attempt unauthorised access to the Service, other accounts or our infrastructure;</li>
+            <li>probe, scan or test the security of the Service, our websites, APIs or infrastructure, by hand or with automated tools and for any purpose (including academic, commercial or bug-bounty research), without our prior written consent (normal use of the features we provide is not testing);</li>
             <li>interfere with or disrupt the Service, or circumvent plan limits, credit metering, rate limits or security controls;</li>
-            <li>scrape, crawl or bulk-extract the Service or its data other than through features we provide, or use automated means beyond the intended use;</li>
+            <li>scrape, crawl or bulk-extract the Service or its data other than through features we provide or as §12.1 allows, or use automated means beyond the intended use;</li>
             <li>resell, sublicense, rent, share credentials for, or offer the Service as a service bureau, or redistribute our data or reports other than as permitted by §11;</li>
             <li>reverse-engineer or copy the Service or build a competing product using access to it;</li>
             <li>upload malicious code, or submit content that is unlawful, defamatory or infringing;</li>
-            <li>misrepresent your identity, create multiple accounts to obtain repeated trials or credits, or use a payment method you are not authorised to use.</li>
+            <li>misrepresent your identity, create accounts with false details or by automated means we have not permitted, create multiple accounts to obtain repeated trials or credits, or use a payment method you are not authorised to use.</li>
           </UL>
+          <P>
+            <strong>12.1 No permission to test.</strong> We do not authorise anyone, with or without an account, to probe, scan or test the security or the sign-in of the Service, our websites, apps, APIs or infrastructure, or to create accounts with false details or by automated means, without our prior written consent. Offering us an opt-out is not consent. To ask, write to us first (§22). Search engines and AI crawlers may crawl our public pages as our robots.txt allows. Nothing in §12 limits rights that the law does not let us exclude.
+          </P>
+          <P>
+            <strong>12.2 What we may do.</strong> We may block traffic that breaks these rules, suspend or close the accounts involved under §18, report suspected unlawful activity, and claim compensation where the law allows. If you find a possible weakness by accident, stop there, do not access other people&apos;s data, and tell us privately (§22). Give us reasonable time to fix it before you publish details. This does not limit reports to the authorities or legal advice.
+          </P>
         </section>
 
         <section>

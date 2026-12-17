@@ -20,7 +20,7 @@ export function RefundPolicyDe() {
         <section>
           <h2 className="text-lg font-semibold text-gray-900">So funktionieren Abonnements</h2>
           <ul className="mt-2 list-disc space-y-1 pl-5">
-            <li>Kostenpflichtige Tarife sind <strong>Abonnements, die sich automatisch verlängern</strong>, monatlich oder jährlich, bis Sie kündigen. Die hinterlegte Karte wird zu Beginn jedes Zeitraums belastet. Jahrestarife werden vollständig im Voraus berechnet.</li>
+            <li>Kostenpflichtige Tarife sind <strong>Abonnements, die sich automatisch verlängern</strong>, monatlich oder jährlich, bis Sie kündigen. Die hinterlegte Karte wird zu Beginn jedes Zeitraums belastet. Jahrestarife werden vollständig im Voraus berechnet. Wird diese Abbuchung abgelehnt, können wir denselben Betrag bei Geschäftskunden in 12 Monatszahlungen einziehen (Geschäftsbedingungen §6.8).</li>
             <li>Ein <strong>kostenloser Testzeitraum</strong> setzt eine Karte voraus und <strong>wird automatisch umgestellt</strong> auf den von Ihnen gewählten Tarif und Abrechnungszeitraum, und zwar zu dem beim Checkout angezeigten Enddatum des Testzeitraums, sofern Sie nicht vorher kündigen. Wir senden Ihnen eine E-Mail, wenn der Testzeitraum beginnt (mit Betrag und Datum der ersten Belastung), und eine weitere vor der Belastung.</li>
             <li>Die Preise verstehen sich ohne Umsatzsteuer bzw. Sales Tax; diese wird, soweit anwendbar, beim Checkout hinzugerechnet.</li>
           </ul>
