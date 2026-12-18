@@ -2,7 +2,8 @@ import { Fragment } from "react"
 import Link from "next/link"
 import { PromoSignupLink } from "@/components/pricing/promo-signup-link"
 import { cn } from "@/lib/utils"
-import { COMPARE_COLUMNS, COMPARE_GROUPS } from "@/lib/plans"
+import { COMPARE_COLUMNS, COMPARE_GROUPS, PLANS } from "@/lib/plans"
+import { fmtPromoAmount } from "@/lib/promo"
 import { currencyParam } from "@/lib/i18n/currency"
 import { CampaignSwap } from "@/components/campaign/campaign-swap"
 import k from "@/components/brand/dark-kit.module.css"
@@ -51,7 +52,13 @@ function Cell({ value, copy }: { value: string | boolean; copy: ComparisonCopy }
   return <span>{value}</span>
 }
 
-export function ComparisonTable({ copy, locale = "en", headingHidden = false }: { copy: ComparisonCopy; locale?: string; headingHidden?: boolean }) {
+// List prices per column, from the cards' own copy strings (money, perMo, billedYearly). Server-rendered so
+// crawlers that do not run JS read every plan's monthly and yearly price (2026-12-18).
+export type ComparisonPriceCopy = { money: string; perMo: string; billedYearly: string }
+const fillTpl = (tpl: string, vars: Record<string, string>) => tpl.replace(/\{(\w+)\}/g, (m, key) => vars[key] ?? m)
+
+export function ComparisonTable({ copy, locale = "en", headingHidden = false, priceCopy }: { copy: ComparisonCopy; locale?: string; headingHidden?: boolean; priceCopy?: ComparisonPriceCopy }) {
+  const money = (n: number) => (priceCopy ? fillTpl(priceCopy.money, { amount: fmtPromoAmount(n, locale) }) : "")
   // FR checkout bills EUR at identical amounts (SG_EUR_CHECKOUT_V1) — the
   // signup deep link carries the currency so js/auth.js needn't guess.
   const currency = currencyParam(locale)
@@ -107,6 +114,16 @@ export function ComparisonTable({ copy, locale = "en", headingHidden = false }: 
                     className={cn(col.id === FEATURED && st.colFeatured)}
                   >
                     <div className={st.colName}>{col.name}</div>
+                    {(() => {
+                      const plan = PLANS.find((p) => p.id === col.id)
+                      if (!priceCopy || !plan || plan.priceMonthly === null) return null
+                      return (
+                        <div className={st.colPrice}>
+                          <span>{money(plan.priceMonthly)}{priceCopy.perMo}</span>
+                          {plan.priceYearly ? <span className={st.colPriceYr}>{fillTpl(priceCopy.billedYearly, { total: money(plan.priceYearly) })}</span> : null}
+                        </div>
+                      )
+                    })()}
                     <PromoSignupLink
                       // SG_PROMO_ORGANIC_V1 (2026-09-01): carries whatever founding offer the
                       // visitor is entitled to. Without it this column sent a visitor who had

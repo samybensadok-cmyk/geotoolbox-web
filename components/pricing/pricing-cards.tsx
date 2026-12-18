@@ -270,7 +270,9 @@ export function PricingCards({ copy, locale, creditsLabel = "Monthly credits" }:
   const annual = annualChoice ?? !!cmp?.offers.annual
   // Defaults to "brand" because Starter is the advertised entry point.
   const [segment, setSegment] = useState<PlanSegment>("brand")
-  const visibleTiers = PLANS.filter((p) => p.segments.includes(segment))
+  // Both audience grids are rendered server-side; the inactive one is only `hidden`.
+  // Crawlers that do not run JS (most AI crawlers) must see every plan's price (2026-12-18).
+  const SEGMENTS: PlanSegment[] = ["brand", "agency"]
 
   // SG_PROMO_V2: promo continuity — URL param wins, then the banner's stored
   // click; nothing after the deadline. Resolved client-side only (the pricing
@@ -438,15 +440,17 @@ export function PricingCards({ copy, locale, creditsLabel = "Monthly credits" }:
         </p>
       )}
 
-      {/* Cards — both tabs render exactly three */}
+      {/* Cards — both tabs render exactly three; both grids ship in the HTML, the inactive one hidden */}
+      {SEGMENTS.map((gridSeg) => (
+      <div key={gridSeg} hidden={gridSeg !== segment} data-segment={gridSeg}>
       <div className={st.grid}>
-        {visibleTiers.map((plan) => {
+        {PLANS.filter((p) => p.segments.includes(gridSeg)).map((plan) => {
           const trialBrands = ({ starter: 1, consultant: 2, pro: 2, agency: 3 } as Record<string, number>)[plan.id]
           const trialCopy = TRIAL_COPY[locale] ?? TRIAL_COPY.en
           const p = priceDisplay(plan, annual, copy, locale, promoOn, cmp)
           const cmpCard = p.cmp
           const c = copy.plans[plan.id]
-          const seg = segment === "agency" ? c.agency : undefined
+          const seg = gridSeg === "agency" ? c.agency : undefined
           const tagline = seg?.tagline ?? c.tagline
           const rawHighlights = seg?.highlights ?? c.highlights
           const restated = RESTATES_QUOTA[plan.id] ?? []
@@ -454,8 +458,8 @@ export function PricingCards({ copy, locale, creditsLabel = "Monthly credits" }:
             ...rawHighlights.filter((_, i) => !restated.includes(i)),
             ...rawHighlights.filter((_, i) => restated.includes(i)),
           ]
-          const inheritsFrom = plan.inheritsFrom[segment]
-          const isFeatured = plan.featured?.includes(segment) ?? false
+          const inheritsFrom = plan.inheritsFrom[gridSeg]
+          const isFeatured = plan.featured?.includes(gridSeg) ?? false
           const isExternal = plan.cta.href.startsWith("http")
           // A trial-off campaign removes the trial only on a (plan, interval) that carries an offer (same rule as checkout).
           const hasTrial = !!plan.trialDays && !isExternal && !(cmpCard && cmpCard.trialOff)
@@ -604,6 +608,8 @@ export function PricingCards({ copy, locale, creditsLabel = "Monthly credits" }:
           )
         })}
       </div>
+      </div>
+      ))}
     </div>
   )
 }

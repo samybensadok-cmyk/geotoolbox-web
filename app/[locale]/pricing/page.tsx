@@ -108,6 +108,20 @@ export default async function PricingPage({
       lowPrice: String(Math.min(...priced)),
       highPrice: String(Math.max(...priced)),
       offerCount: priced.length,
+      // Every priced plan named with its monthly price, so crawlers can quote each tier (2026-12-18).
+      offers: PLANS.filter((p) => p.priceMonthly !== null).map((p) => ({
+        "@type": "Offer",
+        name: p.name,
+        price: String(p.priceMonthly),
+        priceCurrency: priceCurrency(locale),
+        url: `${siteConfig.url}${base}/pricing`,
+        priceSpecification: {
+          "@type": "UnitPriceSpecification",
+          price: String(p.priceMonthly),
+          priceCurrency: priceCurrency(locale),
+          billingDuration: "P1M",
+        },
+      })),
     },
   }
 
@@ -186,7 +200,7 @@ export default async function PricingPage({
       <div className={k.wrap}>
         <details className={styles.compare}>
           <summary className={styles.compareSummary}><span className={styles.compareTitle}>{t("compare.h2")}</span><span aria-hidden="true" className={styles.plus}>+</span></summary>
-          <ComparisonTable copy={compareCopy} locale={locale} headingHidden />
+          <ComparisonTable copy={compareCopy} locale={locale} headingHidden priceCopy={{ money: cardsCopy.money, perMo: cardsCopy.perMo, billedYearly: cardsCopy.billedYearly }} />
         </details>
       </div>
 
