@@ -2,7 +2,8 @@
 title: "Amazon Ergo AI Model: Specs, Benchmarks, Price and License"
 description: "Amazon Ergo is Amazon's open-weight coding model: 1.1T parameters, $1/$3 per million tokens on Bedrock, a 626 GB download. Benchmarks, license, who it suits."
 date: "2026-12-06"
-recheckBy: "2026-12-20"  # 2026-12-06 captures: HF model card + LICENSE.md, Bedrock model card prices, Artificial Analysis v5.0.2 (index 38, 326 tok/s, $1.67/task); next check: Turbo pricing, smaller Ergo, GGUF/llama.cpp support, AA rank
+updated: "2026-12-18"
+recheckBy: "2027-01-01"  # 2026-12-18: Artificial Analysis index v5.1 (Ergo 35, Kimi K3.1 Pro 43, DeepSeek V4.1 Flash 1214 38, Mistral 5 Flash 37, Hy4 32; 331 tok/s, $2.12/task, 9.4 min); chart index bars redrawn as -v5-1. 2026-12-06 captures: HF model card + LICENSE.md, Bedrock model card prices, Artificial Analysis v5.0.2 (index 38, 326 tok/s, $1.67/task); next check: Turbo pricing, smaller Ergo, GGUF/llama.cpp support, AA rank
 author: "Samy BEN SADOK"
 tags: ["amazon-ergo", "amazon", "aws", "bedrock", "open-weights", "llm", "ai-coding", "ai-news", "release-date"]
 draft: false
@@ -10,7 +11,7 @@ draft: false
 
 **Amazon Ergo** is Amazon's open-weight AI model for coding agents, released on December 1, 2026. It has 1.1 trillion parameters and a 1M-token context window, the weights are free on Hugging Face, and Amazon Bedrock charges $1 per million input tokens and $3 per million output tokens on its global profile.
 
-On Artificial Analysis it is the second-best open model, behind Moonshot's Kimi K3.1 Pro, and the best one built in the US. Both AI models we asked without web search did not know it.
+On Artificial Analysis it is the fourth-best open model, behind Moonshot's Kimi K3.1 Pro, DeepSeek V4.1 Flash and Mistral 5 Flash, and the best one built in the US. Both AI models we asked without web search did not know it.
 
 ## What Is Amazon Ergo?
 
@@ -49,18 +50,18 @@ The Hugging Face model card lists 12 benchmarks and marks the difference in a fo
 <tr><td>Terminal-Bench Science 0.1</td><td>21.3</td><td><strong>35.7</strong></td><td>Amazon</td></tr>
 <tr><td>AutomationBench-AA</td><td>69.0</td><td><strong>73.3</strong></td><td>Artificial Analysis (independent)</td></tr>
 <tr><td>Briefcase-AA 1.1 (Elo)</td><td>1631</td><td><strong>1671</strong></td><td>Artificial Analysis (independent)</td></tr>
-<tr><td>Artificial Analysis Intelligence Index</td><td>38</td><td><strong>47</strong></td><td>Artificial Analysis</td></tr>
+<tr><td>Artificial Analysis Intelligence Index (v5.1)</td><td>35</td><td><strong>43</strong></td><td>Artificial Analysis</td></tr>
 </tbody>
 </table>
 
 Count the rows in Amazon's own 12-benchmark table and Kimi K3.1 Pro leads 8 of them. Ergo wins 4: FrontierSWE v2 and three internal FMR-Bench tests (AI SWE, Ultra Long Horizon and Code Quality) that nobody outside Amazon can rerun.
 
 <figure className="my-8">
-  <BlogImage src="/blog/amazon-ergo/amazon-ergo-benchmarks-vs-kimi.png" alt="Bar chart comparing Amazon Ergo and Kimi K3.1 Pro on AI SWE, DeepSWE, Terminal-Bench 4.0, FrontierSWE v2, AutomationBench-AA and the Artificial Analysis Intelligence Index, each labeled as Amazon's run or Artificial Analysis" w="1100" h="780" sizes="(min-width: 768px) 768px, 100vw" className="w-full h-auto rounded-2xl border border-[var(--surface-warm-border)]" />
+  <BlogImage src="/blog/amazon-ergo/amazon-ergo-benchmarks-vs-kimi-v5-1.png" alt="Bar chart comparing Amazon Ergo and Kimi K3.1 Pro on AI SWE, DeepSWE, Terminal-Bench 4.0, FrontierSWE v2, AutomationBench-AA and the Artificial Analysis Intelligence Index, each labeled as Amazon's run or Artificial Analysis" w="1100" h="780" sizes="(min-width: 768px) 768px, 100vw" className="w-full h-auto rounded-2xl border border-[var(--surface-warm-border)]" />
   <figcaption className="mt-3 text-center text-sm text-gray-500">In this chart Ergo leads only on Amazon-run tests. On Artificial Analysis's FrontierCode-AA 2.0, not charted, Ergo scores 28.8 to Kimi's 25.5.</figcaption>
 </figure>
 
-On [Artificial Analysis](https://artificialanalysis.ai/models/amazon-ergo), Ergo scores 38 on the Intelligence Index v5.0.2, second among open-weight models behind Kimi K3.1 Pro at 47 and ahead of Tencent's Hy4 at 35 and DeepSeek V4.1 Flash 1017 (Max) at 32. That makes it the strongest open model built in the US.
+On [Artificial Analysis](https://artificialanalysis.ai/models/amazon-ergo), Ergo scores 35 on the Intelligence Index v5.1 (checked December 18, 2026), fourth among open-weight models behind Kimi K3.1 Pro at 43, DeepSeek V4.1 Flash 1214 (Max) at 38 and Mistral 5 Flash (Max) at 37, and ahead of Tencent's Hy4 at 32. That keeps it the strongest open model built in the US.
 
 Against current closed models the picture is mixed. On Amazon's DeepSWE runs Ergo's 74.2 edges past Claude Opus 5.5 (71.3) and GPT-6 Astra (71.2) but trails Claude Fable 5.2 (75.2). On its Ultra Long Horizon test the gap is wide: 20.5 for Ergo against 72.6 for Claude Fable 5.2, 60.1 for Claude Opus 5.5 and 44.9 for GPT-6 Astra.
 
@@ -82,9 +83,9 @@ The US profile, which keeps requests inside US Regions, costs $1.10 and $3.30. T
 
 ### Cost per Task
 
-Token count is the other half of the bill. Artificial Analysis counted 171 million output tokens across its index runs, against a median of 106 million for open-weight models over 150B parameters, and calls Ergo "very verbose". It rates the $1/$3 price "somewhat expensive" next to that group's medians of $0.51 and $1.84.
+Token count is the other half of the bill. Artificial Analysis counted 186,000 output tokens per index task, against a median of 134,000 for open-weight models over 150B parameters, and calls Ergo "very verbose". It rates the $1/$3 price "somewhat expensive" next to that group's medians of $0.47 and $1.54.
 
-Per task, Ergo looks better against Kimi. Artificial Analysis prices it at **$1.67 per Intelligence Index task**, against $3.68 for Kimi K3.1 Pro, and estimates 7.2 minutes of generation per task, against 38.6 for Kimi on its own API and a 13.3-minute median. Hy4 and DeepSeek V4.1 Flash cost less per task ($1.03, $0.60) but take 13.6 and 12.6 minutes. These are Artificial Analysis's own tasks, not Amazon's.
+Per task, Ergo looks better against Kimi. Artificial Analysis prices it at **$2.12 per Intelligence Index task**, against $4.59 for Kimi K3.1 Pro, and estimates 9.4 minutes per task, against 37.8 for Kimi and a 15.6-minute median. Tencent's Hy4 costs less per task ($1.19) but takes 14.9 minutes. These are Artificial Analysis's own tasks, not Amazon's.
 
 Amazon's own number, on its internal AI SWE tasks, is 14.3 minutes and $1.41 per task, which it calls 50% faster than Kimi K3.1 Pro at about 10% lower cost. Its launch video argues that "each turn is fast so the finished task takes less time and costs less overall".
 
@@ -92,7 +93,7 @@ For a feel of real costs, take an agent step that reads 500,000 tokens of a code
 
 ### Speed on Bedrock
 
-On raw throughput, Amazon quotes over 400 output tokens per second on Trainium3. Artificial Analysis measured 326, and the ComputingForGeeks lab measured 280 to 400 end to end. Turbo mode on Trainium3SR reaches 2,200 output tokens per second, but only in limited preview, with pricing still unannounced.
+On raw throughput, Amazon quotes over 400 output tokens per second on Trainium3. Artificial Analysis measured 331, and the ComputingForGeeks lab measured 280 to 400 end to end. Turbo mode on Trainium3SR reaches 2,200 output tokens per second, but only in limited preview, with pricing still unannounced.
 
 ## Is Amazon Ergo Open Source? What the License Allows
 
@@ -212,7 +213,7 @@ Call it on Amazon Bedrock through the `global.amazon.ergo-1.0` or `us.amazon.erg
 
 ### Is Amazon Ergo better than Kimi K3.1 Pro?
 
-Not on most public tests. Kimi K3.1 Pro leads 8 of the 12 benchmarks on Amazon's own table and scores 47 to Ergo's 38 on Artificial Analysis. On Artificial Analysis's own tasks, though, Ergo costs less than half as much per task ($1.67 against $3.68) and takes 7.2 minutes against 38.6.
+Not on most public tests. Kimi K3.1 Pro leads 8 of the 12 benchmarks on Amazon's own table and scores 43 to Ergo's 35 on Artificial Analysis. On Artificial Analysis's own tasks, though, Ergo costs less than half as much per task ($2.12 against $4.59) and takes 9.4 minutes against 37.8.
 
 ### What is Amazon Ergo's knowledge cutoff?
 
@@ -226,7 +227,7 @@ Amazon's documents disagree. The Hugging Face model card says June 2026 and the 
 - Amazon Ergo-1.0 model card - Amazon Bedrock documentation, checked December 6, 2026 - `docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html`
 - Amazon Ergo AI Service Card - AWS, checked December 6, 2026 - `docs.aws.amazon.com/ai/responsible-ai/amazon-ergo/overview.html`
 - Amazon Ergo is now available in Kiro - Kiro, December 1, 2026 - `kiro.dev/blog/ergo/`
-- Amazon Ergo: Intelligence, Performance and Price Analysis - Artificial Analysis, checked December 6, 2026 - `artificialanalysis.ai/models/amazon-ergo`
+- Amazon Ergo: Intelligence, Performance and Price Analysis - Artificial Analysis, checked December 6, 2026 (benchmark rows) and December 18, 2026 (index v5.1, cost, time and speed) - `artificialanalysis.ai/models/amazon-ergo`
 - Amazon releases its first open-weight model, Ergo - TechCrunch, December 1, 2026 - `techcrunch.com/2026/12/01/amazon-releases-its-first-open-weight-model-ergo-to-protect-enterprise-exhaust/`
 - Run Amazon Ergo locally - ComputingForGeeks, December 2026 - `computingforgeeks.com/run-amazon-ergo-locally/`
 - Amazon Ergo on Bedrock with Claude Code, Codex and OpenCode - ComputingForGeeks, December 2026 - `computingforgeeks.com/amazon-ergo-bedrock-claude-code-codex-opencode/`
