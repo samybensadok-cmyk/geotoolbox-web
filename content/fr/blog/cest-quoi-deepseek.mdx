@@ -2,7 +2,7 @@
 title: "Qu'est-ce que DeepSeek ? L'IA chinoise à poids ouverts (2026)"
 description: "Qu'est-ce que DeepSeek ? Le laboratoire chinois derrière R1, V3 et V4 : le mythe des 6 millions, poids ouverts vs open source, CNIL et prix, à jour novembre 2026."
 date: "2026-07-05"
-updated: "2026-11-16"
+updated: "2026-12-18"
 recheckBy: "2026-12-14"  # 2026-11-16: re-fetched DeepSeek pricing, changelog, Hugging Face cards, the App Store listing, the HF model list (no R2) and the Reuters funding report (Oct 22). NOT verified: first-round valuation, ban list, Wiz/SemiAnalysis/distillation history, R2 delay reasons (deleted), Claude consumer price, ChatGPT Go price in France.
 author: "Samy BEN SADOK"
 tags: ["cest-quoi-deepseek", "deepseek", "deepseek-r1", "open-weights", "chinese-ai", "llm", "guide"]
@@ -47,7 +47,7 @@ DeepSeek fait tourner deux gammes de modèles. La série V (V3, V4) regroupe des
 
 <table>
 <thead>
-<tr><th>Modèle (novembre 2026)</th><th>Sortie</th><th>Description</th></tr>
+<tr><th>Modèle (décembre 2026)</th><th>Sortie</th><th>Description</th></tr>
 </thead>
 <tbody>
 <tr><td><strong>DeepSeek-V3</strong></td><td>Décembre 2024</td><td>Modèle généraliste : 671 milliards de paramètres au total / 37 milliards actifs (mixture-of-experts, ou mélange d'experts), contexte de 128 000 tokens</td></tr>
@@ -55,15 +55,15 @@ DeepSeek fait tourner deux gammes de modèles. La série V (V3, V4) regroupe des
 <tr><td><strong>DeepSeek-V3.1</strong></td><td>Août 2025</td><td>Modèle hybride combinant un mode « réflexion » et un mode rapide sans réflexion</td></tr>
 <tr><td><strong>DeepSeek-V3.2</strong></td><td>Décembre 2025</td><td>Attention plus efficace sur les contextes longs</td></tr>
 <tr><td><strong>DeepSeek-V4-Pro</strong> (version stable depuis le 13 août 2026)</td><td>Avril 2026 (préversion), version stable en août 2026</td><td>Modèle phare pour le raisonnement et le code : 1 600 milliards de paramètres au total / 49 milliards actifs, contexte de 1 million de tokens (384K en sortie max), pas de vision</td></tr>
-<tr><td><strong>DeepSeek-V4.1-Flash</strong> (a remplacé V4-Flash le 10 septembre 2026 ; mis à jour en V4.1-Flash-1017 le 17 octobre)</td><td>Septembre 2026, mis à jour en octobre 2026</td><td>Modèle rapide et économique sur une nouvelle architecture encodeur-décodeur causale : 552 milliards + 196 milliards (Engram) / 8 milliards actifs en entrée, 16 milliards en sortie, contexte de 1 million de tokens (384K en sortie max), vision native</td></tr>
+<tr><td><strong>DeepSeek-V4.1-Flash</strong> (a remplacé V4-Flash le 10 septembre 2026 ; mis à jour en V4.1-Flash-1017 le 17 octobre et en V4.1-Flash-1214 le 14 décembre)</td><td>Septembre 2026, mis à jour en décembre 2026</td><td>Modèle rapide et économique sur une nouvelle architecture encodeur-décodeur causale : 552 milliards + 196 milliards (Engram) / 8 milliards actifs en entrée, 16 milliards en sortie, contexte de 1 million de tokens (384K en sortie max), vision native</td></tr>
 </tbody>
 </table>
 
 Quelques points à noter. La plupart de ces modèles sont de type « mélange d'experts » (mixture-of-experts, ou MoE) : ils comportent un nombre considérable de paramètres, mais n'en activent qu'une petite partie pour chaque [token](https://geotoolbox.ai/blog/what-are-tokens-in-ai), ce qui explique leur faible coût d'exécution. Le vrai tournant d'avril 2026 a été la [préversion de V4](https://api-docs.deepseek.com/news/news260424), qui a porté la fenêtre de contexte à un million de tokens et donné naissance à deux modèles distincts, tous deux publiés en poids ouverts sous licence MIT. V4 a été proposé en préversion à partir du 24 avril, puis son modèle phare V4-Pro est passé en version stable le 13 août 2026. (Le dépôt d'origine de V4-Pro sur Hugging Face décrit toujours « une version préliminaire de la série DeepSeek-V4 » ; le modèle publié a sa propre fiche, DeepSeek-V4-Pro-0813, « la version officielle de DeepSeek-V4-Pro, qui remplace la préversion ».)
 
-Le modèle Flash a bougé trois fois depuis l'aperçu d'avril : une mise à jour officielle fin juillet, un changement d'architecture complet le 10 septembre, DeepSeek-V4.1-Flash, qui ajoute la vision native et retire complètement l'ancienne version de Flash, et une mise à jour le 17 octobre, DeepSeek-V4.1-Flash-1017, aux mêmes prix et avec des poids ouverts. DeepSeek a brièvement annoncé vouloir aussi router le trafic V4-Pro vers ce nouveau tarif Flash à partir du 14 septembre, avant de faire marche arrière « en réponse à la demande des utilisateurs » : V4-Pro reste donc son propre modèle, facturé séparément, et les anciens alias deepseek-chat et deepseek-reasoner ont été retirés le 24 juillet 2026 (appelez désormais deepseek-flash et deepseek-v4-pro). Pour le portrait complet des modèles sortis, leurs benchmarks, leurs prix et leurs comparaisons, voir notre [guide DeepSeek V4](https://geotoolbox.ai/blog/deepseek-v4).
+Le modèle Flash a bougé quatre fois depuis l'aperçu d'avril : une mise à jour officielle fin juillet, un changement d'architecture complet le 10 septembre, DeepSeek-V4.1-Flash, qui ajoute la vision native et retire complètement l'ancienne version de Flash, et des mises à jour le 17 octobre (DeepSeek-V4.1-Flash-1017) et le 14 décembre (DeepSeek-V4.1-Flash-1214), aux mêmes prix. DeepSeek a brièvement annoncé vouloir aussi router le trafic V4-Pro vers ce nouveau tarif Flash à partir du 14 septembre, avant de faire marche arrière « en réponse à la demande des utilisateurs » : V4-Pro reste donc son propre modèle, facturé séparément, et les anciens alias deepseek-chat et deepseek-reasoner ont été retirés le 24 juillet 2026 (appelez désormais deepseek-flash et deepseek-v4-pro). Pour le portrait complet des modèles sortis, leurs benchmarks, leurs prix et leurs comparaisons, voir notre [guide DeepSeek V4](https://geotoolbox.ai/blog/deepseek-v4).
 
-Il manque toujours un modèle qu'on nous demande sans cesse : DeepSeek-R2. Attendu en 2025, il n'a toujours pas été publié à ce jour. La gamme évoluant tous les deux mois environ, considérez ce tableau comme un instantané de novembre 2026 et vérifiez la fiche du modèle que vous utilisez réellement.
+Il manque toujours un modèle qu'on nous demande sans cesse : DeepSeek-R2. Attendu en 2025, il n'a toujours pas été publié à ce jour. La gamme évoluant tous les deux mois environ, considérez ce tableau comme un instantané de décembre 2026 et vérifiez la fiche du modèle que vous utilisez réellement.
 
 ## Pourquoi DeepSeek a bouleversé le marché, et le mythe des 6 millions de dollars
 
@@ -134,7 +134,7 @@ Oui : la fiche App Store de DeepSeek décrit son application comme gratuite. C'e
 
 <table>
 <thead>
-<tr><th>Usage</th><th>Prix (novembre 2026)</th><th>Ce que vous obtenez</th></tr>
+<tr><th>Usage</th><th>Prix (décembre 2026)</th><th>Ce que vous obtenez</th></tr>
 </thead>
 <tbody>
 <tr><td><strong>Chat gratuit</strong></td><td>Gratuit</td><td>L'application officielle DeepSeek, aucune configuration</td></tr>
@@ -158,21 +158,9 @@ La vague des modèles ouverts ne rebat pas tant les cartes qu'elle n'élargit le
 
 ## Foire aux questions
 
-### L'utilisation de DeepSeek est-elle sans danger ?
-
-Cela dépend de l'usage. Les modèles ont des garde-fous comme n'importe quel assistant, mais DeepSeek suit les règles chinoises en matière de contenu et censure les sujets politiquement sensibles, et ses filtres de sécurité sont globalement plus faibles que ceux des leaders fermés. Côté données, l'application hébergée et l'API envoient vos prompts vers des serveurs en Chine, et DeepSeek a connu un vrai incident d'exposition de base de données début 2025 ; pour un usage sensible, mieux vaut auto-héberger les poids ouverts que d'utiliser l'application.
-
 ### DeepSeek est-il gratuit ?
 
-Oui. La fiche App Store de DeepSeek décrit son application comme gratuite, et l'API figure parmi les moins chères de tous les modèles majeurs, environ 0,15 $ par million de tokens en entrée (hors cache) en heures creuses pour V4.1-Flash en novembre 2026 (jusqu'à 0,30 $ en heures de pointe). Les poids ouverts sont aussi gratuits à télécharger et exécuter sous licence MIT si vous avez le matériel. Les prix évoluent, vérifiez la page officielle des tarifs.
-
-### DeepSeek est-il vraiment open source ?
-
-Pas au sens strict. DeepSeek publie ses modèles en poids ouverts sous la licence MIT, très permissive, donc vous pouvez les télécharger, les exécuter et les adapter librement, ce qui est réellement ouvert. Mais l'entreprise ne publie ni ses données d'entraînement ni sa recette complète, donc vous ne pouvez pas reproduire ou auditer intégralement la façon dont les modèles ont été construits. « Poids ouverts » est le terme exact.
-
-### DeepSeek a-t-il vraiment coûté 6 millions de dollars à construire ?
-
-Non. Le chiffre de 6 millions de dollars (5,576 millions précisément) correspond au coût d'une seule session d'entraînement final pour le modèle V3, pas au coût de l'entreprise. Il exclut la recherche, les essais infructueux, le personnel et le matériel. Une analyse indépendante estime l'infrastructure réelle de DeepSeek à environ 50 000 GPU et bien plus d'un milliard de dollars. L'efficacité était réelle, mais le chiffre repris en une n'était que le plus petit chiffre exact disponible.
+Oui. La fiche App Store de DeepSeek décrit son application comme gratuite, et l'API figure parmi les moins chères de tous les modèles majeurs, environ 0,15 $ par million de tokens en entrée (hors cache) en heures creuses pour V4.1-Flash en décembre 2026 (jusqu'à 0,30 $ en heures de pointe). Les poids ouverts sont aussi gratuits à télécharger et exécuter sous licence MIT si vous avez le matériel. Les prix évoluent, vérifiez la page officielle des tarifs.
 
 ## Sources
 
