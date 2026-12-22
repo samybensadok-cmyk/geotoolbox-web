@@ -1,9 +1,9 @@
 ---
 title: "Claude-Modelle im Vergleich: Opus vs. Sonnet vs. Haiku"
-description: "Claude-Modelle im Vergleich, Stand 9. November 2026: Opus 5.5 vs. Sonnet 5.5, Haiku 5.5 und Fable 5.2 bei Preisen, Benchmarks, Effort und Abos in Euro."
+description: "Claude-Modelle im Vergleich, Stand Dezember 2026: Opus 5.6, Sonnet 5.6, Haiku 5.5 und Fable 5.2 mit Preisen, Abos in Euro und Tests der 5.5-Modelle."
 date: "2026-11-09"
-updated: "2026-12-11"
-recheckBy: "2026-12-01"  # geprüft am 16.11.2026: Startangebot-Fristen (Hilfeartikel + Anthropic-Startseite, keine Verlängerung), Terminal-Bench-Lauf von Fable 5.2, Abschaltung Sonnet 4.5 am 30.11. inkl. Foundry, Alias fable bei Ultra, GDPval-AA-Abweichung; NICHT geprüft: übrige Ranglisten, Abopreise, EU-Routen, Haiku-4.5-Abschaltdatum
+updated: "2026-12-22"
+recheckBy: "2027-01-05"  # geprüft am 16.11.2026: Startangebot-Fristen (Hilfeartikel + Anthropic-Startseite, keine Verlängerung), Terminal-Bench-Lauf von Fable 5.2, Abschaltung Sonnet 4.5 am 30.11. inkl. Foundry, Alias fable bei Ultra, GDPval-AA-Abweichung; NICHT geprüft: übrige Ranglisten, Abopreise, EU-Routen, Haiku-4.5-Abschaltdatum
 author: "Samy BEN SADOK"
 tags: ["claude-models-compared", "claude", "claude-models", "sonnet-vs-opus", "claude-opus", "claude-sonnet", "claude-haiku", "claude-fable", "comparison"]
 draft: false
@@ -13,23 +13,23 @@ donorCommit: "e500992"
 noindex: false
 ---
 
-Die meisten fragen: Opus oder Sonnet? Anthropics aktuelle Modellfamilie hat aber mehr Stufen. Stand 9. November 2026 sind das **Fable 5.2**, **Opus 5.5**, **Sonnet 5.5** und **Haiku 5.5**, und alle vier haben über die API ein Kontextfenster von 1 Million Token. [Fable 5.2](https://geotoolbox.ai/blog/claude-fable-5-2), an diesem Tag erschienen, ist die Spitzenstufe für die schwierigste lang laufende Arbeit, Opus 5.5 der Standard für komplexe agentische Aufgaben, Sonnet 5.5 das schnellere Modell für den Alltag und Haiku 5.5 das günstige für große Mengen.
+Die meisten fragen: Opus oder Sonnet? Anthropics aktuelle Modellfamilie hat aber mehr Stufen. Stand 22. Dezember 2026 sind das **Fable 5.2**, **Opus 5.6**, **Sonnet 5.6** und **Haiku 5.5**, und alle vier haben über die API ein Kontextfenster von 1 Million Token. [Fable 5.2](https://geotoolbox.ai/blog/claude-fable-5-2), am 9. November erschienen, ist die teuerste Stufe, für anspruchsvolles Reasoning und lange Agentenläufe, Opus 5.6 der Standard für komplexe agentische Aufgaben, Sonnet 5.6 das schnellere Modell für den Alltag und Haiku 5.5 das günstige für große Mengen. Opus 5.6 und Sonnet 5.6 sind am 21. Dezember erschienen; die Vergleichstests weiter unten liefen mit den 5.5-Modellen.
 
-Anthropics eigener Leitfaden empfiehlt Opus 5.5 als Startpunkt für die meisten Anwendungen. Die Hilfeseite zu Claude Code nennt dagegen Sonnet „the right choice for the large majority of coding work“, sprich die richtige Wahl für den Großteil der Programmierarbeit. Wir lösen diesen Widerspruch so auf: Sonnet 5.5 für klar beschriebene Aufgaben, deren Ergebnis du selbst prüfen kannst, mit Effort medium. Opus 5.5, wenn das Ziel vage ist oder die Arbeit stundenlang läuft. Haiku 5.5 für große Mengen und Subagenten. Fable 5.2, wenn Opus auch mit Effort xhigh oder max nicht reicht; bei der stundenlangen Agenten- und Recherchearbeit, für die Anthropic es gebaut hat, teste es parallel zu Opus. Dreh zuerst am Effort und erst danach an der Modellstufe.
+Anthropics eigener Leitfaden empfiehlt Opus 5.6 als Startpunkt für die meisten Anwendungen. Die Hilfeseite zu Claude Code nennt dagegen Sonnet „the right choice for the large majority of coding work“, sprich die richtige Wahl für den Großteil der Programmierarbeit. Wir lösen diesen Widerspruch so auf: Sonnet 5.6 für klar beschriebene Aufgaben, deren Ergebnis du selbst prüfen kannst, mit Effort medium. Opus 5.6, wenn das Ziel vage ist oder die Arbeit stundenlang läuft. Haiku 5.5 für große Mengen und Subagenten. Fable 5.2, wenn Opus auch mit Effort xhigh oder max nicht reicht; bei der stundenlangen Agenten- und Recherchearbeit, für die Anthropic es gebaut hat, teste es parallel zu Opus. Dreh zuerst am Effort und erst danach an der Modellstufe.
 
 ## Das Wichtigste in Kürze
 
-- **Die Claude-Familie hat Stand 9. November 2026 vier Stufen:** Fable 5.2 (8 $ / 40 $ pro Million Token), Opus 5.5 (4 $ / 20 $), Sonnet 5.5 (2 $ / 10 $) und Haiku 5.5 (ab 0,10 $ / 0,50 $), alle mit 1 Million Token Kontext über die API.
+- **Die Claude-Familie hat Stand 22. Dezember 2026 vier Stufen:** Fable 5.2 (8 $ / 40 $ pro Million Token), Opus 5.6 (4 $ / 20 $), Sonnet 5.6 (2 $ / 10 $) und Haiku 5.5 (ab 0,10 $ / 0,50 $), alle mit 1 Million Token Kontext über die API.
 - **Opus 5.5 vs. Sonnet 5.5:** Opus kostet pro Token doppelt so viel, liegt bei den meisten Coding-Benchmarks aber nur wenige Punkte von Sonnet entfernt; auf der Terminal-Bench-Rangliste vom 9. November 2026 kommt Opus auf 65,8 %, Sonnet auf 63,9 %. Sonnet passt zu klar prüfbarer Arbeit, Opus zu vagen und langen Aufgaben.
-- **Der Effort ist oft der bessere Hebel als ein Modellwechsel:** Auf der Rangliste von Artificial Analysis liegen bei Opus 5.5 zwischen Effort low und max 626 Elo-Punkte, zwischen den vier aktuellen Claude-Modellen bei max nur 235.
+- **Der Effort ist oft der bessere Hebel als ein Modellwechsel:** Auf der Rangliste von Artificial Analysis liegen bei Opus 5.5 zwischen Effort low und max 626 Elo-Punkte, zwischen den vier getesteten Claude-Modellen bei max nur 235.
 - **Für Deutschland zeigt Anthropics Preisseite Euro-Preise inklusive 19 % MwSt.:** Pro 21,42 € (18 € im Monat bei Jahreszahlung, 214,20 € im Voraus), Max 107,10 €, Ultra 214,20 € (Stand 11. Dezember 2026); netto sind das 18 € (15 € bei Jahreszahlung), 90 € und 180 €. Fable-Modelle sind bei Max und Ultra bis zur Hälfte des Wochenlimits enthalten, bei Pro nur über Nutzungsguthaben nutzbar, außer im Startangebot, das nur vom 9. bis 16. November 2026 gilt.
 - **Bei Kundendaten entscheidet der Zugangsweg:** Anthropics Auftragsverarbeitungsvertrag gilt für API, Team und Enterprise, nicht für Free, Pro, Max und Ultra. Eine EU-Route gibt es nicht über Anthropics eigene API, sondern über Amazon Bedrock (Opus, Sonnet, Haiku) oder Google Cloud (alle vier Modelle).
 
-## Die Claude-Modelle im Überblick (November 2026)
+## Die Claude-Modelle im Überblick (Dezember 2026)
 
-Laut Anthropics [Modellübersicht](https://platform.claude.com/docs/en/models/overview) teilen sich alle vier aktuellen Stufen dieselben Eckdaten: ein Kontextfenster von 1 Million Token über die API, bis zu 128.000 Token Ausgabe, den Wissensstand Juni 2026 sowie Text- und Bildeingabe, Bildverständnis und Tool-Nutzung.
+Laut Anthropics [Modellübersicht](https://platform.claude.com/docs/en/models/overview) teilen sich alle vier aktuellen Stufen dieselben Eckdaten: ein Kontextfenster von 1 Million Token über die API, bis zu 128.000 Token Ausgabe sowie Text- und Bildeingabe, Bildverständnis und Tool-Nutzung. Der Wissensstand ist Oktober 2026 bei Opus 5.6 und Sonnet 5.6 und Juni 2026 bei Fable 5.2 und Haiku 5.5.
 
-Unterschiede gibt es beim Preis, beim Tempo und bei der Frage, wie gründlich ein Modell standardmäßig nachdenkt. Die Preise in der Tabelle sind Standard-API-Preise in US-Dollar pro Million Token (MTok), Stand 9. November 2026. Anthropic rechnet die API in Dollar ab.
+Unterschiede gibt es beim Preis, beim Tempo und bei der Frage, wie gründlich ein Modell standardmäßig nachdenkt. Die Preise in der Tabelle sind Standard-API-Preise in US-Dollar pro Million Token (MTok), Stand 9. November 2026 (die beiden 5.6-Zeilen: 22. Dezember). Anthropic rechnet die API in Dollar ab.
 
 <table>
 <thead>
@@ -37,8 +37,8 @@ Unterschiede gibt es beim Preis, beim Tempo und bei der Frage, wie gründlich ei
 </thead>
 <tbody>
 <tr><td><strong>Fable 5.2</strong></td><td><code>claude-fable-5-2</code></td><td>9. Nov. 2026</td><td>8 $ / 40 $</td><td>0,20 $</td><td>mittel</td><td>high</td><td>Anspruchsvolles Reasoning und lange agentische Arbeit</td></tr>
-<tr><td><strong>Opus 5.5</strong></td><td><code>claude-opus-5-5</code></td><td>22. Sep. 2026</td><td>4 $ / 20 $</td><td>0,20 $</td><td>mittel</td><td>medium</td><td>Lang laufendes agentisches Coding und Wissensarbeit</td></tr>
-<tr><td><strong>Sonnet 5.5</strong></td><td><code>claude-sonnet-5-5</code></td><td>28. Sep. 2026</td><td>2 $ / 10 $</td><td>0,10 $</td><td>schnell</td><td>high</td><td>Die beste Kombination aus Tempo und Intelligenz</td></tr>
+<tr><td><strong>Opus 5.6</strong></td><td><code>claude-opus-5-6</code></td><td>21. Dez. 2026</td><td>4 $ / 20 $</td><td>0,20 $</td><td>mittel</td><td>medium</td><td>Lang laufendes agentisches Coding und Wissensarbeit</td></tr>
+<tr><td><strong>Sonnet 5.6</strong></td><td><code>claude-sonnet-5-6</code></td><td>21. Dez. 2026</td><td>2 $ / 10 $</td><td>0,10 $</td><td>schnell</td><td>medium</td><td>Die beste Kombination aus Tempo und Intelligenz</td></tr>
 <tr><td><strong>Haiku 5.5</strong></td><td><code>claude-haiku-5-5</code></td><td>7. Okt. 2026</td><td>0,10 $ / 0,50 $ bei Prompts bis 100.000 Token, darüber 0,50 $ / 2,50 $</td><td>0,01 $ (bis 100.000), 0,05 $ (darüber)</td><td>am schnellsten</td><td>medium</td><td>Viele Anfragen mit niedriger Latenz, etwa Klassifizierung, Extraktion und Routing</td></tr>
 </tbody>
 </table>
@@ -107,13 +107,13 @@ Außerdem ist Haiku der schwächere Prüfer. Ein [Reddit-Nutzer, der eigene Proj
 
 Das ist der Test einer einzelnen Person mit Effort high, passt aber ins Bild: Das kleine Modell holt und sortiert, ein stärkeres prüft.
 
-**Fazit:** Setze Haiku 5.5 für Klassifizierung, Extraktion, Routing, Suche und Zuarbeit als Subagent ein, solange der Prompt höchstens 100.000 Token umfasst. Folgenreiche Entscheidungen und die abschließende Prüfung bleiben bei Sonnet 5.5 oder Opus 5.5.
+**Fazit:** Setze Haiku 5.5 für Klassifizierung, Extraktion, Routing, Suche und Zuarbeit als Subagent ein, solange der Prompt höchstens 100.000 Token umfasst. Folgenreiche Entscheidungen und die abschließende Prüfung bleiben bei Sonnet 5.6 oder Opus 5.6.
 
 ## Fable 5.2 vs. Opus 5.5: Lohnt sich die Spitzenstufe?
 
-Fable 5.2 kostet 8 $ / 40 $ pro MTok, das Doppelte von Opus 5.5 und das Vierfache von Sonnet 5.5, bei denselben 0,20 $ fürs Lesen aus dem Cache wie Opus 5.5. Anthropics Leitfaden lässt die meisten Anwendungen trotzdem mit Opus 5.5 beginnen.
+Fable 5.2 kostet 8 $ / 40 $ pro MTok, das Doppelte von Opus und das Vierfache von Sonnet (5.5 und 5.6 haben dieselben Listenpreise), bei denselben 0,20 $ fürs Lesen aus dem Cache wie Opus. Anthropic lässt die meisten Anwendungen inzwischen mit Opus 5.6 beginnen.
 
-Laut dem [Leitfaden zur Modellwahl](https://platform.claude.com/docs/en/about-claude/models/choosing-a-model) wechselst du von Opus 5.5 zu Claude Fable 5.2, wenn deine Tests „at xhigh or max effort still fall short on demanding reasoning or long-horizon agentic work“. Gemeint ist: Opus reicht auch mit Effort xhigh oder max bei anspruchsvollem Reasoning oder langer agentischer Arbeit nicht aus.
+Laut der [Modellübersicht](https://platform.claude.com/docs/en/models/overview) nimmst du Claude Fable 5.2 „for demanding reasoning and long-horizon agentic work, or when your evals on Claude Opus 5.6 at higher effort still fall short“. Gemeint ist: für anspruchsvolles Reasoning und lange agentische Arbeit, oder wenn Opus 5.6 in deinen Tests auch auf höherer Stufe nicht reicht.
 
 In Anthropics Launch-Tabelle vom 9. November liegt Fable 5.2 in den meisten Zeilen vor Opus 5.5, anders als Fable 5.1. Die [Ankündigung von Fable 5.2](https://www.anthropic.com/claude-fable-and-mythos-5-2) nennt es „a step above Opus 5.5 in almost all the capabilities we evaluated“, also in fast allen getesteten Fähigkeiten eine Stufe besser als Opus 5.5. Jedes Modell lief dabei mit seinem höchsten verfügbaren Effort, wenn nicht anders angegeben. In der [Ankündigung von Opus 5.5](https://www.anthropic.com/claude-opus-5-5) vom 22. September lag Fable 5.1 noch in jeder Zeile hinter Opus 5.5.
 
@@ -150,11 +150,11 @@ Anthropics Leitfaden nennt Fable 5.2 das leistungsfähigste Modell, das Anthropi
 
 Der Zugang hängt vom Tarif ab und bei Pro und Standard-Plätzen im Team-Tarif vom Startangebot für Fable 5.2, das nur vom 9. bis 16. November 2026 gilt (siehe Abschnitt zu den Abos). Fable 5.2 verlangt grundsätzlich eine Datenspeicherung von 30 Tagen; Zero Data Retention ist nur mit ausdrücklicher Freigabe von Anthropic möglich. Was das für Kundendaten bedeutet, steht im Abschnitt zur DSGVO.
 
-**Fazit:** Nutze Opus 5.5 als Standard. Fable 5.2 ist günstiger als Fable 5.1 und laut den meisten Zeilen von Anthropics eigener Tabelle stärker als Opus 5.5. Die erste unabhängige Rangliste bestätigt das nur teilweise: Dort führt Fable 5.2 mit dem jeweiligen Standard-Effort, liegt bei medium und high gleichauf, bei xhigh klar zurück und bei max innerhalb der Fehlerspanne. Teste es an einer Stichprobe deiner schwierigsten Aufgaben, auch an solchen, an denen Opus mit xhigh oder max gescheitert ist, und vergleiche Gesamtkosten, Qualität und Zeit fertiger Aufgaben. Die Listenpreise sind doppelt so hoch wie bei Opus, die Rechnung pro Aufgabe kann davon abweichen. Einen unabhängigen Test der stundenlangen Agenten- und Recherchearbeit, für die Anthropic das Modell gedacht hat, haben wir noch nicht gefunden.
+**Fazit:** Nutze Opus 5.6 als Standard. Die Daten hier vergleichen Fable 5.2 mit Opus 5.5: Fable ist günstiger als Fable 5.1 und laut den meisten Zeilen von Anthropics eigener Tabelle stärker als Opus 5.5. Die erste unabhängige Rangliste bestätigt das nur teilweise: Dort führt Fable 5.2 mit dem jeweiligen Standard-Effort, liegt bei medium und high gleichauf, bei xhigh klar zurück und bei max innerhalb der Fehlerspanne. Teste es an einer Stichprobe deiner schwierigsten Aufgaben, auch an solchen, an denen Opus mit xhigh oder max gescheitert ist, und vergleiche Gesamtkosten, Qualität und Zeit fertiger Aufgaben. Die Listenpreise sind doppelt so hoch wie bei Opus, die Rechnung pro Aufgabe kann davon abweichen. Einen unabhängigen Test der stundenlangen Agenten- und Recherchearbeit, für die Anthropic das Modell gedacht hat, haben wir noch nicht gefunden.
 
 ## Effort statt Modellwechsel: oft der bessere Hebel
 
-Anthropics Leitfaden sagt es direkt: „Tuning effort is often a better lever than switching models.“ Den Effort anzupassen bringt oft mehr als ein Modellwechsel. Jedes aktuelle Modell kennt fünf Effort-Stufen (low, medium, high, xhigh und max), und die [Effort-Dokumentation](https://platform.claude.com/docs/en/build-with-claude/effort) nennt die Standardwerte der API: high für Fable 5.2 und Sonnet 5.5, medium für Opus 5.5 und Haiku 5.5.
+Anthropics Leitfaden sagt es direkt: „Tuning effort is often a better lever than switching models.“ Den Effort anzupassen bringt oft mehr als ein Modellwechsel. Jedes aktuelle Modell kennt fünf Effort-Stufen (low, medium, high, xhigh und max), und die [Effort-Dokumentation](https://platform.claude.com/docs/en/build-with-claude/effort) nennt die Standardwerte der API: high für Fable 5.2, medium für Opus 5.6, Sonnet 5.6 und Haiku 5.5 (bei Sonnet 5.5 war es high).
 
 Opus 5 stand standardmäßig auf high, ohne Effort-Angabe arbeitet Opus 5.5 also eine Stufe sparsamer. Opus 5.5 und Fable 5.2 denken immer adaptiv; wie viel sie bei komplexen Aufgaben nachdenken, steuerst du vor allem über den Effort. Laut [Anthropics Ankündigung von Sonnet 5.5](https://www.anthropic.com/claude-sonnet-5-5) stehen Claude Code und die Claude-Apps bei Sonnet 5.5 standardmäßig auf medium, und laut [Ankündigung von Fable 5.2](https://www.anthropic.com/claude-fable-and-mythos-5-2) gilt dort dasselbe für Fable 5.2. Die Effort-Dokumentation rät, Fable 5.2 mit high zu starten und den Effort mit eigenen Tests neu einzustellen, statt die Einstellungen von Fable 5.1 zu übernehmen.
 
@@ -213,15 +213,15 @@ Der Preis pro Token ist nur ein Teil der Rechnung: Bei den Terminal-Bench-Läufe
 
 Anthropics Leitfaden zur Modellwahl empfiehlt, Stufen zu kombinieren statt nur eine zu wählen. Er beschreibt zwei Muster: ein ausführendes Modell, das schwierige Entscheidungen an ein stärkeres Modell als Berater abgibt, und einen Orchestrator, der Routinearbeit an günstigere Modelle verteilt. So wird der Großteil der Token zum niedrigeren Preis abgerechnet.
 
-In der Praxis heißt das etwa: Haiku 5.5 zum Sortieren und Suchen, Sonnet 5.5 für den Hauptteil der Umsetzung, Opus 5.5 für Planung und Review. Wie das Fenster von 1 Million Token und die automatische Komprimierung in Claude Code funktionieren, erklärt unser [Ratgeber zum Kontextfenster von Claude Code](https://geotoolbox.ai/blog/claude-code-context-window).
+In der Praxis heißt das etwa: Haiku 5.5 zum Sortieren und Suchen, Sonnet 5.6 für den Hauptteil der Umsetzung, Opus 5.6 für Planung und Review. Wie das Fenster von 1 Million Token und die automatische Komprimierung in Claude Code funktionieren, erklärt unser [Ratgeber zum Kontextfenster von Claude Code](https://geotoolbox.ai/blog/claude-code-context-window).
 
 ## Welches Abo welches Modell enthält: Free, Pro, Max und Ultra
 
-Opus 5.5, Sonnet 5.5 und Haiku 5.5 sind in jedem bezahlten Tarif enthalten, nur bei den Fable-Modellen kommt es darauf an, welchen Tarif du hast. Die Preise in der Tabelle sind Nettopreise (abgefragt am 9. November 2026 über die Preis-Schnittstelle, die auch [claude.com/pricing](https://claude.com/pricing) befüllt); die Preisseite selbst zeigte am 11. Dezember 2026 dieselben Einzeltarife inklusive 19 % MwSt. Alle Tarife im Detail beschreibt unser Ratgeber zu den [Kosten von Claude](https://geotoolbox.ai/blog/claude-pricing).
+Opus 5.6, Sonnet 5.6 und Haiku 5.5 sind in jedem bezahlten Tarif enthalten (bei Enterprise Opus 5.6, sobald die Organisation es freischaltet), nur bei den Fable-Modellen kommt es darauf an, welchen Tarif du hast. Die Preise in der Tabelle sind Nettopreise (abgefragt am 9. November 2026 über die Preis-Schnittstelle, die auch [claude.com/pricing](https://claude.com/pricing) befüllt); die Preisseite selbst zeigte am 11. Dezember 2026 dieselben Einzeltarife inklusive 19 % MwSt. Seit dem 21. Dezember steht Opus 5.6 an der Stelle der Opus-5.5-Spalte. Alle Tarife im Detail beschreibt unser Ratgeber zu den [Kosten von Claude](https://geotoolbox.ai/blog/claude-pricing).
 
 <table>
 <thead>
-<tr><th>Tarif</th><th>Preis pro Monat (netto)</th><th>Wöchentliche Nutzung</th><th>Opus 5.5</th><th>Fable-Modelle (5.2, 5.1, 5)</th><th>API-Guthaben pro Monat</th></tr>
+<tr><th>Tarif</th><th>Preis pro Monat (netto)</th><th>Wöchentliche Nutzung</th><th>Opus 5.6</th><th>Fable-Modelle (5.2, 5.1, 5)</th><th>API-Guthaben pro Monat</th></tr>
 </thead>
 <tbody>
 <tr><td><strong>Free</strong></td><td>0 €</td><td>begrenzt</td><td>nein</td><td>nein</td><td>nein</td></tr>
@@ -237,9 +237,9 @@ Free enthält Sonnet- und Haiku-Modelle, aber kein Opus. Der Hilfeartikel zu [Fa
 
 Das [Startangebot zu Fable 5.2](https://support.claude.com/en/articles/17506494-claude-fable-5-2-launch-offers) ändert das nur für die Startwoche. Vom 9. November bis zum 16. November 2026, 23:59 Uhr Pazifikzeit (17. November, 8:59 Uhr deutscher Zeit), sind bei Pro-Abos und Standard-Plätzen im Team-Tarif alle Fable-Modelle bis zur Hälfte des Wochenlimits enthalten. Dazu kommt ein Reset des Fable-Limits, der zum selben Termin verfällt. Max, Ultra, Premium-Plätze im Team-Tarif und Premium-Plätze in älteren platzbasierten Enterprise-Tarifen bekommen je nach Abo-Dauer ein bis drei solcher Resets, nutzbar bis zum 8. März 2027. Für Resets muss die bezahlte Abrechnung vor dem 9. November 2026, 10:00 Uhr Pazifikzeit (19:00 Uhr deutscher Zeit), eingerichtet gewesen sein. Bei Team und Enterprise müssen auch die betreffenden Personen bis dahin beigetreten sein; ein vorher begonnenes Probeabo erhält die Resets nach der Umstellung auf ein bezahltes Abo. Selbst gebuchte Team-Probeabos zählen bereits als bezahlt. Außerhalb dieser Woche laufen Fable-Modelle bei Pro und Team-Standard-Plätzen über Nutzungsguthaben.
 
-In [Claude Code](https://geotoolbox.ai/blog/what-is-claude-code) steht die Einstellung `default` laut Anthropics [Dokumentation zur Modellkonfiguration](https://code.claude.com/docs/en/model-config) bei Pro, Max, Ultra, Team, Enterprise und über die API auf Opus 5.5. Vor Version 2.1.280 war bei Pro und Team Standard noch Sonnet 5 voreingestellt. Ist dein Pro-Kontingent schneller aufgebraucht als früher, prüfe zuerst, welches Modell ausgewählt ist, statt gleich dem Tarif die Schuld zu geben. Willst du ein anderes Modell ausprobieren, ohne deinen Standard zu ändern, öffne `/model` und drück in seiner Zeile `s`: Der Wechsel gilt dann nur für die laufende Sitzung.
+In [Claude Code](https://geotoolbox.ai/blog/what-is-claude-code) steht die Einstellung `default` laut Anthropics [Dokumentation zur Modellkonfiguration](https://code.claude.com/docs/en/model-config) bei Pro, Max, Ultra, Team und über die Anthropic-API auf Opus 5.6 (Claude Code ab v2.1.354); Enterprise bleibt bei Opus 5.5, bis die Organisation 5.6 freischaltet. Vor Version 2.1.280 war bei Pro und Team Standard noch Sonnet 5 voreingestellt. Ist dein Pro-Kontingent schneller aufgebraucht als früher, prüfe zuerst, welches Modell ausgewählt ist, statt gleich dem Tarif die Schuld zu geben. Willst du ein anderes Modell ausprobieren, ohne deinen Standard zu ändern, öffne `/model` und drück in seiner Zeile `s`: Der Wechsel gilt dann nur für die laufende Sitzung.
 
-Wie viele Stunden Opus du bekommst, veröffentlicht Anthropic nicht. Laut [Artikel zu den Nutzungslimits](https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work) haben bezahlte Tarife ein Sitzungslimit, das sich alle fünf Stunden zurücksetzt (außer bei verifizierten Ultra-Konten), dazu Wochenlimits. Der Verbrauch hängt vom Modell und vom Effort ab, und in den Claude-Apps, wo Opus 5.5 und Sonnet 5.5 keinen Schalter fürs Nachdenken haben, sparst du Kontingent, indem du den Effort senkst.
+Wie viele Stunden Opus du bekommst, veröffentlicht Anthropic nicht. Laut [Artikel zu den Nutzungslimits](https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work) haben bezahlte Tarife ein Sitzungslimit, das sich alle fünf Stunden zurücksetzt (außer bei verifizierten Ultra-Konten), dazu Wochenlimits. Der Verbrauch hängt vom Modell und vom Effort ab. Laut dem [Artikel zu den Effort-Einstellungen](https://support.claude.com/en/articles/8664678) haben Opus 5.6 und Sonnet 5.6 in den Claude-Apps keinen Schalter fürs Nachdenken; Kontingent sparst du also, indem du den Effort senkst.
 
 Mit dem Start von [Opus 5.5](https://www.anthropic.com/claude-opus-5-5) hat Anthropic außerdem höhere Fünf-Stunden-Limits für Pro, Max, Team und platzbasierte Enterprise-Tarife angekündigt.
 
@@ -267,30 +267,30 @@ Für Fable 5.2 kommt die Datenspeicherung hinzu. Laut Anthropics Seite [What's n
 
 ## Welches Claude-Modell ist für welche Aufgabe das beste?
 
-Fürs Programmieren nennt Anthropics [Leitfaden zur Modellwahl](https://platform.claude.com/docs/en/about-claude/models/choosing-a-model) Opus 5.5 als Ausgangspunkt für komplexe agentische Arbeit und Sonnet 5.5 für das alltägliche Coding. Für die übrigen Aufgaben enthält seine Auswahlmatrix eigene Startpunkte, und die Tests oben zeigen, wann du eine Modellstufe höher oder tiefer gehst. Die Tabelle zeigt unsere Standardwahl je Aufgabe.
+Anthropics [Modellübersicht](https://platform.claude.com/docs/en/models/overview) empfiehlt, die meisten Anwendungen mit Opus 5.6 zu beginnen und Fable 5.2 für anspruchsvolles Reasoning und lange agentische Arbeit zu nehmen. Die Tabelle zeigt unsere Standardwahl je Aufgabe; die Begründungen stützen sich auf Tests mit den 5.5-Modellen.
 
 <table>
 <thead>
 <tr><th>Aufgabe</th><th>Unsere Standardwahl</th><th>Eine Stufe höher</th><th>Warum</th></tr>
 </thead>
 <tbody>
-<tr><td><strong>Alltägliches Coding mit klarer Prüfung (Tests, Spezifikation)</strong></td><td>Sonnet 5.5</td><td>Opus 5.5</td><td>Anthropic nennt Codegenerierung, Datenanalyse und Content-Erstellung für Sonnet; bei Terminal-Bench liegen beide Modelle mit ihrem jeweils besten Effort nur wenige Punkte auseinander, und Haiku ist noch günstiger</td></tr>
-<tr><td><strong>Agenten über mehrere Stunden, große Refactorings, vage Vorgaben</strong></td><td>Opus 5.5</td><td>Fable 5.2, wenn xhigh oder max nicht reicht</td><td>Anthropic nennt mehrstündige autonome Coding-Agenten und groß angelegtes Refactoring für Opus</td></tr>
-<tr><td><strong>Planung und Review</strong></td><td>Opus 5.5</td><td>Fable 5.2, wenn xhigh oder max nicht reicht</td><td>Der Alias <code>opusplan</code> plant mit Opus und führt mit Sonnet aus</td></tr>
-<tr><td><strong>Klassifizierung, Extraktion, Routing</strong></td><td>Haiku 5.5</td><td>Sonnet 5.5</td><td>Anthropic positioniert Haiku für viele latenzkritische Anfragen zum niedrigsten Preis</td></tr>
-<tr><td><strong>Zuarbeit als Subagent (Suche, Dateien lesen, Zusammenfassungen)</strong></td><td>Haiku 5.5</td><td>Sonnet 5.5</td><td>Für Haiku vorgesehen; ein Reddit-Test sah es bei der Codesuche fast gleichauf mit Opus, zu einem Bruchteil der Kosten</td></tr>
-<tr><td><strong>Schreiben und Redigieren</strong></td><td>Sonnet 5.5</td><td>Opus 5.5</td><td>Laut Anthropic schreiben beide 5.5-Modelle klarer als die Vorgängergeneration</td></tr>
-<tr><td><strong>Tiefe Recherche und fertige Dokumente, Tabellen oder Präsentationen</strong></td><td>Opus 5.5</td><td>Fable 5.2 (parallel zu Opus testen; Anthropics vorgeschlagener Startpunkt für diese Arbeit)</td><td>Anthropic nennt mehrstufige Recherche und fertige Dokumente, Tabellen und Präsentationen für Fable 5.2</td></tr>
-<tr><td><strong>Offene kreative Builds</strong></td><td>Opus 5.5</td><td>Fable 5.2, wenn xhigh oder max nicht reicht</td><td>Die Tester sind sich uneinig: Nate Herk und Leon van Zyl zogen bei vagen oder offenen Builds Opus vor, Brock Mesarich das Ergebnis von Sonnet</td></tr>
+<tr><td><strong>Alltägliches Coding mit klarer Prüfung (Tests, Spezifikation)</strong></td><td>Sonnet 5.6</td><td>Opus 5.6</td><td>Anthropic nennt Codegenerierung, Datenanalyse und Content-Erstellung für Sonnet; bei Terminal-Bench liegen beide Modelle mit ihrem jeweils besten Effort nur wenige Punkte auseinander, und Haiku ist noch günstiger</td></tr>
+<tr><td><strong>Agenten über mehrere Stunden, große Refactorings, vage Vorgaben</strong></td><td>Opus 5.6</td><td>Fable 5.2, wenn xhigh oder max nicht reicht</td><td>Anthropic nennt mehrstündige autonome Coding-Agenten und groß angelegtes Refactoring für Opus</td></tr>
+<tr><td><strong>Planung und Review</strong></td><td>Opus 5.6</td><td>Fable 5.2, wenn xhigh oder max nicht reicht</td><td>Der Alias <code>opusplan</code> plant mit Opus und führt mit Sonnet aus</td></tr>
+<tr><td><strong>Klassifizierung, Extraktion, Routing</strong></td><td>Haiku 5.5</td><td>Sonnet 5.6</td><td>Anthropic positioniert Haiku für viele latenzkritische Anfragen zum niedrigsten Preis</td></tr>
+<tr><td><strong>Zuarbeit als Subagent (Suche, Dateien lesen, Zusammenfassungen)</strong></td><td>Haiku 5.5</td><td>Sonnet 5.6</td><td>Für Haiku vorgesehen; ein Reddit-Test sah es bei der Codesuche fast gleichauf mit Opus, zu einem Bruchteil der Kosten</td></tr>
+<tr><td><strong>Schreiben und Redigieren</strong></td><td>Sonnet 5.6</td><td>Opus 5.6</td><td>Laut Anthropic schreiben beide 5.5-Modelle klarer als die Vorgängergeneration</td></tr>
+<tr><td><strong>Tiefe Recherche und fertige Dokumente, Tabellen oder Präsentationen</strong></td><td>Opus 5.6</td><td>Fable 5.2 (parallel zu Opus testen; Anthropics vorgeschlagener Startpunkt für diese Arbeit)</td><td>Anthropic nennt mehrstufige Recherche und fertige Dokumente, Tabellen und Präsentationen für Fable 5.2</td></tr>
+<tr><td><strong>Offene kreative Builds</strong></td><td>Opus 5.6</td><td>Fable 5.2, wenn xhigh oder max nicht reicht</td><td>Die Tester sind sich uneinig: Nate Herk und Leon van Zyl zogen bei vagen oder offenen Builds Opus vor, Brock Mesarich das Ergebnis von Sonnet</td></tr>
 </tbody>
 </table>
 
 <figure className="not-prose my-8">
   <BlogImage src="/blog/claude-modelle-vergleich/welches-claude-modell-flussdiagramm-de.png" alt="Entscheidungsdiagramm: viele einfache Anfragen oder Subagenten-Arbeit führen zu Haiku 5.5, Aufgaben mit prüfbarem Ergebnis zu Sonnet 5.5, alles andere zu Opus 5.5, und Fable 5.2 ist für Arbeit gedacht, die Opus 5.5 auch mit xhigh oder max nicht schafft" w="1100" h="966" sizes="(min-width: 768px) 768px, 100vw" className="w-full h-auto rounded-2xl border border-[var(--surface-warm-border)]" />
-  <figcaption className="mt-3 text-center text-sm text-gray-500">Ein Ausgangspunkt, keine Regel: erst den Effort ändern, dann die Stufe, und danach mit eigenen Aufgaben gegenprüfen.</figcaption>
+  <figcaption className="mt-3 text-center text-sm text-gray-500">Ein Ausgangspunkt, keine Regel: erst den Effort ändern, dann die Stufe, und danach mit eigenen Aufgaben gegenprüfen. Im November 2026 für die 5.5-Modelle gezeichnet; Opus 5.6 und Sonnet 5.6 haben Opus 5.5 und Sonnet 5.5 am 21. Dezember abgelöst.</figcaption>
 </figure>
 
-Wenn du nicht sicher bist, welche Zeile auf deine Arbeit passt, mach einen kurzen Test: dieselbe Aufgabe mit Sonnet 5.5 und Opus 5.5 auf derselben Effort-Stufe; bewerte danach, ob das Ergebnis deinen Anforderungen genügt, und notiere die Kosten. Ein gutes Testset aus deinen eigenen Prompts und Daten nennt Anthropics Leitfaden „the most important step“, den wichtigsten Schritt bei der Modellwahl.
+Wenn du nicht sicher bist, welche Zeile auf deine Arbeit passt, mach einen kurzen Test: dieselbe Aufgabe mit Sonnet 5.6 und Opus 5.6 auf derselben Effort-Stufe; bewerte danach, ob das Ergebnis deinen Anforderungen genügt, und notiere die Kosten. Ein gutes Testset aus deinen eigenen Prompts und Daten nennt Anthropics Leitfaden „the most important step“, den wichtigsten Schritt bei der Modellwahl.
 
 ## Drei Prüfungen, bevor du einem Claude-Vergleich traust
 
@@ -304,7 +304,7 @@ Vergleiche von Claude-Modellen veralten innerhalb weniger Wochen, und die meiste
 
 Die Vorgängergeneration ist nicht verschwunden. Anthropics [Seite zu Abkündigungen](https://platform.claude.com/docs/en/about-claude/model-deprecations) führt Fable 5.1, Opus 5, Sonnet 5 und Haiku 4.5 als aktiv. Die Ausnahme ist Sonnet 4.5: Es wurde am 30. September 2026 abgekündigt und am 30. November 2026 auf der Claude API und Anthropics übrigen Plattformen abgeschaltet. Für Amazon Bedrock (dort weiter als abgekündigtes Modell verfügbar) und die von Google verwalteten Claude-Modelle in Google Cloud legen die Plattformbetreiber eigene Termine fest.
 
-Anthropics Modellseiten zu Opus 5 und Sonnet 5 führen beide als aktive Legacy-Modelle und empfehlen den Wechsel auf die 5.5-Nachfolger. Die Eckdaten:
+Opus 5.5 und Sonnet 5.5 sind seit dem 21. Dezember ebenfalls Legacy-Modelle. Am 29. November führten Anthropics Modellseiten zu Opus 5 und Sonnet 5 beide als aktive Legacy-Modelle und empfahlen den Wechsel auf die 5.5-Nachfolger. Die Eckdaten:
 
 <table>
 <thead>
@@ -328,17 +328,17 @@ Eine Namensfalle: Die Kennung `claude-sonnet-5@20260203` und der Codename „Fen
 
 Beim Preisvergleich mit noch älteren Modellen hilft der Listenpreis allein nicht weiter: Alle Modelle ab Claude 4.7 nutzen laut [Preisseite](https://platform.claude.com/docs/en/about-claude/pricing) einen neueren Tokenizer, der für denselben Text etwa 30 % mehr Token erzeugt, Sonnet 4.6 und ältere Modelle noch den bisherigen. Wer etwa von Haiku 4.5 oder Sonnet 4.5 wechselt, bezahlt für denselben Text deshalb mehr Token, auch wenn der Preis pro Token sinkt.
 
-Auch Aliase können dich unbemerkt auf ein älteres Modell lenken. In Claude Code zeigt `opus` bei jedem Anbieter auf Opus 5.5, `sonnet` und `haiku` zeigen über die Anthropic-API auf die 5.5-Modelle, anderswo teils auf ältere. Stand 29. November 2026 steht `sonnet` bei Claude Platform on AWS auf Sonnet 4.6 und bei Amazon Bedrock auf Sonnet 4.5, und `haiku` bei jedem Anbieter außer der Anthropic-API auf Haiku 4.5.
+Auch Aliase können dich unbemerkt auf ein älteres Modell lenken. In Claude Code ab v2.1.354 zeigt `opus` auf Opus 5.6 und `sonnet` auf Sonnet 5.6; `haiku` zeigt über die Anthropic-API auf Haiku 5.5, auf den Cloud-Plattformen auf Haiku 4.5. Ältere Versionen von Claude Code liefern ältere Modelle.
 
 Der Alias `fable` hat sich am Starttag geändert. Laut [Dokumentation zur Modellkonfiguration](https://code.claude.com/docs/en/model-config) zeigt er jetzt überall auf Fable 5.2, außer in Sitzungen über das Gateway der Claude-Apps, wo er Fable 5 meint, und Fable 5.2 braucht Claude Code ab Version 2.1.321. Eine in deinen Benutzereinstellungen gespeicherte Einstellung `claude-fable-5-1` wechselt bei Pro, Max und Ultra automatisch auf den Alias `fable`. Bei Team und Enterprise hängt der Wechsel von den Einstellungen deiner Organisation ab, und Console-Konten, Drittanbieter sowie Projekt-, lokale oder verwaltete Einstellungen bleiben bei Fable 5.1.
 
 Fable 5.2 läuft laut [Release-Notes](https://platform.claude.com/docs/en/release-notes/overview) auf der Claude API, Claude Platform on AWS, Amazon Bedrock, Google Cloud und Microsoft Foundry. Bei Bedrock führt die Modellkarte von AWS die ID `anthropic.claude-fable-5-2` mit Inferenz nur in den USA oder global.
 
-Gib den vollständigen Modellnamen an, etwa `claude-opus-5-5`, wenn die Version wichtig ist, und prüfe jedes Setup, in dem `sonnet` noch auf Sonnet 4.5 zeigt: Auf der Claude API und Anthropics übrigen Plattformen, auch Microsoft Foundry, schlagen Anfragen an abgeschaltete Modelle fehl. Manche API-Änderungen betreffen außerdem Code, der für ältere Modelle geschrieben wurde: Laut Anthropics [Release-Notes](https://platform.claude.com/docs/en/release-notes/overview) lässt sich das Nachdenken bei Opus 5.5 nicht abschalten (Sonnet 5.5 nutzt statt `disabled` die Einstellung `between_tools`). Erzwungene Tool-Nutzung (`tool_choice` vom Typ `any` oder `tool`) führt bei Opus 5.5, Sonnet 5.5, Fable 5.1 und Fable 5.2 zu einem Fehler.
+Gib den vollständigen Modellnamen an, etwa `claude-opus-5-6`, wenn die Version wichtig ist, und prüfe jedes Setup, in dem `sonnet` noch auf Sonnet 4.5 zeigt: Auf der Claude API und Anthropics übrigen Plattformen, auch Microsoft Foundry, schlagen Anfragen an abgeschaltete Modelle fehl. Manche API-Änderungen betreffen außerdem Code, der für ältere Modelle geschrieben wurde: Laut Anthropics [Release-Notes](https://platform.claude.com/docs/en/release-notes/overview) lässt sich das Nachdenken bei Opus 5.5, Opus 5.6 und Sonnet 5.6 nicht abschalten (Sonnet 5.5 nutzt statt `disabled` die Einstellung `between_tools`). Erzwungene Tool-Nutzung (`tool_choice` vom Typ `any` oder `tool`) führt bei Opus 5.5 und 5.6, Sonnet 5.5 und 5.6, Fable 5.1 und Fable 5.2 zu einem Fehler.
 
 Fable 5.2 bringt eigene Änderungen mit, laut denselben Release-Notes und Anthropics Seite [What's new in Fable 5.2](https://platform.claude.com/docs/en/models/fable-5-2/whats-new-fable-5-2). Es wendet die Prüfung des Prompt-Präfixes auf jedes Konto an, und außerhalb von Amazon Bedrock unterstützt es Computer Use nur über das Toolset `computer_toolset_20260801`. Beim Advisor-Tool akzeptiert jedes ausführende Modell Fable 5.2 als Berater, ein ausführendes Fable 5.2 aber nur Fable 5.2 oder Mythos 5.2.
 
-In Claude Code kann noch etwas anderes das Modell unbemerkt wechseln. Fable-Modelle, Opus 5.5, Sonnet 5.5 und Opus 5 laufen mit Sicherheitsklassifikatoren, die am häufigsten bei Cybersicherheit und Biologie anschlagen. Laut [Dokumentation zur Modellkonfiguration](https://code.claude.com/docs/en/model-config) läuft eine markierte Anfrage dann auf einem Ersatzmodell. Bei Fable-Modellen und Opus 5.5 übernimmt Opus 5 die Biologie-Anfragen und Opus 4.8 die Cybersicherheits-Anfragen. Sonnet 5.5 weicht bei Cybersicherheit auf Sonnet 5 aus, Opus 5 auf Opus 4.8; Biologie-Anfragen enden bei diesen beiden mit einer Ablehnung.
+In Claude Code kann noch etwas anderes das Modell unbemerkt wechseln. Fable-Modelle, Opus 5.6 und 5.5, Sonnet 5.6 und 5.5 und Opus 5 laufen mit Sicherheitsklassifikatoren, die am häufigsten bei Cybersicherheit und Biologie anschlagen. Laut [Dokumentation zur Modellkonfiguration](https://code.claude.com/docs/en/model-config) läuft eine markierte Anfrage dann auf einem Ersatzmodell. Bei Fable-Modellen und Opus 5.5 übernimmt Opus 5 die Biologie-Anfragen und Opus 4.8 die Cybersicherheits-Anfragen. Sonnet 5.5 weicht bei Cybersicherheit auf Sonnet 5 aus, Opus 5 auf Opus 4.8; Biologie-Anfragen enden bei diesen beiden mit einer Ablehnung. Opus 5.6 gibt Cybersicherheits-Anfragen an Opus 4.8, Biologie an Opus 5 und Anfragen zu Kryptografie oder KI-Forschung an Opus 5.5; Sonnet 5.6 gibt Cybersicherheit an Sonnet 5, Biologie und Kryptografie an Sonnet 5.5 und KI-Forschung an Sonnet 5.
 
 Die Sitzung läuft danach auf dem Ersatzmodell weiter, bis du `/model` ausführst. Hinter einem überraschenden Modellwechsel kann also eine Schutzmaßnahme stecken statt einer Einstellung.
 
@@ -352,7 +352,7 @@ Mach den kostenlosen [KI-Readiness-Check](https://geotoolbox.ai/tools/ai-readine
 
 ### Welches Claude-Modell ist am besten zum Schreiben?
 
-Sonnet 5.5 ist ein guter Standard, Opus 5.5 die Stufe darüber für lange Texte und vage Vorgaben. Einen Schreib-Benchmark, der die beiden trennt, veröffentlicht Anthropic nicht. Laut [Ankündigung von Opus 5.5](https://www.anthropic.com/claude-opus-5-5) fanden frühe Tester die Texte von Opus aber klarer und leichter verständlich als die früherer Modelle. Für kurze, sich wiederholende Texte reicht Haiku 5.5.
+Sonnet 5.6 ist ein guter Standard, Opus 5.6 die Stufe darüber für lange Texte und vage Vorgaben. Einen Schreib-Benchmark, der die beiden trennt, veröffentlicht Anthropic nicht. Laut [Ankündigung von Opus 5.5](https://www.anthropic.com/claude-opus-5-5) fanden frühe Tester die Texte von Opus aber klarer und leichter verständlich als die früherer Modelle. Für kurze, sich wiederholende Texte reicht Haiku 5.5.
 
 ### Verbraucht Opus mehr von meinem Kontingent als Sonnet?
 
@@ -360,15 +360,16 @@ Ja, nach Anthropics eigener Aussage, auch wenn es kein genaues Verhältnis nennt
 
 ### Opus oder Sonnet: Welches Modell ist schneller?
 
-Sonnet 5.5. Anthropics [Modellübersicht](https://platform.claude.com/docs/en/models/overview) stuft Sonnet 5.5 als schnell und Opus 5.5 als mittel ein. Für Opus 5.5 gibt es einen Fast Mode, der die Ausgabe gegen Aufpreis beschleunigt: 8 $ / 40 $ pro MTok statt 4 $ / 20 $, laut [Preisseite](https://platform.claude.com/docs/en/about-claude/pricing). Welches der beiden du nehmen solltest, hängt von der Aufgabe ab: Sonnet für klar beschriebene, prüfbare Arbeit, Opus für vage oder lange Aufgaben (siehe den Abschnitt zu Opus vs. Sonnet oben).
+Sonnet. Anthropics [Modellübersicht](https://platform.claude.com/docs/en/models/overview) stuft Sonnet 5.6 als schnell und Opus 5.6 als mittel ein. Für Opus gibt es einen Fast Mode, der die Ausgabe gegen Aufpreis beschleunigt: 8 $ / 40 $ pro MTok statt 4 $ / 20 $ (für Opus 5.6 vorerst nur auf Google Cloud), laut [Preisseite](https://platform.claude.com/docs/en/about-claude/pricing). Welches der beiden du nehmen solltest, hängt von der Aufgabe ab: Sonnet für klar beschriebene, prüfbare Arbeit, Opus für vage oder lange Aufgaben (siehe den Abschnitt zu Opus vs. Sonnet oben).
 
 ### Welches Opus-Modell ist am besten zum Programmieren?
 
-Opus 5.5. In [Anthropics Launch-Tabelle](https://www.anthropic.com/claude-opus-5-5) kommt es bei Terminal-Bench 4.0 auf 66,4 % gegenüber 52,3 % für Opus 5 und bei FrontierCode 1.1 auf 54,4 % gegenüber 48,0 %. Dabei kostet es 4 $ / 20 $ pro MTok statt 5 $ / 25 $.
+Opus 5.6, das neueste, zum gleichen Preis von 4 $ / 20 $ pro MTok wie Opus 5.5. Für Opus 5.5 nennt [Anthropics Launch-Tabelle](https://www.anthropic.com/claude-opus-5-5) bei Terminal-Bench 4.0 66,4 % gegenüber 52,3 % für Opus 5 und bei FrontierCode 1.1 54,4 % gegenüber 48,0 %, bei niedrigerem Preis als die 5 $ / 25 $ von Opus 5.
 
 ## Quellen
 
-- Modellübersicht (Modelle, API-IDs, Preise, Kontext, Standard-Effort) - Anthropic-Dokumentation, abgerufen am 9. November 2026 - `platform.claude.com/docs/en/models/overview`
+- Modellübersicht (Modelle, API-IDs, Preise, Kontext, Standard-Effort) - Anthropic-Dokumentation, abgerufen am 9. November und 22. Dezember 2026 - `platform.claude.com/docs/en/models/overview`
+- Introducing Claude Opus 5.6 and Claude Sonnet 5.6 - Anthropic, 21. Dezember 2026 - `anthropic.com/claude-opus-5-6-and-sonnet-5-6`
 - Choosing the right model (Auswahlmatrix, Effort, Kombination von Modellen, Fable-Positionierung) - Anthropic-Dokumentation, abgerufen am 9. November 2026 - `platform.claude.com/docs/en/about-claude/models/choosing-a-model`
 - Pricing (Cache-Faktoren, Haiku-Preisstufen, Batch, Fast Mode, regionale Endpunkte) - Anthropic-Dokumentation, abgerufen am 9. November 2026 - `platform.claude.com/docs/en/about-claude/pricing`
 - Effort (Stufen und Standardwerte je Modell) - Anthropic-Dokumentation, abgerufen am 9. November 2026 - `platform.claude.com/docs/en/build-with-claude/effort`
@@ -376,7 +377,7 @@ Opus 5.5. In [Anthropics Launch-Tabelle](https://www.anthropic.com/claude-opus-5
 - Release-Notes (Start von Fable 5.2, Plattformen, API-Änderungen) - Anthropic-Dokumentation, abgerufen am 9. November 2026 - `platform.claude.com/docs/en/release-notes/overview`
 - Model deprecations (Abschaltung von Sonnet 4.5, aktive Modelle) - Anthropic-Dokumentation, abgerufen am 9. und 29. November 2026 - `platform.claude.com/docs/en/about-claude/model-deprecations`
 - Modellseiten zu Claude Opus 5 und Claude Sonnet 5 (Eckdaten, Legacy-Status, Abschaltung) - Anthropic-Dokumentation, abgerufen am 29. November 2026 - `platform.claude.com/docs/en/models/opus-5/overview` und `platform.claude.com/docs/en/models/sonnet-5/overview`
-- Change the model, effort, and thinking settings - Claude Help Center, Stand 9. November 2026 - `support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings`
+- Change the model, effort, and thinking settings - Claude Help Center, abgerufen am 22. Dezember 2026 - `support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings`
 - Introducing Claude Sonnet 4.6 - Anthropic, 17. Februar 2026 - `anthropic.com/news/claude-sonnet-4-6`
 - Claude Sonnet 5 'Fennec' Leak: What's Real vs. Speculation - DEV Community, 2. Februar 2026 - `dev.to/marc0dev/claude-sonnet-5-fennec-leak-what-the-vertex-ai-logs-actually-show-3ho5`
 - Introducing Claude Sonnet 5.5 (Benchmark-Tabelle, Fußnoten) - Anthropic, 28. September 2026 - `anthropic.com/claude-sonnet-5-5`
