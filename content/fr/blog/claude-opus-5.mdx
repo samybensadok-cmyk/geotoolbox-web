@@ -2,7 +2,7 @@
 title: "Claude Opus 5 : prix en euros, benchmarks et ce qui change vraiment"
 description: "Le vrai prix de Claude Opus 5 en euros, les cinq niveaux d'effort qui peuvent doubler la facture, et ce qui casse quand vous migrez depuis Opus 4.8."
 date: "2026-07-25"
-updated: "2026-12-11"
+updated: "2026-12-22"
 author: "Samy BEN SADOK"
 tags: ["claude-opus-5", "claude", "anthropic", "opus-5", "llm", "guide"]
 draft: false
@@ -18,7 +18,9 @@ Le chiffre qui détermine le montant réel de votre facture est un paramètre à
 
 Tout cela est vérifiable. Et l'essentiel ne figure pas dans l'article de lancement.
 
-**Mise à jour du 22 septembre 2026 :** [Claude Opus 5.5](https://www.anthropic.com/news/claude-opus-5-5) a remplacé Opus 5 comme modèle Opus actuel d'Anthropic, à 4 $ en entrée et 20 $ en sortie par million de tokens, sous les 5 $ et 25 $ d'Opus 5. Opus 5 reste disponible comme modèle précédent, au même tarif qu'au lancement. Tout ce qui suit décrit Opus 5 tel qu'il est sorti et s'applique à ce modèle précisément ; voir notre [guide des prix Claude](https://geotoolbox.ai/fr/blog/prix-claude) pour la gamme actuelle.
+**Mise à jour du 22 septembre 2026 :** [Claude Opus 5.5](https://www.anthropic.com/news/claude-opus-5-5) a remplacé Opus 5, à 4 $ en entrée et 20 $ en sortie par million de tokens, sous les 5 $ et 25 $ d'Opus 5. Opus 5 reste disponible comme modèle précédent, au même tarif qu'au lancement. Tout ce qui suit décrit Opus 5 tel qu'il est sorti et s'applique à ce modèle précisément ; voir notre [guide des prix Claude](https://geotoolbox.ai/fr/blog/prix-claude) pour la gamme actuelle.
+
+**Mise à jour du 22 décembre 2026 :** [Claude Opus 5.6](https://geotoolbox.ai/blog/claude-opus-5-6) a remplacé Opus 5.5 le 21 décembre 2026, au même tarif de 4 $ et 20 $.
 
 ## Ce qu'il faut retenir
 
@@ -30,9 +32,9 @@ Tout cela est vérifiable. Et l'essentiel ne figure pas dans l'article de lancem
 
 ## Qu'est-ce que Claude Opus 5 ?
 
-Claude Opus 5 est le modèle de la gamme Opus d'Anthropic, lancé le 24 juillet 2026. Son coût par token est identique à celui d'Opus 4.8 et ses performances sont assez proches de celles de [Claude Fable 5](https://geotoolbox.ai/blog/fable-5-ban) pour qu'Anthropic le présente comme un modèle frôlant l'intelligence de pointe, à moitié prix.
+Claude Opus 5 est le modèle de la gamme Opus d'Anthropic, lancé le 24 juillet 2026. Son coût par token est identique à celui d'Opus 4.8 et ses performances sont assez proches de celles de [Claude Fable 5](https://geotoolbox.ai/blog/claude-fable-5-2) pour qu'Anthropic le présente comme un modèle frôlant l'intelligence de pointe, à moitié prix.
 
-Il s'agit d'un [modèle de raisonnement](https://geotoolbox.ai/blog/how-ai-models-think) ; au lancement, c'était le modèle par défaut sur Claude Max et le modèle le plus puissant disponible sur Claude Pro. Opus 5.5 a depuis repris les deux rôles, et depuis Claude Code 2.1.280 le modèle par défaut est Opus 5.5 sur Pro, Max, Team et Enterprise (Pro et Team Standard utilisaient auparavant Sonnet 5 par défaut). Il n'est pas inclus dans la formule gratuite.
+Il s'agit d'un [modèle de raisonnement](https://geotoolbox.ai/blog/how-ai-models-think) ; au lancement, c'était le modèle par défaut sur Claude Max et le modèle le plus puissant disponible sur Claude Pro. Depuis Claude Code 2.1.354, le modèle par défaut de Claude Code est Opus 5.6 sur Pro, Max, Ultra et Team (Pro et Team Standard utilisaient Sonnet 5 au lancement d'Opus 5), tandis qu'Enterprise reste sur Opus 5.5 tant que l'organisation n'a pas autorisé Opus 5.6. Il n'est pas inclus dans la formule gratuite.
 
 <table>
   <thead>
@@ -270,7 +272,7 @@ Remplacer la chaîne de modèle ne suffit pas. Cinq changements vont toucher du 
 
 Il existe aussi une version de tout ceci au niveau des workflows. L'équipe d'Every, qui a testé Opus 5 une semaine avant le lancement, a constaté qu'il « discutait les instructions, s'arrêtait avant la fin du travail et, de manière générale, s'entendait mal avec nos skills et plugins existants ». Sa solution a été de supprimer l'échafaudage accumulé et de repartir de zéro, après quoi les résultats se sont nettement améliorés. La documentation d'Anthropic pointe dans le même sens : refaites une analyse par paliers plutôt que de reporter vos réglages.
 
-**Vous n'aurez peut-être pas le contexte d'un million de tokens dont vous avez entendu parler.** Les utilisateurs du premier jour rapportaient voir environ 200 000 tokens via Claude Code, et au lancement l'explication se trouvait dans la documentation de Claude Code plutôt que dans l'article de lancement : sur les formules Max, Team et Enterprise, Opus était « automatiquement mis à niveau vers un contexte d'un million de tokens, sans configuration supplémentaire », tandis que sur Pro le contexte étendu « nécessite des crédits d'usage ». Ce partage par formule ne s'applique plus. La [documentation de configuration des modèles](https://code.claude.com/docs/en/model-config) d'Anthropic (consultée le 26 septembre 2026) indique qu'Opus 4.7 et les versions suivantes, Opus 5 compris, tournent avec la fenêtre d'un million sur toutes les formules, Pro inclus, sans variante `[1m]` ni crédits d'usage. Pour utiliser Opus 5 lui-même plutôt que l'alias `opus`, qui pointe désormais vers Opus 5.5, tapez `/model claude-opus-5`. Un administrateur peut toujours désactiver le million entièrement avec `CLAUDE_CODE_DISABLE_1M_CONTEXT=1`, qui ramène les modèles nativement à un million à 200 000 tokens. La fenêtre de contexte elle-même n'entraîne aucun surcoût au-delà de 200 000 tokens.
+**Vous n'aurez peut-être pas le contexte d'un million de tokens dont vous avez entendu parler.** Les utilisateurs du premier jour rapportaient voir environ 200 000 tokens via Claude Code, et au lancement l'explication se trouvait dans la documentation de Claude Code plutôt que dans l'article de lancement : sur les formules Max, Team et Enterprise, Opus était « automatiquement mis à niveau vers un contexte d'un million de tokens, sans configuration supplémentaire », tandis que sur Pro le contexte étendu « nécessite des crédits d'usage ». Ce partage par formule ne s'applique plus. La [documentation de configuration des modèles](https://code.claude.com/docs/en/model-config) d'Anthropic (consultée le 26 septembre 2026) indique qu'Opus 4.7 et les versions suivantes, Opus 5 compris, tournent avec la fenêtre d'un million sur toutes les formules, Pro inclus, sans variante `[1m]` ni crédits d'usage. Pour utiliser Opus 5 lui-même plutôt que l'alias `opus`, qui pointe désormais vers Opus 5.6, tapez `/model claude-opus-5`. Un administrateur peut toujours désactiver le million entièrement avec `CLAUDE_CODE_DISABLE_1M_CONTEXT=1`, qui ramène les modèles nativement à un million à 200 000 tokens. La fenêtre de contexte elle-même n'entraîne aucun surcoût au-delà de 200 000 tokens.
 
 Le million de tokens est donc bien réel, et sur les versions actuelles de Claude Code il ne dépend plus de votre formule. Si le comportement en contexte long compte pour vous, vérifiez sur quel modèle vous êtes réellement avant de vous engager, et voyez notre guide sur les [limites de la fenêtre de contexte](https://geotoolbox.ai/blog/claude-code-context-window) pour comprendre pourquoi la [fenêtre de contexte](https://geotoolbox.ai/blog/how-does-ai-search-work) annoncée et celle réellement utilisable divergent si souvent.
 
@@ -294,9 +296,9 @@ Changer la valeur d'effort entre deux requêtes invalide la mise en cache des pr
 
 Alors, Opus 5 est-il meilleur que Fable 5 ? Pour la plupart des tâches, oui, pour un prix par token divisé par deux, et il devance Fable 5 sur la plupart des lignes du propre tableau d'Anthropic. Mais la System Card s'ouvre sur l'affirmation inverse, noir sur blanc : « Claude Opus 5 n'est pas globalement plus performant que notre modèle à accès général le plus performant, Claude Fable 5. » Fable reste en tête sur SWE-bench Pro, et la documentation continue de confier les charges à plus haute capacité au palier Fable. Anthropic ne concilie pas les deux à votre place.
 
-La lecture pratique au lancement : partir d'Opus 5 et ne passer à Fable 5 que lorsque Opus 5 échouait de façon mesurable sur votre charge de travail et que le coût de cet échec dépassait le surcoût. Anthropic recommande désormais de partir d'Opus 5.5 pour la plupart des charges de travail et de réserver Fable 5.2 au raisonnement exigeant et aux tâches agentiques de longue haleine, ou aux cas où vos évaluations sur Opus 5.5 à effort élevé restent insuffisantes. Anthropic a lancé Fable 5.2 le 9 novembre 2026, et non un Fable 5.5 ; notre [suivi de Fable 5.5](https://geotoolbox.ai/blog/claude-fable-5-5) distingue ce qui est confirmé de ce qui est seulement rapporté.
+La lecture pratique au lancement : partir d'Opus 5 et ne passer à Fable 5 que lorsque Opus 5 échouait de façon mesurable sur votre charge de travail et que le coût de cet échec dépassait le surcoût. Anthropic recommande désormais de partir d'Opus 5.6 pour la plupart des charges de travail et de réserver Fable 5.2 au raisonnement exigeant et aux tâches agentiques de longue haleine, ou aux cas où vos évaluations sur Opus 5.6 à effort élevé restent insuffisantes. Anthropic a lancé Fable 5.2 le 9 novembre 2026, et non un Fable 5.5 ; notre [suivi de Fable 5.5](https://geotoolbox.ai/blog/claude-fable-5-5) distingue ce qui est confirmé de ce qui est seulement rapporté.
 
-Face à [Claude Sonnet 5](https://geotoolbox.ai/blog/claude-sonnet-5), la décision est plus courante et tranche dans l'autre sens. Sonnet est le choix par défaut raisonnable pour le travail quotidien à fort volume (aujourd'hui, c'est Sonnet 5.5, qui a remplacé Sonnet 5 le 28 septembre 2026 au même tarif de 2 $ et 10 $), et Opus 5 justifie son surcoût quand c'est la précision sur des tâches longues et à plusieurs étapes que vous payez.
+Face à [Claude Sonnet 5](https://geotoolbox.ai/blog/claude-sonnet-5), la décision est plus courante et tranche dans l'autre sens. Sonnet est le choix par défaut raisonnable pour le travail quotidien à fort volume (aujourd'hui, c'est Sonnet 5.6, au même tarif de 2 $ et 10 $ que Sonnet 5), et Opus 5 justifie son surcoût quand c'est la précision sur des tâches longues et à plusieurs étapes que vous payez.
 
 Si vous êtes sur Opus 4.8 aujourd'hui, le tarif par token ne change pas, mais le gain de capacité n'est pas automatiquement gratuit : la même tâche peut consommer plus de tokens de réflexion et de réponse, l'unité que vous payez réellement. Aucun tableau comparatif ne vous dira si l'arbitrage en vaut la peine.
 
@@ -372,7 +374,7 @@ Pendant que vous auditez ce que le modèle sait faire, autant vérifier ce que l
 
 ### Claude Opus 5 est-il disponible dans la formule gratuite ?
 
-Non. Claude Opus 5 exige une formule payante. Au lancement, c'était le modèle par défaut sur Claude Max et le modèle le plus performant disponible sur Claude Pro ; Opus 5.5 occupe désormais les deux positions, et depuis Claude Code 2.1.280 c'est le modèle par défaut sur Pro, Max, Team et Enterprise. Opus 5 reste accessible sur Team, Enterprise, Claude Code et l'API comme modèle précédent.
+Non. Claude Opus 5 exige une formule payante. Au lancement, c'était le modèle par défaut sur Claude Max et le modèle le plus performant disponible sur Claude Pro ; Opus 5.6 est aujourd'hui le modèle par défaut de Claude Code sur Pro, Max, Ultra et Team (Opus 5.5 sur Enterprise, sauf autorisation de l'organisation). Opus 5 reste accessible sur Team, Enterprise, Claude Code et l'API comme modèle précédent.
 
 ### Combien coûte Claude Opus 5 ?
 
@@ -380,17 +382,17 @@ Non. Claude Opus 5 exige une formule payante. Au lancement, c'était le modèle 
 
 ### Claude Opus 5 fonctionne-t-il dans Claude Code ?
 
-Oui, et `high` y est aussi le défaut. Sur l'API Anthropic, Opus 5 tourne avec la fenêtre d'un million sur toutes les formules payantes, Pro inclus, sans variante `[1m]` ni crédits d'usage (au lancement, Pro exigeait des crédits d'usage). Sélectionnez-le avec `/model claude-opus-5`, puisque l'alias `opus` pointe désormais vers Opus 5.5 ; la fenêtre n'entraîne aucun surcoût au-delà de 200 000 tokens.
+Oui, et `high` y est aussi le défaut. Sur l'API Anthropic, Opus 5 tourne avec la fenêtre d'un million sur toutes les formules payantes, Pro inclus, sans variante `[1m]` ni crédits d'usage (au lancement, Pro exigeait des crédits d'usage). Sélectionnez-le avec `/model claude-opus-5`, puisque l'alias `opus` pointe désormais vers Opus 5.6 sur l'API Anthropic ; la fenêtre n'entraîne aucun surcoût au-delà de 200 000 tokens.
 
 ### Combien coûte un abonnement à Claude Opus ?
 
-Opus 5 n'est pas vendu séparément. Il était inclus dans Claude Pro à 20 $ par mois (21,60 € TTC en France aujourd'hui), où il était le modèle le plus performant disponible, et dans Claude Max à 100 $ par mois et à 200 $ par mois (108 € ou 216 € TTC en France ; ce palier s'appelait alors Max 20x et s'appelle aujourd'hui Ultra), où il était le modèle par défaut ; Opus 5.5 est depuis devenu le modèle par défaut sur Pro, Max, Ultra, Team et Enterprise. Les formules Team et Enterprise incluent Opus. Payer au token via l'API coûte, pour Opus 5 précisément, 5 $ par million en entrée et 25 $ par million en sortie, sur une facture distincte de l'abonnement, hormis le crédit API mensuel que les formules Max, Ultra et Team incluent depuis le 7 octobre 2026 (100 $ sur Max, 200 $ sur Ultra, jusqu'à 500 $ mutualisés sur Team).
+Opus 5 n'est pas vendu séparément. Il était inclus dans Claude Pro à 20 $ par mois (21,60 € TTC en France aujourd'hui), où il était le modèle le plus performant disponible, et dans Claude Max à 100 $ par mois et à 200 $ par mois (108 € ou 216 € TTC en France ; ce palier s'appelait alors Max 20x et s'appelle aujourd'hui Ultra), où il était le modèle par défaut ; Opus 5.6 est depuis devenu le modèle par défaut de Claude Code sur Pro, Max, Ultra et Team. Les formules Team et Enterprise incluent Opus. Payer au token via l'API coûte, pour Opus 5 précisément, 5 $ par million en entrée et 25 $ par million en sortie, sur une facture distincte de l'abonnement, hormis le crédit API mensuel que les formules Max, Ultra et Team incluent depuis le 7 octobre 2026 (100 $ sur Max, 200 $ sur Ultra, jusqu'à 500 $ mutualisés sur Team).
 
 ## Autres questions
 
 ### Claude Opus 5 est-il meilleur que Claude Fable 5 ?
 
-Sur la plupart des benchmarks publiés par Anthropic, oui, pour un prix par token deux fois moindre. Mais Anthropic oriente vers le palier Fable, aujourd'hui [Fable 5.2](https://geotoolbox.ai/blog/claude-models-compared) depuis le 9 novembre 2026, les charges de travail réclamant la plus haute capacité disponible, et précise qu'Opus 5 n'est pas globalement plus performant. Anthropic recommande désormais de partir d'Opus 5.5 pour la plupart des charges de travail et de réserver Fable 5.2 au raisonnement exigeant et aux tâches agentiques de longue haleine, ou aux cas où vos évaluations sur Opus 5.5 à effort élevé restent insuffisantes.
+Sur la plupart des benchmarks publiés par Anthropic, oui, pour un prix par token deux fois moindre. Mais Anthropic oriente vers le palier Fable, aujourd'hui [Fable 5.2](https://geotoolbox.ai/blog/claude-models-compared) depuis le 9 novembre 2026, les charges de travail réclamant la plus haute capacité disponible, et précise qu'Opus 5 n'est pas globalement plus performant. Anthropic recommande désormais de partir d'Opus 5.6 pour la plupart des charges de travail et de réserver Fable 5.2 au raisonnement exigeant et aux tâches agentiques de longue haleine, ou aux cas où vos évaluations sur Opus 5.6 à effort élevé restent insuffisantes.
 
 ### Vaut-il le coup de passer d'Opus 4.8 à Claude Opus 5 ?
 
@@ -413,6 +415,7 @@ Le prix par token ne change pas, mais le gain de capacité n'est pas automatique
 - Anthropic lance Opus 5 - Russell Brandom, TechCrunch, 24 juillet 2026 - `techcrunch.com/2026/07/24/anthropic-launches-opus-5/`
 - Claude Opus 5 : le nouveau modèle IA d'Anthropic - Believemy, 24 juillet 2026 - `believemy.com/fr/r/claude-opus-5-anthropic`
 - Présentation de Claude Opus 5 (discussion de lancement) - Hacker News, 24 juillet 2026 - `news.ycombinator.com/item?id=49038433`
+- Introducing Claude Opus 5.6 and Claude Sonnet 5.6 - Anthropic, 21 décembre 2026 - `anthropic.com/claude-opus-5-6-and-sonnet-5-6`
 - Claude Opus 5.5 - Anthropic, 22 septembre 2026 - `anthropic.com/news/claude-opus-5-5`
 - Journal des modifications de Claude Code (2.1.280) - Anthropic - `code.claude.com/docs/en/changelog`
 - Configuration des modèles (documentation Claude Code) - Anthropic, consultée le 26 septembre 2026 - `code.claude.com/docs/en/model-config`
