@@ -1,0 +1,297 @@
+---
+title: "Codex vs Claude Code: Tested on 4 Tasks, Cost and Limits"
+description: "Codex vs Claude Code on the same four graded tasks, December 2026: equal scores, different API costs. Plus benchmarks, plan limits, safety and which to pick."
+date: "2026-12-23"
+updated: "2026-12-23"
+recheckBy: "2027-01-04"  # Claude half-rate offer ends Jan 3, 4pm PT; Plus shared-allowance rollout; benchmark boards one day after Opus 5.6
+author: "Samy BEN SADOK"
+tags: ["codex", "claude-code", "codex-vs-claude-code", "comparison", "ai-coding", "openai", "anthropic"]
+draft: false
+---
+
+Codex vs Claude Code: both are AI coding agents that read your project, change files and run commands for you. In December 2026, it is hard to tell them apart on everyday work. We gave both the same four tasks, and both got every point.
+
+The short answer: start with Codex, and look at Claude Code for hard tasks or if you often hit limits on a $20 plan. The two differ more in cost, limits and what they may do without asking.
+
+## Codex vs Claude Code at a Glance
+
+**Start with Codex. It has the stricter safety default, includes pull request reviews on a $20 plan and was cheaper at API prices in our test. Choose Claude Code if you keep hitting limits on $20 or for hard tasks where quality matters more than cost.** The evidence for Claude Code is thinner: a small benchmark lead and user reports.
+
+<table>
+<thead>
+<tr><th>&nbsp;</th><th>Codex</th><th>Claude Code</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>Made by</strong></td><td>OpenAI</td><td>Anthropic</td></tr>
+<tr><td><strong>Model it starts on</strong></td><td>GPT-6.3 Astra for eligible accounts; OpenAI suggests GPT-6.2 Sol for everyday coding</td><td>Opus 5.6 on Pro, Max, Ultra and Team</td></tr>
+<tr><td><strong>Cheapest plan listed with the terminal tool</strong></td><td>ChatGPT Plus, $20 a month</td><td>Claude Pro, $20 a month</td></tr>
+<tr><td><strong>Limits at $20</strong></td><td>Five-hour and weekly, shared with heavier ChatGPT features (rolling out)</td><td>Five-hour and weekly, shared with Claude chat</td></tr>
+<tr><td><strong>Limits at $100</strong></td><td>Weekly only</td><td>Five-hour and weekly</td></tr>
+<tr><td><strong>Safety default</strong></td><td>Commands run in a sandbox with the network off</td><td>A second model reviews actions; the command sandbox is off</td></tr>
+<tr><td><strong>Default context window (how much it can hold at once)</strong></td><td>272,000 tokens on Astra, 500,000 on Sol</td><td>1 million tokens, summarized near 400K</td></tr>
+<tr><td><strong>Free access</strong></td><td>Limited, in the desktop app (rolling out)</td><td>None</td></tr>
+<tr><td><strong>GitHub review included in the plan</strong></td><td>From Plus</td><td>Team and Enterprise</td></tr>
+<tr><td><strong>Command-line tool license</strong></td><td>Open source (Apache-2.0)</td><td>Proprietary</td></tr>
+</tbody>
+</table>
+
+Each one runs in a terminal, in code editors, on the desktop and in the cloud. The old split, Codex for the cloud and Claude Code for the terminal, is out of date.
+
+New to coding agents? Read [what Claude Code is](https://geotoolbox.ai/blog/what-is-claude-code) first. Most of it applies to Codex too.
+
+## Our Test: Four Tasks, Graded Automatically
+
+**All three setups got full marks on all four tasks.** What differed was the cost.
+
+<figure className="my-8">
+  <BlogImage src="/blog/claude-code-vs-codex/codex-vs-claude-code-test-time-cost.png" alt="Bar charts of total time and API cost for our four tasks. Codex on GPT-6.2 Sol: 224 seconds, $0.19. Codex on GPT-6.3 Astra: 200 seconds, $0.61. Claude Code on Opus 5.6: 262 seconds, $1.11." w="1100" h="543" sizes="(min-width: 768px) 768px, 100vw" className="w-full h-auto rounded-2xl border border-[var(--surface-warm-border)]" />
+  <figcaption className="mt-3 text-center text-sm text-gray-500">Totals for four tasks, one run each. geotoolbox test, December 22, 2026.</figcaption>
+</figure>
+
+On December 22, 2026, we gave both tools the same prompts in identical copies of the same small projects:
+
+- **SEO fix:** repair the build script of a three-language shop site
+- **New feature:** add priorities, retries and cancellation to a task queue
+- **Refactor:** merge four copies of the same invoice code without changing any result
+- **Code review:** find the eight bugs planted in a pull request
+
+<table>
+<thead>
+<tr><th>Task</th><th>Codex, GPT-6.2 Sol</th><th>Codex, GPT-6.3 Astra</th><th>Claude Code, Opus 5.6</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>SEO fix</strong></td><td>23/23, 55 s, $0.05</td><td>23/23, 46 s, $0.15</td><td>23/23, 43 s, $0.23</td></tr>
+<tr><td><strong>New feature</strong></td><td>18/18, 58 s, $0.05</td><td>18/18, 58 s, $0.17</td><td>18/18, 72 s, $0.29</td></tr>
+<tr><td><strong>Refactor</strong></td><td>14/14, 76 s, $0.06</td><td>14/14, 66 s, $0.18</td><td>14/14, 113 s, $0.41</td></tr>
+<tr><td><strong>Code review</strong></td><td>8/8, 36 s, $0.03</td><td>8/8, 31 s, $0.11</td><td>8/8, 34 s, $0.17</td></tr>
+<tr><td><strong>Total</strong> (from unrounded figures)</td><td><strong>224 s, $0.19</strong></td><td><strong>200 s, $0.61</strong></td><td><strong>262 s, $1.11</strong></td></tr>
+</tbody>
+</table>
+
+On eligible accounts, Codex starts on GPT-6.3 Astra. Claude Code starts on Opus 5.6. On those defaults, Claude Code cost almost twice as much. Against [GPT-6.2 Sol](https://geotoolbox.ai/blog/gpt-6-2), the cheaper model OpenAI suggests for everyday coding, it cost about 6 times as much. These are pay-as-you-go API prices. On a monthly plan you pay a flat price, and we did not measure how much of each plan's limit the runs used.
+
+### How We Ran It
+
+- **Who wrote the test:** Claude Opus 5.6, one of the models tested, wrote the tasks and the grading checks for us. All of them were fixed before the first run.
+- **Settings:** each model ran at its default effort (how long it thinks): medium for Opus 5.6, low for both GPT models. Nobody stepped in during a run. Both tools worked inside a sandbox, and Claude Code had its commands and edits approved in advance. Day to day, its sandbox is off.
+- **Plans:** Codex ran on ChatGPT Plus and Claude Code on Claude Max.
+- **Cost:** we multiplied the tokens (chunks of text) each run used by the API prices. Claude Code itself reported $1.36, because a subscription login uses a pricier one-hour cache. At the API's default cache setting, it is $1.11.
+- **One restart:** we threw out our first Claude Code attempt, because our own settings blocked some commands and let it consult a second model. It had scored 23/23 on the SEO fix, in 177 seconds. We then ran all four tasks from scratch.
+
+Full marks mean these tasks were too easy to show which tool codes better. And one run per task can't show how much results vary.
+
+### The SEO Task in Detail
+
+The shop's build script had faults that SEO audits often turn up. A wrong setting kept every page out of Google, every page had the same title, and the product data listed dollars on the German and French pages. Prices appeared only after JavaScript ran. The site started at 5 points out of 23.
+
+Our prompt listed what a correct site must do, so this tested the repair, not the diagnosis. It still had one trap worth checking on your own site. A crawler with its own group in robots.txt ignores the general rules. If you give [AI search crawlers](https://geotoolbox.ai/blog/ai-crawlers) their own group, make sure your cart and search blocks still apply to them. All three setups got this right.
+
+### Claude Code Wrote More Tests
+
+Our prompts for the feature and the refactor asked for tests, but not how many. For the feature, Claude Code wrote 17 test functions, and Codex wrote 5 on each model. For the refactor, it was 16 against 4 on Sol and 6 on Astra. It also added more lines of code in all three coding tasks. We counted the tests but did not compare what they cover.
+
+If your project has few tests, you may want the extra ones. If it is well covered, they are more code to read and approve.
+
+In the review task, both Codex models found a real bug that was not on our list: two copies of the same payment event arriving together would raise an error the code never catches. Claude Code, on [Claude Opus 5.6](https://geotoolbox.ai/blog/claude-opus-5-6), listed the eight planted bugs and nothing else.
+
+## What Independent Benchmarks Say
+
+**On harder tasks, Claude Code leads one index. On Terminal-Bench, two boards disagree on which of the two is ahead, and both gaps are within the error margins.** We read them on December 22, 2026, a day after Opus 5.6 came out, so expect changes.
+
+<a href="https://artificialanalysis.ai/agents/coding-agents" target="_blank" rel="noopener noreferrer">Artificial Analysis</a> tests models inside coding tools, and it runs these two in their makers' own. On its Coding Agent Index, Claude Code with Opus 5.6 scores 60 and Codex with GPT-6.3 Astra scores 55. Claude Code also costs more and takes longer: $10.92 against $6.20 per task, and about 1.1 hours against 23 minutes. Both ran at maximum effort, far above the defaults.
+
+<figure className="my-8">
+  <BlogImage src="/blog/claude-code-vs-codex/artificial-analysis-coding-agent-index-dec-2026.png" alt="Artificial Analysis charts. Coding Agent Index: Claude Code with Claude Opus 5.6 at 60, Codex with GPT-6.3 Astra at 55. Time per task: Codex 22.7 minutes, Claude Code 1.1 hours. Captured logged out on December 22, 2026." w="1160" h="857" sizes="(min-width: 768px) 768px, 100vw" className="w-full h-auto rounded-2xl border border-[var(--surface-warm-border)]" />
+  <figcaption className="mt-3 text-center text-sm text-gray-500">Artificial Analysis Coding Agent Index v2.1 and time per task, both at maximum effort. Captured logged out, December 22, 2026.</figcaption>
+</figure>
+
+Terminal-Bench 4.1, a set of hard command-line tasks that is also part of that index, has no agreed winner:
+
+<table>
+<thead>
+<tr><th>Who ran it</th><th>Tool used</th><th>Opus 5.6</th><th>GPT-6.3 Astra</th></tr>
+</thead>
+<tbody>
+<tr><td><a href="https://www.tbench.ai/" target="_blank" rel="noopener noreferrer">Terminal-Bench's own board</a></td><td>Claude Code / Codex</td><td>70.3% (± 2.3)</td><td>68.2% (± 2.1)</td></tr>
+<tr><td><a href="https://www.vals.ai/benchmarks/terminal-bench-4-1" target="_blank" rel="noopener noreferrer">Vals AI</a></td><td>The same neutral tool for both</td><td>67.17% (± 5.26)</td><td>71.72% (± 5.30)</td></tr>
+</tbody>
+</table>
+
+Codex cost less in our test and on Artificial Analysis, but on Vals, Astra cost more than Opus: $5.53 per test against $2.56.
+
+GPT-6.2 Sol is weaker than both on hard work: 58.08% on Vals and 50 on the Artificial Analysis index. Claude's cheaper model, Sonnet 5.6, scores higher on both: 62.63% and 57. It reaches 69.4% on Terminal-Bench's own board. We did not test it. If Opus costs too much for you, try it first.
+
+How much does the tool matter, apart from the model? In August, <a href="https://composio.dev/content/claude-code-vs-openai-codex" target="_blank" rel="noopener noreferrer">Composio</a> ran DeepSeek V4 Flash in both tools on 30 multi-app tasks. Each solved 16. Claude Code's typical run took about half the time, and Codex cost 58% less.
+
+### What Reddit Says about Claude Code vs Codex
+
+We went through 14 Reddit threads from late November and December 2026. Nearly all of them predate Opus 5.6, and they disagree:
+
+- **Speed:** two users find GPT-6.3 Astra much faster than Opus 5.5.
+- **Quality, for Codex:** those same two rate its work above Opus 5.5 on most tasks. A third calls Astra "a significant step up" and dropped a $100 Claude plan.
+- **Quality, for Claude Code:** two users say Codex stopped when it hit a problem instead of solving it. At least one of them was on GPT-6.2.
+
+One user described a cycle: each company looks better for a few months, then worse.
+
+## Pricing and Usage Limits Compared
+
+**On the $20 plans, both have a five-hour and a weekly limit. At $100, Codex drops the five-hour limit and Claude Max keeps it.** These are US prices.
+
+<figure className="my-8">
+  <BlogImage src="/blog/claude-code-vs-codex/codex-claude-code-limits-by-plan.png" alt="Table of usage limits by price. At $20, ChatGPT Plus and Claude Pro both have a five-hour and a weekly limit. At $100, ChatGPT Pro 100 has only a weekly limit and Claude Max has both. At $200, ChatGPT Pro 200 and Claude Ultra for verified accounts have only a weekly limit." w="1100" h="668" sizes="(min-width: 768px) 768px, 100vw" className="w-full h-auto rounded-2xl border border-[var(--surface-warm-border)]" />
+  <figcaption className="mt-3 text-center text-sm text-gray-500">Limits on coding by monthly plan, December 2026.</figcaption>
+</figure>
+
+<table>
+<thead>
+<tr><th>Price</th><th>Codex, through ChatGPT</th><th>Claude Code, through Claude</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>$20</strong></td><td>ChatGPT Plus: five-hour and weekly limits</td><td>Claude Pro: five-hour and weekly limits</td></tr>
+<tr><td><strong>$100</strong></td><td>ChatGPT Pro 100: weekly limit only, $100 in API credits</td><td>Claude Max: 5x Claude Pro usage, five-hour and weekly limits, Fable for up to half the weekly limit, $100 in API credits</td></tr>
+<tr><td><strong>$200</strong></td><td>ChatGPT Pro 200: weekly limit only, more usage, $200 in API credits</td><td>Claude Ultra: 10x Claude Pro's weekly usage, no five-hour limit once your account is verified, Fable for up to half the weekly limit, $200 in API credits</td></tr>
+<tr><td><strong>$500</strong></td><td>ChatGPT Pro 500: weekly limit only, the most usage, $500 in API credits</td><td>No such plan</td></tr>
+</tbody>
+</table>
+
+The API credits are monthly, and you have to claim them.
+
+Neither company tells you how many tasks a plan covers. The closest thing is a table on <a href="https://learn.chatgpt.com/docs/pricing" target="_blank" rel="noopener noreferrer">OpenAI's Codex pricing page</a>. OpenAI estimates 18 to 150 GPT-6.3 Astra messages per five hours on Plus, and 17 to 180 on GPT-6.2 Sol. These are estimates for work on your own computer, and a weekly limit may also apply.
+
+<figure className="my-8">
+  <BlogImage src="/blog/claude-code-vs-codex/codex-plus-five-hour-message-estimates.png" alt="OpenAI table of estimated local messages per five hours on ChatGPT Plus: GPT-6.3 Astra 18 to 150, GPT-6.2 Sol 17 to 180, GPT-6 Luna 350 to 3,000. A note says weekly limits may also apply. Captured logged out on December 22, 2026." w="1160" h="1026" sizes="(min-width: 768px) 768px, 100vw" className="w-full h-auto rounded-2xl border border-[var(--surface-warm-border)]" />
+  <figcaption className="mt-3 text-center text-sm text-gray-500">OpenAI's message estimates for Codex on Plus and Standard Business. Captured logged out, December 22, 2026.</figcaption>
+</figure>
+
+Three details change the comparison:
+
+1. ChatGPT and Codex are moving to one shared allowance, which OpenAI started in December. On accounts that have it, higher reasoning, voice and images in ChatGPT use the same pool as your coding. Text chats on the Instant setting don't. Claude chat and Claude Code already share one pool.
+2. Until January 3, 2027, at 4 p.m. Pacific Time, Claude usage counts at half the normal rate. <a href="https://support.claude.com/en/articles/19096155-holiday-2026-usage-promotion" target="_blank" rel="noopener noreferrer">Anthropic's holiday offer</a> covers Pro, Max, Ultra, Team and most seat-based Enterprise plans on accounts created before 10 a.m. Pacific Time on December 21, 2026. Wait until it ends before you judge how far a Claude plan goes.
+3. An API key can cause a surprise bill. If `ANTHROPIC_API_KEY` is set on your computer and you approve it when Claude Code asks, you skip the plan login and pay API prices.
+
+### What Happens When You Hit the Limit
+
+On Codex, you wait for the reset, buy credits or move up a plan. On Claude, you wait or turn on usage credits, which bill further work at API prices. Set a monthly cap first, because the cap is optional. On Claude Pro, Fable, Anthropic's most expensive model, always runs on those credits.
+
+### How Far $20 Goes
+
+User reports lean toward Claude here. In the threads we read, most people who compare the two $20 plans say Claude lasts longer. At least one disagrees, saying Sol gets more done than Opus. One who <a href="https://www.reddit.com/r/vibecoding/comments/1yqadkf/claude_code_vs_codex_which_100_plan_is_actually/" target="_blank" rel="noopener noreferrer">pays for both</a> writes about Codex: "I sometimes can't even finish a single feature before hitting the limit". But a popular December thread says Claude's limits had shrunk.
+
+Many of these reports are about the older Opus 5.5, and some came after Claude's half-rate offer began.
+
+For every tier in detail, see our guides to [ChatGPT pricing](https://geotoolbox.ai/blog/chatgpt-pricing) and [Claude pricing](https://geotoolbox.ai/blog/claude-pricing). Before you upgrade, try [cutting token use](https://geotoolbox.ai/blog/reduce-claude-code-token-costs).
+
+## Safety Defaults: Sandbox vs Auto Mode
+
+**Codex limits what a command can touch. Claude Code judges whether the command should run.** Both defaults are as of December 2026.
+
+Codex runs local commands in a sandbox enforced by your operating system. By default, it can write only in your project and temporary folders, and the network is off. It asks before going beyond that.
+
+Claude Code starts interactive sessions in auto mode. A second model reviews actions, so you don't have to approve each one. <a href="https://code.claude.com/docs/en/permission-modes" target="_blank" rel="noopener noreferrer">Anthropic's documentation</a> lists this as the default in the terminal and VS Code from version 2.1.283.
+
+<figure className="my-8">
+  <BlogImage src="/blog/claude-code-vs-codex/claude-code-auto-mode-default-docs.png" alt="Claude Code documentation page on permission modes. It says a classifier model reviews actions in auto mode, and that auto mode is the starting mode for terminal and VS Code sessions from version 2.1.283. Captured logged out on December 22, 2026." w="1160" h="836" sizes="(min-width: 768px) 768px, 100vw" className="w-full h-auto rounded-2xl border border-[var(--surface-warm-border)]" />
+  <figcaption className="mt-3 text-center text-sm text-gray-500">Claude Code documentation on permission modes. Captured logged out, December 22, 2026.</figcaption>
+</figure>
+
+Claude Code has a sandbox for commands too, but it is off until you turn it on with `/sandbox`. On Windows, it needs Linux running inside Windows (WSL2), while Codex has a native Windows sandbox. Anthropic also warns that its sandbox "isn't a security boundary", because someone who controls the commands, through a malicious repository for example, can get around it.
+
+Codex's default is the stricter one. In Claude Code, turning the sandbox on helps, but it covers commands only. Direct file edits, hooks and local MCP servers run outside it. For unattended work or code you don't trust, use a container or a virtual machine with either tool.
+
+## Setup, Instructions and Code Review
+
+You can keep one instruction file for both. Codex reads `AGENTS.md`. Claude Code reads `CLAUDE.md`, and since version 2.1.277 it uses `AGENTS.md` when a project has no `CLAUDE.md`. If both files exist, it reads only `CLAUDE.md` by default, so import `AGENTS.md` into it. Keep the file short: how to run the tests, what not to touch, which commands are safe.
+
+### Code Review on GitHub
+
+From the $20 Plus plan, Codex can review every pull request once you connect the repository and turn reviews on. It posts only its two top severity levels. Claude's hosted review needs a Team or Enterprise plan. On other paid Claude plans, you can run `/code-review` yourself, or set up a GitHub Action that bills an API key.
+
+### Extensions and Cloud Sessions
+
+Add-ons are not a reason to pick one over the other. Both connect to outside services through MCP servers, run your own scripts at fixed points (hooks) and split work between helper agents (subagents). Skills use the same open format in both, a folder with a `SKILL.md` file, so much of what you write for one can move to the other. A project can also carry its own MCP setup: `.codex/config.toml` for Codex, `.mcp.json` for Claude Code.
+
+You can also send a task to the cloud in either tool and close your laptop. Cloud sessions count toward your plan's limits.
+
+### Context Window and Long Sessions
+
+Claude Code gives Opus 5.6 a [1 million token context window](https://geotoolbox.ai/blog/claude-code-context-window), but by default it summarizes the session near 400K tokens. Codex starts at 272,000 on GPT-6.3 Astra and 500,000 on GPT-6.2 Sol. You can raise both limits: up to 872,000 in Codex's settings file, or up to 1 million with `/autocompact 1m` in Claude Code.
+
+A summary drops details. For long jobs in either tool, keep the goal, the decisions and the next step in a file in the project.
+
+## Using Codex and Claude Code Together
+
+The usual setup is one tool that writes and one that reviews, because a model tends to miss its own mistakes.
+
+### Install the Codex Plugin for Claude Code
+
+OpenAI makes <a href="https://github.com/openai/codex-plugin-cc" target="_blank" rel="noopener noreferrer">an official plugin</a>. Run these commands inside Claude Code:
+
+1. `/plugin marketplace add openai/codex-plugin-cc`
+2. `/plugin install codex@openai-codex`
+3. `/reload-plugins`
+4. `/codex:setup`, which checks that Codex is installed and signed in
+
+Then `/codex:review` gives you a read-only review of your changes, and `/codex:adversarial-review` challenges the design as well. Each review counts toward your Codex limits.
+
+Check each finding before you act on it.
+
+Decide in advance when to stop. One Reddit user hit a five-hour limit after "10+ rounds" of review between the two.
+
+## Which One Should You Pick?
+
+**If you have neither, start with Codex on ChatGPT Plus.** It matched Claude Code in our test, its default is stricter, and GitHub reviews are included. Then adjust for your case:
+
+- **You already pay for one of them:** stay. Our scores give no reason to move.
+- **You keep hitting limits on $20:** try Claude Pro. Most user reports say it lasts longer.
+- **You work on hard tasks and cost matters less:** try Claude Code with Opus 5.6. Its lead is small, and Vals favors Astra.
+- **You can pay $100:** only Codex drops the five-hour limit. At $200, Claude Ultra drops it too, for verified accounts.
+- **Mistakes are expensive in your project:** use both, one to write and one to review.
+
+If you meant the chat apps, see [Claude vs ChatGPT](https://geotoolbox.ai/blog/claude-vs-chatgpt).
+
+### Run Your Own Test in an Hour
+
+One real task from your backlog tells you more than any table here:
+
+1. Pick a task you understand well, and write down what "done" means before you start.
+2. Make two clean copies of the project, so neither tool sees the other's work.
+3. Give both the same prompt, word for word, on the $20 plans and the default models.
+4. Note the time, and check in the usage settings how much of your limit it used. For Claude, do this after January 3, when the half-rate offer ends.
+5. Read both changes as if a colleague had sent them. Count what you would have to fix.
+
+If your task is a website, borrow from our SEO test: can AI crawlers reach your pages, and does your product data match what visitors see? Our free [AI readiness checker](https://geotoolbox.ai/tools/ai-readiness) covers the crawler side on a live URL.
+
+## Frequently Asked Questions
+
+### Is Codex better than Claude Code?
+Not clearly. In our four-task test on December 22, 2026, both got full marks, and Codex cost less at API prices. On Artificial Analysis's index of harder tasks, Claude Code with Opus 5.6 leads Codex with GPT-6.3 Astra, 60 to 55.
+
+### Is Claude Code or Codex free?
+Claude Code is not free: it comes with every paid Claude plan, from $20 a month. OpenAI is rolling out limited Codex access on ChatGPT Free, with GPT-6 Luna in the desktop app. Its pricing page lists the command-line tool from Plus.
+
+### Which is better for coding, Claude Pro or ChatGPT Plus?
+ChatGPT Plus if you want the stricter safety default and automatic GitHub reviews. Claude Pro if you keep hitting limits: most users who compare the two $20 plans say it lasts longer. Each has a five-hour and a weekly limit.
+
+### Is Claude Code slower than Codex?
+A little, in our test: 262 seconds for four tasks, against 224 and 200 for Codex. Benchmarks disagree. At maximum effort, Artificial Analysis measured 1.1 hours per task against 23 minutes for Codex. In the same neutral tool on Vals, Opus 5.6 was faster than GPT-6.3 Astra: 20 minutes against about 33.
+
+
+## Sources
+
+- Codex pricing, usage estimates and models - OpenAI, read December 22, 2026 - `learn.chatgpt.com/docs/pricing`, `learn.chatgpt.com/docs/models`
+- Understanding ChatGPT and Codex shared usage limits; About ChatGPT Pro tiers - OpenAI Help Center, read December 22, 2026 - `help.openai.com/en/articles/20001625-understanding-chatgpt-and-codex-shared-usage-limits`, `help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers`, `help.openai.com/en/articles/20001626-api-credits-benefit-for-eligible-chatgpt-subscriptions`
+- API pricing - OpenAI, read December 22, 2026 - `developers.openai.com/api/docs/pricing`
+- Codex CLI 0.178.0 release notes (default model) - OpenAI, December 15, 2026 - `github.com/openai/codex/releases/tag/rust-v0.178.0`
+- Codex sandbox and approvals; GitHub code review - OpenAI, read December 22, 2026 - `learn.chatgpt.com/docs/agent-approvals-security`, `developers.openai.com/codex/integrations/github`
+- MCP, skills, hooks, subagents and cloud environments - OpenAI, read December 22, 2026 - `learn.chatgpt.com/docs/extend/mcp`, `learn.chatgpt.com/docs/build-skills`, `learn.chatgpt.com/docs/hooks`, `learn.chatgpt.com/docs/agent-configuration/subagents`, `learn.chatgpt.com/docs/environments/cloud-environments`
+- MCP, skills, hooks and cloud sessions - Anthropic, read December 22, 2026 - `code.claude.com/docs/en/mcp`, `code.claude.com/docs/en/skills`, `code.claude.com/docs/en/hooks-guide`, `code.claude.com/docs/en/claude-code-on-the-web`
+- Codex plugin for Claude Code - OpenAI, read December 22, 2026 - `github.com/openai/codex-plugin-cc`
+- Plans and API pricing - Anthropic, read December 22, 2026 - `claude.com/pricing`, `platform.claude.com/docs/en/about-claude/pricing`
+- Claude Code permission modes, sandboxing, memory, model configuration and Code Review - Anthropic, read December 22, 2026 - `code.claude.com/docs/en/permission-modes`, `code.claude.com/docs/en/sandboxing`, `code.claude.com/docs/en/memory`, `code.claude.com/docs/en/model-config`, `code.claude.com/docs/en/prompt-caching`, `code.claude.com/docs/en/code-review`
+- Use Claude Code with your Pro, Max, or Ultra plan; How do usage and length limits work?; Manage usage credits; Holiday 2026 usage promotion - Claude Help Center, read December 22, 2026 - `support.claude.com/en/articles/11145838`, `support.claude.com/en/articles/11647753`, `support.claude.com/en/articles/12429409`, `support.claude.com/en/articles/19096155`
+- Coding Agent Index v2.1 - Artificial Analysis, read December 22, 2026 - `artificialanalysis.ai/agents/coding-agents`
+- Terminal-Bench 4.1 leaderboard - Terminal-Bench, read December 22, 2026 - `tbench.ai`
+- Terminal-Bench 4.1 leaderboard and methodology - Vals AI, December 21, 2026 - `vals.ai/benchmarks/terminal-bench-4-1`
+- Claude Code vs OpenAI Codex (same-model test) - Composio, August 2026 - `composio.dev/content/claude-code-vs-openai-codex`
+- User reports - Reddit, November and December 2026 - `reddit.com/r/vibecoding/comments/1yqadkf`, `reddit.com/r/codex/comments/1ynyjjv`, `reddit.com/r/codex/comments/1yqbbpl`, `reddit.com/r/ClaudeCode/comments/1ykj413`, `reddit.com/r/ClaudeCode/comments/1ycnngn`, `reddit.com/r/ChatGPT/comments/1ykj15y`, `reddit.com/r/codex/comments/1y7gcj7`
+- Our test: tasks, graders and raw logs kept by geotoolbox, December 22, 2026. Codex CLI 0.179.0, Claude Code 2.1.355
