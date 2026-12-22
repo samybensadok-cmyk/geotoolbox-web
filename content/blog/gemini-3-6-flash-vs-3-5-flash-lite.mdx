@@ -3,7 +3,7 @@ title: "Gemini 3.6 Flash vs 3.5 Flash-Lite: Which to Use ($YEAR)"
 description: "Google shipped Gemini 3.6 Flash and 3.5 Flash-Lite on July 21, 2026. Here's what each costs, how they benchmark, and which cheap Gemini model to actually use."
 date: "2026-07-22"
 recheckBy: "2026-11-30"
-updated: "2026-11-16"  # Sep refresh: Gemini 3.8 Flash GA 09-02 + intro pricing, SemiAnalysis Gemini 3.5 Pro cancellation report (disputed)
+updated: "2026-12-22"  # Sep refresh: Gemini 3.8 Flash GA 09-02 + intro pricing, SemiAnalysis Gemini 3.5 Pro cancellation report (disputed)
 author: "Samy BEN SADOK"
 tags: ["gemini-flash-vs-flash-lite", "gemini-flash", "gemini-3-6-flash", "gemini-3-5-flash-lite", "google-gemini", "gemini-api", "llm", "ai-pricing"]
 draft: false
@@ -11,7 +11,7 @@ draft: false
 
 On July 21, 2026, Google made two new Gemini Flash models generally available: **Gemini 3.6 Flash** and **Gemini 3.5 Flash-Lite**. Both run in the Gemini API today, both carry a 1-million-token context window, and both are aimed at the cheap, high-volume end of the lineup.
 
-The specs are the easy part. The harder question is the one developers are actually asking: with several overlapping low-cost Gemini models now live, which one do you use, and did the newest Flash quietly get more expensive? Short version: Flash-Lite for high-volume work, **Gemini 3.8 Flash** (added September 2, 2026, price-matched with 3.6 Flash) or, at twice the price, **Gemini 4 Hydrogen** (November 12, 2026, Google's recommended upgrade from 3.8 Flash) for agentic coding, 3.6 Flash where it's already proven in production, and a flagship when the code gets hard. The reasons are below.
+The specs are the easy part. The harder question is the one developers are actually asking: with several overlapping low-cost Gemini models now live, which one do you use, and did the newest Flash quietly get more expensive? Short version: Flash-Lite for high-volume work, **Gemini 3.8 Flash** (added September 2, 2026, price-matched with 3.6 Flash) or, at twice the price, **Gemini Helium** (December 18, 2026, where Google's migration guide now sends 3.8 Flash users) for agentic coding, 3.6 Flash where it's already proven in production, and a flagship when the code gets hard. The reasons are below.
 
 ## What Google Actually Shipped on July 21
 
@@ -46,7 +46,7 @@ Set against the rest of the low-cost lineup, at Google's official Standard-tier 
     <tr><th>Model</th><th>Input / 1M</th><th>Output / 1M</th><th>Positioning</th></tr>
   </thead>
   <tbody>
-    <tr><td><strong>Gemini 4 Hydrogen</strong></td><td>$1.50</td><td>$7.50</td><td>Google's fast Gemini 4 model (Nov 12, 2026), pitched as the upgrade from 3.8 Flash</td></tr>
+    <tr><td><strong>Gemini Helium</strong></td><td>$1.50</td><td>$7.50</td><td>Google's current fast model (Dec 18, 2026); same price as Gemini 4 Hydrogen (Nov 12), which it succeeded</td></tr>
     <tr><td><strong>Gemini 3.8 Flash</strong></td><td>$0.75*</td><td>$3.75*</td><td>Previous-generation Flash per Google's model list (GA Sept 2, 2026): long-horizon coding, agents</td></tr>
     <tr><td>Gemini 3.7 Flash</td><td>$0.75* (former)</td><td>$3.75* (former)</td><td>Mid-cycle Flash refresh (GA Aug 13, 2026); deprecated Oct 8, 2026, API requests now route to 3.8 Flash</td></tr>
     <tr><td><strong>Gemini 3.6 Flash</strong></td><td>$0.75*</td><td>$3.75*</td><td>Previous-gen workhorse: agentic coding, multimodal, now on the same promo</td></tr>
@@ -82,7 +82,7 @@ One practical wrinkle: latency. 3.6 Flash's throughput is strong, among the fast
 
 Google didn't stop at 3.6 Flash and 3.5 Flash-Lite. Gemini 3.7 Flash went generally available August 13, 2026, then [Gemini 3.8 Flash](https://ai.google.dev/gemini-api/docs/changelog) followed September 2, 2026, pitched at "long-horizon software engineering, autonomous agents, and complex enterprise workflows," the exact territory 3.6 Flash was covering above. Google then deprecated 3.7 Flash on October 8, 2026 (its endpoint stays up and routes to 3.8 Flash). 3.6 and 3.8 Flash both carry the same $0.75 / $3.75 introductory rate, so the choice between them is not a price question today; it's a capability and maturity one. 3.8 Flash is the newer, more capable model on Google's own benchmarks; 3.6 Flash is the one with more production mileage behind it. Verify the capability claim against your own workload rather than taking Google's benchmark table at face value, since the independent picture on 3.6 Flash already ran flatter than the vendor numbers above.
 
-For anyone standing up a new pipeline today, the comparison this article set out to answer, 3.6 Flash vs 3.5 Flash-Lite, is no longer the full picture: it is now a three-way field of current Flash tiers (Flash-Lite for cheap high-volume work, and 3.6 and 3.8 Flash, price-matched, for everything else). Rerun your own benchmark before committing, since Google's own model list still carries 3.6 Flash as Stable rather than deprecated. Since November 12, 2026 a fourth option sits above them: [Gemini 4 Hydrogen](https://geotoolbox.ai/blog/gemini-4-hydrogen) at $1.50 / $7.50, which Google pitches as the upgrade for teams migrating from 3.8 Flash; its API model list now calls 3.8 Flash its previous-generation Flash.
+For anyone standing up a new pipeline today, the comparison this article set out to answer, 3.6 Flash vs 3.5 Flash-Lite, is no longer the full picture: it is now a three-way field of current Flash tiers (Flash-Lite for cheap high-volume work, and 3.6 and 3.8 Flash, price-matched, for everything else). Rerun your own benchmark before committing, since Google's own model list still carries 3.6 Flash as Stable rather than deprecated. A fourth option sits above them: Gemini Helium at $1.50 / $7.50, which succeeded [Gemini 4 Hydrogen](https://geotoolbox.ai/blog/gemini-4-hydrogen) on December 18, 2026 and is where Google's migration guide sends teams on 3.8 Flash; its API model list now calls 3.8 Flash its previous-generation Flash.
 
 ## Which Gemini Flash Model Should You Use?
 
@@ -118,7 +118,7 @@ A common reason we see a brand's fresh information never reach an AI answer is a
 
 ## The Short Answer
 
-For high-volume, latency-sensitive work like extraction, classification, routing, and agentic search, use **3.5 Flash-Lite**: it is the fastest and Google's named choice for new low-cost projects (the older 3.1 Flash-Lite lists lower at $0.25 / $1.50, but its earliest shutdown date is May 7, 2027), and it beats the older Gemini 3 Flash on Google's reported benchmarks. For long-horizon agentic coding and complex workflows, **Gemini 3.8 Flash** (GA September 2, 2026) is the budget pick, price-matched with 3.6 Flash at $0.75 / $3.75 through the end of 2026, and **Gemini 4 Hydrogen** ($1.50 / $7.50) is the upgrade Google now recommends. 3.6 Flash itself still fits multimodal and multi-step reasoning work where it is already proven in production. If you need the absolute floor on price for simple work, **2.5 Flash-Lite** is six times cheaper on output than 3.5 Flash-Lite, but Google now limits the 2.5 models to projects that already used them and points new projects to Gemini 4 Hydrogen or 3.5 Flash-Lite. And if frontier code quality is the goal, Flash is the wrong tier, reach for a flagship. Pick by workload, retest on your own tasks, and price against Google's official rates, not a reseller's.
+For high-volume, latency-sensitive work like extraction, classification, routing, and agentic search, use **3.5 Flash-Lite**: it is the fastest and Google's named choice for new low-cost projects (the older 3.1 Flash-Lite lists lower at $0.25 / $1.50, but its earliest shutdown date is May 7, 2027), and it beats the older Gemini 3 Flash on Google's reported benchmarks. For long-horizon agentic coding and complex workflows, **Gemini 3.8 Flash** (GA September 2, 2026) is the budget pick, price-matched with 3.6 Flash at $0.75 / $3.75 through the end of 2026, and **Gemini Helium** ($1.50 / $7.50) is the upgrade Google's migration guide now covers. 3.6 Flash itself still fits multimodal and multi-step reasoning work where it is already proven in production. If you need the absolute floor on price for simple work, **2.5 Flash-Lite** is six times cheaper on output than 3.5 Flash-Lite, but Google now limits the 2.5 models to projects that already used them and points new projects to Gemini Helium or 3.5 Flash-Lite. And if frontier code quality is the goal, Flash is the wrong tier, reach for a flagship. Pick by workload, retest on your own tasks, and price against Google's official rates, not a reseller's.
 
 ## Frequently Asked Questions
 
