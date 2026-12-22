@@ -1,0 +1,376 @@
+---
+title: "Claude Opus 5.6: Kosten, Benchmarks, beste Aufwandsstufe"
+description: "Claude Opus 5.6 ist seit dem 21. Dezember 2026 da: Euro- und API-Preise, unser Test auf allen 5 Aufwandsstufen und was im Vergleich zu Opus 5.5 schlechter ist."
+date: "2026-12-22"
+updated: "2026-12-22"
+recheckBy: "2027-01-05"  # Feiertagslimits enden am 4.1.2027, 1:00 Uhr; Reset bis 25.12.; EU-Routen (Bedrock, Google Cloud), Fast Mode auf der Claude Platform, AA- und Vals-Werte neu lesen
+author: "Samy BEN SADOK"
+tags: ["claude-opus-5-6", "opus-5-6", "claude", "anthropic", "llm", "ai-news"]
+draft: false
+locale: "de"
+donorSlug: "claude-opus-5-6"
+donorCommit: "4e7a1a02"
+noindex: false
+---
+
+Anthropic hat am 21. Dezember 2026 Claude Opus 5.6 veröffentlicht. Der API-Preis bleibt gegenüber Opus 5.5 gleich: 4 $ pro Million Eingabe-Token und 20 $ pro Million Ausgabe-Token. Am größten ist der Fortschritt auf den niedrigen Aufwandsstufen. Im unabhängigen Index von Artificial Analysis erreicht die niedrigste Stufe jetzt mehr Punkte als die höchste bei Opus 5.5.
+
+Wir haben beide Modelle auf allen fünf Stufen dieselben SEO-Aufgaben lösen lassen und in Anthropics Testbericht nachgelesen, was schlechter geworden ist.
+
+## Das Wichtigste in Kürze
+
+- **Claude Opus 5.6 ist seit dem 21. Dezember 2026 Anthropics neuestes Opus-Modell** und kostet in der API 4 $ / 20 $ pro Million Token, genauso viel wie Opus 5.5.
+- **Das günstigste Abo mit Opus 5.6 ist Claude Pro für 21,42 € im Monat** inklusive MwSt. (18 € netto). Im kostenlosen Tarif fehlt das Modell.
+- **Die Voreinstellung Medium reicht für den Alltag.** In unserem Test mit fünf SEO-Aufgaben kostete Max siebenmal so viel wie Medium und lag nicht öfter richtig.
+- **Im Bürotest GDPval-AA ist Opus 5.6 ab der Stufe High schlechter als Opus 5.5:** Dort liegt Opus 5.5 auf Max rund 100 Punkte vorn.
+- **Für die Verarbeitung in der EU ist bisher nur ein Weg dokumentiert:** Google Cloud (von Google betrieben) mit der Multiregion `eu`. Ohne Zulassung für Zero Data Retention erhält Anthropic dabei Zugriff auf Prompts und Antworten. Amazon Bedrock hat für Opus 5.6 kein EU-Profil (Stand 22. Dezember 2026).
+
+## Was ist Claude Opus 5.6?
+
+Claude ist Anthropics Familie von KI-Modellen, Opus eine ihrer Modellreihen. Die aktuelle Opus-Version ist Claude Opus 5.6 (Stand 22. Dezember 2026), <a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6" target="_blank" rel="nofollow noopener noreferrer">erschienen am 21. Dezember 2026</a> zusammen mit Sonnet 5.6. Diese Version löst Opus 5.5 ab, das als älteres Modell verfügbar bleibt.
+
+Anthropic empfiehlt Opus 5.6 in seiner Dokumentation als Einstieg für die meisten Aufgaben. In der Preisliste steht darüber weiterhin [Fable 5.2](https://geotoolbox.ai/blog/claude-fable-5-2).
+
+<table>
+<thead>
+<tr><th>Merkmal</th><th>Claude Opus 5.6</th></tr>
+</thead>
+<tbody>
+<tr><td>Erschienen</td><td>21. Dezember 2026</td></tr>
+<tr><td>Modell-ID in der API</td><td><code>claude-opus-5-6</code></td></tr>
+<tr><td>Kontextfenster / maximale Ausgabe</td><td>1 Million Token / 128.000 Token</td></tr>
+<tr><td>Wissensstand</td><td>Oktober 2026</td></tr>
+<tr><td>Eingabe / Ausgabe</td><td>Text und Bilder / nur Text</td></tr>
+<tr><td>Aufwandsstufen</td><td>Low, Medium (Standard), High, Xhigh, Max; das Denken ist immer aktiv</td></tr>
+<tr><td>Verfügbar über</td><td>kostenpflichtige Claude-Tarife, Claude Code, Claude API, AWS, Google Cloud, Microsoft Foundry</td></tr>
+</tbody>
+</table>
+
+### Wofür ist Claude Opus 5.6 gut?
+
+Einige der größten Fortschritte gegenüber Opus 5.5 zeigen sich in der Wissenschaft, beim Konstruieren und bei Aufgaben in Geschäftssoftware. Anthropic nennt in seiner Tabelle:
+
+- **Terminal-Bench-Science:** von 58,7 % auf 79,3 %
+- **BenchCAD** (3D-Bauteile nach Zeichnung nachbauen): von 65,3 % auf 91,4 %
+- **AutomationBench** (Abläufe in Business-Apps, in allen fünf Durchläufen richtig erledigt): von 27,0 % auf 63,0 %
+
+Auch bei Recht und Medizin legt das Modell zu. Bei Harvey LAB stieg der Wert von 2.031 auf 2.219 Elo (eine Wertungszahl, höher ist besser), bei HealthBench Professional von 71,4 % auf 76,7 %. In einem anderen Medizintest, PhysicianBench, fiel er dagegen um 11 Punkte.
+
+Ein klarer Vorsprung vor der Konkurrenz ist das in der Wissenschaft nicht. Bei Terminal-Bench-Science liegt Opus 5.6 laut Anthropic mit 79,3 % knapp vor GPT-6.3 Astra mit 78,9 %, einem Wert von OpenAI. Artificial Analysis hat selbst gemessen und sieht Astra auf Max mit 83 % zu 78 % vorn.
+
+### Halluzinationen, Bilder und Texte
+
+Opus 5.6 erfindet seltener Antworten, und das ist gerade beim Texten wichtig. Die Halluzinationsrate liegt laut Artificial Analysis bei 31 %, bei Opus 5.5 waren es 50 %, jeweils auf der Stufe Max.
+
+Stark ist das Modell beim Programmieren, in der Wissenschaft und bei allem Visuellen, das sich mit Code bauen lässt. Bilder oder Videos erzeugt es nicht direkt: Es schreibt die Software, die sie zeichnet.
+
+Laut Anthropic schreibt Opus 5.6 knapper als sein Vorgänger und kann eine strenge Wortvorgabe geringfügig überschreiten. In unserem Test weiter unten hielt es die Längenvorgaben jedes Mal ein.
+
+## Was kostet Claude Opus 5.6?
+
+In den Claude-Apps ist Opus 5.6 ab dem Tarif Pro enthalten. Pro kostet in Deutschland 21,42 € im Monat inklusive 19 % MwSt. (18 € netto), Max 107,10 € (90 € netto) und Ultra 214,20 € (180 € netto), Stand 22. Dezember 2026. Wer Pro im Jahresabo nimmt, zahlt 214,20 € im Voraus, umgerechnet 17,85 € im Monat. Auch Team und Enterprise enthalten das Modell.
+
+In Claude Code müssen Enterprise-Organisationen Opus 5.6 erst freigeben. Was die einzelnen Tarife erlauben, steht in unserem Überblick zu den [Claude-Kosten](https://geotoolbox.ai/blog/claude-pricing).
+
+### API-Preise
+
+Über die API ist Opus nicht teurer geworden: 4 $ pro Million Eingabe-Token und 20 $ pro Million Ausgabe-Token, genau wie bei Opus 5.5. Auch die Token, die das Modell zum Denken braucht, zählen als Ausgabe. Was eine Aufgabe am Ende kostet, hängt also davon ab, wie lange Claude nachdenkt.
+
+<table>
+<thead>
+<tr><th>API-Preis pro Million Token</th><th>Eingabe</th><th>Ausgabe</th></tr>
+</thead>
+<tbody>
+<tr><td>Standard</td><td>4 $</td><td>20 $</td></tr>
+<tr><td>Aus dem Cache lesen</td><td>0,20 $</td><td>-</td></tr>
+<tr><td>In den Cache schreiben (5 Minuten / 1 Stunde)</td><td>5 $ / 8 $</td><td>-</td></tr>
+<tr><td>Batch API</td><td>2 $</td><td>10 $</td></tr>
+<tr><td>Fast Mode, bis zu 2,5-mal so schnell (nur über Google Cloud, Stand 22. Dezember)</td><td>8 $</td><td>40 $</td></tr>
+</tbody>
+</table>
+
+Der Fast-Mode-Preis in der Tabelle gilt für die Google-Cloud-Variante, die Anthropic selbst betreibt. Bei der von Google betriebenen legt Google den Preis fest.
+
+### Doppelte Nutzungslimits über die Feiertage
+
+Über die Feiertage hat Anthropic die Nutzungslimits bis auf das Doppelte angehoben, befristet bis zum 4. Januar 2027 um 1:00 Uhr deutscher Zeit (3. Januar, 16 Uhr PT). Die Aktion umfasst berechtigte Pro-, Max-, Ultra- und Team-Tarife sowie platzbasierte Enterprise-Tarife. Das Konto oder die Organisation musste vor dem 21. Dezember 2026, 19:00 Uhr deutscher Zeit, schon existieren.
+
+Die meisten, die zu diesem Zeitpunkt schon einen solchen Tarif hatten, bekamen außerdem einen Limit-Reset gutgeschrieben. Einlösefrist: 25. Dezember 2026, 8:59 Uhr deutscher Zeit (24. Dezember, 23:59 Uhr PT).
+
+Wie weit das Kontingent mit Opus 5.6 reicht, ist auf Reddit umstritten. Ein Nutzer verbrauchte nach eigenen Angaben für dieselbe Arbeit trotz verdoppelter Limits rund 50 % mehr vom 5-Stunden-Limit als vorher. Ein anderer mit Ultra-Abo staunte, dass seine Nutzungsanzeige in dreieinhalb Stunden nur von etwa 7 % auf 9 % stieg. Dann räumte er ein, dass das am doppelten Limit liegen könnte. Urteilen lässt sich erst, wenn wieder die normalen Limits gelten.
+
+## Welche Aufwandsstufe solltest du nutzen?
+
+**Bleib bei Medium, der Voreinstellung. Teste Low bei Aufgaben, die sich wiederholen, und behalte die Stufe nur, wenn du Kontingent sparst und die Nacharbeit nicht zunimmt. Geh auf High, wenn dir eine Antwort nicht gut genug ist, und probiere Xhigh vor Max.**
+
+Die Aufwandsstufe (Effort, oft auch Denkstufe genannt) legt fest, wie viel Claude nachdenkt, bevor es antwortet. Von Low bis Max steigt der Gesamtwert in der Tabelle unten um 6 Punkte, die Kosten pro Aufgabe steigen dagegen von 1,44 $ auf 11,56 $. Manche Arten von Aufgaben profitieren aber deutlich stärker.
+
+<a href="https://artificialanalysis.ai/models/claude-opus-5-6" target="_blank" rel="nofollow noopener noreferrer">Artificial Analysis</a> hat Opus 5.6 auf allen fünf Stufen in seinem Intelligence Index getestet. Der automatische Wechsel auf ältere Modelle war dabei eingeschaltet:
+
+<table>
+<thead>
+<tr><th>Stufe</th><th>Punkte Opus 5.6</th><th>Kosten pro Aufgabe</th><th>Zeit pro Aufgabe</th><th>Punkte Opus 5.5</th><th>Kosten Opus 5.5</th></tr>
+</thead>
+<tbody>
+<tr><td>Low</td><td>59</td><td>1,44 $</td><td>4,2 min</td><td>32</td><td>1,16 $</td></tr>
+<tr><td>Medium</td><td>59</td><td>1,62 $</td><td>4,6 min</td><td>45</td><td>2,91 $</td></tr>
+<tr><td>High</td><td>61</td><td>2,20 $</td><td>5,7 min</td><td>48</td><td>4,17 $</td></tr>
+<tr><td>Xhigh</td><td>62</td><td>3,48 $</td><td>8,8 min</td><td>54</td><td>7,40 $</td></tr>
+<tr><td>Max</td><td>65</td><td>11,56 $</td><td>26,1 min</td><td>55</td><td>12,22 $</td></tr>
+</tbody>
+</table>
+
+Quelle: Artificial Analysis Intelligence Index v5.1, Modellseiten vom 22. Dezember 2026.
+
+Schon auf Low schlägt Opus 5.6 den Bestwert, den Opus 5.5 auf Max erreicht: 59 zu 55 Punkte bei etwa 12 % der Kosten. Mit Xhigh erreichst du 62 Punkte für 3,48 $.
+
+<figure className="not-prose my-8">
+  <BlogImage src="/blog/claude-opus-5-6/effort-score-vs-cost-de.png" alt="Liniendiagramm: Punkte im Intelligence Index von Artificial Analysis und Kosten pro Aufgabe auf fünf Aufwandsstufen. Claude Opus 5.6 steigt von 59 Punkten für 1,44 $ (Low) auf 65 Punkte für 11,56 $ (Max). Claude Opus 5.5 steigt von 32 Punkten für 1,16 $ auf 55 Punkte für 12,22 $." w="1100" h="715" sizes="(min-width: 768px) 768px, 100vw" className="w-full h-auto rounded-2xl border border-[var(--surface-warm-border)]" />
+  <figcaption className="mt-3 text-center text-sm text-gray-500">Punkte und Kosten pro Aufgabe je Aufwandsstufe. Artificial Analysis Intelligence Index v5.1, 22. Dezember 2026.</figcaption>
+</figure>
+
+### Wo mehr Aufwand etwas bringt
+
+Bei FrontierCode 2.0, einem Test mit Änderungen an Programmcode, bringt mehr Aufwand fast nichts. In Anthropics Diagramm kommt Low auf 56,2 % für 1,28 $ pro Aufgabe und Max auf 56,0 % für 12,68 $. Das beste Ergebnis liefert Xhigh mit 57,6 % für 3,12 $.
+
+Anders bei Terminal-, Wissenschafts- und Automatisierungsaufgaben. In den Messungen von Artificial Analysis legt Opus 5.6 von Low bis Max zu:
+
+- **Terminal-Bench 4.1** (lange Aufgaben auf der Kommandozeile): von 65 % auf 73 %
+- **Terminal-Bench-Science:** von 66 % auf 78 %
+- **AutomationBench** (Variante von Artificial Analysis): von 79 % auf 92 %
+
+Kommst du von Opus 5.5, dann teste die Stufen neu: Dieselbe Stufe bedeutet nicht mehr dieselbe Menge an Denkarbeit.
+
+### So stellst du die Aufwandsstufe ein
+
+- **Claude-App:** Klicke neben der Senden-Schaltfläche auf den Modellnamen und wähle unter „Aufwand“ eine Stufe. Laut Anthropics deutscher Hilfe heißen sie dort Niedrig, Mittel, Hoch, Sehr hoch (Xhigh) und Max.
+- **Claude Code:** Gib `/effort` ein. Du brauchst Version 2.1.354 oder neuer. Fehlt Opus 5.6 in deiner Modellliste, führe `claude update` aus.
+- **API:** Setze den Parameter `output_config.effort`.
+
+## Unser Test: dieselben SEO-Aufgaben auf jeder Stufe
+
+In Anthropics Diagramm zum Modellstart liegen die Stufen dicht beieinander. Ein viel beachteter Reddit-Kommentar vermutete, dass es in der Praxis anders aussieht. Also haben wir es an unserer eigenen Arbeit geprüft. Opus 5.6 und Opus 5.5 bekamen auf allen fünf Stufen fünf SEO-Aufgaben, gestellt auf Englisch:
+
+- einen Entwurf von 40 Sätzen mit Googles Dokumentation zur robots.txt abgleichen
+- in einem Crawl-Export mit 56 Seiten Fehler bei hreflang, Canonicals und Sitemap finden
+- 8 Fragen zu einem Export aus der Search Console mit 120 Zeilen beantworten, ohne Tools
+- einen kurzen Abschnitt nach strengen Regeln für Länge und Wortwahl schreiben
+- einem Shop-Betreiber erklären, warum sein Traffic um 27 % gefallen ist, mit falschen Fährten in den Daten
+
+**Opus 5.6 löste auf jeder Stufe alles richtig, was sich eindeutig prüfen lässt.** Die ersten vier Aufgaben haben genau eine richtige Lösung oder feste Regeln, deshalb kann ein Skript sie bewerten. Die meisten haben wir mehrfach laufen lassen, einige Stufen bekamen zusätzlich einen größeren Crawl und einen größeren Export. Bei beiden Modellen zusammen waren 83 von 84 gewerteten Durchläufen fehlerfrei. Der eine Fehler war ein Fehlalarm im Crawl-Audit, von Opus 5.5 auf Low.
+
+Allerdings kostete die Stufe Max siebenmal so viel wie Medium. Die Tabelle zeigt die Summe der Medianwerte aller fünf Aufgaben:
+
+<table>
+<thead>
+<tr><th>Stufe</th><th>Ausgabe-Token Opus 5.6</th><th>Zeit</th><th>API-Kosten</th><th>Ausgabe-Token Opus 5.5</th><th>Zeit Opus 5.5</th><th>API-Kosten Opus 5.5</th></tr>
+</thead>
+<tbody>
+<tr><td>Low</td><td>9.600</td><td>1,2 min</td><td>0,28 $</td><td>12.300</td><td>1,6 min</td><td>0,34 $</td></tr>
+<tr><td>Medium</td><td>8.700</td><td>1,1 min</td><td>0,26 $</td><td>15.900</td><td>2,0 min</td><td>0,41 $</td></tr>
+<tr><td>High</td><td>12.400</td><td>1,5 min</td><td>0,34 $</td><td>23.400</td><td>2,9 min</td><td>0,56 $</td></tr>
+<tr><td>Xhigh</td><td>15.500</td><td>1,9 min</td><td>0,40 $</td><td>43.200</td><td>5,4 min</td><td>0,95 $</td></tr>
+<tr><td>Max</td><td>88.200</td><td>10,3 min</td><td>1,85 $</td><td>188.100</td><td>23,4 min</td><td>3,85 $</td></tr>
+</tbody>
+</table>
+
+Auf Max brauchte Opus 5.6 etwa zehnmal so viele Token wie auf Medium und lag trotzdem nicht öfter richtig. Medium war sogar etwas billiger und schneller als Low, aber der Abstand ist zu klein, um einen Sieger zu küren.
+
+<figure className="not-prose my-8">
+  <BlogImage src="/blog/claude-opus-5-6/seo-test-tokens-by-effort-de.png" alt="Balkendiagramm: Ausgabe-Token im Median, addiert über fünf SEO-Aufgaben, je Aufwandsstufe. Claude Opus 5.6: Low 9.600, Medium 8.700, High 12.400, Xhigh 15.500, Max 88.200. Claude Opus 5.5: Low 12.300, Medium 15.900, High 23.400, Xhigh 43.200, Max 188.100." w="1100" h="665" sizes="(min-width: 768px) 768px, 100vw" className="w-full h-auto rounded-2xl border border-[var(--surface-warm-border)]" />
+  <figcaption className="mt-3 text-center text-sm text-gray-500">Ausgabe-Token je Aufgabe im Median, addiert, Denkschritte eingeschlossen. Test von geotoolbox, 22. Dezember 2026.</figcaption>
+</figure>
+
+### Zwei KI-Prüfer und 24 Zahlenfragen
+
+Für den Traffic-Einbruch gibt es nicht die eine richtige Antwort. Deshalb bewerteten GPT-6 Sol und [Gemini 4 Neon](https://geotoolbox.ai/blog/gemini-4-neon) je eine Antwort pro Modell und Stufe, ohne zu wissen, von wem sie stammt. Nach Einschätzung beider Prüfer erfüllten alle fünf Antworten von Opus 5.6 sämtliche 10 Punkte der Checkliste. Insgesamt erfüllten neun der zehn Antworten bei beiden Prüfern alle Punkte. In einer davon, von Opus 5.5 auf Medium, fand Gemini allerdings einen Sachfehler.
+
+Anthropic warnt außerdem, dass sich Opus 5.6 auf Low und Medium verrechnen kann, wenn du nur eine Zahl verlangst. Wir haben 24 solcher Fragen auf Low, Medium und High je einmal gestellt. Alle drei Stufen kamen auf 24 von 24.
+
+### Was der Test nicht beweist
+
+Fast jeder Durchlauf war fehlerfrei, auch die meisten von Opus 5.5 auf Low. Die Aufgaben waren also zu leicht, um zu zeigen, wo mehr Aufwand hilft.
+
+Es waren zudem einzelne Prompts, ein bis drei Durchläufe je Einstellung, am 22. Dezember in Claude Code, ohne Tools und mit einem einzeiligen System-Prompt. Die Kosten haben wir mit 4 $ und 20 $ pro Million Token berechnet. Wie gut Opus 5.6 deutsche Texte schreibt, haben wir nicht geprüft.
+
+Prüf es an deiner eigenen Arbeit: Lass dieselben Aufgaben einmal auf Low und einmal auf Medium laufen und vergleiche in Claude jeweils vorher und nachher den Stand unter **Einstellungen > Nutzung**.
+
+## Was ist schlechter als bei Opus 5.5?
+
+In Anthropics Tabelle zum Start liegt Opus 5.6 in jeder Zeile vor Opus 5.5. Die <a href="https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf" target="_blank" rel="nofollow noopener noreferrer">System Card</a>, der zugehörige Bericht zu Sicherheit und Tests, zeigt dagegen bei mehreren Tests niedrigere Werte. Diese vier sind am wichtigsten:
+
+<table>
+<thead>
+<tr><th>Test</th><th>Was geprüft wird</th><th>Gemessen von</th><th>Opus 5.6</th><th>Opus 5.5</th></tr>
+</thead>
+<tbody>
+<tr><td>GDPval-AA v2.1 (Elo, Max)</td><td>Dokumente, Folien und Tabellen aus 44 Berufen</td><td>Artificial Analysis</td><td>1.766</td><td>1.866</td></tr>
+<tr><td>AA-Briefcase v1.1 (Elo, Max)</td><td>lange Büroprojekte mit vielen Quelldateien</td><td>Artificial Analysis</td><td>1.758</td><td>1.789</td></tr>
+<tr><td>PhysicianBench</td><td>ärztliche Aufgaben in einem Patientenaktensystem</td><td>Anthropic</td><td>57,8 %</td><td>11 Punkte höher</td></tr>
+<tr><td>ProgramBench</td><td>ein Programm aus Binärdatei und Dokumentation nachbauen</td><td>Anthropic</td><td>78,6 %</td><td>91,2 %</td></tr>
+</tbody>
+</table>
+
+**Bei Büroarbeit kommt es auf die Stufe an.** Auf den Seiten von Artificial Analysis liegt Opus 5.6 bei beiden Bürotests auf Low und Medium vorn. Bei GDPval-AA übernimmt Opus 5.5 ab High die Führung, auf Max mit rund 100 Punkten Vorsprung. Erstellst du Dokumente und Folien heute auf High oder höher, dann teste vor dem Wechsel.
+
+<figure className="not-prose my-8">
+  <BlogImage src="/blog/claude-opus-5-6/what-got-worse-vs-opus-5-5-de.png" alt="Liniendiagramm: Elo-Werte bei GDPval-AA v2.1 je Aufwandsstufe. Claude Opus 5.6: Low 1.658, Medium 1.659, High 1.685, Xhigh 1.720, Max 1.769. Claude Opus 5.5: Low 1.243, Medium 1.597, High 1.709, Xhigh 1.848, Max 1.866. Die Linien kreuzen sich zwischen Medium und High." w="1100" h="705" sizes="(min-width: 768px) 768px, 100vw" className="w-full h-auto rounded-2xl border border-[var(--surface-warm-border)]" />
+  <figcaption className="mt-3 text-center text-sm text-gray-500">Elo-Werte bei GDPval-AA v2.1 je Aufwandsstufe, Seitendaten von Artificial Analysis, 22. Dezember 2026. Für Max steht dort der Wert 1.769, in der System Card 1.766.</figcaption>
+</figure>
+
+**Bei ProgramBench ist vor allem der Kontext das Problem.** Bei 52 % der Aufgaben war das Kontextfenster von 1 Million Token voll, bevor Opus 5.6 eine Lösung eingereicht hatte. Als beide Modelle im Test sehen konnten, wie viele Token noch übrig waren, kam Opus 5.6 auf 95,4 % und Opus 5.5 auf 91,1 %. Baust du Agenten, die lange laufen, dann zeig dem Modell den verbleibenden Kontext an.
+
+**Die System Card warnt beim Verhalten in erster Linie vor übertriebener Vorsicht.** Opus 5.6 verzögert manchmal harmlose Arbeit, erledigt nur einen Teil oder lehnt sie ab, und sagt das nicht immer dazu. Teilweise hilft es laut Anthropic, Claude an das eigentliche Ziel zu erinnern und dann die Regeln löschen zu lassen, die sich Claude selbst in Memory- oder Skill-Dateien geschrieben hat.
+
+Eine KI-Suche hat diese Rückschritte übersehen. Einen Tag nach dem Start haben wir den KI-Modus (engl. „AI Mode“) von Google einmal auf Englisch danach gefragt. Er stützte sich auf Anthropics Ankündigung und sah in den veröffentlichten Vergleichstabellen keinen niedrigeren Wert. Die Apps von ChatGPT und Gemini sowie Perplexity und Claude fanden Rückschritte, ChatGPT über die API dagegen nicht.
+
+## Claude Opus 5.6 vs. Fable 5.2, GPT-6.3 Astra und Gemini 4 Neon
+
+Beim Programmieren bietet Opus 5.6 von diesen vier das beste Preis-Leistungs-Verhältnis, überall vorn liegt es aber nicht. Zwei unabhängige Ranglisten widersprechen sich: Eine setzt [GPT-6.3 Astra](https://geotoolbox.ai/blog/gpt-6-2) auf Platz 1.
+
+<table>
+<thead>
+<tr><th>&nbsp;</th><th>Opus 5.6</th><th>Fable 5.2</th><th>GPT-6.3 Astra</th><th>Gemini 4 Neon</th></tr>
+</thead>
+<tbody>
+<tr><td>API-Preis, Eingabe / Ausgabe</td><td>4 $ / 20 $</td><td>8 $ / 40 $</td><td>8 $ / 40 $</td><td>3 $ / 15 $</td></tr>
+<tr><td>Index von Artificial Analysis, Bestwert</td><td>65</td><td>62</td><td>61</td><td>59</td></tr>
+<tr><td>Kosten pro Aufgabe bei diesem Wert</td><td>11,56 $</td><td>32,63 $</td><td>8,06 $</td><td>7,52 $</td></tr>
+<tr><td>Vals Index</td><td>70,03 % (3.)</td><td>70,35 % (2.)</td><td>71,74 % (1.)</td><td>69,76 % (4.)</td></tr>
+<tr><td>Kosten pro Test bei Vals</td><td>10,98 $</td><td>17,93 $</td><td>19,70 $</td><td>7,36 $</td></tr>
+<tr><td>FrontierCode 2.0, Bestwert (Tabelle von Anthropic)</td><td>57,6 %</td><td>50,2 %</td><td>44,1 %</td><td>46,2 %</td></tr>
+<tr><td>AutomationBench 1.5 (Tabelle von Anthropic)</td><td>63,0 %</td><td>45,0 %</td><td>45,0 %</td><td>71,0 %</td></tr>
+</tbody>
+</table>
+
+Quellen: Artificial Analysis und <a href="https://www.vals.ai/benchmarks/vals_index" target="_blank" rel="nofollow noopener noreferrer">Vals Index</a>, abgerufen am 22. Dezember 2026, sowie Anthropics Tabelle zum Start. Vals hat Opus 5.6 auf der Stufe High getestet.
+
+Artificial Analysis kommt mit eigenen Varianten zweier Tests zu anderen Ergebnissen. Bei FrontierCode führt Opus 5.6 nur mit 51 % zu 49 % vor Fable 5.2 (beide auf Max). Bei AutomationBench liegt es mit 92 % zu 89 % vor Gemini 4 Neon.
+
+- **Fable 5.2** kostet pro Token doppelt so viel und liegt in den meisten veröffentlichten Tests zurück. Bei GDPval-AA, AA-Briefcase und PhysicianBench schlägt es aber selbst Opus 5.6 auf Max.
+- **GPT-6.3 Astra** führte am 21. Dezember den Vals Index an (Finanzen, Programmieren, Recht und Steuern). Astras Bestwert bei Artificial Analysis erreicht Opus 5.6 schon auf High, für 2,20 $ pro Aufgabe statt 8,06 $.
+- **Gemini 4 Neon** ist pro Token am billigsten. In seiner besten Einstellung erreicht es 59 Punkte für 7,52 $ pro Aufgabe. Dieselben 59 Punkte holt Opus 5.6 auf Low für 1,44 $.
+
+## Warum Claude auf ein älteres Modell wechselt
+
+Bei Opus 5.6 laufen automatische Sicherheitsprüfungen mit. Geprüft wird, was du schickst und was das Modell liest, also auch Dateien und Suchergebnisse aus dem Web. Schlagen die Prüfungen an, übernimmt bei den meisten Themen ein älteres Modell, und Claude zeigt dir einen Hinweis.
+
+Anfragen zur Cybersicherheit gehen an Opus 4.8, zur Biologie an Opus 5, zur Kryptografie oder zum Vortraining von Sprachmodellen an Opus 5.5. In der API müssen Entwickler diesen Wechsel selbst einschalten.
+
+<figure className="not-prose my-8">
+  <BlogImage src="/blog/claude-opus-5-6/older-model-routing-de.png" alt="Schaubild: Wohin Anfragen an Claude Opus 5.6 gehen, wenn die Sicherheitsprüfung anschlägt. Cybersicherheit an Opus 4.8, Biologie an Opus 5, Kryptografie und verwandte Mathematik an Opus 5.5, Forschung zum Vortraining von Sprachmodellen an Opus 5.5. Schädliche Bilder und Versuche, die Denkschritte abzugreifen, werden ohne Ersatz blockiert." w="1100" h="725" sizes="(min-width: 768px) 768px, 100vw" className="w-full h-auto rounded-2xl border border-[var(--surface-warm-border)]" />
+  <figcaption className="mt-3 text-center text-sm text-gray-500">Was passiert, wenn bei Opus 5.6 die Prüfung anschlägt. Quellen: System Card von Anthropic und Claude-Hilfecenter, Dezember 2026.</figcaption>
+</figure>
+
+Anthropic hat die Prüfungen nach eigenen Angaben vorerst streng eingestellt, sie treffen also auch manche harmlose Anfrage. Die ersten Berichte gehen auseinander. Bei einem <a href="https://www.reddit.com/r/singularity/comments/1yqfhim/opus_56_benchmarks_wow/" target="_blank" rel="nofollow noopener noreferrer">Reddit-Nutzer</a> schlug die Prüfung, wie er schreibt, bei jedem Prompt zur algebraischen Geometrie an, auch ohne Bezug zur Kryptografie. Ein anderer kommt nach eigenen Angaben nicht einmal mit einfacher Forschung zur Graphentheorie durch, ein dritter arbeitet an genau diesem Thema ohne eine einzige Ablehnung.
+
+Bei SEO-Aufgaben ist uns das nicht passiert: Alle 153 Testanfragen hat Opus 5.6 selbst beantwortet. Bei schwieriger technischer Arbeit sieht es anders aus. Als Anthropic selbst Terminal-Bench 4.1 laufen ließ, gingen 15,2 % der Anfragen an ein älteres Modell.
+
+Wenn es dir passiert:
+
+1. Prüfe, welches Modell antwortet, bevor du das Ergebnis beurteilst.
+2. Bearbeite die Nachricht, bei der die Prüfung angeschlagen hat. Sonst kann die Prüfung erneut anschlagen.
+3. Wechsle von Hand zurück, in Claude Code mit `/model`.
+
+## Solltest du auf Opus 5.6 umsteigen?
+
+Für die meisten: ja. Der API-Preis ist derselbe wie bei Opus 5.5, und im Index von Artificial Analysis schneidet Opus 5.6 auf jeder Stufe besser ab. Mit einem Abo solltest du ein paar Tage auf Medium arbeiten und Verbrauch und Nacharbeit vergleichen, bevor du Opus 5.6 zum Standard machst. Aussagekräftig wird der Verbrauch erst, wenn wieder die normalen Limits gelten.
+
+Teste vorher, wenn dein Team Office-Dokumente auf High oder höher erstellt oder wenn du in Kryptografie, Biologie oder Sicherheitsforschung arbeitest.
+
+### Was sich in der API ändert
+
+Den Modellnamen auszutauschen reicht nicht. Diese Änderungen treffen dich am ehesten, weitere stehen in Anthropics Migrationsleitfaden:
+
+1. **Datenspeicherung:** Nutzt deine Organisation Zero Data Retention, dann prüfe zuerst, ob sie Opus 5.6 damit nutzen darf. Sonst gibt die Claude API einen Fehler zurück.
+2. **Bearbeiteter Verlauf:** Wer mitten im Gespräch frühere Nachrichten, Tools oder den System-Prompt ändert, kann jetzt einen Fehler bekommen.
+3. **Strukturierte Ausgaben:** Eine Antwort kann dein Schema verfehlen. Prüfe den Stop-Grund (`schema_enforcement_failed`), bevor du sie einliest. Amazon Bedrock meldet stattdessen einen Fehler.
+4. **Schema-Schlüsselwörter:** Die meisten Schlüsselwörter außerhalb des JSON-Schema-Standards, etwa `nullable`, führen jetzt zu einem Fehler.
+5. **Zusammenfassungen der Denkschritte:** Jede kommt erst am Ende ihres Denkblocks und dann am Stück. Eine Live-Anzeige kann deshalb eingefroren wirken.
+
+### Opus 5.6 in der EU verarbeiten lassen
+
+Opus 5.6 setzt voraus, dass Ein- und Ausgaben 30 Tage gespeichert werden, außer die Organisation ist für Zero Data Retention zugelassen. Bei Opus 5.5 gab es diese Pflicht nicht. In der Claude API ändert sich für Organisationen mit normaler Datenspeicherung nichts. Auf den Cloud-Plattformen musst du die Speicherung oder eine Datenfreigabe unter Umständen erst einschalten.
+
+Schwieriger ist der Verarbeitungsort. Stand 22. Dezember 2026:
+
+<table>
+<thead>
+<tr><th>Zugang</th><th>Verarbeitung in der EU dokumentiert?</th></tr>
+</thead>
+<tbody>
+<tr><td>Claude API, Claude Platform on AWS</td><td>Nein, nur global oder USA</td></tr>
+<tr><td>Amazon Bedrock</td><td>Nein, nur ein globales und ein US-Profil. Von Frankfurt aus lässt sich nur das globale nutzen. Für Opus 5.5 gibt es ein EU-Profil</td></tr>
+<tr><td>Google Cloud, von Google betrieben</td><td>Ja, für die Verarbeitung durch das Modell (Multiregion <code>eu</code>, 4,40 $ / 22 $ pro Million Token). Ohne Zulassung für Zero Data Retention erhält Anthropic Zugriff auf Prompts und Antworten</td></tr>
+<tr><td>Google Cloud, von Anthropic betrieben</td><td>Nein, nur global oder USA</td></tr>
+<tr><td>Microsoft Foundry</td><td>Nein</td></tr>
+</tbody>
+</table>
+
+Der <a href="https://docs.cloud.google.com/gemini/platform/models/partner-models/claude/opus-5-6" target="_blank" rel="nofollow noopener noreferrer">Weg über Google Cloud</a> hat eine Bedingung: Du musst Anthropic Zugriff auf Prompts und Antworten geben, sofern dein Projekt nicht für Zero Data Retention zugelassen ist. Wo Anthropic diese Daten verarbeitet oder speichert, geht aus den von uns gelesenen Seiten nicht hervor.
+
+Bei Bedrock brauchst du für Opus 5.6 den Modus `aws_review`, außer dein Konto ist für Zero Data Retention zugelassen. AWS speichert Ein- und Ausgaben dann bis zu 30 Tage, und Menschen bei AWS dürfen auffällige Anfragen prüfen. Die Ein- und Ausgaben gehen dabei nicht an Anthropic.
+
+Läuft bei dir heute Opus 5.5 über das EU-Profil von Bedrock, dann tausche nicht einfach die Modell-ID aus. Stimme den Wechsel vorher mit eurem Datenschutzbeauftragten ab.
+
+### Opus 5.6 oder Sonnet 5.6?
+
+Sonnet 5.6 kostet 2 $ pro Million Eingabe-Token und 10 $ pro Million Ausgabe-Token, halb so viel wie Opus. Für einfache Aufgaben in großer Menge reicht Sonnet aus. In Claude Code kostet es laut Anthropic in der Standardeinstellung rund 10 % mehr als Sonnet 5.5, weil es mehr Tools lädt.
+
+In mehreren Tests liegt Sonnet 5.6 zum halben Token-Preis sogar vor dem älteren Opus 5.5. Bei FrontierCode 2.0 sind es 52,1 % zu 47,3 %, im Index von Artificial Analysis auf Max 59 zu 55 Punkte. Bei GDPval-AA, AA-Briefcase und PhysicianBench bleibt Opus 5.5 vorn.
+
+Vergleiche aber die Kosten pro Aufgabe, bevor du dich für Sonnet entscheidest. Im Index von Artificial Analysis erreicht Opus 5.6 auf Low 59 Punkte für 1,44 $, Sonnet 5.6 auf High 54 Punkte für 1,42 $. Alle aktuellen Modelle findest du in unserem [Vergleich der Claude-Modelle](https://geotoolbox.ai/blog/claude-models-compared).
+
+### Prüfe, was KI-Antworten über dich sagen
+
+Am 22. Dezember haben wir vier KI-Engines auf Deutsch gefragt, warum Claude von Opus 5.6 manchmal auf ein älteres Modell wechselt. ChatGPT, Gemini und Perplexity nannten die Sicherheitsprüfungen. Der KI-Modus von Google erklärte den Wechsel mit Kapazitätsengpässen, fehlenden Freigaben und veralteten Modell-Aliassen und erwähnte die Prüfungen nicht.
+
+Wenn eine KI-Suche so etwas bei einem Modell übersieht, über das gerade alle schreiben, kann ihr das auch bei deinem Unternehmen passieren. [geotoolbox zeigt dir](https://geotoolbox.ai/features/domain-overview), welche deiner Seiten von KI-Engines zitiert werden.
+
+## Häufige Fragen
+
+### Ist Claude Opus 5.6 kostenlos?
+
+Nein. Im kostenlosen Tarif läuft standardmäßig Sonnet 5.6. Das günstigste Abo mit Opus 5.6 ist Claude Pro für 21,42 € im Monat inklusive MwSt. (US-Listenpreis 20 $ im Monat, bei Jahreszahlung 17 $ im Monat). In der API zahlst du pro Token, ohne monatliche Grundgebühr.
+
+### Lohnt sich die Aufwandsstufe Max?
+
+Selten. Im Index von Artificial Analysis bringt sie 4 Punkte mehr als High und kostet pro Aufgabe das Fünffache. Heb sie dir für schwierige wissenschaftliche Fragen oder lange Agentenläufe auf und probiere vorher Xhigh. Gemeint ist die Aufwandsstufe, nicht das Abo Claude Max für 107,10 € im Monat.
+
+### Was ist besser, Opus 5.6 oder Fable 5.2?
+
+In den meisten veröffentlichten Tests Opus 5.6, und es kostet pro Token nur halb so viel. Am 22. Dezember 2026 lag es bei Artificial Analysis mit 65 zu 62 Punkten vorn, bei Vals dagegen Fable 5.2 ganz knapp mit 70,35 % zu 70,03 %. Fable 5.2 war außerdem bei PhysicianBench (ärztliche Aufgaben) und in zwei Bürotests (GDPval-AA und AA-Briefcase) besser.
+
+## Quellen
+
+- Ankündigung von Claude Opus 5.6 und Sonnet 5.6 - Anthropic, 21. Dezember 2026 - `anthropic.com/claude-opus-5-6-and-sonnet-5-6`
+- System Card zu Claude Opus 5.6 und Sonnet 5.6 - Anthropic, 21. Dezember 2026 - `assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf`
+- Übersicht zu Claude Opus 5.6 - Claude-Dokumentation, abgerufen am 22. Dezember 2026 - `platform.claude.com/docs/en/models/opus-5-6/overview`
+- Migrationsleitfaden für Opus 5.6 - Claude-Dokumentation, abgerufen am 22. Dezember 2026 - `platform.claude.com/docs/en/models/opus-5-6/migration-guide`
+- Neuerungen in Claude Opus 5.6 - Claude-Dokumentation, abgerufen am 22. Dezember 2026 - `platform.claude.com/docs/en/models/opus-5-6/whats-new-opus-5-6`
+- Prompting-Leitfaden für Claude Opus 5.6 - Claude-Dokumentation, abgerufen am 22. Dezember 2026 - `platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6`
+- API-Preise - Claude-Dokumentation, abgerufen am 22. Dezember 2026 - `platform.claude.com/docs/en/about-claude/pricing`
+- Tarife und Preise - Claude, abgerufen am 22. Dezember 2026 - `claude.com/pricing`
+- Modellkonfiguration - Dokumentation zu Claude Code, abgerufen am 22. Dezember 2026 - `code.claude.com/docs/en/model-config`
+- Warum Claude bei Opus-Modellen das Modell wechselt - Claude-Hilfecenter, Dezember 2026 - `support.claude.com/en/articles/16049681-why-claude-switched-models-in-your-conversation-with-opus-models`
+- Modell, Aufwand und Denkeinstellungen ändern - Claude-Hilfecenter, Dezember 2026 - `support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings`
+- Tipps zu Nutzungslimits - Claude-Hilfecenter, abgerufen am 22. Dezember 2026 - `support.claude.com/en/articles/9797557-usage-limit-best-practices`
+- Claude Opus 5.6 auf Platz 1 - Artificial Analysis, 21. Dezember 2026 - `artificialanalysis.ai/articles/claude-opus-5-6-and-sonnet-5-6`
+- LLM-Rangliste - Artificial Analysis, abgerufen am 22. Dezember 2026 - `artificialanalysis.ai/leaderboards/models`
+- Modellseiten zu Claude Opus 5.6 und Opus 5.5 - Artificial Analysis, abgerufen am 22. Dezember 2026 - `artificialanalysis.ai/models/claude-opus-5-6`
+- robots.txt-Spezifikation, Referenz in unserem Test - Google Search Central, abgerufen am 22. Dezember 2026 - `developers.google.com/crawling/docs/robots-txt/robots-txt-spec`
+- Vals Index - Vals AI, 21. Dezember 2026 - `vals.ai/benchmarks/vals_index`
+- Thread zum Start von Opus 5.6 und Sonnet 5.6 - r/ClaudeAI auf Reddit, 21. Dezember 2026 - `reddit.com/r/ClaudeAI/comments/1yqfr9a/opus_56_and_sonnet_56_anthropic/`
+- Thread zu Opus 5.6 mit doppelten Limits - r/ClaudeAI auf Reddit, 21. Dezember 2026 - `reddit.com/r/ClaudeAI/comments/1yqgoyt/opus_56_with_2x_usage_and_free_reset_till_3rd_jan/`
+- Thread zu den Benchmarks von Opus 5.6 und Sonnet 5.6 - r/ClaudeAI auf Reddit, 21. Dezember 2026 - `reddit.com/r/ClaudeAI/comments/1yqi41q/claude_opus_56_and_sonnet_56_benchmarks_are_out/`
+- Thread zu den Benchmarks von Opus 5.6 - r/singularity auf Reddit, 21. Dezember 2026 - `reddit.com/r/singularity/comments/1yqfhim/opus_56_benchmarks_wow/`
+- Tarifpreise für Deutschland, Preisabfrage mit Länderkennung DE auf der Preisseite - Anthropic, abgerufen am 22. Dezember 2026 - `claude.com/de/pricing`
+- Nutzungsaktion über die Feiertage 2026 - Claude-Hilfecenter, abgerufen am 22. Dezember 2026 - `support.claude.com/en/articles/19096155-holiday-2026-usage-promotion`
+- Verarbeitungsort (Data residency) - Claude-Dokumentation, abgerufen am 22. Dezember 2026 - `platform.claude.com/docs/en/manage-claude/data-residency`
+- Speicherung von API-Daten - Claude-Dokumentation, abgerufen am 22. Dezember 2026 - `platform.claude.com/docs/en/manage-claude/api-and-data-retention`
+- Claude auf Google Cloud, von Google betrieben - Claude-Dokumentation, abgerufen am 22. Dezember 2026 - `platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/google-managed`
+- Claude Opus 5.6 auf Google Cloud - Google Cloud, abgerufen am 22. Dezember 2026 - `docs.cloud.google.com/gemini/platform/models/partner-models/claude/opus-5-6`
+- Claude Opus 5.6 auf Amazon Bedrock - AWS, abgerufen am 22. Dezember 2026 - `docs.aws.amazon.com/bedrock/latest/userguide/model-card-anthropic-claude-opus-5-6.html`
+- Claude Opus 5.5 auf Amazon Bedrock - AWS, abgerufen am 22. Dezember 2026 - `docs.aws.amazon.com/bedrock/latest/userguide/model-card-anthropic-claude-opus-5-5.html`
+- Speicherung von Daten in Amazon Bedrock (Data retention) - AWS, abgerufen am 22. Dezember 2026 - `docs.aws.amazon.com/bedrock/latest/userguide/data-retention.html`
+- Missbrauchserkennung in Amazon Bedrock - AWS, abgerufen am 22. Dezember 2026 - `docs.aws.amazon.com/bedrock/latest/userguide/abuse-detection.html`
