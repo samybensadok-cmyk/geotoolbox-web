@@ -71,7 +71,7 @@ export const TOPICS: Topic[] = [
     tags: [
       "claude-fable-5-1", "fable-5-1", "claude-fable-5-2", "fable-5-2",
       "chatgpt", "chatgpt-search", "gemini", "google-gemini", "gemini-ai", "gemini-gems", "gemini-seo", "gemini-omni", "gemini-4-argon", "gemini-4-hydrogen", "gemini-4-neon",
-      "claude", "claude-seo", "claude-fable-5", "claude-mythos", "claude-sonnet-5", "sonnet-5", "claude-opus-5", "opus-5",
+      "claude", "claude-seo", "claude-fable-5", "claude-mythos", "claude-sonnet-5", "sonnet-5", "claude-opus-5", "opus-5", "claude-opus-5-6", "opus-5-6",
       "grok", "grok-ai", "grok-5", "grok-5-release-date", "grok-4.5", "grok-4.6", "grok-imagine", "xai", "spacexai",
       "perplexity", "deepseek", "deepseek-r1", "deepseek-v4", "kimi-ai", "kimi-k2", "kimi-k3",
       "inkling", "inkling-ai", "thinking-machines-lab", "mira-murati",
