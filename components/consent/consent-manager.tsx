@@ -50,29 +50,43 @@ import styles from "./consent-manager.module.css"
 const COPY = {
   en: {
     text: "We use cookies for analytics (Google Analytics, Microsoft Clarity) to understand how the site is used. Strictly necessary cookies are always on.",
+    short: "Cookies for analytics (Google Analytics, Microsoft Clarity)?",
     accept: "Accept",
     refuse: "Refuse",
     policy: "Privacy policy",
+    policyShort: "Details",
     policyHref: "/privacy",
     dialogLabel: "Cookie consent",
   },
   fr: {
     text: "Nous utilisons des cookies de mesure d’audience (Google Analytics, Microsoft Clarity) pour comprendre l’usage du site. Les cookies strictement nécessaires sont toujours actifs.",
+    short: "Cookies statistiques (Google Analytics, Microsoft Clarity) ?",
     accept: "Accepter",
     refuse: "Refuser",
     policy: "Politique de confidentialité",
+    policyShort: "Détails",
     policyHref: "/fr/privacy",
     dialogLabel: "Consentement aux cookies",
   },
   es: {
-    // No /es/privacy yet — link the EN policy (same follow-up as FR had
-    // before 2026-07-28; an ES policy is tracked as an open item).
     text: "Usamos cookies de analítica (Google Analytics, Microsoft Clarity) para entender cómo se usa el sitio. Las cookies estrictamente necesarias están siempre activas.",
+    short: "¿Cookies de analítica (Google Analytics, Microsoft Clarity)?",
     accept: "Aceptar",
     refuse: "Rechazar",
     policy: "Política de privacidad",
-    policyHref: "/privacy",
+    policyShort: "Detalles",
+    policyHref: "/es/privacy",
     dialogLabel: "Consentimiento de cookies",
+  },
+  de: {
+    text: "Wir verwenden Cookies für Statistik (Google Analytics, Microsoft Clarity), um zu verstehen, wie die Website genutzt wird. Technisch notwendige Cookies sind immer aktiv.",
+    short: "Cookies für Statistik (Google Analytics, Microsoft Clarity)?",
+    accept: "Akzeptieren",
+    refuse: "Ablehnen",
+    policy: "Datenschutzerklärung",
+    policyShort: "Details",
+    policyHref: "/de/privacy",
+    dialogLabel: "Cookie-Einwilligung",
   },
 } as const
 
@@ -167,9 +181,12 @@ export function ConsentManager({ locale = "en" }: { locale?: string }) {
         >
           <div className={styles.inner}>
             <p className={styles.text}>
-              {copy.text}{" "}
-              <a href={copy.policyHref} className={styles.link}>
-                {copy.policy}
+              {/* phones: one short sentence beside the buttons, so the notice does not lie over the page's main button */}
+              <span className={styles.full}>{copy.text}</span>
+              <span className={styles.short}>{copy.short}</span>{" "}
+              <a href={copy.policyHref} className={styles.link} aria-label={`${copy.policyShort}: ${copy.policy}`}>
+                <span className={styles.full}>{copy.policy}</span>
+                <span className={styles.short}>{copy.policyShort}</span>
               </a>
             </p>
             {/* CNIL: refusing must be as easy as accepting — two equal buttons (one shared class). */}
