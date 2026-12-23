@@ -65,7 +65,6 @@ const usd = (n: number) => `$${n.toLocaleString("en-US")}`
 export default function AboutPage() {
   const v3 = enMessages.home.v3
   const r = v3.results
-  const how = v3.how
   const starter = PLANS.find((p) => p.id === "starter")!
   if (!starter.priceMonthly || !starter.priceYearly || !starter.trialDays) throw new Error("About: starter plan price or trial missing")
   const featureCount = siteConfig.featureGroups.flatMap((g) => g.features).length
@@ -198,9 +197,9 @@ export default function AboutPage() {
             </div>
             <ol className={s.loop}>
               {[
-                { step: how.trackStep, title: how.trackTitle },
-                { step: how.traceStep, title: how.traceTitle },
-                { step: how.fixStep, title: how.fixTitle },
+                { step: "Track", title: "See who AI names for your buyers’ questions." },
+                { step: "Trace", title: "Find the pages it quotes, and who they name." },
+                { step: "Fix", title: "Pitch the list. Answer the thread. Fix the page." },
               ].map((x, i) => (
                 <li key={x.step} className={`${k.card} ${s.loopCard}`} data-reveal="" style={{ ["--rd" as string]: i }}>
                   <p className={s.loopStep}><span className={s.loopNum}>{String(i + 1).padStart(2, "0")}</span>{x.step}</p>
@@ -208,7 +207,7 @@ export default function AboutPage() {
                 </li>
               ))}
               <li className={s.loopFoot} data-reveal="" style={{ ["--rd" as string]: 3 }}>
-                <Link href="/features" className={k.textLink}>{how.features}<Arrow /></Link>
+                <Link href="/features" className={k.textLink}>Explore all features<Arrow /></Link>
               </li>
             </ol>
           </div>

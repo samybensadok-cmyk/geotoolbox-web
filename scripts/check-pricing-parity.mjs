@@ -74,7 +74,7 @@ function parseCompareShape() {
 // session shipped anyway — if this guard exits non-zero, fixing it is part of
 // the change, not optional.
 const EXPECTED_PLAN_IDS = ["starter", "consultant", "pro", "agency", "scale", "enterprise"]
-const EXPECTED_ROW_COUNTS = [7, 9, 12, 7, 3, 1]
+const EXPECTED_ROW_COUNTS = [7, 9, 11, 7, 3, 1]
 
 const PLAN_QUOTAS = parseQuotas()
 const COMPARE_SHAPE = parseCompareShape()

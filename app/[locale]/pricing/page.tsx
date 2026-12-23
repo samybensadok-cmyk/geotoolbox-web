@@ -74,7 +74,7 @@ export default async function PricingPage({
 
   const cardsCopy = t.raw("cards") as PricingCardsCopy
   const compareCopy = t.raw("compare") as ComparisonCopy
-  const included = t.raw("included.items") as string[]
+  const included = t.raw("included.items") as { name: string; text: string }[]
   const creditCards = t.raw("credits.cards") as { t: string; d: string }[]
   const tryFreeCopy = t.raw("tryFree") as TryFreeCopy
   const faq = t.raw("faq.items") as { question: string; answer: string }[]
@@ -158,11 +158,11 @@ export default async function PricingPage({
           <p className={k.index}>{t("included.label")}</p>
           <ul className={k.tags}>
             {included.map((f) => (
-              <li key={f}>
+              <li key={f.name}>
                 <svg className={styles.tagCheck} viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
                   <path d="M3 8.5 6.5 12 13 4.5" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
-                {f}
+                <span>{f.name}<small>{f.text}</small></span>
               </li>
             ))}
           </ul>

@@ -140,15 +140,11 @@ const SHOW_ALL: Record<string, string> = {
   es: "Todas las funciones",
   de: "Alle Funktionen",
 }
-const VISIBLE_HIGHLIGHTS = 3
+const VISIBLE_HIGHLIGHTS = 5
 // Highlight lines (by index — order is identical in every locale's messages)
 // that only restate a quota row already shown as a checkmark. They move to the
 // end so the visible lines are the plan's differentiators; nothing is dropped.
 const RESTATES_QUOTA: Record<string, number[]> = {
-  starter: [1, 2],
-  consultant: [1],
-  pro: [1],
-  scale: [0],
   enterprise: [0],
 }
 

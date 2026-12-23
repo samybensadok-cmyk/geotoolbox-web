@@ -1,7 +1,7 @@
 import type React from "react"
 import { Fragment } from "react"
 import Link from "next/link"
-import Image from "next/image"
+import Image, { getImageProps } from "next/image"
 import { getLocale, getTranslations } from "next-intl/server"
 import { PLANS, BOOK_CALL, doneWithYouMonthly } from "@/lib/plans"
 import { isEuroLocale, currencyParam } from "@/lib/i18n/currency"
@@ -42,6 +42,40 @@ function Check() {
 }
 function Index({ n, label }: { n: string; label: string }) {
   return <p className={s.index}><span className={s.indexNum}>{n}</span><span className={s.indexPipe} aria-hidden="true">|</span>{label}</p>
+}
+
+/** Section 04: real screens of the app, made from a test account of a made-up company (Planwick) and never
+ *  retouched. w / h = the size they were taken at, in CSS pixels; the files hold twice that. The phone files are
+ *  the app's own 390 px layout, so nothing is shrunk there. */
+const SHOTS = {
+  overview: { w: 1152, h: 702, phoneH: 457, phoneMedia: "(max-width: 640px)" },
+  fixes: { w: 656, h: 886, phoneH: 498, phoneMedia: "(max-width: 900px)" },
+  sheet: { w: 464, h: 886, phoneH: 529, phoneMedia: "(max-width: 900px)" },
+} as const
+type ShotId = keyof typeof SHOTS
+
+/** One frame: head bar with number and page, then the picture (one <picture>, so a visitor downloads one file).
+ *  No `sizes` on purpose: the pictures have a fixed size, so Next lists two files each (1x, 2x) instead of sixteen
+ *  widths. The long lists stood in the HTML and again in the page data and pulled the homepage's text ratio down
+ *  (npm run check:headings). */
+function Shot({ id, n, name, alt, label, plan }: { id: ShotId; n: number; name: string; alt: string; label: string; plan: string }) {
+  const x = SHOTS[id]
+  const phone = getImageProps({ alt, src: `/screenshots/product/${id}-phone.webp`, width: 390, height: x.phoneH }).props
+  const { alt: text, ...img } = getImageProps({ alt, src: `/screenshots/product/${id}.webp`, width: x.w, height: x.h }).props
+  return (
+    <figure className={s.shotFrame}>
+      <figcaption className={s.shotHead}><span className={s.shotName}>[{n}] {name}</span><span className={s.shotLabel}>{label}</span><span className={s.shotPlan}>{plan}</span></figcaption>
+      <picture>
+        <source media={x.phoneMedia} srcSet={phone.srcSet} width={390} height={x.phoneH} />
+        <img {...img} alt={text} className={s.shotImg} />
+      </picture>
+    </figure>
+  )
+}
+
+/** A title of two sentences breaks between them, not inside one. */
+function Sentences({ text }: { text: string }) {
+  return <>{text.split(/(?<=[.!?])\s+/).map((part, i) => <Fragment key={i}>{i ? " " : ""}<span className={s.keep}>{part}</span></Fragment>)}</>
 }
 
 /** Headline words, each its own span with a stagger index (the reveal is CSS-only; spaces stay real
@@ -96,6 +130,7 @@ export async function HomeV3() {
   const orbitTags = Object.fromEntries(engines.map(e => [e.id, e.picks.length > 2 ? t("orbit.tagDepends", { n: e.picks.length }) : t("orbit.tagPicked", { picks: e.picks.join(" + ") })])) as Record<EngineId, string>
   const engineBox = Object.fromEntries(engines.map(e => [e.id, t("orbit.boxCount", { count: e.sources.length })])) as Record<EngineId, string>
 
+  const shotLabel = `${t("how.real")} · ${t("how.made")}`
   const starter = PLANS.find(p => p.id === "starter")!
   const trialPlans = list(PLANS.filter(p => p.trialDays).map(p => p.name))
   const dwyBrand = doneWithYouMonthly("brand"), dwyAgency = doneWithYouMonthly("agency")
@@ -306,7 +341,7 @@ export async function HomeV3() {
         </div>
       </section>
 
-      {/* ---------------- 04 How it works ---------------- */}
+      {/* ---------------- 04 The product ---------------- */}
       <section id="how-it-works" className={s.section} aria-labelledby="how-title">
         <div className={s.wrap}>
           <div className={s.sectionHead} data-reveal="">
@@ -316,54 +351,35 @@ export async function HomeV3() {
             </div>
             <p className={s.sectionLead}>{t("how.lead")}</p>
           </div>
-          <div className={s.stages}>
-            <div className={s.stage} data-reveal="">
+          <div data-reveal="">
+            <div className={s.shotCap}>
               <div>
-                <p className={s.stageNum}>01 · {t("how.trackStep")}</p>
-                <h3 className={s.stageTitle}>{t("how.trackTitle")}</h3>
-                <p className={s.stageCopy}>{t("how.trackBody")}</p>
-                <ul className={s.tags}>{(t.raw("how.trackTags") as string[]).map(x => <li key={x}>{x}</li>)}</ul>
+                <p className={s.shotStep}>{t("how.screens.overview.step")}</p>
+                <h3 className={s.shotTitle}><Sentences text={t("how.screens.overview.title")} /></h3>
               </div>
-              <figure className={s.frame}>
-                <figcaption className={s.frameHead}><span>{t("how.trackFrame")}</span><span className={s.illus}>{t("how.illustrative")}</span></figcaption>
-                <ul className={s.frameRows}>
-                  {([["ChatGPT", "statusRival", s.stRival], ["Claude", "statusCited", s.stLime], ["Google AI Mode", "statusMissing", s.stNeutral], ["Gemini", "statusNone", s.stNeutral]] as const).map(([name, key, cls]) => (
-                    <li key={name}><span><strong>{name}</strong><small>{t("how.trackPrompt")}</small></span><span className={`${s.status} ${cls}`}>{t(`how.${key}`)}</span></li>
-                  ))}
-                </ul>
-              </figure>
+              <p className={s.shotCopy}>{t("how.screens.overview.body")}</p>
             </div>
-            <div className={s.stage} data-reveal="">
-              <div>
-                <p className={s.stageNum}>02 · {t("how.traceStep")}</p>
-                <h3 className={s.stageTitle}>{t("how.traceTitle")}</h3>
-                <p className={s.stageCopy}>{t("how.traceBody")}</p>
-                <ul className={s.tags}>{(t.raw("how.traceTags") as string[]).map(x => <li key={x}>{x}</li>)}</ul>
+            <Shot id="overview" n={1} name={t("how.screens.overview.name")} alt={t("how.screens.overview.alt")} label={shotLabel} plan={t("how.plan")} />
+          </div>
+          <div className={s.shotPair}>
+            {(["fixes", "sheet"] as const).map((id, i) => (
+              <div key={id} className={s.shot} data-reveal="" style={{ ["--rd" as string]: i }}>
+                <p className={s.shotStep}>{t(`how.screens.${id}.step`)}</p>
+                <h3 className={s.shotTitle}><Sentences text={t(`how.screens.${id}.title`)} /></h3>
+                <p className={s.shotCopy}>{t(`how.screens.${id}.body`)}</p>
+                <Shot id={id} n={i + 2} name={t(`how.screens.${id}.name`)} alt={t(`how.screens.${id}.alt`)} label={shotLabel} plan={t("how.plan")} />
               </div>
-              <figure className={s.frame}>
-                <figcaption className={s.frameHead}><span>{t("how.traceFrame")}</span><span className={s.illus}>{t("how.illustrative")}</span></figcaption>
-                <ul className={s.frameRows}>
-                  {([["rowRoundup", "rowRoundupSub", "namesRival", s.stRival], ["rowThread", "rowThreadSub", "namesRival", s.stRival], ["rowOwn", "rowOwnSub", "ownPage", s.stLime], ["rowPress", "rowPressSub", "notYet", s.stNeutral]] as const).map(([k, sub, st, cls]) => (
-                    <li key={k}><span><strong>{t(`how.${k}`)}</strong><small>{t(`how.${sub}`)}</small></span><span className={`${s.status} ${cls}`}>{t(`how.${st}`)}</span></li>
-                  ))}
-                </ul>
-              </figure>
-            </div>
-            <div className={`${s.fixBand} ${s.sweep}`} data-reveal="">
-              <div>
-                <p className={s.stageNum}>03 · {t("how.fixStep")}</p>
-                <h3 className={s.stageTitle}>{t("how.fixTitle")}</h3>
-                <p className={s.stageCopy}>{t("how.fixBody")}</p>
-                <div className={s.ctaRow}>
-                  <HomeAction href={startTrial("home-how")} placement="home_how" campaignOffer locale={locale} className={s.btnLime}><CampaignSwap k="trialCta" locale={locale}>{tOld("freeCta")}</CampaignSwap><Arrow /></HomeAction>
-                  <Link href={L("/features")} className={s.btnOutline}>{t("how.features")}</Link>
-                </div>
-              </div>
-              <ol className={s.fixSteps}>
-                {(t.raw("how.fixSteps") as { title: string; body: string; tag: string }[]).map((x, i) => (
-                  <li key={x.title} className={s.sweep}><span className={s.fixIdx}>0{i + 1}</span><span><strong>{x.title}</strong><small>{x.body}</small></span><span className={s.fixTag}>{x.tag}</span></li>
-                ))}
-              </ol>
+            ))}
+          </div>
+          <div className={s.everyPlan}>
+            <p className={s.everyPlanLabel}>{t("how.everyPlan")}</p>
+            <ul className={s.everyPlanList}>{(t.raw("how.pages") as string[]).map(x => <li key={x}>{x}</li>)}</ul>
+          </div>
+          <div className={s.shotEnd}>
+            <p>{t("how.promise")}</p>
+            <div className={s.ctaRow}>
+              <HomeAction href={startTrial("home-how")} placement="home_how" campaignOffer locale={locale} className={s.btnLime}><CampaignSwap k="trialCta" locale={locale}>{tOld("freeCta")}</CampaignSwap><Arrow /></HomeAction>
+              <Link href={L("/pricing")} className={s.btnOutline}>{t("pricing.compare")}</Link>
             </div>
           </div>
         </div>
@@ -375,7 +391,7 @@ export async function HomeV3() {
           <div className={s.sectionHead} data-reveal="">
             <div>
               <Index n="05" label={t("pricing.index")} />
-              <h2 id="pricing-title" className={s.sectionTitle}>{t("pricing.title").split(/(?<=\.)\s+/).map((part, i) => <Fragment key={i}>{i ? " " : ""}<span className={s.keep}>{part}</span></Fragment>)}</h2>
+              <h2 id="pricing-title" className={s.sectionTitle}><Sentences text={t("pricing.title")} /></h2>
             </div>
             <p className={s.sectionLead}>{t("pricing.lead")}</p>
           </div>
