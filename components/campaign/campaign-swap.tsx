@@ -1,7 +1,7 @@
 "use client"
 
 import type { ReactNode } from "react"
-import { heroPriceText, swapText, trialGoneEverywhere, withoutTrialSentences, type SwapKey } from "@/lib/campaign"
+import { heroPriceText, oneOffer, swapText, trialGoneEverywhere, withoutTrialSentences, type SwapKey } from "@/lib/campaign"
 import { useCampaign } from "./use-campaign"
 
 /**
@@ -13,7 +13,7 @@ import { useCampaign } from "./use-campaign"
  */
 export function CampaignSwap({ k, alt, locale, className, children }: { k?: SwapKey; alt?: string | null; locale: string; className?: string; children: ReactNode }) {
   const c = useCampaign()
-  if (!c || !c.trialOff) return <>{children}</>
+  if (!c || (!c.trialOff && !oneOffer(c))) return <>{children}</>
   // A server-computed `alt` drops page-wide trial statements: only when no interval keeps the trial.
   if (alt) return <>{trialGoneEverywhere(c) ? alt : children}</>
   const text = k ? swapText(k, c, locale) : null

@@ -27,6 +27,8 @@
  .barCta{min-height:32px;gap:6px;padding:0 9px;font-size:13px}.barCtaLong{display:none}.barCtaShort{display:inline}
  .barX{right:4px;width:30px}
 }
+/* on a phone the bar has no room for three tiles with units: days and hours, each with its letter, so 8 days never reads as 8 hours */
+@media (max-width:767px){.barRow .cdDays .tile small{display:inline;margin-left:1px;font-size:10px}.barRow .cdDays .minPart{display:none}}
 @media (max-width:379px){.barRow{padding-left:10px}.barShort{font-size:13px}.barArrow{display:none}}
 @media (prefers-reduced-motion:reduce){.secTile,.secSep{display:none}}
 
@@ -52,6 +54,23 @@
  .terms{flex-direction:column;gap:6px}
  .stripCd{padding:16px 18px}.stripCd .cd{width:100%}.stripCd .tile{flex:1;min-width:0;font-size:30px;padding:12px 4px 9px}.stripCd .tile small{display:block}
 }
+
+/* one promise, one price (campaign-strip.tsx, oneOffer) */
+@media (max-width:1279px){.barOne .barKick{display:none}}
+@media (max-width:1023px){.barOne .barMsg{display:none}.barOne .barShort{display:block}}
+@media (max-width:430px){.barOne .barShort{font-size:13px;letter-spacing:-.02em}}
+.keepSub,.keepPrices span,.keepWhy{text-wrap:pretty}
+.keepSub{margin:10px 0 0;font-size:16px;line-height:1.5;color:#d4d8d0;max-width:56ch}
+.keepPrices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:22px 0 0;padding:0;list-style:none;border-top:1px solid #2d332d}
+.keepPrices li{padding:16px 18px 4px 0}.keepPrices li+li{padding-left:18px;border-left:1px solid #2d332d}
+.keepPrices b{font-size:22px;line-height:1.1;font-weight:800;letter-spacing:-.02em;color:#f4f6f2;white-space:nowrap}
+.keepPrices li:first-child b{color:#cdff00}
+.keepPrices s{margin-left:8px;font-size:15px;color:#b5bbb0;white-space:nowrap}
+.keepPrices span{display:block;margin-top:8px;font-size:13.5px;line-height:1.45;color:#b5bbb0}
+.keepWhy{margin:18px 0 0;font-size:13px;line-height:1.5;color:#b5bbb0;max-width:72ch}
+.keepEnds{font-size:12.5px;line-height:1.35;font-weight:600}
+@media (max-width:1023px){.keepPrices b{font-size:20px}}
+@media (max-width:767px){.keepPrices{grid-template-columns:1fr}.keepPrices li{padding:14px 0}.keepPrices li+li{padding-left:0;border-left:0;border-top:1px solid #2d332d}.keepPrices b{font-size:24px}.keepWhy{margin-top:8px}}
 
 /* card state */
 .cStrikeRow{min-height:26px;display:flex;flex-wrap:wrap;align-items:center;gap:8px}

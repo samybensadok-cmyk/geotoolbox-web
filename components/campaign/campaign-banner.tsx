@@ -3,7 +3,7 @@
 import { useEffect, useState, useSyncExternalStore } from "react"
 import { usePathname } from "next/navigation"
 import { trackEvent } from "@/lib/analytics"
-import { campaignCopy, cmpLocale, endLabel, fill, getCampaign, refreshCampaign, type Campaign } from "@/lib/campaign"
+import { campaignCopy, cmpLocale, endLabel, fill, getCampaign, keepLead, keepVars, offerCtaLabel, oneOffer, refreshCampaign, type Campaign } from "@/lib/campaign"
 import { useCampaign } from "./use-campaign"
 import { CampaignCountdown } from "./campaign-countdown"
 import css from "./campaign.module.css"
@@ -71,22 +71,24 @@ function Bar({ c, locale, pathname, onClose }: { c: Campaign; locale: string; pa
   const m = c.offers.monthly
   const big = a ? fill(t.barAnnual, { pct: t.pct(a.pct) }) : fill(t.barMonthly, { pct: t.pct(m!.pct), first: t.firstMonths(m!.months) })
   const short = a ? fill(t.barShortAnnual, { pct: t.pct(a.pct) }) : fill(t.barShortMonthly, { pct: t.pct(m!.pct), months: t.months(m!.months) })
-  const more = [a && m ? fill(t.barMoreMonthly, { pct: t.pct(m.pct), months: t.months(m.months) }) : "", c.trialOff ? t.barNoTrial : ""].filter(Boolean)
+  const one = oneOffer(c)
+  const v = one ? keepVars(c, locale) : {}
+  const more = [one ? `${fill(t.keep.barShort, v)}.` : a && m ? fill(t.barMoreMonthly, { pct: t.pct(m.pct), months: t.months(m.months) }) : "", c.trialOff ? t.barNoTrial : ""].filter(Boolean)
   const pricingPath = `${locale === "en" ? "" : `/${locale}`}/pricing#plans`
   const end = fill(t.ends, { end: endLabel(c, locale) })
 
   return (
-    <div role="region" aria-label={t.kicker} className={css.bar} data-campaign={c.slug}>
+    <div role="region" aria-label={t.kicker} className={one ? `${css.bar} ${css.barOne}` : css.bar} data-campaign={c.slug}>
       <div className={css.barRow}>
         <p className={css.barKick}>
           <i className={css.dot} aria-hidden="true" />
-          {t.kicker}
+          {one ? t.kicker.split(" · ")[0] : t.kicker}
         </p>
         <p className={css.barMsg}>
-          <b>{big}</b>
-          {more.length > 0 && <span className={css.barMore}>{`· ${more.join(" · ")}`}</span>}
+          <b>{one ? keepLead(locale) : big}</b>
+          {more.length > 0 && <span className={css.barMore}>{one ? more[0] : `· ${more.join(" · ")}`}</span>}
         </p>
-        <p className={css.barShort}>{short}</p>
+        <p className={css.barShort}>{one ? fill(t.keep.barShort, v) : short}</p>
         <CampaignCountdown c={c} locale={locale} />
         <span className="sr-only">{end}</span>
         <a
@@ -94,7 +96,7 @@ function Bar({ c, locale, pathname, onClose }: { c: Campaign; locale: string; pa
           className={css.barCta}
           onClick={() => trackEvent("promo_banner_click", { promo_variant: c.slug, locale, page_path: pathname })}
         >
-          <span className={css.barCtaLong}>{t.barCta}</span>
+          <span className={css.barCtaLong}>{one ? offerCtaLabel(c, locale) : t.barCta}</span>
           <span className={css.barCtaShort}>{t.barCtaShort}</span>
           <span className={css.barArrow} aria-hidden="true">→</span>
         </a>

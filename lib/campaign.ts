@@ -175,21 +175,24 @@ function previewAllowed(): boolean {
   try {
     const h = window.location.hostname
     if (!(h === "localhost" || h === "127.0.0.1" || h.endsWith(".vercel.app"))) return false
-    return new URLSearchParams(window.location.search).get("cmp-preview") === "1"
+    return new URLSearchParams(window.location.search).has("cmp-preview")
   } catch {
     return false
   }
 }
 
-/** QA preview: a built-in fake run (50% year one / 40% × 3 months, ends in 13 h). Never on geotoolbox.ai. */
+/** QA preview, never on geotoolbox.ai: ?cmp-preview=1 = 50% year one / 40% × 3 months, no trial, 13 h left; ?cmp-preview=trial = 30% / 30%, trial kept, ends Sunday 3 January. */
+let previewKind = "1"
 function previewCampaign(): Campaign {
+  if (previewBase === null) previewKind = new URLSearchParams(window.location.search).get("cmp-preview") ?? "1"
+  const kept = previewKind === "trial"
   if (previewBase === null) previewBase = Date.now()
   return {
     slug: "cmp-preview",
     startsMs: previewBase - 11 * 3600_000,
-    endsMs: previewBase + 13 * 3600_000,
-    trialOff: true,
-    offers: { annual: { pct: 50 }, monthly: { pct: 40, months: 3 } },
+    endsMs: kept ? Date.UTC(2027, 0, 4, 7, 59) : previewBase + 13 * 3600_000,
+    trialOff: !kept,
+    offers: kept ? { annual: { pct: 30 }, monthly: { pct: 30, months: 3 } } : { annual: { pct: 50 }, monthly: { pct: 40, months: 3 } },
     offsetMs: 0,
     preview: true,
   }
@@ -302,6 +305,9 @@ type Copy = {
   dismiss: string
   cdUnits: [string, string, string]
   cdUnitsLong: [string, string, string]
+  /** days, hours, minutes: shown while more than two days are left */
+  cdDays: [string, string, string]
+  cdDaysLong: [string, string, string]
   cdLabel: string
   stripAnnual: { em: string; rest: string }
   stripMonthlyOnly: { em: string; rest: string }
@@ -310,6 +316,8 @@ type Copy = {
   termBilled: string
   termBilledRest: string
   termThen: string
+  /** only while the trial stays */
+  termTrial: string
   pillAnnual: string
   pillMonthly: string
   subAnnualToday: string
@@ -337,6 +345,24 @@ type Copy = {
   compareCell: string
   inlineText: string
   inlineTerms: string
+  /**
+   * One promise, one price (August method, PROMO-BANNER-TEST-PLAN: outcome before discount, a price instead of a
+   * percentage, a reason why, "$0 today"). Used when the free trial stays and both intervals carry the same percentage:
+   * then "30% or 30%" says nothing, and the real difference is how long the price is kept.
+   */
+  keep: {
+    lead: [string, string, string]
+    /** the full sentence with the price (blog, sign-up); the bar has room for barShort only */
+    barMore: string
+    barShort: string
+    sub: string
+    /** big price, its sentence: today, monthly, yearly */
+    prices: [string, string][]
+    why: string
+    pillAnnual: string
+    toggleBadge: string
+    heroMicro: string
+  }
   /** /pricing hero: the "plans from" fragment, matched in the static message and replaced with offer prices */
   heroPrice: { re: RegExp; tpl: string; mOffer: string; mList: string; aOffer: string; aList: string }
 }
@@ -348,7 +374,7 @@ export const CAMPAIGN_COPY: Record<CmpLocale, Copy> = {
     months: (n) => (n === 1 ? "1 month" : `${n} months`),
     firstMonths: (n) => (n === 1 ? "first month" : `first ${n} months`),
     pct: pctEn,
-    kicker: "Missed Black Friday? · new accounts",
+    kicker: "New Year offer · new accounts",
     ends: "ends {end}",
     barAnnual: "{pct} off your first year",
     barMonthly: "{pct} off your {first}",
@@ -361,6 +387,8 @@ export const CAMPAIGN_COPY: Record<CmpLocale, Copy> = {
     dismiss: "Dismiss offer",
     cdUnits: ["H", "M", "S"],
     cdUnitsLong: ["HRS", "MIN", "SEC"],
+    cdDays: ["D", "H", "M"],
+    cdDaysLong: ["DAYS", "HRS", "MIN"],
     cdLabel: "Offer ends in",
     stripAnnual: { em: "{pct} off", rest: " your first year on annual plans." },
     stripMonthlyOnly: { em: "{pct} off", rest: " your {first} on monthly plans." },
@@ -369,6 +397,7 @@ export const CAMPAIGN_COPY: Record<CmpLocale, Copy> = {
     termBilled: "Billed today",
     termBilledRest: " · no free trial during this offer",
     termThen: "Then list price · cancel any time",
+    termTrial: "7-day free trial included",
     pillAnnual: "−{pct} · year one",
     pillMonthly: "−{pct} · {months}",
     subAnnualToday: "billed today: {total} for year one",
@@ -381,10 +410,10 @@ export const CAMPAIGN_COPY: Record<CmpLocale, Copy> = {
     cardNote: "Billed today · no free trial during this offer",
     toggleBadge: "−{pct}",
     navGet: "Get {pct} off",
-    heroMicro: "Missed Black Friday? It’s not too late: {lead} · billed today · no free trial",
+    heroMicro: "New Year offer: {lead} · billed today · no free trial",
     diyItem: "{lead} · billed today, no free trial",
-    closeBody: "Get your free AI visibility score with no card, take {lead} while this offer lasts, or book a call.",
-    finalH2: "Missed Black Friday? {lead}",
+    closeBody: "See which AI answers name you, free and with no card, take {lead} while this offer lasts, or book a call.",
+    finalH2: "New Year offer: {lead}",
     finalBody: "One credit pool across every tool. New accounts only: billed today, no free trial during this offer, cancel any time.",
     faq0q: "Is there a free trial during this offer?",
     faq0a: "No. During this offer new accounts pay today at the discounted price: {terms}, then list price. You can cancel any time. Outside the offer, Starter, Plus, Pro and Growth start with a 7-day free trial.",
@@ -393,8 +422,23 @@ export const CAMPAIGN_COPY: Record<CmpLocale, Copy> = {
     termsMonthly: "{pct} off the {first} on monthly plans",
     termsJoin: " and ",
     compareCell: "Not during offer",
-    inlineText: "Missed Black Friday? It’s not too late. New accounts: {lead}{terms}. Track your brand across up to 8 AI engines.",
+    inlineText: "New Year offer for new accounts: {lead}{terms}. Track your brand across up to 8 AI engines.",
     inlineTerms: " · billed today · no free trial",
+    keep: {
+      lead: ["Make 2027 the year AI ", "recommends you", "."],
+      barMore: "7 days free, then {plan} is {now}/mo for {months} (instead of {list}).",
+      barShort: "7 days free, then {pct} off",
+      sub: "See who AI names instead of you, get the pages to fix, and check every week if it worked.",
+      prices: [
+        ["{zero} today", "7 days free. Cancel before they end and you pay nothing."],
+        ["{now}/mo", "{plan}, for {months}. {pct} off every plan."],
+        ["{yNow}/yr", "{plan}, paid yearly: you keep {pct} off for 12 months and save {save}."],
+      ],
+      why: "Why the discount? January is when teams pick their tools for the year. We want to be on that list. New accounts only.",
+      pillAnnual: "−{pct} · 12 months",
+      toggleBadge: "−{pct} · 12 mo",
+      heroMicro: "{zero} today · 7 days free · then {pct} off",
+    },
     heroPrice: {
       re: /Plans from \$[\d.,]+\/month, or \$[\d.,]+\/month billed yearly\./,
       tpl: "Plans from {mPart}, or {aPart} billed yearly.",
@@ -408,7 +452,7 @@ export const CAMPAIGN_COPY: Record<CmpLocale, Copy> = {
     months: (n) => `${n} mois`,
     firstMonths: (n) => (n === 1 ? "premier mois" : `${n} premiers mois`),
     pct: (n) => `−${n} %`,
-    kicker: "Raté le Black Friday ? · nouveaux comptes",
+    kicker: "Offre du Nouvel An · nouveaux comptes",
     ends: "fin {end}",
     barAnnual: "{pct} sur votre 1re année",
     barMonthly: "{pct} sur vos {first}",
@@ -421,6 +465,8 @@ export const CAMPAIGN_COPY: Record<CmpLocale, Copy> = {
     dismiss: "Fermer l’offre",
     cdUnits: ["H", "M", "S"],
     cdUnitsLong: ["H", "MIN", "S"],
+    cdDays: ["J", "H", "M"],
+    cdDaysLong: ["JOURS", "H", "MIN"],
     cdLabel: "Fin de l’offre dans",
     stripAnnual: { em: "{pct}", rest: " sur votre première année en annuel." },
     stripMonthlyOnly: { em: "{pct}", rest: " sur vos {first} en mensuel." },
@@ -429,6 +475,7 @@ export const CAMPAIGN_COPY: Record<CmpLocale, Copy> = {
     termBilled: "Facturé aujourd’hui",
     termBilledRest: " · pas d’essai gratuit pendant l’offre",
     termThen: "Puis prix catalogue · résiliable à tout moment",
+    termTrial: "Essai gratuit de 7 jours inclus",
     pillAnnual: "{pct} · 1re année",
     pillMonthly: "{pct} · {months}",
     subAnnualToday: "facturé aujourd’hui : {total} la 1re année",
@@ -441,10 +488,10 @@ export const CAMPAIGN_COPY: Record<CmpLocale, Copy> = {
     cardNote: "Facturé aujourd’hui · pas d’essai gratuit pendant l’offre",
     toggleBadge: "{pct}",
     navGet: "Profiter de {pct}",
-    heroMicro: "Raté le Black Friday ? Il n’est pas trop tard : {lead} · facturé aujourd’hui · sans essai gratuit",
+    heroMicro: "Offre du Nouvel An : {lead} · facturé aujourd’hui · sans essai gratuit",
     diyItem: "{lead} · facturé aujourd’hui, sans essai gratuit",
-    closeBody: "Obtenez votre score de visibilité IA gratuit sans carte, profitez de {lead} tant que l’offre dure, ou réservez un appel.",
-    finalH2: "Raté le Black Friday ? {lead}",
+    closeBody: "Voyez quelles réponses des IA vous citent, gratuitement et sans carte, profitez de {lead} tant que l’offre dure, ou réservez un appel.",
+    finalH2: "Offre du Nouvel An : {lead}",
     finalBody: "Un seul pool de crédits pour tous les outils. Nouveaux comptes uniquement : facturé aujourd’hui, pas d’essai gratuit pendant l’offre, résiliable à tout moment.",
     faq0q: "Y a-t-il un essai gratuit pendant l’offre ?",
     faq0a: "Non. Pendant l’offre, les nouveaux comptes paient aujourd’hui le prix réduit : {terms}, puis le prix catalogue. Vous pouvez résilier à tout moment. En dehors de l’offre, Starter, Plus, Pro et Growth commencent par 7 jours d’essai gratuit.",
@@ -453,8 +500,23 @@ export const CAMPAIGN_COPY: Record<CmpLocale, Copy> = {
     termsMonthly: "{pct} sur les {first} en mensuel",
     termsJoin: " et ",
     compareCell: "Pas pendant l’offre",
-    inlineText: "Raté le Black Friday ? Il n’est pas trop tard. Nouveaux comptes : {lead}{terms}. Suivez votre marque sur jusqu’à 8 moteurs d’IA.",
+    inlineText: "Offre du Nouvel An pour les nouveaux comptes : {lead}{terms}. Suivez votre marque sur jusqu’à 8 moteurs d’IA.",
     inlineTerms: " · facturé aujourd’hui · sans essai gratuit",
+    keep: {
+      lead: ["Faites de 2027 l’année où l’IA ", "vous recommande", "."],
+      barMore: "7 jours gratuits, puis {plan} à {now}/mois pendant {months} (au lieu de {list}).",
+      barShort: "7 jours gratuits, puis {pct}",
+      sub: "Voyez qui l’IA cite à votre place, corrigez les bonnes pages et vérifiez chaque semaine si ça marche.",
+      prices: [
+        ["{zero} aujourd’hui", "7 jours gratuits. Annulez avant la fin et vous ne payez rien."],
+        ["{now}/mois", "{plan}, pendant {months}. {pct} sur toutes les formules."],
+        ["{yNow}/an", "{plan}, payé à l’année : vous gardez la remise ({pct}) pendant 12 mois et économisez {save}."],
+      ],
+      why: "Pourquoi cette remise ? En janvier, les équipes choisissent leurs outils pour l’année. Nous voulons être sur la liste. Nouveaux comptes uniquement.",
+      pillAnnual: "{pct} · 12 mois",
+      toggleBadge: "{pct} · 12 mois",
+      heroMicro: "{zero} aujourd’hui · 7 jours gratuits · puis {pct}",
+    },
     heroPrice: {
       re: /à partir de [\d\s.,]+€\/mois \([\d\s.,]+€\/mois en facturation annuelle\)/,
       tpl: "à partir de {mPart} ({aPart} en facturation annuelle)",
@@ -468,7 +530,7 @@ export const CAMPAIGN_COPY: Record<CmpLocale, Copy> = {
     months: (n) => (n === 1 ? "1 mes" : `${n} meses`),
     firstMonths: (n) => (n === 1 ? "primer mes" : `primeros ${n} meses`),
     pct: (n) => `−${n} %`,
-    kicker: "¿Te perdiste el Black Friday? · cuentas nuevas",
+    kicker: "Oferta de Año Nuevo · cuentas nuevas",
     ends: "termina {end}",
     barAnnual: "{pct} en tu primer año",
     barMonthly: "{pct} en tus {first}",
@@ -481,6 +543,8 @@ export const CAMPAIGN_COPY: Record<CmpLocale, Copy> = {
     dismiss: "Cerrar oferta",
     cdUnits: ["H", "M", "S"],
     cdUnitsLong: ["H", "MIN", "S"],
+    cdDays: ["D", "H", "M"],
+    cdDaysLong: ["DÍAS", "H", "MIN"],
     cdLabel: "La oferta termina en",
     stripAnnual: { em: "{pct}", rest: " en tu primer año con los planes anuales." },
     stripMonthlyOnly: { em: "{pct}", rest: " en tus {first} con los planes mensuales." },
@@ -489,6 +553,7 @@ export const CAMPAIGN_COPY: Record<CmpLocale, Copy> = {
     termBilled: "Se cobra hoy",
     termBilledRest: " · sin prueba gratis durante la oferta",
     termThen: "Después, precio de lista · cancela cuando quieras",
+    termTrial: "7 días de prueba gratis incluidos",
     pillAnnual: "{pct} · primer año",
     pillMonthly: "{pct} · {months}",
     subAnnualToday: "se cobra hoy: {total} el primer año",
@@ -501,10 +566,10 @@ export const CAMPAIGN_COPY: Record<CmpLocale, Copy> = {
     cardNote: "Se cobra hoy · sin prueba gratis durante la oferta",
     toggleBadge: "{pct}",
     navGet: "Consigue {pct}",
-    heroMicro: "¿Te perdiste el Black Friday? Aún estás a tiempo: {lead} · se cobra hoy · sin prueba gratis",
+    heroMicro: "Oferta de Año Nuevo: {lead} · se cobra hoy · sin prueba gratis",
     diyItem: "{lead} · se cobra hoy, sin prueba gratis",
-    closeBody: "Consigue tu puntuación de visibilidad en IA gratis y sin tarjeta, aprovecha la oferta de {lead} mientras dure o reserva una llamada.",
-    finalH2: "¿Te perdiste el Black Friday? {lead}",
+    closeBody: "Comprueba gratis y sin tarjeta qué respuestas de la IA te nombran, aprovecha la oferta de {lead} mientras dure o reserva una llamada.",
+    finalH2: "Oferta de Año Nuevo: {lead}",
     finalBody: "Una sola bolsa de créditos para todas las herramientas. Solo cuentas nuevas: se cobra hoy, sin prueba gratis durante la oferta, cancela cuando quieras.",
     faq0q: "¿Hay prueba gratis durante la oferta?",
     faq0a: "No. Durante la oferta, las cuentas nuevas pagan hoy el precio rebajado: {terms}, y después el precio de lista. Puedes cancelar cuando quieras. Fuera de la oferta, Starter, Plus, Pro y Growth empiezan con una prueba gratis de 7 días.",
@@ -513,8 +578,23 @@ export const CAMPAIGN_COPY: Record<CmpLocale, Copy> = {
     termsMonthly: "{pct} en los {first} con los planes mensuales",
     termsJoin: " y ",
     compareCell: "No durante la oferta",
-    inlineText: "¿Te perdiste el Black Friday? Aún estás a tiempo. Cuentas nuevas: {lead}{terms}. Sigue tu marca en hasta 8 motores de IA.",
+    inlineText: "Oferta de Año Nuevo para cuentas nuevas: {lead}{terms}. Sigue tu marca en hasta 8 motores de IA.",
     inlineTerms: " · se cobra hoy · sin prueba gratis",
+    keep: {
+      lead: ["Haz de 2027 el año en que la IA ", "te recomiende", "."],
+      barMore: "7 días gratis y luego {plan} por {now}/mes durante {months} (en vez de {list}).",
+      barShort: "7 días gratis, luego {pct}",
+      sub: "Descubre a quién nombra la IA en tu lugar, corrige las páginas que importan y comprueba cada semana si funciona.",
+      prices: [
+        ["{zero} hoy", "7 días gratis. Cancela antes de que acaben y no pagas nada."],
+        ["{now}/mes", "{plan}, durante {months}. {pct} en todos los planes."],
+        ["{yNow}/año", "{plan}, con pago anual: mantienes el descuento ({pct}) durante 12 meses y ahorras {save}."],
+      ],
+      why: "¿Por qué este descuento? En enero los equipos eligen sus herramientas para el año. Queremos estar en esa lista. Solo cuentas nuevas.",
+      pillAnnual: "{pct} · 12 meses",
+      toggleBadge: "{pct} · 12 meses",
+      heroMicro: "Hoy {zero} · 7 días gratis · luego {pct}",
+    },
     heroPrice: {
       re: /desde \$[\d.,]+\/mes \(\$[\d.,]+\/mes con facturación anual\)/,
       tpl: "desde {mPart} ({aPart} con facturación anual)",
@@ -528,7 +608,7 @@ export const CAMPAIGN_COPY: Record<CmpLocale, Copy> = {
     months: (n) => (n === 1 ? "1 Monat" : `${n} Monate`),
     firstMonths: (n) => (n === 1 ? "ersten Monat" : `ersten ${n} Monate`),
     pct: (n) => `−${n} %`,
-    kicker: "Black Friday verpasst? · neue Konten",
+    kicker: "Neujahrsangebot · neue Konten",
     ends: "endet {end}",
     barAnnual: "{pct} auf dein erstes Jahr",
     barMonthly: "{pct} auf deine {first}",
@@ -541,6 +621,8 @@ export const CAMPAIGN_COPY: Record<CmpLocale, Copy> = {
     dismiss: "Angebot schließen",
     cdUnits: ["H", "M", "S"],
     cdUnitsLong: ["STD", "MIN", "SEK"],
+    cdDays: ["T", "H", "M"],
+    cdDaysLong: ["TAGE", "STD", "MIN"],
     cdLabel: "Angebot endet in",
     stripAnnual: { em: "{pct}", rest: " auf dein erstes Jahr bei jährlicher Zahlung." },
     stripMonthlyOnly: { em: "{pct}", rest: " auf deine {first} bei monatlicher Zahlung." },
@@ -549,6 +631,7 @@ export const CAMPAIGN_COPY: Record<CmpLocale, Copy> = {
     termBilled: "Heute fällig",
     termBilledRest: " · keine kostenlose Testphase während des Angebots",
     termThen: "Danach Listenpreis · jederzeit kündbar",
+    termTrial: "7 Tage kostenlos testen inklusive",
     pillAnnual: "{pct} · 1. Jahr",
     pillMonthly: "{pct} · {months}",
     subAnnualToday: "heute fällig: {total} für das 1. Jahr",
@@ -561,10 +644,10 @@ export const CAMPAIGN_COPY: Record<CmpLocale, Copy> = {
     cardNote: "Heute fällig · keine kostenlose Testphase während des Angebots",
     toggleBadge: "{pct}",
     navGet: "{pct} sichern",
-    heroMicro: "Black Friday verpasst? Noch ist es nicht zu spät: {lead} · heute fällig · keine Testphase",
+    heroMicro: "Neujahrsangebot: {lead} · heute fällig · keine Testphase",
     diyItem: "{lead} · heute fällig, keine Testphase",
-    closeBody: "Hol dir deinen kostenlosen KI-Sichtbarkeits-Score ohne Karte, sichere dir {lead}, solange das Angebot läuft, oder buche ein Gespräch.",
-    finalH2: "Black Friday verpasst? {lead}",
+    closeBody: "Prüfe kostenlos und ohne Karte, welche KI-Antworten dich nennen, sichere dir {lead}, solange das Angebot läuft, oder buche ein Gespräch.",
+    finalH2: "Neujahrsangebot: {lead}",
     finalBody: "Ein Credit-Pool für alle Tools. Nur für neue Konten: heute fällig, keine kostenlose Testphase während des Angebots, jederzeit kündbar.",
     faq0q: "Gibt es während des Angebots eine kostenlose Testphase?",
     faq0a: "Nein. Während des Angebots zahlen neue Konten heute den reduzierten Preis: {terms}, danach den Listenpreis. Du kannst jederzeit kündigen. Außerhalb des Angebots starten Starter, Plus, Pro und Growth mit einer 7-tägigen kostenlosen Testphase.",
@@ -573,8 +656,23 @@ export const CAMPAIGN_COPY: Record<CmpLocale, Copy> = {
     termsMonthly: "{pct} auf die {first} bei monatlicher Zahlung",
     termsJoin: " und ",
     compareCell: "Nicht im Angebot",
-    inlineText: "Black Friday verpasst? Noch ist es nicht zu spät. Neue Konten: {lead}{terms}. Verfolge deine Marke auf bis zu 8 KI-Engines.",
+    inlineText: "Neujahrsangebot für neue Konten: {lead}{terms}. Verfolge deine Marke auf bis zu 8 KI-Engines.",
     inlineTerms: " · heute fällig · ohne Testphase",
+    keep: {
+      lead: ["Mach 2027 zum Jahr, in dem die KI ", "dich empfiehlt", "."],
+      barMore: "7 Tage gratis, dann {plan} {months} lang für {now} im Monat (statt {list}).",
+      barShort: "7 Tage gratis, dann {pct}",
+      sub: "Sieh dir an, wen die KI an deiner Stelle nennt, verbessere die richtigen Seiten und prüfe jede Woche, ob es wirkt.",
+      prices: [
+        ["Heute {zero}", "7 Tage gratis. Wenn du vorher kündigst, zahlst du nichts."],
+        ["{now}/Monat", "{plan}, {months} lang. {pct} auf alle Tarife."],
+        ["{yNow}/Jahr", "{plan}, jährlich bezahlt: Du behältst den Rabatt ({pct}) für 12 Monate und sparst {save}."],
+      ],
+      why: "Warum der Rabatt? Im Januar wählen Teams ihre Tools für das Jahr aus. Wir wollen auf dieser Liste stehen. Nur für neue Konten.",
+      pillAnnual: "{pct} · 12 Monate",
+      toggleBadge: "{pct} · 12 Mon.",
+      heroMicro: "Heute {zero} · 7 Tage gratis · danach {pct}",
+    },
     heroPrice: {
       re: /ab [\d.,]+\s€\/Monat \([\d.,]+\s€\/Monat bei Jahreszahlung\)/,
       tpl: "ab {mPart} ({aPart} bei Jahreszahlung)",
@@ -598,6 +696,29 @@ export function endLabel(c: Campaign, locale: string): string {
   }
 }
 
+/** Same percentage on both intervals and the free trial stays: the message is one promise and one price. */
+export const oneOffer = (c: Campaign): boolean => !c.trialOff && !!c.offers.annual && !!c.offers.monthly && c.offers.annual.pct === c.offers.monthly.pct
+
+/** Values for the `keep` texts: the entry plan's prices, to the cent, in the visitor's currency. */
+export function keepVars(c: Campaign, locale: string): Record<string, string> {
+  const t = campaignCopy(locale)
+  const p = PLANS.filter((x) => x.priceMonthly !== null && x.priceMonthly > 0 && x.priceYearly).sort((a, b) => a.priceMonthly! - b.priceMonthly!)[0]
+  const pct = c.offers.monthly!.pct
+  const yNow = annualYearOne(p.priceYearly!, pct)
+  return {
+    plan: p.name,
+    pct: t.pct(pct),
+    months: t.months(c.offers.monthly!.months),
+    zero: cmpMoney(0, locale),
+    now: cmpMoney(monthlyDiscounted(p.priceMonthly!, pct), locale),
+    list: cmpMoney(p.priceMonthly!, locale),
+    yNow: cmpMoney(yNow, locale),
+    yList: cmpMoney(p.priceYearly!, locale),
+    save: cmpMoney(Math.round((p.priceYearly! - yNow) * 100) / 100, locale),
+  }
+}
+export const keepLead = (locale: string): string => campaignCopy(locale).keep.lead.join("")
+
 /** The largest discount on offer (what "Up to X% off" quotes). */
 export const maxPct = (c: Campaign): number => Math.max(c.offers.annual?.pct ?? 0, c.offers.monthly?.pct ?? 0)
 
@@ -609,13 +730,17 @@ export function leadText(c: Campaign, locale: string): string {
   return fill(t.barMonthly, { pct: t.pct(m.pct), first: t.firstMonths(m.months) })
 }
 
-/** The offer the bare CTAs open on: annual when the run has one, else monthly (operator 2026-12-05). */
-export const landingInterval = (c: Campaign): "annual" | "monthly" => (c.offers.annual ? "annual" : "monthly")
+/**
+ * The offer the bare CTAs open on: annual when the run has one, else monthly (operator 2026-12-05). When the free
+ * trial stays, monthly first: a whole year charged at the end of a trial is a surprise.
+ */
+export const landingInterval = (c: Campaign): "annual" | "monthly" =>
+  c.offers.annual && !(c.offers.monthly && !c.trialOff) ? "annual" : "monthly"
 
 /** Header / home / blog / final CTA label: "Get 50% off" for the interval those links open on. */
 export function offerCtaLabel(c: Campaign, locale: string): string {
   const t = campaignCopy(locale)
-  const pct = c.offers.annual ? c.offers.annual.pct : c.offers.monthly!.pct
+  const pct = landingInterval(c) === "annual" ? c.offers.annual!.pct : c.offers.monthly!.pct
   return fill(t.navGet, { pct: t.pct(pct) })
 }
 
@@ -681,6 +806,10 @@ const PAGE_WIDE: ReadonlySet<SwapKey> = new Set<SwapKey>(["faq0q", "faq0a", "faq
 
 export function swapText(k: SwapKey, c: Campaign, locale: string): string | null {
   const t = campaignCopy(locale)
+  if (oneOffer(c)) {
+    if (k === "heroMicro") return fill(t.keep.heroMicro, keepVars(c, locale))
+    return k === "finalH2" ? keepLead(locale) : null
+  }
   const lead = leadText(c, locale)
   if (!(PAGE_WIDE.has(k) ? trialGoneEverywhere(c) : trialGoneOnLanding(c))) return null
   switch (k) {
@@ -712,7 +841,9 @@ export function blogOffer(c: Campaign | null, locale: string): { text: string; b
   if (!c) return null
   const t = campaignCopy(locale)
   return {
-    text: fill(t.inlineText, { lead: leadText(c, locale), terms: c.trialOff ? t.inlineTerms : "" }),
+    text: oneOffer(c)
+      ? `${keepLead(locale)} ${fill(t.keep.barMore, keepVars(c, locale))}`
+      : fill(t.inlineText, { lead: c.trialOff ? leadText(c, locale) : termsSentence(c, locale), terms: c.trialOff ? t.inlineTerms : "" }),
     button: offerCtaLabel(c, locale),
   }
 }

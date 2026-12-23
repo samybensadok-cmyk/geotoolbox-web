@@ -22,7 +22,7 @@ import {
 import { useCountdown } from "@/components/promo/use-countdown"
 import { currencyParam } from "@/lib/i18n/currency"
 import { useCampaign } from "@/components/campaign/use-campaign"
-import { annualYearOne, campaignCopy, fill as cmpFill, monthlyDiscounted, perMonthOf, type Campaign } from "@/lib/campaign"
+import { annualYearOne, campaignCopy, fill as cmpFill, landingInterval, monthlyDiscounted, oneOffer, perMonthOf, type Campaign } from "@/lib/campaign"
 import cmpCss from "@/components/campaign/campaign.module.css"
 import k from "@/components/brand/dark-kit.module.css"
 import st from "./pricing-experience.module.css"
@@ -200,7 +200,7 @@ function priceDisplay(plan: Plan, annual: boolean, copy: PricingCardsCopy, local
         sub: null,
         save: null,
         cmp: {
-          pill: cmpFill(t.pillAnnual, { pct }),
+          pill: cmpFill(oneOffer(cmp) ? t.keep.pillAnnual : t.pillAnnual, { pct }),
           l1: splitAround(cmp.trialOff ? t.subAnnualToday : t.subAnnual, "total", total, {}),
           l2: cmpFill(t.subAnnualThen, { full: money(plan.priceYearly) }),
           amount: total,
@@ -264,10 +264,10 @@ function priceDisplay(plan: Plan, annual: boolean, copy: PricingCardsCopy, local
 export function PricingCards({ copy, locale, creditsLabel = "Monthly credits" }: { copy: PricingCardsCopy; locale: string; creditsLabel?: string }) {
   // Monthly first (operator call 2026-07-31): lead with the real monthly price,
   // let the annual toggle reveal the discount via the strikethrough anchor.
-  // Flash campaign: until the visitor picks an interval, a run with an annual offer opens on annual.
+  // Flash campaign: until the visitor picks an interval, the cards open where its buttons lead (annual, or monthly while the free trial stays).
   const cmp = useCampaign()
   const [annualChoice, setAnnual] = useState<boolean | null>(null)
-  const annual = annualChoice ?? !!cmp?.offers.annual
+  const annual = annualChoice ?? (!!cmp && landingInterval(cmp) === "annual")
   // Defaults to "brand" because Starter is the advertised entry point.
   const [segment, setSegment] = useState<PlanSegment>("brand")
   // Both audience grids are rendered server-side; the inactive one is only `hidden`.
@@ -416,7 +416,7 @@ export function PricingCards({ copy, locale, creditsLabel = "Monthly credits" }:
               {isAnnual && (
                 cmp?.offers.annual ? (
                   <span className={cmpCss.cToggle}>
-                    {cmpFill(campaignCopy(locale).toggleBadge, { pct: campaignCopy(locale).pct(cmp.offers.annual.pct) })}
+                    {cmpFill(oneOffer(cmp) ? campaignCopy(locale).keep.toggleBadge : campaignCopy(locale).toggleBadge, { pct: campaignCopy(locale).pct(cmp.offers.annual.pct) })}
                   </span>
                 ) : (
                   <span className={st.saveBadge}>

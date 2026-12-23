@@ -31,15 +31,14 @@ const LIVE = false
 const DISMISS_KEY = `scanBannerDismissed:${CAMPAIGN}`
 
 type Loc = "en" | "fr" | "es" | "de"
-// Copy promises only what the FREE result shows (SG_FIRSTRUN_GATE_V1): a visibility score and how
-// many AI engines mention you. No "no card" line (operator, 2026-09-22) — the result's next step is a
+// Copy promises only what the FREE result shows (since 2026-12-23): which AI answers name you. No "no card" line (operator, 2026-09-22) — the result's next step is a
 // card-on-file trial, so the banner makes no claim about cards either way. WHICH engines, and who they name instead, are behind the card — so
 // no "does ChatGPT recommend you?" (that answer is gated) and no "full report".
 const COPY: Record<Loc, { lead: string; body: string; cta: string; dismiss: string }> = {
-  en: { lead: "Is AI recommending you?", body: "Get your free AI visibility score — see how many AI engines mention your site.", cta: "Get my free score", dismiss: "Dismiss" },
-  fr: { lead: "Les IA vous recommandent-elles ?", body: "Obtenez gratuitement votre score de visibilité dans les IA : combien de moteurs d’IA citent votre site.", cta: "Obtenir mon score", dismiss: "Fermer" },
-  es: { lead: "¿Te recomienda la IA?", body: "Consigue gratis tu puntuación de visibilidad en buscadores de IA: cuántos motores de IA mencionan tu sitio.", cta: "Ver mi puntuación", dismiss: "Cerrar" },
-  de: { lead: "Empfiehlt KI Sie weiter?", body: "Holen Sie sich Ihren kostenlosen KI-Sichtbarkeits-Score: wie viele KI-Suchmaschinen Ihre Website nennen.", cta: "Score abrufen", dismiss: "Schließen" },
+  en: { lead: "Is AI recommending you?", body: "Run a free scan and see which AI answers name your business.", cta: "Run my free scan", dismiss: "Dismiss" },
+  fr: { lead: "Les IA vous recommandent-elles ?", body: "Lancez un scan gratuit et voyez quelles réponses des IA citent votre entreprise.", cta: "Lancer mon scan", dismiss: "Fermer" },
+  es: { lead: "¿Te recomienda la IA?", body: "Haz un escaneo gratis y comprueba qué respuestas de la IA nombran a tu empresa.", cta: "Hacer mi escaneo", dismiss: "Cerrar" },
+  de: { lead: "Empfiehlt KI Sie weiter?", body: "Starten Sie einen kostenlosen Scan und sehen Sie, welche KI-Antworten Ihr Unternehmen nennen.", cta: "Scan starten", dismiss: "Schließen" },
 }
 
 // Dismissal lives in localStorage. Read through useSyncExternalStore so the server render and the
