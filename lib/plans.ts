@@ -308,6 +308,7 @@ export const COMPARE_GROUPS: CompareGroup[] = [
       // 2026-12-23: Sources and Fixes are pages of every paid plan now (was Plus and up).
       { label: "Sources", values: [N, Y, Y, Y, Y, Y] },
       { label: "Community (Reddit & forum citations)", values: [N, N, Y, Y, Y, Y] },
+      { label: "Ask GeoToolBox (AI analyst chat)", values: [N, N, "10/mo", "50/mo", "100/mo", "300/mo"] },
       { label: "PR Coverage Tracker", values: [N, N, N, N, N, Y] },
     ],
   },
