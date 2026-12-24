@@ -63,7 +63,7 @@ export default async function PrivacyPageFr({ params }: { params: Promise<{ loca
   return (
     <LegalFrame><div className="mx-auto max-w-3xl px-6 py-16 sm:py-24">
       <h1 className="text-3xl font-bold tracking-tight text-gray-900">Politique de confidentialité</h1>
-      <p className="mt-2 text-sm text-gray-600">Dernière mise à jour : 9 décembre 2026</p>
+      <p className="mt-2 text-sm text-gray-600">Dernière mise à jour : 24 décembre 2026</p>
       <p className="mt-2 text-xs text-gray-500">
         Cette traduction est fournie à titre de commodité. En cas de divergence, la{" "}
         <a href="/privacy" className="underline">version anglaise</a> prévaut.
@@ -161,7 +161,7 @@ export default async function PrivacyPageFr({ params }: { params: Promise<{ loca
             <li>Sentry : supervision des erreurs (aucune donnée personnelle transmise)</li>
           </ul>
           <p className="mt-3">
-            <strong>Prompts de l&rsquo;AI Visibility Tracker.</strong> Pour obtenir les réponses que mesure le Tracker, le texte de vos prompts suivis (y compris ceux ajoutés avec &laquo;&nbsp;+ Track&nbsp;&raquo;) est envoyé à chaque exécution du Tracker à des moteurs de réponse IA, directement ou via des fournisseurs de données qui les interrogent pour notre compte. Les moteurs sont OpenAI, Google (Gemini, AI Overviews et AI Mode), Microsoft (Copilot) et Perplexity, ainsi que, lorsque les moteurs Claude, Grok ou DeepSeek sont utilisés, Anthropic, xAI et DeepSeek ; les fournisseurs de données sont DataForSEO, SerpApi, Apify, querying.ai et OpenRouter. Les moteurs de réponse IA reçoivent le prompt sous forme de question et y répondent selon leurs propres conditions.
+            <strong>Prompts de l&rsquo;AI Visibility Tracker.</strong> Pour obtenir les réponses que mesure le Tracker, le texte de vos prompts suivis (y compris ceux ajoutés avec &laquo;&nbsp;+ Track&nbsp;&raquo;) est envoyé à chaque exécution du Tracker à des moteurs de réponse IA, directement ou via des fournisseurs de données qui les interrogent pour notre compte. Les moteurs sont OpenAI, Google (Gemini, AI Overviews et AI Mode), Microsoft (Copilot) et Perplexity, ainsi que, lorsque les moteurs Claude, Grok ou DeepSeek sont utilisés, Anthropic, xAI et DeepSeek ; les fournisseurs de données sont DataForSEO, SerpApi, Apify, querying.ai, Anakin et OpenRouter. Les moteurs de réponse IA reçoivent le prompt sous forme de question et y répondent selon leurs propres conditions.
           </p>
         </section>
 

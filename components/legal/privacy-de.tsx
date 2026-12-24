@@ -5,7 +5,7 @@ export function PrivacyDe() {
   return (
     <div className="mx-auto max-w-3xl px-6 py-16 sm:py-24">
       <h1 className="text-3xl font-bold tracking-tight text-gray-900">Datenschutzerklärung</h1>
-      <p className="mt-2 text-sm text-gray-600">Zuletzt aktualisiert: 9. Dezember 2026</p>
+      <p className="mt-2 text-sm text-gray-600">Zuletzt aktualisiert: 24. Dezember 2026</p>
       <p className="mt-2 text-xs text-gray-500">
         Diese Übersetzung dient ausschließlich der Information. Bei Abweichungen ist die{" "}
         <a href="/privacy" className="underline">englische Fassung</a> maßgeblich.
@@ -105,7 +105,7 @@ export function PrivacyDe() {
             <li>Sentry: Fehlerüberwachung (es werden keine personenbezogenen Daten übermittelt)</li>
           </ul>
           <p className="mt-3">
-            <strong>Prompts des AI Visibility Trackers.</strong> Um die Antworten zu erhalten, die der Tracker misst, wird der Text Ihrer verfolgten Prompts (auch der mit &bdquo;+ Track&ldquo; hinzugefügten) bei jedem Tracker-Lauf an KI-Engines gesendet, direkt oder über Datenanbieter, die sie für uns abfragen. Die Engines sind OpenAI, Google (Gemini, AI Overviews und AI Mode), Microsoft (Copilot) und Perplexity sowie, wenn die Engines Claude, Grok oder DeepSeek genutzt werden, Anthropic, xAI und DeepSeek; die Datenanbieter sind DataForSEO, SerpApi, Apify, querying.ai und OpenRouter. Die KI-Engines erhalten den Prompt als Frage und beantworten ihn nach ihren eigenen Bedingungen.
+            <strong>Prompts des AI Visibility Trackers.</strong> Um die Antworten zu erhalten, die der Tracker misst, wird der Text Ihrer verfolgten Prompts (auch der mit &bdquo;+ Track&ldquo; hinzugefügten) bei jedem Tracker-Lauf an KI-Engines gesendet, direkt oder über Datenanbieter, die sie für uns abfragen. Die Engines sind OpenAI, Google (Gemini, AI Overviews und AI Mode), Microsoft (Copilot) und Perplexity sowie, wenn die Engines Claude, Grok oder DeepSeek genutzt werden, Anthropic, xAI und DeepSeek; die Datenanbieter sind DataForSEO, SerpApi, Apify, querying.ai, Anakin und OpenRouter. Die KI-Engines erhalten den Prompt als Frage und beantworten ihn nach ihren eigenen Bedingungen.
           </p>
         </section>
 

@@ -4,7 +4,7 @@ export function PrivacyEs() {
   return (
     <div className="mx-auto max-w-3xl px-6 py-16 sm:py-24">
       <h1 className="text-3xl font-bold tracking-tight text-gray-900">Política de privacidad</h1>
-      <p className="mt-2 text-sm text-gray-600">Última actualización: 9 de diciembre de 2026</p>
+      <p className="mt-2 text-sm text-gray-600">Última actualización: 24 de diciembre de 2026</p>
       <p className="mt-2 text-xs text-gray-500">
         Esta traducción se facilita únicamente a título informativo. En caso de divergencia, prevalece la{" "}
         <a href="/privacy" className="underline">versión en inglés</a>.
@@ -104,7 +104,7 @@ export function PrivacyEs() {
             <li>Sentry: supervisión de errores (no se transmiten datos personales)</li>
           </ul>
           <p className="mt-3">
-            <strong>Prompts del AI Visibility Tracker.</strong> Para obtener las respuestas que mide el Tracker, el texto de los prompts en seguimiento del usuario (incluidos los añadidos con &laquo;+ Track&raquo;) se envía en cada ejecución del Tracker a motores de respuesta de IA, directamente o a través de proveedores de datos que los consultan por cuenta nuestra. Los motores son OpenAI, Google (Gemini, AI Overviews y AI Mode), Microsoft (Copilot) y Perplexity, así como, cuando se usan los motores Claude, Grok o DeepSeek, Anthropic, xAI y DeepSeek; los proveedores de datos son DataForSEO, SerpApi, Apify, querying.ai y OpenRouter. Los motores de respuesta de IA reciben el prompt como una pregunta y la responden según sus propias condiciones.
+            <strong>Prompts del AI Visibility Tracker.</strong> Para obtener las respuestas que mide el Tracker, el texto de los prompts en seguimiento del usuario (incluidos los añadidos con &laquo;+ Track&raquo;) se envía en cada ejecución del Tracker a motores de respuesta de IA, directamente o a través de proveedores de datos que los consultan por cuenta nuestra. Los motores son OpenAI, Google (Gemini, AI Overviews y AI Mode), Microsoft (Copilot) y Perplexity, así como, cuando se usan los motores Claude, Grok o DeepSeek, Anthropic, xAI y DeepSeek; los proveedores de datos son DataForSEO, SerpApi, Apify, querying.ai, Anakin y OpenRouter. Los motores de respuesta de IA reciben el prompt como una pregunta y la responden según sus propias condiciones.
           </p>
         </section>
 

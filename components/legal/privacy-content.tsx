@@ -6,7 +6,7 @@ export function PrivacyContent({ localeNote }: { localeNote?: ReactNode } = {}) 
   return (
     <div className="mx-auto max-w-3xl px-6 py-16 sm:py-24">
       <h1 className="text-3xl font-bold tracking-tight text-gray-900">Privacy Policy</h1>
-      <p className="mt-2 text-sm text-gray-600">Last updated: December 9, 2026</p>
+      <p className="mt-2 text-sm text-gray-600">Last updated: December 24, 2026</p>
       {localeNote}
 
       <div className="mt-10 space-y-8 text-[15px] leading-relaxed text-gray-600">
@@ -103,7 +103,7 @@ export function PrivacyContent({ localeNote }: { localeNote?: ReactNode } = {}) 
             <li>Sentry: error monitoring (no PII transmitted)</li>
           </ul>
           <p className="mt-3">
-            <strong>AI Visibility Tracker prompts.</strong> To produce the answers the Tracker measures, the text of your tracked prompts (including prompts added with &ldquo;+ Track&rdquo;) is sent on every Tracker run to AI answer engines, directly or through data providers that query them for us. The engines are OpenAI, Google (Gemini, AI Overviews and AI Mode), Microsoft (Copilot) and Perplexity, and, when the Claude, Grok or DeepSeek engines are used, Anthropic, xAI and DeepSeek; the data providers are DataForSEO, SerpApi, Apify, querying.ai and OpenRouter. The AI answer engines receive the prompt as a question and answer it under their own terms.
+            <strong>AI Visibility Tracker prompts.</strong> To produce the answers the Tracker measures, the text of your tracked prompts (including prompts added with &ldquo;+ Track&rdquo;) is sent on every Tracker run to AI answer engines, directly or through data providers that query them for us. The engines are OpenAI, Google (Gemini, AI Overviews and AI Mode), Microsoft (Copilot) and Perplexity, and, when the Claude, Grok or DeepSeek engines are used, Anthropic, xAI and DeepSeek; the data providers are DataForSEO, SerpApi, Apify, querying.ai, Anakin and OpenRouter. The AI answer engines receive the prompt as a question and answer it under their own terms.
           </p>
         </section>
 
