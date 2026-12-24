@@ -191,6 +191,7 @@ export const TWIN_WIDGET_HEADINGS: Record<string, string> = {
   "de/grok-kosten": "Grok-Preise in Euro: Was xAI anzeigt und was in Deutschland dazukommen kann",
   "fr/prix-perplexity": "Combien allez-vous vraiment payer en euros ?",
   "es/precio-perplexity": "Por qué el precio aparece en dólares y cómo eliges euros",
+  "de/ki-suchmaschinen": "Warum die Quellen wichtiger sind als das Modell",
   "de/perplexity-kosten": "Was du in Deutschland wirklich zahlst: Dollar, MwSt. und Euro",
   "fr/prix-copilot": "Microsoft Copilot est-il gratuit ? Ce que la formule gratuite offre vraiment",
   "es/precio-copilot": "¿Microsoft Copilot es gratis? Lo que incluye la versión gratuita",
