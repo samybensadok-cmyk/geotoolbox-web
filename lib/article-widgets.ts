@@ -131,6 +131,7 @@ export const TWIN_WIDGET_HEADINGS: Record<string, string> = {
   "de/google-ki-modus": "Ist der Google KI-Modus kostenlos?",
   "de/javascript-seo": "Welche KI-Crawler führen JavaScript aus?",
   "de/ki-modus-seo": "Die Traffic-Realität: mehr Impressionen, weniger Klicks",
+  "de/ki-sichtbarkeit": "Wie misst man KI-Sichtbarkeit?",
   "de/ki-seo": "Von KI-Engines zitiert werden: die eigentliche Arbeit",
   "de/llms-txt": "llms.txt, robots.txt und Sitemap im Vergleich",
   "de/technisches-seo": "Google vs. KI-Crawler: die Anforderungsmatrix",
