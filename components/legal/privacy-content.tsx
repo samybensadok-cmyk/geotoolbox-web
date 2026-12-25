@@ -6,7 +6,7 @@ export function PrivacyContent({ localeNote }: { localeNote?: ReactNode } = {}) 
   return (
     <div className="mx-auto max-w-3xl px-6 py-16 sm:py-24">
       <h1 className="text-3xl font-bold tracking-tight text-gray-900">Privacy Policy</h1>
-      <p className="mt-2 text-sm text-gray-600">Last updated: December 24, 2026</p>
+      <p className="mt-2 text-sm text-gray-600">Last updated: December 25, 2026</p>
       {localeNote}
 
       <div className="mt-10 space-y-8 text-[15px] leading-relaxed text-gray-600">
@@ -104,6 +104,12 @@ export function PrivacyContent({ localeNote }: { localeNote?: ReactNode } = {}) 
           </ul>
           <p className="mt-3">
             <strong>AI Visibility Tracker prompts.</strong> To produce the answers the Tracker measures, the text of your tracked prompts (including prompts added with &ldquo;+ Track&rdquo;) is sent on every Tracker run to AI answer engines, directly or through data providers that query them for us. The engines are OpenAI, Google (Gemini, AI Overviews and AI Mode), Microsoft (Copilot) and Perplexity, and, when the Claude, Grok or DeepSeek engines are used, Anthropic, xAI and DeepSeek; the data providers are DataForSEO, SerpApi, Apify, querying.ai, Anakin and OpenRouter. The AI answer engines receive the prompt as a question and answer it under their own terms.
+          </p>
+          <p className="mt-3">
+            <strong>AI assistant connector (Claude and ChatGPT).</strong> You can connect Claude or ChatGPT to GEO Toolbox. Nothing from your account is sent until you sign in and click Allow. After that, when you ask about your data, the assistant requests it and we send the answer to the company that runs the assistant (Anthropic for Claude, OpenAI for ChatGPT): your brands and their websites, topics, competitors, tracked prompts, scan results, short excerpts of AI answers, cited websites and recommended actions. That company handles this data under its own terms and privacy policy. The connector does not read your Search Console or Google Analytics data; a prompt you created from a Search Console search with &ldquo;+ Track&rdquo; is one of your tracked prompts and can be included.
+          </p>
+          <p className="mt-3">
+            We receive the request the assistant makes (for example a brand, a filter or the website address to check), not your conversation. We keep a log of these requests for 90 days: time, tool, app, result and duration, plus coded identifiers of the account and of the checked website. This log contains no IP address. The keys that keep the assistant connected are stored only as hashes. The assistant renews its connection by itself while it is in use; a connection ends 30 days after its last renewal, and its records are deleted 30 days later. You can end a connection at any time under &ldquo;Connected apps&rdquo; in your account. The connector&apos;s website checks work without an account: for a readiness check we keep the website&apos;s address and score, and a report you ask us to create is a public page that anyone with its link can open.
           </p>
         </section>
 

@@ -26,6 +26,8 @@ export const authorizationServerMetadata = {
   code_challenge_methods_supported: ["S256"],
   token_endpoint_auth_methods_supported: ["none"],
   client_id_metadata_document_supported: true,
+  // RFC 9207: the backend returns "iss" (= issuer above, sign for sign) on every authorization response.
+  authorization_response_iss_parameter_supported: true,
   scopes_supported: ["read", "offline_access"],
   service_documentation: `${ORIGIN}/features/mcp-connector`,
 } as const

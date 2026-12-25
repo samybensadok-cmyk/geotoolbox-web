@@ -5,7 +5,7 @@ export function PrivacyDe() {
   return (
     <div className="mx-auto max-w-3xl px-6 py-16 sm:py-24">
       <h1 className="text-3xl font-bold tracking-tight text-gray-900">Datenschutzerklärung</h1>
-      <p className="mt-2 text-sm text-gray-600">Zuletzt aktualisiert: 24. Dezember 2026</p>
+      <p className="mt-2 text-sm text-gray-600">Zuletzt aktualisiert: 25. Dezember 2026</p>
       <p className="mt-2 text-xs text-gray-500">
         Diese Übersetzung dient ausschließlich der Information. Bei Abweichungen ist die{" "}
         <a href="/privacy" className="underline">englische Fassung</a> maßgeblich.
@@ -106,6 +106,12 @@ export function PrivacyDe() {
           </ul>
           <p className="mt-3">
             <strong>Prompts des AI Visibility Trackers.</strong> Um die Antworten zu erhalten, die der Tracker misst, wird der Text Ihrer verfolgten Prompts (auch der mit &bdquo;+ Track&ldquo; hinzugefügten) bei jedem Tracker-Lauf an KI-Engines gesendet, direkt oder über Datenanbieter, die sie für uns abfragen. Die Engines sind OpenAI, Google (Gemini, AI Overviews und AI Mode), Microsoft (Copilot) und Perplexity sowie, wenn die Engines Claude, Grok oder DeepSeek genutzt werden, Anthropic, xAI und DeepSeek; die Datenanbieter sind DataForSEO, SerpApi, Apify, querying.ai, Anakin und OpenRouter. Die KI-Engines erhalten den Prompt als Frage und beantworten ihn nach ihren eigenen Bedingungen.
+          </p>
+          <p className="mt-3">
+            <strong>Konnektor für KI-Assistenten (Claude und ChatGPT).</strong> Sie können Claude oder ChatGPT mit GEO Toolbox verbinden. Aus Ihrem Konto wird nichts übermittelt, bevor Sie sich anmelden und auf Allow klicken. Wenn Sie danach nach Ihren Daten fragen, ruft der Assistent sie ab, und wir senden die Antwort an das Unternehmen, das den Assistenten betreibt (Anthropic bei Claude, OpenAI bei ChatGPT): Ihre Marken und deren Websites, Themen, Wettbewerber, verfolgte Prompts, Scan-Ergebnisse, kurze Auszüge aus KI-Antworten, zitierte Websites und empfohlene Maßnahmen. Dieses Unternehmen verarbeitet die Daten nach seinen eigenen Bedingungen und seiner Datenschutzerklärung. Der Konnektor liest Ihre Daten aus Search Console und Google Analytics nicht; ein Prompt, den Sie mit &bdquo;+ Track&ldquo; aus einer Search-Console-Suchanfrage erstellt haben, gehört zu Ihren verfolgten Prompts und kann enthalten sein.
+          </p>
+          <p className="mt-3">
+            Wir erhalten die Anfrage, die der Assistent stellt (zum Beispiel eine Marke, einen Filter oder die Adresse der Website, die geprüft werden soll), nicht Ihre Unterhaltung. Wir führen ein Protokoll dieser Anfragen und bewahren es 90 Tage auf: Zeitpunkt, Tool, App, Ergebnis und Dauer sowie kodierte Kennungen des Kontos und der geprüften Website. Dieses Protokoll enthält keine IP-Adresse. Die Schlüssel, mit denen der Assistent verbunden bleibt, speichern wir nur als Hashwerte. Der Assistent erneuert die Verbindung während der Nutzung selbst; eine Verbindung endet 30 Tage nach ihrer letzten Erneuerung, und ihre Einträge werden 30 Tage später gelöscht. Sie können eine Verbindung jederzeit in Ihrem Konto unter &bdquo;Connected apps&ldquo; beenden. Die Website-Prüfungen des Konnektors funktionieren ohne Konto: Bei einer Readiness-Prüfung speichern wir Adresse und Punktzahl der Website, und ein Bericht, den wir auf Ihren Wunsch erstellen, ist eine öffentliche Seite, die jeder mit dem Link öffnen kann.
           </p>
         </section>
 

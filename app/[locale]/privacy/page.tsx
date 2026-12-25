@@ -63,7 +63,7 @@ export default async function PrivacyPageFr({ params }: { params: Promise<{ loca
   return (
     <LegalFrame><div className="mx-auto max-w-3xl px-6 py-16 sm:py-24">
       <h1 className="text-3xl font-bold tracking-tight text-gray-900">Politique de confidentialité</h1>
-      <p className="mt-2 text-sm text-gray-600">Dernière mise à jour : 24 décembre 2026</p>
+      <p className="mt-2 text-sm text-gray-600">Dernière mise à jour : 25 décembre 2026</p>
       <p className="mt-2 text-xs text-gray-500">
         Cette traduction est fournie à titre de commodité. En cas de divergence, la{" "}
         <a href="/privacy" className="underline">version anglaise</a> prévaut.
@@ -162,6 +162,12 @@ export default async function PrivacyPageFr({ params }: { params: Promise<{ loca
           </ul>
           <p className="mt-3">
             <strong>Prompts de l&rsquo;AI Visibility Tracker.</strong> Pour obtenir les réponses que mesure le Tracker, le texte de vos prompts suivis (y compris ceux ajoutés avec &laquo;&nbsp;+ Track&nbsp;&raquo;) est envoyé à chaque exécution du Tracker à des moteurs de réponse IA, directement ou via des fournisseurs de données qui les interrogent pour notre compte. Les moteurs sont OpenAI, Google (Gemini, AI Overviews et AI Mode), Microsoft (Copilot) et Perplexity, ainsi que, lorsque les moteurs Claude, Grok ou DeepSeek sont utilisés, Anthropic, xAI et DeepSeek ; les fournisseurs de données sont DataForSEO, SerpApi, Apify, querying.ai, Anakin et OpenRouter. Les moteurs de réponse IA reçoivent le prompt sous forme de question et y répondent selon leurs propres conditions.
+          </p>
+          <p className="mt-3">
+            <strong>Connecteur pour assistants IA (Claude et ChatGPT).</strong> Vous pouvez connecter Claude ou ChatGPT à GEO Toolbox. Rien de votre compte n&rsquo;est envoyé avant que vous vous connectiez et cliquiez sur Allow. Ensuite, lorsque vous posez une question sur vos données, l&rsquo;assistant les demande et nous envoyons la réponse à l&rsquo;entreprise qui exploite l&rsquo;assistant (Anthropic pour Claude, OpenAI pour ChatGPT) : vos marques et leurs sites, thèmes, concurrents, prompts suivis, résultats de scan, courts extraits de réponses IA, sites cités et actions recommandées. Cette entreprise traite ces données selon ses propres conditions et sa politique de confidentialité. Le connecteur ne lit pas vos données Search Console ni Google Analytics ; un prompt que vous avez créé à partir d&rsquo;une recherche Search Console avec &laquo;&nbsp;+ Track&nbsp;&raquo; fait partie de vos prompts suivis et peut être inclus.
+          </p>
+          <p className="mt-3">
+            Nous recevons la demande que fait l&rsquo;assistant (par exemple une marque, un filtre ou l&rsquo;adresse du site à vérifier), pas votre conversation. Nous conservons un journal de ces demandes pendant 90 jours : heure, outil, application, résultat et durée, ainsi que des identifiants codés du compte et du site vérifié. Ce journal ne contient pas d&rsquo;adresse IP. Les clés qui maintiennent la connexion de l&rsquo;assistant ne sont enregistrées que sous forme de hachages. L&rsquo;assistant renouvelle lui-même la connexion tant qu&rsquo;elle est utilisée ; une connexion prend fin 30 jours après son dernier renouvellement, et ses enregistrements sont supprimés 30 jours plus tard. Vous pouvez mettre fin à une connexion à tout moment dans &laquo;&nbsp;Connected apps&nbsp;&raquo;, dans votre compte. Les vérifications de sites du connecteur fonctionnent sans compte : pour une vérification de préparation à l&rsquo;IA, nous conservons l&rsquo;adresse et le score du site, et un rapport que vous nous demandez de créer est une page publique que toute personne disposant du lien peut ouvrir.
           </p>
         </section>
 

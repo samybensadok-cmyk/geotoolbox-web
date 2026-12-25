@@ -4,7 +4,7 @@ export function PrivacyEs() {
   return (
     <div className="mx-auto max-w-3xl px-6 py-16 sm:py-24">
       <h1 className="text-3xl font-bold tracking-tight text-gray-900">Política de privacidad</h1>
-      <p className="mt-2 text-sm text-gray-600">Última actualización: 24 de diciembre de 2026</p>
+      <p className="mt-2 text-sm text-gray-600">Última actualización: 25 de diciembre de 2026</p>
       <p className="mt-2 text-xs text-gray-500">
         Esta traducción se facilita únicamente a título informativo. En caso de divergencia, prevalece la{" "}
         <a href="/privacy" className="underline">versión en inglés</a>.
@@ -105,6 +105,12 @@ export function PrivacyEs() {
           </ul>
           <p className="mt-3">
             <strong>Prompts del AI Visibility Tracker.</strong> Para obtener las respuestas que mide el Tracker, el texto de los prompts en seguimiento del usuario (incluidos los añadidos con &laquo;+ Track&raquo;) se envía en cada ejecución del Tracker a motores de respuesta de IA, directamente o a través de proveedores de datos que los consultan por cuenta nuestra. Los motores son OpenAI, Google (Gemini, AI Overviews y AI Mode), Microsoft (Copilot) y Perplexity, así como, cuando se usan los motores Claude, Grok o DeepSeek, Anthropic, xAI y DeepSeek; los proveedores de datos son DataForSEO, SerpApi, Apify, querying.ai, Anakin y OpenRouter. Los motores de respuesta de IA reciben el prompt como una pregunta y la responden según sus propias condiciones.
+          </p>
+          <p className="mt-3">
+            <strong>Conector para asistentes de IA (Claude y ChatGPT).</strong> El usuario puede conectar Claude o ChatGPT a GEO Toolbox. No se envía nada de su cuenta hasta que inicia sesión y hace clic en Allow. A partir de ese momento, cuando pregunta por sus datos, el asistente los solicita y enviamos la respuesta a la empresa que gestiona el asistente (Anthropic en el caso de Claude, OpenAI en el de ChatGPT): las marcas del usuario y sus sitios web, temas, competidores, prompts en seguimiento, resultados de los escaneos, extractos breves de respuestas de IA, sitios web citados y acciones recomendadas. Esa empresa trata estos datos según sus propias condiciones y su política de privacidad. El conector no lee los datos de Search Console ni de Google Analytics del usuario; un prompt creado a partir de una búsqueda de Search Console con &laquo;+ Track&raquo; forma parte de los prompts en seguimiento y puede estar incluido.
+          </p>
+          <p className="mt-3">
+            Recibimos la solicitud que hace el asistente (por ejemplo, una marca, un filtro o la dirección del sitio web que se quiere comprobar), no la conversación del usuario. Conservamos un registro de estas solicitudes durante 90 días: hora, herramienta, aplicación, resultado y duración, además de identificadores codificados de la cuenta y del sitio web comprobado. Este registro no contiene direcciones IP. Las claves que mantienen conectado el asistente se guardan únicamente como hash. El asistente renueva la conexión por sí mismo mientras se usa; una conexión termina 30 días después de su última renovación y sus registros se eliminan 30 días más tarde. El usuario puede terminar una conexión en cualquier momento en &laquo;Connected apps&raquo;, dentro de su cuenta. Las comprobaciones de sitios web del conector funcionan sin cuenta: en una comprobación de preparación para la IA conservamos la dirección y la puntuación del sitio web, y un informe que el usuario nos pide crear es una página pública que puede abrir cualquier persona que tenga el enlace.
           </p>
         </section>
 
