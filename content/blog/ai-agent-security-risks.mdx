@@ -2,7 +2,7 @@
 title: "AI Agent Security Risks (And How to Actually Reduce Them)"
 description: "Real AI agent security risks, backed by 5 documented incidents (not hypotheticals), the risk categories behind them, and practical fixes for site owners."
 date: "2026-09-13"
-updated: "2026-10-05"
+updated: "2026-12-26"
 author: "Samy BEN SADOK"
 tags: ["ai-agents", "ai-agent-security", "prompt-injection", "mcp", "ai-visibility"]
 draft: false
@@ -96,7 +96,7 @@ A Content Security Policy restricting where auto-loaded elements like images can
 
 Egress controls need the same precision. A blocklist of internal and private IP ranges stops an agent from being turned into a path into your own network, but it wouldn't have stopped Antigravity, where the leak went out to a public service the tool's own default configuration had already allowlisted, not into private address space. What that incident calls for is a narrower default allowlist and periodic review of what's still on it, not just trusting an entry because it's already there, and applying the same file-access policy consistently whether an agent reaches a file through its normal tools or through a terminal command. Brave's Reddit demonstration is the sharpest example of why neither the CSP nor the egress fix is sufficient on its own: the agent had legitimate, already-authenticated access to Gmail, so retrieving the one-time password crossed no permission boundary at all, only a decision the agent shouldn't have made unsupervised. What helps there is requiring explicit confirmation before an agent takes a sensitive action on an authenticated session, and isolating what an agentic browser can do with credentials it already holds, which is closer to the first fix above, treating everything an agent reads as untrusted, than it is to a network control at all.
 
-None of this requires the enterprise AI-gateway and SOC-monitoring stack that Check Point or Zero Networks sell into. That tier of tooling solves a real problem for a large security team running dozens of internal agents across a Fortune 500 environment. Most [agent-ready](https://geotoolbox.ai/blog/agent-ready-website) sites and products need the fixes above done correctly, not a platform purchase.
+None of this requires the enterprise AI-gateway and SOC-monitoring stack that Check Point or Zero Networks sell into. That tier of tooling solves a real problem for a large security team running dozens of internal agents across a Fortune 500 environment. Most [agent-ready](https://geotoolbox.ai/blog/agent-ready-website) sites and products need the fixes above done correctly, not a platform purchase. For one site's example of what agents may do alone and what a person decides, see [agentic SEO](https://geotoolbox.ai/blog/agentic-seo).
 
 ## The Angle Most Security Write-Ups Miss: Your Site as an Attack Surface
 
