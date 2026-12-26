@@ -1,0 +1,238 @@
+---
+title: "Agentic SEO: What I Let Agents Do, and What I Don't"
+description: "Agentic SEO on a real site: what AI agents do alone, what needs a check, what a person decides, and which errors were caught or got through to readers."
+date: "2026-12-26"
+updated: "2026-12-26"
+author: "Samy BEN SADOK"
+tags: ["agentic-seo", "ai-agents", "seo", "claude-code"]
+draft: false
+---
+
+We have built geotoolbox.ai with AI agents since April 2026, mostly Claude in a coding tool, with other models reviewing the work. This is what agentic SEO has looked like there.
+
+This is a record of one site, not a list of workflows.
+
+My short answer from this site: agents did well on work a machine could check afterwards. In our article reviews, the trouble was with sentences that only had to sound right. So the useful question before handing over a task is what would catch it if the result were wrong.
+
+## What Agentic SEO Means
+
+**Agentic SEO means giving AI agents an SEO goal and letting them work through the steps: pull the data, decide what to do next, make or propose the change, and check the result.** People still set the goals, the permissions and what needs approval. Anthropic's [guide to building agents](https://www.anthropic.com/research/building-effective-agents) notes that agents can pause for human feedback at checkpoints.
+
+That is different from a script, which runs the same fixed steps every time. It is also different from a chatbot, where you steer every turn and paste in the data yourself. An agent reads your files or your Search Console, picks the next step, and keeps going until it finishes or gets stuck.
+
+Our explainer on [agentic AI](https://geotoolbox.ai/blog/agentic-ai) covers the general idea.
+
+You will also see the term used for something else: preparing a site so that agents can use it, for example to compare products or make a booking. Google's guide to optimizing for AI features has a section on those agentic experiences, and we cover them in [agent-ready websites](https://geotoolbox.ai/blog/agent-ready-website). This article is about the first meaning: agents doing the SEO work.
+
+## The Site and the Record Behind This
+
+The geotoolbox.ai website repository held 2,016 commits from April 13 to December 26, 2026, and 1,953 of them carry a Claude co-author line. That covers the whole site, not only articles.
+
+For 46 published articles we still have the review record, from runs archived between November 9 and December 23. Some of those runs were updates to pages that were already live.
+
+Counting the latest run for each, 36 of the 46 had at least one blocker, a problem serious enough to stop publication. In 30 it was about the content itself.
+
+<figure>
+  <BlogImage src="/blog/agentic-seo/agentic-seo-review-findings-by-severity.png" alt="Bar chart of review findings for 46 published articles: 79 blockers and 711 majors, logged by AI reviewers." w="1100" h="440" sizes="(min-width: 768px) 768px, 100vw" className="w-full h-auto rounded-2xl border border-[var(--surface-warm-border)]" />
+  <figcaption>Across the 46 review records: 79 blockers and 711 majors.</figcaption>
+</figure>
+
+Treat those counts with care. They are labels set by AI reviewers, two reviewers can log the same problem, and some findings are false alarms. They are not a study and they do not give an error rate.
+
+Google sent this site 49 clicks in June 2026 and 12,117 from November 27 to December 24, across all countries, according to Search Console.
+
+Many things changed in that time, so I don't credit the agents for that growth. I also have not measured hours saved or cost per article, and you will find no figure for either here.
+
+## Who Does What: Agents, Checks and People
+
+The rows below are the working rules on this site. The last column says what would catch a wrong result, taken from our records. For rows marked "working rule", we have no recorded example of the check catching an error.
+
+<figure>
+  <BlogImage src="/blog/agentic-seo/agentic-seo-who-does-what-table.png" alt="Three columns. Agent alone: data pulls, crawling, missing links, first report drafts. Agent plus check: drafts, fact updates, translations, internal links, redirects, structured data. A person decides: publishing, deleting, pace, best-of picks, product claims, contacting anyone." w="1100" h="610" sizes="(min-width: 768px) 768px, 100vw" className="w-full h-auto rounded-2xl border border-[var(--surface-warm-border)]" />
+  <figcaption>The split on one page, for saving.</figcaption>
+</figure>
+
+<table>
+<thead>
+<tr><th>Task</th><th>Who</th><th>What would catch it if wrong</th></tr>
+</thead>
+<tbody>
+<tr><td>Pulling Search Console and keyword data</td><td>Agent alone</td><td>Comparing totals with the source; one draft listed 11 URLs where there were 12</td></tr>
+<tr><td>Crawling, finding broken or missing links</td><td>Agent alone</td><td>A second crawl, which confirms the fix but can miss the same links again</td></tr>
+<tr><td>First drafts of reports</td><td>Agent alone</td><td>Working rule: check a number against its source before acting on it</td></tr>
+<tr><td>Article drafts and fact updates</td><td>Agent plus check</td><td>Reviewers with a single job each, then a gate that can block</td></tr>
+<tr><td>Translations</td><td>Agent plus check</td><td>A second model and a link comparison with the English page</td></tr>
+<tr><td>Internal links</td><td>Agent plus check</td><td>A crawl that counts missing links before and after</td></tr>
+<tr><td>Redirects and structured data</td><td>Agent plus check</td><td>Working rule: crawl the old addresses, validate the markup</td></tr>
+<tr><td>Publishing and publishing pace</td><td>A person decides</td><td>A weekly cap set by a person, which limits it but catches nothing</td></tr>
+<tr><td>Deleting pages</td><td>A person decides</td><td>A decision table that includes backlinks</td></tr>
+<tr><td>Claims about our own product</td><td>A person decides</td><td>A reviewer asked to catch self-praise</td></tr>
+<tr><td>Picks in "best of" lists</td><td>A person decides</td><td>A reviewer who tests each pick against the stated criteria</td></tr>
+<tr><td>Contacting anyone</td><td>A person decides</td><td>Working rule</td></tr>
+</tbody>
+</table>
+
+Read the middle group carefully. "Agent plus check" means the check is specific and can fail. Asking the same agent whether its work looks good is not a check.
+
+A read-only task goes in the first group because nothing on the site changes. Limit what the agent can reach, and check anything before you act on it. A deletion goes in the last group because a mistake can cost you pages and the links pointing to them.
+
+## How One Article Runs Here
+
+For agentic SEO workflows that end in a published page, a run goes through keyword research, competitor research, a plan, writing, a fact check, several reviews, an automatic gate and human approval. The reviewers include models from other families than the writer's, such as Gemini and GPT next to Claude.
+
+### One Finding, from Draft to Fix
+
+An agent wrote a call to action for [our SEO guide for law firms](https://geotoolbox.ai/blog/law-firm-seo) telling readers to run our free readiness check "so you know AI search tools can reach the pages." The check cannot tell you that, because it cannot see a firewall block. The reviewer assigned to neutrality logged it as a blocker, and the line was rewritten to list what the check covers and what it misses.
+
+In the same round, a separate AI scorer gave the article 38 out of 51 on our own checklist. The pass mark is 46, so it was fixed and scored again before it shipped. A person can waive that score, and I have done that for at least ten live articles.
+
+### The Gate and the Person
+
+The gate is a script. It reads the run's files and refuses when a review is missing, the score is too low or a finding is still open.
+
+Google's guidance on generative AI content says it is "critical to manually factcheck and review all AI-generated content" before publishing. Add AI reviewers and scripts on top of that step.
+
+## What the Checks Caught Before Publishing
+
+Most of these errors looked fine on a first read.
+
+### Agents Praised Our Own Product
+
+The law firm line above was not a one-off. In an article about a new Google model, an agent wrote that our Citation Interceptor shows who gets named when that model answers. It named the wrong feature and implied coverage we could not show.
+
+In two other articles, a crawler checker and a cannibalization tab were described as doing more than they do.
+
+A reviewer whose job includes looking for that caught them. The lines were corrected or pointed to a different tool, and product claims stay with a person.
+
+### One Bad Tip, Three Articles
+
+In one batch of reviews in November, three drafts told readers to ask customers for particular content in their reviews. The real estate draft said: "Ask clients for reviews that mention the neighborhood and the kind of sale."
+
+Google's [review contribution policy](https://support.google.com/contributionpolicy/answer/7400114?hl=en) says merchants should not request that specific content be included.
+
+A reviewer told to argue against the draft caught it in all three, and the advice was replaced with a neutral ask.
+
+Here is one of those findings, before and after.
+
+<figure>
+  <BlogImage src="/blog/agentic-seo/agentic-seo-review-finding-before-after.png" alt="One review finding. Before: ask every patient for a review and ask them to mention the treatment. Reviewer: Google's contribution policy bars requesting specific content. After: ask after the visit, never only happy patients, and do not request specific content." w="1100" h="590" sizes="(min-width: 768px) 768px, 100vw" className="w-full h-auto rounded-2xl border border-[var(--surface-warm-border)]" />
+  <figcaption>The healthcare version of the review tip, as drafted, flagged and published.</figcaption>
+</figure>
+
+### A Screenshot with the Wrong Label
+
+One article showed a PageSpeed Insights capture and called it field data for one article on mobile.
+
+The capture was on the tab for the whole site, so the figures described the site and not the page. Reviewers caught it, and the picture, caption and sentence were rewritten.
+
+### A Default Category That Moved a Number
+
+For an article on small business SEO, we tested which kinds of sites AI answers cite. The counting script filed every unknown domain as a business website. A second look found several that were not, and the business-website share of cited sources fell from 37% to 35%.
+
+The rule since then: an unknown domain stays "unclassified," and no number is written while any remain.
+
+## What Got Through
+
+These are the cases where something went live, where a person approved on bad information, or where a person had to step in.
+
+### A Fact That Was One Day Out of Date
+
+On August 7 we published that free ChatGPT users did not get GPT-5.6. That had been true when the help page was captured in July. OpenAI [had announced the change](https://openai.com/index/improving-gpt-5-6-sol-in-chatgpt/) on August 6, the day before, and our image repeated the old claim.
+
+One AI answer in the research had described the new default. It was recorded as wrong, on the strength of the old capture, and nobody searched the news.
+
+More reviewers did not help, because they checked the article against the same old copy. The written rule now says that dismissing an input needs a dated source, and an old capture only proves the past.
+
+Less than ten minutes after the article's commit, a correction followed, and [that commit](https://github.com/samybensadok-cmyk/geotoolbox-web/commit/c8f3203e) is public.
+
+<figure>
+  <BlogImage src="/blog/agentic-seo/agentic-seo-public-correction-commit.png" alt="Public GitHub commit c8f3203, logged out, captured Dec 26, 2026: the correction says an earlier claim was false by one day and gives the root cause." w="1160" h="1074" sizes="(min-width: 768px) 768px, 100vw" className="w-full h-auto rounded-2xl border border-[var(--surface-warm-border)]" />
+  <figcaption>The correction on GitHub. Captured logged out on Dec 26, 2026.</figcaption>
+</figure>
+
+### A Deletion a Person Approved
+
+On December 11 I approved deleting four English pages that carried affiliate links. The decision table showed each page's clicks and impressions. It had no column for backlinks.
+
+Two of the pages had links worth keeping from other sites. Both came back the next day, without the affiliate parts. My approval was the check, and it failed because the evidence in front of me was incomplete.
+
+### A Week with 54 New Articles
+
+In one November week, 54 new articles went live on this site, 20 in English and 34 translations. Daily impressions fell from 100,561 on November 16 to 1,977 on November 20, and were back to 92,153 on November 22. A Google core update was rolling out at the time.
+
+The cause is not proven. I now cap new articles, translations included, at 10 a week. The cap dates from December 4. Another drop, this time for one day, came on December 13, from 92,171 impressions to 14,338, during the next core update. The cap has not settled the question.
+
+<figure>
+  <BlogImage src="/blog/agentic-seo/agentic-seo-search-console-november-drop.png" alt="Line chart of daily Google Search impressions for geotoolbox.ai in November 2026, falling from about 100,000 on the 16th to about 2,000 on the 20th and recovering to about 92,000 on the 22nd." w="1100" h="631" sizes="(min-width: 768px) 768px, 100vw" className="w-full h-auto rounded-2xl border border-[var(--surface-warm-border)]" />
+  <figcaption>Daily Search Console impressions around the November drop.</figcaption>
+</figure>
+
+### A Cut List a Person Rejected
+
+An agent proposed cutting 130 FAQ questions, judged from excerpts. The list was rejected. Other models then read the full articles without seeing that list, and 83 of the 130 got no vote to cut at all. A much smaller list of 31 is kept for removal and is not live yet.
+
+## What Worked, and a Test That Showed Nothing
+
+SEO automation went best on jobs where the work could be counted.
+
+**Missing links in translations.** A crawl of 410 posts found 103 links that the English page had and its translation lacked. The main cause was that nothing went back to older translations when a new one shipped.
+
+Agents added 135 contextual links to 95 pages, some for these gaps and some for pages that few others linked to, and reviewers in each language read them.
+
+<table>
+<thead><tr><th>Missing links</th><th>Before</th><th>After</th></tr></thead>
+<tbody>
+<tr><td>French</td><td>53</td><td>13</td></tr>
+<tr><td>Spanish</td><td>20</td><td>4</td></tr>
+<tr><td>German</td><td>30</td><td>2</td></tr>
+</tbody>
+</table>
+
+The rest were skipped with a recorded reason. Translated pages with no link from the body of another page in their language went from 11 to none, and a check now blocks new gaps.
+
+**Brand names in titles.** We looked up our 40 highest-volume keywords in a US desktop snapshot. Google had dropped our brand suffix from 38 of the 40 titles. It reworded the other two and kept the brand. An agent removed the suffix from blog titles and added a build check, so it cannot quietly come back. We have not measured what either of these two jobs did to traffic.
+
+**A test that showed nothing.** We added a short answer block near the top of one page and compared it with six pages that did not get the block.
+
+We couldn't isolate any effect. All seven pages were also edited during the test, the test page lost position like the other six, and it had too few clicks to read.
+
+## How to Start with One Task
+
+If you are starting with AI agents for SEO, do not automate a whole workflow. Pick one task and give the agent the smallest permission that works.
+
+To read live data, an agent needs a connection, often a [Model Context Protocol](https://modelcontextprotocol.io/docs/getting-started/intro) server for tools such as Search Console or a crawler. Keep your rules in files the agent reads at the start of each run, as Claude Code does with its memory files. Ours hold the lessons from past errors. Pages an agent crawls are untrusted input: text on them can try to give it instructions, even when it only reads.
+
+1. **Choose a read-only task.** Pulling Search Console data or crawling for broken links is a good first one, as long as no decision rests on a number nobody checked.
+2. **Block what it may never do,** such as publish or delete, with permissions: a read-only key or a hook. A sentence in a rules file is not enough. Then add a written rule after each mistake. One of ours: an unknown domain stays "unclassified."
+3. **Add one check that can fail.** A second crawl, a count, or a script that refuses a file.
+4. **Know how to undo it** before you let the agent change anything.
+
+Then add write access one kind of change at a time. Publishing many pages is where this gets risky: Google's spam policies describe scaled content abuse as generating many pages mainly to manipulate rankings rather than help users.
+
+For the tools themselves, see [what each AI SEO tool is for](https://geotoolbox.ai/blog/best-ai-seo-tools).
+
+If your agent will touch logins or live systems, read the [AI agent security risks](https://geotoolbox.ai/blog/ai-agent-security-risks) first.
+
+We turned our review points into [a checklist you can copy](https://geotoolbox.ai/downloads/agentic-seo-review-checklist.txt).
+
+## Frequently Asked Questions
+
+### Is SEO dead or evolving in 2026?
+
+It is evolving: agents now do more of the work, and a good page still has to be accurate and useful. Google's guidance on generative AI content still asks for accuracy, quality and relevance.
+
+### What is the agentic equivalent of SEO?
+
+It depends on the meaning, and [What Agentic SEO Means](#what-agentic-seo-means) above separates the two: agents doing the SEO, or a site built for agents to use.
+
+## Sources
+
+- Improving GPT-5.6 Sol in ChatGPT, and expanding access to GPT-5.6 Luna for free users - OpenAI - `openai.com/index/improving-gpt-5-6-sol-in-chatgpt`
+- Building effective AI agents - Anthropic - `anthropic.com/research/building-effective-agents`
+- Commit c8f3203 - geotoolbox-web on GitHub - `github.com/samybensadok-cmyk/geotoolbox-web/commit/c8f3203e`
+- Guide to optimizing for generative AI features - Google Search Central - `developers.google.com/search/docs/fundamentals/ai-optimization-guide`
+- Using generative AI content - Google Search Central - `developers.google.com/search/docs/fundamentals/using-gen-ai-content`
+- Spam policies for Google web search - Google Search Central - `developers.google.com/search/docs/essentials/spam-policies`
+- Prohibited and restricted content - Maps User Generated Content Policy Help - `support.google.com/contributionpolicy/answer/7400114`
+- How Claude remembers your project - Claude Code docs - `code.claude.com/docs/en/memory`
+- What is the Model Context Protocol - `modelcontextprotocol.io/docs/getting-started/intro`
