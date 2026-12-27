@@ -3,8 +3,10 @@
 import { readFileSync, existsSync, readdirSync } from "node:fs"
 import { join } from "node:path"
 import { ARTICLE_WIDGETS, TWIN_WIDGET_HEADINGS, WIDGET_LOCALES, injectArticleWidget } from "../lib/article-widgets.ts"
+import { CLAUDE_CONNECTOR_CARDS, CLAUDE_CONNECTOR_PRICING_KEYS, isClaudeConnectorDisabledByEnv } from "../lib/claude-connector-cards.ts"
+import { composeArticleBody } from "../lib/article-body-compose.ts"
 import { ARTICLE_WIDGET_INTROS } from "../lib/article-widget-intros.ts"
-import { PLAN_PICKER_PAGES, planPickerFresh, planPickerMissingStrings } from "../lib/plan-picker-data.ts"
+import { PLAN_PICKER_PAGES, planPickerFresh, planPickerMissingStrings, planPickerReady } from "../lib/plan-picker-data.ts"
 
 const root = join(import.meta.dirname, "..")
 const errors = []
@@ -31,6 +33,63 @@ for (const [key, heading] of Object.entries(TWIN_WIDGET_HEADINGS)) {
   if (!r.injected) errors.push(`${key}: widget not injected (no H2 "${heading}" outside code fences, or a hand-embedded widget)`)
   twins++
 }
+// Claude connector cards (2026-12-27): validate structural placements independently of env kill-switch
+// using the real composeArticleBody + planPickerReady path so prebuild cannot diverge from runtime.
+let connectorCount = 0
+const connectorDisabled = []
+for (const [key, placement] of Object.entries(CLAUDE_CONNECTOR_CARDS)) {
+  const [locale, slug] = key.split("/")
+  const file = locale === "en" ? join(root, "content", "blog", `${slug}.mdx`) : join(root, "content", locale, "blog", `${slug}.mdx`)
+  if (!existsSync(file)) { errors.push(`claude-connector ${key}: ${file} not found`); continue }
+  const src = readFileSync(file, "utf8")
+  const donorSlug = /^donorSlug:\s*"?([a-z0-9-]+)"?/m.exec(src)?.[1]
+  if (/<[A-Z][A-Za-z]*Widget\b/.test(src)) {
+    errors.push(`claude-connector ${key}: contains a hand-embedded widget that would suppress the card at runtime`)
+    continue
+  }
+  const composed = composeArticleBody(
+    { slug, locale, donorSlug, content: src, tags: [] },
+    planPickerReady,
+    { ignoreEnvKillSwitch: true }
+  )
+  // Also compose structurally (always-ready picker) so a stale capture cannot hide a missing picker or bad spacing.
+  const structural = composeArticleBody(
+    { slug, locale, donorSlug, content: src, tags: [] },
+    () => true,
+    { ignoreEnvKillSwitch: true }
+  )
+  if (CLAUDE_CONNECTOR_PRICING_KEYS.has(key)) {
+    if (!structural.widget.injected || structural.widget.tool !== "plan-picker") {
+      errors.push(`claude-connector ${key}: pricing key is missing its structural plan-picker placement`)
+      continue
+    }
+    const wIdx = structural.source.indexOf("<ArticleWidget")
+    const cIdx = structural.source.indexOf("<ClaudeConnectorCard")
+    if (wIdx === -1 || cIdx === -1 || cIdx <= wIdx) {
+      errors.push(`claude-connector ${key}: ClaudeConnectorCard must appear after Plan Picker`)
+      continue
+    }
+    const betweenH2s = (structural.source.slice(wIdx, cIdx).match(/^##\s+/gm) ?? []).length
+    if (betweenH2s < 3) {
+      errors.push(`claude-connector ${key}: expected >=3 H2s between Plan Picker and ClaudeConnectorCard, got ${betweenH2s}`)
+      continue
+    }
+  } else if (structural.widget.injected) {
+    errors.push(`claude-connector ${key}: overlaps widget (${structural.widget.tool}) — max 1 interactive widget on comparison pages`)
+    continue
+  }
+  if (!composed.connector.injected || !structural.connector.injected) {
+    errors.push(`claude-connector ${key}: card not injected (missing H2 "${placement.beforeHeading}" outside fences, or adjacent to widget)`)
+    continue
+  }
+  if (composed.inlineCta.injected || /<InlineCta\b/.test(composed.source)) {
+    errors.push(`claude-connector ${key}: InlineCta was not suppressed`)
+    continue
+  }
+  if (isClaudeConnectorDisabledByEnv(locale, slug)) connectorDisabled.push(key)
+  connectorCount++
+}
+if (connectorDisabled.length) console.warn(`⚠ claude-connector: ${connectorDisabled.length} page(s) disabled via CLAUDE_CONNECTOR_DISABLED_SLUGS: ${connectorDisabled.join(", ")}`)
 // Intro line (2026-12-11): every locale a tool is enabled for has one (else the panel shows no line).
 for (const [tool, locales] of Object.entries(WIDGET_LOCALES)) {
   for (const l of locales) {
@@ -84,4 +143,4 @@ if (errors.length) {
   console.error(`article-widgets: ${errors.length} broken placement(s)\n  ` + errors.join("\n  "))
   process.exit(1)
 }
-console.log(`✓ article-widgets: ${Object.keys(ARTICLE_WIDGETS).length} EN + ${twins} twin placement(s), every post and heading found`)
+console.log(`✓ article-widgets: ${Object.keys(ARTICLE_WIDGETS).length} EN + ${twins} twin placement(s) + ${connectorCount} Claude connector card(s), every post and heading found`)

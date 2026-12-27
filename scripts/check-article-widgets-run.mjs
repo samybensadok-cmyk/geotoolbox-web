@@ -7,5 +7,5 @@ if (maj < 22 || (maj === 22 && min < 6)) {
   console.warn(`⚠ article-widgets check skipped: Node ${process.versions.node} < 22.6 (run npm run check:widgets locally)`)
   process.exit(0)
 }
-const r = spawnSync(process.execPath, ["--experimental-strip-types", "--no-warnings", join(import.meta.dirname, "check-article-widgets.mjs")], { stdio: "inherit" })
+const r = spawnSync(process.execPath, ["--experimental-strip-types", "--no-warnings", "--import", join(import.meta.dirname, "ts-extensionless-resolve.mjs"), join(import.meta.dirname, "check-article-widgets.mjs")], { stdio: "inherit" })
 process.exit(r.status ?? 1)

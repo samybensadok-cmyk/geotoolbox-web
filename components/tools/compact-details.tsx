@@ -3,7 +3,7 @@
 import { useRef, useState, type ReactNode } from "react"
 import { useToolPlacement } from "@/components/tools/tool-placement"
 import { bridgeBeacon } from "@/components/tools/bridge-beacon"
-import { l10n, useWidgetLocale, type L10n } from "@/components/tools/widget-i18n"
+import { l10n, useWidgetLocale, widgetLocale, type L10n } from "@/components/tools/widget-i18n"
 
 type What = "report" | "urls"
 const COPY: L10n<Record<What, { show: string; hide: string }>> = l10n({
@@ -20,10 +20,11 @@ const COPY: L10n<Record<What, { show: string; hide: string }>> = l10n({
  * (no provider) the children render exactly as before.
  */
 export function CompactDetails({ children, tool, what = "report" }: { children: ReactNode; tool: string; what?: What }) {
-  const { placement } = useToolPlacement()
+  const { placement, article = "", locale = "en" } = useToolPlacement()
   const [open, setOpen] = useState(false)
   const counted = useRef(false)
-  const c = COPY[useWidgetLocale()][what]
+  const wl = useWidgetLocale()
+  const c = COPY[wl][what]
   if (placement !== "article") return <>{children}</>
   return (
     <div className="space-y-5">
@@ -31,7 +32,7 @@ export function CompactDetails({ children, tool, what = "report" }: { children: 
         type="button"
         aria-expanded={open}
         onClick={() => {
-          if (!open && !counted.current) { counted.current = true; bridgeBeacon("details", tool) }
+          if (!open && !counted.current) { counted.current = true; bridgeBeacon("details", tool, { locale: widgetLocale(locale), slug: article }) }
           setOpen(!open)
         }}
         className="flex min-h-[44px] w-full items-center justify-between border border-[color:var(--line-strong)] bg-[color:var(--surface-2)] px-4 py-2.5 text-left font-mono text-[12px] font-semibold uppercase tracking-[0.1em] text-[color:var(--white)] hover:bg-[color:var(--surface-hover)]"

@@ -1,10 +1,11 @@
 "use client"
 
 import Link from "next/link"
-import { useEffect, useState, type ComponentType } from "react"
+import { useEffect, useRef, useState, type ComponentType } from "react"
 import tk from "@/components/tools/tools-dark.module.css"
 import dynamic from "next/dynamic"
 import { ToolPlacementProvider } from "@/components/tools/tool-placement"
+import { bridgeBeacon } from "@/components/tools/bridge-beacon"
 import type { ArticleWidgetTool } from "@/lib/article-widgets"
 import { trackEvent } from "@/lib/analytics"
 import s from "./article-widget.module.css"
@@ -77,9 +78,12 @@ export function ArticleWidget({
   checkedAt?: string
 }) {
   const t = TOOLS[tool]
+  const wl = widgetLocale(locale)
   // Plan picker: prices expire PLAN_PICKER_MAX_AGE_DAYS after their check. The build only places a fresh
   // picker; a page served longer than that without a rebuild hides it in the browser.
   const [expired, setExpired] = useState(false)
+  const slabRef = useRef<HTMLElement>(null)
+  const sentImp = useRef(false)
   useEffect(() => {
     if (tool !== "plan-picker") return
     const check = () => setExpired(!planPickerFreshDate(checkedAt, Date.now()))
@@ -89,14 +93,31 @@ export function ArticleWidget({
     const id = window.setInterval(check, 3_600_000)
     const deadline = checkedAt ? Date.parse(`${checkedAt}T00:00:00Z`) + (PLAN_PICKER_MAX_AGE_DAYS * 86_400_000) + 1 : NaN
     const wait = deadline - Date.now()
-    const t = Number.isFinite(wait) && wait > 0 && wait < 2_147_000_000 ? window.setTimeout(check, wait) : undefined
+    const timer = Number.isFinite(wait) && wait > 0 && wait < 2_147_000_000 ? window.setTimeout(check, wait) : undefined
     const onVis = () => { if (document.visibilityState === "visible") check() }
     document.addEventListener("visibilitychange", onVis)
     window.addEventListener("pageshow", check) // bfcache restore / wake from sleep (Neon r2)
-    return () => { window.clearInterval(id); if (t) window.clearTimeout(t); document.removeEventListener("visibilitychange", onVis); window.removeEventListener("pageshow", check) }
+    return () => { window.clearInterval(id); if (timer) window.clearTimeout(timer); document.removeEventListener("visibilitychange", onVis); window.removeEventListener("pageshow", check) }
   }, [tool, checkedAt])
+  useEffect(() => {
+    const el = slabRef.current
+    if (!t || expired || !el || sentImp.current || typeof IntersectionObserver === "undefined") return
+    const io = new IntersectionObserver((entries) => {
+      const visible = entries.some(
+        (x) =>
+          x.isIntersecting &&
+          (x.intersectionRatio >= 0.5 || (x.rootBounds !== null && x.intersectionRect.height >= 0.5 * x.rootBounds.height))
+      )
+      if (visible && !sentImp.current) {
+        sentImp.current = true
+        bridgeBeacon("imp", tool, { locale: wl, slug })
+        io.disconnect()
+      }
+    }, { threshold: [0.1, 0.5] })
+    io.observe(el)
+    return () => io.disconnect()
+  }, [t, expired, tool, wl, slug])
   if (!t || expired) return null
-  const wl = widgetLocale(locale)
   const c = CHROME[wl]
   const name = NAME_L10N[tool]?.[wl] ?? t.name
   // Only the locales the tool is enabled for have a line (build check); none = no line, never English.
@@ -105,6 +126,7 @@ export function ArticleWidget({
   const { Widget } = t
   return (
     <aside
+      ref={slabRef}
       className={`not-prose ${s.light} ${s.slab}`}
       aria-label={`${c.kicker}: ${name}`}
       data-article-widget={tool}

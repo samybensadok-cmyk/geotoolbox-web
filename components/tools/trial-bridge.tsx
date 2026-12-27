@@ -160,13 +160,13 @@ export function TrialBridge({ result }: { result: BridgeResult }) {
     const io = new IntersectionObserver((entries) => {
       if (entries.some((x) => x.isIntersecting && x.intersectionRatio >= 0.5) && !sentView.current) {
         sentView.current = true
-        bridgeBeacon("view", result.tool)
+        bridgeBeacon("view", result.tool, { locale: wl, slug: article })
         io.disconnect()
       }
     }, { threshold: 0.5 })
     io.observe(el)
     return () => io.disconnect()
-  }, [shown, result.tool])
+  }, [shown, result.tool, wl, article])
   if (!shown) return null
   const slug = article.toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 64 - "blog-widget:".length)
   const refTag = slug ? `blog-widget:${slug}` : "blog-widget"
@@ -181,7 +181,7 @@ export function TrialBridge({ result }: { result: BridgeResult }) {
       <a
         href={href}
         className={s.cta}
-        onClick={() => { bridgeBeacon("click", result.tool); trackEvent("blog_cta_click", { placement: "article_widget_bridge", cta_target: result.tool, article, locale }) }}
+        onClick={() => { bridgeBeacon("click", result.tool, { locale: wl, slug: article }); trackEvent("blog_cta_click", { placement: "article_widget_bridge", cta_target: result.tool, article, locale }) }}
       >
         {c.cta(host)}
         <span aria-hidden="true"> →</span>
