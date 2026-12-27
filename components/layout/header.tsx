@@ -41,6 +41,7 @@ export function Header({ nav, locale = "en" }: { nav?: Record<string, string>; l
   const phoneHref = startHref.replace(/ref=(home|nav)-header/, "ref=$1-phone")
   const phoneLabel = campaign?.trialOff ? startLabel : nav?.startFreeShort ?? "Free trial"
   const trackStart = () => { if (isHomepage) trackEvent("app_cta_click", { placement: "home_header", cta_target: startHref, locale, design_version: "home_v4" }) }
+  const trackPhone = () => { if (isHomepage) trackEvent("app_cta_click", { placement: "home_header_phone", cta_target: phoneHref, locale, design_version: "home_v4" }) }
 
   const [mobileOpen, setMobileOpen] = useState(false)
   const [featuresOpen, setFeaturesOpen] = useState(false)
@@ -230,7 +231,7 @@ export function Header({ nav, locale = "en" }: { nav?: Record<string, string>; l
 
         {/* Phone: signup button + menu toggle */}
         <div className="flex items-center gap-1 md:hidden">
-        <Link href={phoneHref} prefetch={false} data-cta-placement="header-phone" className={cn("flex min-h-[44px] items-center whitespace-nowrap px-2 min-[360px]:px-3 text-[13px] font-semibold", headerStyles.phoneCta)}>
+        <Link href={phoneHref} prefetch={false} onClick={trackPhone} data-cta-placement="header-phone" className={cn("flex min-h-[44px] items-center whitespace-nowrap px-2 min-[360px]:px-3 text-[13px] font-semibold", headerStyles.phoneCta)}>
           {phoneLabel}
         </Link>
         <button
