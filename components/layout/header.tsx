@@ -31,10 +31,15 @@ export function Header({ nav, locale = "en" }: { nav?: Record<string, string>; l
   // No plan= here: the server defaults to Plus, and an explicit plan param marks a REAL choice
   // (signup provenance `plan_explicit`). Pricing cards still pass their own plan.
   // Flash campaign (operator 2026-12-05): while an eligible campaign is shown, the same door opens on the annual plan
-  // (monthly when the run has no annual offer) and says "Get 50% off". Off: href and label unchanged.
+  // (monthly when the run has no annual offer). Off: href unchanged.
+  // 2026-12-27: the label stays "Start free trial" during a campaign too (the banner above carries the offer), because
+  // "Get 30% off" next to "Log in" does not say what the button does. Only a run without a trial shows the offer label.
   const campaign = useCampaign()
   const startHref = campaignHref(`${siteConfig.appSignupUrl}&ref=${isHomepage ? "home-header" : "nav-header"}${currencyParam(locale)}`, campaign)
-  const startLabel = campaign ? offerCtaLabel(campaign, locale) : nav?.startFree ?? "Start free trial"
+  const startLabel = campaign?.trialOff ? offerCtaLabel(campaign, locale) : nav?.startFree ?? "Start free trial"
+  // Phones: the same door stays visible in the sticky header while reading; its own ref keeps it readable in signup provenance.
+  const phoneHref = startHref.replace(/ref=(home|nav)-header/, "ref=$1-phone")
+  const phoneLabel = campaign?.trialOff ? startLabel : nav?.startFreeShort ?? "Free trial"
   const trackStart = () => { if (isHomepage) trackEvent("app_cta_click", { placement: "home_header", cta_target: startHref, locale, design_version: "home_v4" }) }
 
   const [mobileOpen, setMobileOpen] = useState(false)
@@ -75,13 +80,13 @@ export function Header({ nav, locale = "en" }: { nav?: Record<string, string>; l
 
   return (
     <header data-homepage={isHomepage || undefined} className={cn("sticky top-0 z-50 w-full border-b border-gray-100 bg-white/90 backdrop-blur-md", headerStyles.homepage)}>
-      <div className="mx-auto flex h-14 max-w-7xl items-center justify-between px-6">
+      <div className="mx-auto flex h-14 max-w-7xl items-center justify-between px-4 min-[360px]:px-6">
         {/* Logo */}
         <Link href={L("/")} className="flex items-center gap-2 -mx-2 px-2 py-2 rounded-md">
           <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-accent-600">
             <span className="text-xs font-bold text-white leading-none">G</span>
           </div>
-          <span className="text-[15px] font-bold tracking-tight text-gray-900">GEO Toolbox</span>
+          <span className="whitespace-nowrap text-[15px] font-bold tracking-tight text-gray-900">GEO Toolbox</span>
         </Link>
 
         {/* Desktop Nav.
@@ -223,7 +228,11 @@ export function Header({ nav, locale = "en" }: { nav?: Record<string, string>; l
           </div>
         </nav>
 
-        {/* Mobile Toggle */}
+        {/* Phone: signup button + menu toggle */}
+        <div className="flex items-center gap-1 md:hidden">
+        <Link href={phoneHref} prefetch={false} data-cta-placement="header-phone" className={cn("flex min-h-[44px] items-center whitespace-nowrap px-2 min-[360px]:px-3 text-[13px] font-semibold", headerStyles.phoneCta)}>
+          {phoneLabel}
+        </Link>
         <button
           onClick={() => setMobileOpen(!mobileOpen)}
           className="flex flex-col items-center justify-center gap-1 md:hidden min-h-[44px] min-w-[44px]"
@@ -235,6 +244,7 @@ export function Header({ nav, locale = "en" }: { nav?: Record<string, string>; l
           <span className={cn("h-px w-4 bg-gray-900 transition-all duration-200", mobileOpen && "opacity-0")} />
           <span className={cn("h-px w-4 bg-gray-900 transition-all duration-200", mobileOpen && "-translate-y-[5px] -rotate-45")} />
         </button>
+        </div>
       </div>
 
       {mobileOpen && (
