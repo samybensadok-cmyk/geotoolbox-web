@@ -2,8 +2,8 @@
 title: "IA local: cómo instalar un LLM en tu PC (guía 2026)"
 description: "Instala una IA local en tu PC o Mac: cuánta memoria necesitas, Ollama o LM Studio, qué modelo descargar, cómo programar con él y cuánto te cuesta en España."
 date: "2026-12-10"
-updated: "2026-12-18"
-recheckBy: "2026-12-22"
+updated: "2026-12-28"
+recheckBy: "2027-01-28"
 author: "Samy BEN SADOK"
 tags: ["local-llm", "run-llm-locally", "ollama", "open-source-llm", "llm"]
 draft: false
@@ -68,17 +68,17 @@ Las descargas de Ollama lo confirman (en geotoolbox las revisamos el 10 de dicie
 
 <table>
 <thead>
-<tr><th>Tu memoria</th><th>Modelo más grande (Q4_K_M)</th><th>Qué esperar</th></tr>
+<tr><th>Tu memoria</th><th>Modelo más grande (4 bits)</th><th>Qué esperar</th></tr>
 </thead>
 <tbody>
-<tr><td><strong>8 GB</strong> de RAM o VRAM</td><td>7B a 8B</td><td>Entre 30 y 50 tokens por segundo con GPU; solo con procesador, menos de 10, lo que resulta lento</td></tr>
-<tr><td><strong>16 GB</strong> de RAM o VRAM</td><td>13B a 20B con contexto corto o medio (unos 14B si es largo)</td><td>El punto ideal para el día a día (gpt-oss-20b ocupa 14 GB); entre 20 y 40 tokens por segundo con GPU</td></tr>
-<tr><td><strong>24 GB</strong> de VRAM (RTX 3090 o 4090)</td><td>Hasta 32B</td><td>Casi lo mejor que puedes ejecutar en casa (Qwen3.8 27B: 18 GB; Gemma 4 31B: 20 GB); entre 15 y 30 tokens por segundo</td></tr>
-<tr><td><strong>48 GB o más</strong> (dos GPU de 24 GB o un Mac de 64 GB en adelante)</td><td>Hasta 70B, muy justo</td><td>La mayor calidad local, con contexto corto (Llama 3.1 70B en Q4_K_M pesa 43,1 GB); entre 8 y 15 tokens por segundo</td></tr>
+<tr><td><strong>8 GB</strong> de RAM o VRAM</td><td>7B a 8B</td><td>Entre 40 y 90 tokens por segundo con GPU; solo con procesador, entre 5 y 15</td></tr>
+<tr><td><strong>16 GB</strong> de RAM o VRAM</td><td>13B a 20B con contexto corto o medio (si es largo, unos 14B en modelos densos)</td><td>El punto ideal para el día a día; con GPU, entre 25 y 80 tokens por segundo para un modelo denso de 14B y entre 60 y 170 para gpt-oss-20b (14 GB), que solo usa una parte de sus pesos en cada token</td></tr>
+<tr><td><strong>24 GB</strong> de VRAM (RTX 3090 o 4090)</td><td>Hasta 32B</td><td>Casi lo mejor que puedes ejecutar en casa (Qwen3.8 27B: 18 GB; Gemma 4 31B: 20 GB); entre 30 y 40 tokens por segundo</td></tr>
+<tr><td><strong>48 GB o más</strong> (dos GPU de 24 GB o un Mac de 64 GB en adelante)</td><td>Hasta 70B, muy justo</td><td>La mayor calidad local, con contexto corto (Llama 3.1 70B en Q4_K_M pesa 43,1 GB); entre 16 y 20 tokens por segundo con dos GPU de 24 GB y los ajustes por defecto, y entre 4 y 13 en los Mac probados</td></tr>
 </tbody>
 </table>
 
-Toma las velocidades como orientación: suponen que el modelo se ejecuta en una GPU o en Apple Silicon, y cambian según el chip y el modelo. Para chatear sin impacientarte, la velocidad debería llegar a las dos cifras de tokens por segundo.
+Toma las velocidades como orientación: las de GPU vienen de pruebas publicadas con tarjetas NVIDIA y contexto corto, así que con un contexto largo o en un Mac básico irá más lento. Para chatear sin impacientarte, la velocidad debería llegar a las dos cifras de tokens por segundo.
 
 <figure>
   <BlogImage src="/blog/ia-local/ia-local-memoria-es.png" alt="Gráfico de barras con el tamaño de descarga en Ollama: Gemma 4 E2B 4,6 GB, E4B 6,6 GB, 12B 8,0 GB, gpt-oss-20b 14 GB, Gemma 4 26B A4B de 16 a 19 GB, Qwen3.8 27B 18 GB, Gemma 4 31B 20 GB, Qwen3.6 35B-A3B 23 GB y gpt-oss-120b 65 GB, con líneas en 8, 12, 16 y 24 GB de memoria." w="1240" h="835" sizes="(min-width: 768px) 768px, 100vw" className="w-full h-auto rounded-2xl border border-[var(--surface-warm-border)]" />
@@ -89,7 +89,7 @@ Toma las velocidades como orientación: suponen que el modelo se ejecuta en una 
 
 Con un modelo grande, una RTX 3090 antigua de 24 GB gana a una RTX 4080 más nueva de 16 GB, porque en sus 24 GB el modelo entra entero.
 
-¿Sin tarjeta gráfica dedicada? Los modelos pequeños funcionan con el procesador, aunque un 7B solo genera aproximadamente entre 3 y 8 tokens por segundo. Vale para una tarea en segundo plano, no para una conversación fluida.
+¿Sin tarjeta gráfica dedicada? Los modelos pequeños funcionan con el procesador, aunque un 7B solo genera aproximadamente entre 5 y 15 tokens por segundo, sobre todo según la velocidad de tu RAM. Vale para una tarea en segundo plano, no para una conversación fluida.
 
 ## Ollama, LM Studio y compañía: cuál elegir
 
@@ -156,7 +156,7 @@ Los 6,6 GB de E4B corresponden a la versión Q4_K_M. En un Mac con Apple Silicon
 ### Otros nombres que vas a ver
 
 - **Gemma 4 26B A4B** activa en cada token solo 3.800 millones de sus 25.200 millones de parámetros. Genera más rápido de lo que su tamaño sugiere, pero los 16 a 19 GB tienen que caber enteros.
-- **Muse Glimmer 30B** es el modelo abierto más reciente de Meta en este tamaño (no es un Llama). Tiene licencia Apache 2.0, pesa 18 GB en Ollama y entra en 24 GB.
+- **Muse Glimmer 1.5 30B**, de diciembre de 2026, es el modelo abierto más reciente de Meta en este tamaño (no es un Llama) y tiene licencia Apache 2.0. Meta ofrece versiones de 4 bits para equipos de 24 y 32 GB; el 28 de diciembre, Ollama solo tenía la primera versión, de 18 GB.
 - **Inkling 2 Mini**, del 20 de noviembre de 2026, ocupa de 19 a 20 GB, aunque su creador recomienda 32 GB.
 - **Qwen4-35B-A3B**, de principios de diciembre, pesa entre 36 y 37 GB en Ollama. Unsloth propone empezar con su propia versión de 4 bits en una gráfica o un Mac de 24 GB, dejando en el SSD la tabla de n-gramas del modelo (son sus cifras, no las hemos probado).
 - **Mistral y DeepSeek** ya no son la primera opción: sus últimos modelos grandes, Mistral Large 4, Mistral 5 Flash y DeepSeek V4.1 Flash, están pensados para servidores.
@@ -304,7 +304,7 @@ Con unos 8 GB (de VRAM en un PC, de memoria unificada en un Mac) mueves modelos 
 
 ### ¿Hace falta tarjeta gráfica?
 
-No, aunque ayuda mucho: solo con el procesador, un modelo pequeño genera aproximadamente entre 3 y 8 tokens por segundo, suficiente para tareas en segundo plano y lento para chatear, como vimos en el apartado sobre qué PC necesitas.
+No, aunque ayuda mucho: solo con el procesador, un modelo pequeño genera aproximadamente entre 5 y 15 tokens por segundo, suficiente para tareas en segundo plano y lento para chatear, como vimos en el apartado sobre qué PC necesitas.
 
 ### ¿Qué portátil sirve para ejecutar un LLM en local?
 
@@ -336,7 +336,10 @@ Después, si tienes un sitio web, la pregunta natural es otra: ¿pueden los asis
 - NVIDIA, guía de CUDA en WSL - `docs.nvidia.com/cuda/wsl-user-guide/index.html`
 - Continue, repositorio sin mantenimiento y anuncio de la compra por Cursor - `github.com/continuedev/continue`, `continue.dev`
 - Open WebUI y vLLM - `docs.openwebui.com`, `github.com/vllm-project/vllm`
-- Fichas de modelos en Hugging Face: Gemma 4, Qwen3.8 27B, gpt-oss-20b, Muse Glimmer 30B, Inkling 2 Mini - `huggingface.co/google/gemma-4-31B-it`, `huggingface.co/google/gemma-4-26B-A4B-it`, `huggingface.co/Qwen/Qwen3.8-27B`, `huggingface.co/openai/gpt-oss-20b`, `huggingface.co/meta-models/Muse-Glimmer-30B`, `huggingface.co/thinkingmachines/Inkling-2-Mini`
+- Fichas de modelos en Hugging Face: Gemma 4, Qwen3.8 27B, gpt-oss-20b, Muse Glimmer 1.5 30B, Inkling 2 Mini - `huggingface.co/google/gemma-4-31B-it`, `huggingface.co/google/gemma-4-26B-A4B-it`, `huggingface.co/Qwen/Qwen3.8-27B`, `huggingface.co/openai/gpt-oss-20b`, `huggingface.co/meta-models/Muse-Glimmer-1.5-30B`, `huggingface.co/thinkingmachines/Inkling-2-Mini`
+- Hardware Corner, pruebas de velocidad en GPU (RTX 3060, 3090, 4060 Ti, 4090, 5060 Ti y 5080), 2026; tarjetas de 8 GB: tabla CUDA de llama.cpp en GitHub - `hardware-corner.net/gpu-llm-benchmarks/`, `github.com/ggml-org/llama.cpp/discussions/15013`
+- Llama 70B con dos GPU y en Mac: Xiongjie Dai (GitHub), ComputingForGeeks (octubre de 2026) y tbreak - `github.com/XiongjieDai/GPU-Benchmarks-on-LLM-Inference`, `computingforgeeks.com/build-dual-rtx-3090-llm/`, `tbreak.com/mac-studio-m5-max-review-local-ai`
+- Velocidad en procesador según la RAM: InsiderLLM (actualizado el 27 de noviembre de 2026) y Maxim Saplin (DEV) - `insiderllm.com/guides/cpu-only-llms-what-actually-works/`, `dev.to/maximsaplin/ddr5-speed-and-llm-inference-3cdn`
 - Unsloth, guía de Qwen4 - `unsloth.ai/docs/models/qwen4`
 - Salamandra 7B instruct, ficha del Barcelona Supercomputing Center - `huggingface.co/BSC-LT/salamandra-7b-instruct-2606`
 - EuroEval, clasificación en español, consultada el 10 de diciembre de 2026 - `euroeval.com/leaderboards/spanish`

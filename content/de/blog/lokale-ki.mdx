@@ -2,7 +2,7 @@
 title: "Lokale KI: So läuft ein LLM auf deinem eigenen Rechner"
 description: "Lokale KI einrichten: welche Hardware du brauchst, Ollama oder LM Studio, welche Modelle 2026 passen, Coding, Stromkosten in Deutschland und die DSGVO."
 date: "2026-12-08"
-updated: "2026-12-18"
+updated: "2026-12-28"
 author: "Samy BEN SADOK"
 tags: ["local-llm", "run-llm-locally", "ollama", "open-source-llm", "llm"]
 draft: false
@@ -59,17 +59,17 @@ Ollamas Downloadgrößen bestätigen das: Gemma 4 12B ist bei Q4_K_M 8,0 GB gro�
 
 <table>
 <thead>
-<tr><th>Dein Speicher</th><th>Größtes Modell (Q4_K_M)</th><th>Was du erwarten kannst</th></tr>
+<tr><th>Dein Speicher</th><th>Größtes Modell (4 Bit)</th><th>Was du erwarten kannst</th></tr>
 </thead>
 <tbody>
-<tr><td><strong>8 GB</strong> RAM oder VRAM</td><td>7B bis 8B</td><td>Grob 30 bis 50 Token pro Sekunde auf einer GPU; nur mit CPU einstellig und langsam</td></tr>
-<tr><td><strong>16 GB</strong> RAM oder VRAM</td><td>13B bis 20B</td><td>Der beste Kompromiss für den Alltag (gpt-oss-20b hat 14 GB); grob 20 bis 40 Token pro Sekunde auf einer GPU</td></tr>
-<tr><td><strong>24 GB</strong> VRAM (RTX 3090/4090)</td><td>bis 32B</td><td>Nahe an der besten lokal erreichbaren Qualität (Qwen3.8 27B hat 18 GB, Gemma 4 31B 20 GB); grob 15 bis 30 Token pro Sekunde</td></tr>
-<tr><td><strong>48 GB+</strong> (zwei GPUs mit je 24 GB oder ein Mac mit 64 GB+)</td><td>bis 70B</td><td>Höchste lokale Qualität; langsamer (grob 8 bis 15 Token pro Sekunde), was der Qualitätsgewinn wettmacht</td></tr>
+<tr><td><strong>8 GB</strong> RAM oder VRAM</td><td>7B bis 8B</td><td>Grob 40 bis 90 Token pro Sekunde auf einer GPU; nur mit CPU etwa 5 bis 15</td></tr>
+<tr><td><strong>16 GB</strong> RAM oder VRAM</td><td>13B bis 20B</td><td>Der beste Kompromiss für den Alltag; auf einer GPU grob 25 bis 80 Token pro Sekunde bei einem dichten 14B-Modell und 60 bis 170 bei gpt-oss-20b (14 GB), das pro Token nur einen Teil seiner Gewichte nutzt</td></tr>
+<tr><td><strong>24 GB</strong> VRAM (RTX 3090/4090)</td><td>bis 32B</td><td>Nahe an der besten lokal erreichbaren Qualität (Qwen3.8 27B hat 18 GB, Gemma 4 31B 20 GB); grob 30 bis 40 Token pro Sekunde</td></tr>
+<tr><td><strong>48 GB+</strong> (zwei GPUs mit je 24 GB oder ein Mac mit 64 GB+)</td><td>bis 70B</td><td>Höchste lokale Qualität; langsamer (grob 16 bis 20 Token pro Sekunde auf zwei Karten mit je 24 GB in Standardeinstellung, 4 bis 13 auf den getesteten Macs), was der Qualitätsgewinn wettmacht</td></tr>
 </tbody>
 </table>
 
-Das sind Richtwerte, die eine GPU oder Apple Silicon voraussetzen; die genaue Zahl hängt von Chip und Modell ab, und die größten Modelle tauschen bewusst Tempo gegen Qualität. Ab welchem Tempo sich ein Chat flüssig anfühlt, steht im Abschnitt zu langsamen Modellen.
+Das sind Richtwerte: Die GPU-Zahlen stammen aus veröffentlichten Tests mit kurzem Kontext auf NVIDIA-Karten, mit langem Kontext oder auf einem Einsteiger-Mac wird es langsamer. Die größten Modelle tauschen bewusst Tempo gegen Qualität. Ab welchem Tempo sich ein Chat flüssig anfühlt, steht im Abschnitt zu langsamen Modellen.
 
 <figure>
   <BlogImage src="/blog/lokale-ki/lokale-ki-speicher-de.png" alt="Balkendiagramm der Downloadgrößen bei Ollama: Gemma 4 E2B 4,6 GB, E4B 6,6 GB, 12B 8,0 GB, gpt-oss-20b 14 GB, Gemma 4 26B A4B 16 bis 19 GB, Qwen3.8 27B 18 GB, Gemma 4 31B 20 GB, Qwen3.6 35B-A3B 23 GB und gpt-oss-120b 65 GB, mit gestrichelten Linien bei 8, 12, 16 und 24 GB Speicher." w="1240" h="835" sizes="(min-width: 768px) 768px, 100vw" className="w-full h-auto rounded-2xl border border-[var(--surface-warm-border)]" />
@@ -78,7 +78,7 @@ Das sind Richtwerte, die eine GPU oder Apple Silicon voraussetzen; die genaue Za
 
 Kapazität schlägt Rechenleistung: Eine ältere RTX 3090 mit 24 GB ist bei einem großen Modell schneller als eine neuere RTX 4080 mit 16 GB, weil die 3090 das ganze Modell im VRAM hält und die 4080 einen Teil in den Arbeitsspeicher auslagern muss. Warum das so stark bremst, erklärt der Abschnitt zu langsamen Modellen.
 
-Gar keine GPU? Kleine Modelle laufen auch auf der CPU, aber rechne bei einem 7B-Modell mit grob 3 bis 8 Token pro Sekunde: in Ordnung für Hintergrundaufgaben, zäh für einen Live-Chat.
+Gar keine GPU? Kleine Modelle laufen auch auf der CPU, aber rechne bei einem 7B-Modell mit grob 5 bis 15 Token pro Sekunde, vor allem je nach Tempo deines Arbeitsspeichers: in Ordnung für Hintergrundaufgaben, für einen Live-Chat aber oft langsam.
 
 ## Das richtige Tool: Ollama, LM Studio und Co.
 
@@ -149,7 +149,7 @@ Drei Punkte solltest du außerdem im Blick behalten:
 
 - **Gemma 4 26B A4B** aktiviert pro Token nur 3,8 von 25,2 Milliarden Parametern und erzeugt Text deshalb schneller, als seine Größe vermuten lässt; die 16 bis 19 GB müssen trotzdem vollständig in den Speicher passen.
 - **Mistral und DeepSeek** sind nicht mehr die naheliegende erste Wahl: Ihre neuesten großen Modelle (Mistral Large 4 und Mistral 5 Flash, DeepSeek V4.1 Flash) gehören auf Server, nicht auf den Schreibtisch.
-- **Meta:** Das neueste offene Modell für den Schreibtisch ist Muse Glimmer 30B (Apache 2.0, 18 GB bei Ollama), kein Llama, und es passt in die 24-GB-Stufe.
+- **Meta:** Das neueste offene Modell für den Schreibtisch ist Muse Glimmer 1.5 30B (Dezember 2026, Apache 2.0), kein Llama. Meta bietet 4-Bit-Versionen für Hardware mit 24 und 32 GB an; Ollama führte am 28. Dezember nur die erste Version mit 18 GB.
 
 Neu seit November: Inkling 2 Mini von Thinking Machines (20. November 2026, Apache 2.0) ist bei Ollama 19 bis 20 GB groß, der Hersteller empfiehlt aber mindestens 32 GB Speicher. Qwen4-35B-A3B von Alibaba (Anfang Dezember 2026, Apache 2.0) ist bei Ollama ein 37-GB-Download und liegt damit nach Downloadgröße über der 24-GB-Stufe.
 
@@ -266,7 +266,7 @@ Bei einer dedizierten Grafikkarte zählt der VRAM, bei einem Mac mit Apple Silic
 
 ### Brauche ich für lokale KI eine Grafikkarte?
 
-Nein, aber sie hilft sehr. Ein moderner Prozessor mit genug Arbeitsspeicher führt kleine Modelle mit grob 3 bis 8 Token pro Sekunde aus: gut für Hintergrundaufgaben, langsam für einen Live-Chat. Flott reagieren lokale Modelle erst mit einer GPU. Dazu zählt auch die GPU eines Macs mit Apple Silicon, die den Unified Memory mitnutzt.
+Nein, aber sie hilft sehr. Ein moderner Prozessor mit genug Arbeitsspeicher führt kleine Modelle mit grob 5 bis 15 Token pro Sekunde aus: gut für Hintergrundaufgaben, langsam für einen Live-Chat. Flott reagieren lokale Modelle erst mit einer GPU. Dazu zählt auch die GPU eines Macs mit Apple Silicon, die den Unified Memory mitnutzt.
 
 ### Welcher Laptop eignet sich für lokale KI?
 
@@ -288,7 +288,7 @@ Hast du einmal gesehen, wie ein Modell Text liest und zusammenfasst, stellt sich
 
 - Ollama Quickstart und Dokumentation - Ollama, 2026 - `docs.ollama.com/quickstart`
 - Running local models with Claude Code - Ollama, 2026 - `docs.ollama.com/integrations/claude-code`
-- Ollama-Modellbibliothek: Tag-Seiten von gemma4, qwen3.8, qwen3.6, gpt-oss, muse-glimmer, qwen4, inkling-2-mini (Downloadgrößen) - Ollama, Stand 8. Dezember 2026 - `ollama.com/library`
+- Ollama-Modellbibliothek: Tag-Seiten von gemma4, qwen3.8, qwen3.6, gpt-oss, muse-glimmer, qwen4, inkling-2-mini (Downloadgrößen) - Ollama, Stand 8. Dezember 2026 (erneut geprüft am 28. Dezember) - `ollama.com/library`
 - Hugging Face Model Hub - Hugging Face - `huggingface.co`
 - LM Studio - Element Labs - `lmstudio.ai`
 - Continue-Repository (nicht mehr gepflegt, von Cursor übernommen) - GitHub, Continue - `github.com/continuedev/continue`, `continue.dev`
@@ -299,6 +299,10 @@ Hast du einmal gesehen, wie ein Modell Text liest und zusammenfasst, stellt sich
 - Modellkarte Qwen3.8-27B - Qwen auf Hugging Face, zuletzt geändert am 7. November 2026 - `huggingface.co/Qwen/Qwen3.8-27B`
 - Modellkarten Gemma 4 26B A4B und 31B - Google auf Hugging Face, 20. Juli 2026 - `huggingface.co/google/gemma-4-26B-A4B-it`
 - Modellkarte gpt-oss-20b - OpenAI auf Hugging Face - `huggingface.co/openai/gpt-oss-20b`
+- GPU-Geschwindigkeitstests (RTX 3060, 3090, 4060 Ti, 4090, 5060 Ti und 5080) - Hardware Corner, 2026; Karten mit 8 GB: CUDA-Bestenliste von llama.cpp, GitHub - `hardware-corner.net/gpu-llm-benchmarks/`, `github.com/ggml-org/llama.cpp/discussions/15013`
+- Llama 70B auf zwei GPUs und auf Macs - Xiongjie Dai, GitHub; ComputingForGeeks, Oktober 2026; tbreak - `github.com/XiongjieDai/GPU-Benchmarks-on-LLM-Inference`, `computingforgeeks.com/build-dual-rtx-3090-llm/`, `tbreak.com/mac-studio-m5-max-review-local-ai`
+- CPU-Geschwindigkeit nach Arbeitsspeicher - InsiderLLM, aktualisiert am 27. November 2026; Maxim Saplin, DEV - `insiderllm.com/guides/cpu-only-llms-what-actually-works/`, `dev.to/maximsaplin/ddr5-speed-and-llm-inference-3cdn`
+- Modellkarte Muse Glimmer 1.5 30B - Meta auf Hugging Face, Dezember 2026 - `huggingface.co/meta-models/Muse-Glimmer-1.5-30B`
 - GPT4All-Releases (v3.10.0, 25. Februar 2025) - Nomic, GitHub - `github.com/nomic-ai/gpt4all/releases`
 - Orientierungshilfe Künstliche Intelligenz und Datenschutz, Version 1.0 - Datenschutzkonferenz (DSK), 6. Mai 2024 - `datenschutz-bayern.de/dsbk-ent/DSK_OH_KI_und_Datenschutz.pdf`
 - Zuständigkeit des BfDI - Bundesbeauftragte für den Datenschutz und die Informationsfreiheit - `bfdi.bund.de`
