@@ -18,20 +18,54 @@ export const CLAUDE_CONNECTOR_PRICING_KEYS = new Set<string>([
 ])
 
 export const CLAUDE_CONNECTOR_CARDS: Record<string, ClaudeConnectorPlacement> = {
-  // Claude comparison pages (8 pages across EN/FR/ES/DE)
+  // Claude comparison pages (16 pages across EN/FR/ES/DE)
   "en/grok-vs-claude": { beforeHeading: "Writing and Tone" },
   "en/claude-vs-gemini": { beforeHeading: "Claude vs Gemini for Writing, Coding, and Research" },
   "fr/claude-ou-gemini": { beforeHeading: "Claude ou Gemini pour la rédaction, le code et la recherche" },
+  "es/claude-vs-gemini": { beforeHeading: "Claude o Gemini para redactar, programar e investigar" },
   "de/claude-vs-gemini": { beforeHeading: "Claude vs. Gemini beim Schreiben, Programmieren und Recherchieren" },
   "en/claude-vs-copilot": { beforeHeading: "Pricing and the Real Cost to Expect" },
   "fr/claude-vs-copilot": { beforeHeading: "Prix et coût réel à prévoir" },
   "de/claude-vs-copilot": { beforeHeading: "Preise: Was Copilot und Claude in Deutschland wirklich kosten" },
+  "en/claude-vs-chatgpt": { beforeHeading: "How Each One Searches the Web and Cites Its Sources" },
+  "fr/claude-ou-chatgpt": { beforeHeading: "Comment chacun cherche sur le Web et cite ses sources" },
   "es/claude-vs-chatgpt": { beforeHeading: "Cómo busca cada uno en la web y cita sus fuentes" },
+  "de/claude-vs-chatgpt": { beforeHeading: "Wie beide im Web suchen und Quellen zitieren" },
+  "en/kimi-k3-vs-claude": { beforeHeading: "The Benchmarks: Who Wins What" },
+  "en/perplexity-vs-claude": { beforeHeading: "Research and Citations: Which One Gets Sources Right?" },
+  "en/claude-code-vs-codex": { beforeHeading: "Pricing and Usage Limits Compared" },
+  "de/codex-vs-claude-code": { beforeHeading: "Preise und Nutzungslimits im Vergleich" },
   // Claude pricing pages (4 pages across EN/FR/ES/DE; placed >=3 H2s after Plan Picker and after "Is Claude free?")
   "en/claude-pricing": { beforeHeading: "Claude Code Pricing: Is the $20 Tier Worth It?" },
   "fr/prix-claude": { beforeHeading: "Claude Max (108 € TTC) contre Ultra (216 € TTC)" },
   "es/precio-claude": { beforeHeading: "Claude Max (100 $) frente a Ultra (200 $)" },
   "de/claude-kosten": { beforeHeading: "Claude Code Preise: Lohnt sich die 18-Euro-Stufe?" },
+  // Claude models, launches & explainers (17 pages across EN/FR/ES/DE)
+  "en/claude-models-compared": { beforeHeading: "Effort Is Often a Better Lever Than Switching Tiers" },
+  "de/claude-modelle-vergleich": { beforeHeading: "Effort statt Modellwechsel: oft der bessere Hebel" },
+  "en/claude-fable-5-2": { beforeHeading: "Fable 5.2 Benchmarks: Vendor-Reported vs Independent" },
+  "fr/claude-fable-5-2": { beforeHeading: "Benchmarks de Fable 5.2 : chiffres d'Anthropic et classements indépendants" },
+  "es/claude-fable-5-2": { beforeHeading: "Benchmarks de Fable 5.2: datos de Anthropic y rankings independientes" },
+  "de/claude-fable-5-2": { beforeHeading: "Benchmarks zu Fable 5.2: Herstellerangaben und unabhängige Ranglisten" },
+  "en/claude-fable-5-5": { beforeHeading: "What to use today" },
+  "en/claude-opus-5-6": { beforeHeading: "Our Test: The Same SEO Tasks at Every Effort Level" },
+  "fr/claude-opus-5-6": { beforeHeading: "Notre test : les mêmes tâches SEO à chaque niveau d'effort" },
+  "es/claude-opus-5-6": { beforeHeading: "Nuestra prueba: las mismas tareas de SEO en cada nivel" },
+  "de/claude-opus-5-6": { beforeHeading: "Unser Test: dieselben SEO-Aufgaben auf jeder Stufe" },
+  "fr/claude-opus-5": { beforeHeading: "Benchmarks : les chiffres d'Anthropic face à ceux mesurés ailleurs" },
+  "fr/claude-sonnet-5": { beforeHeading: "Benchmarks de Claude Sonnet 5 : face à Sonnet 4.6 et Opus 4.8" },
+  "en/what-is-claude-ai": { beforeHeading: "The Claude Model Lineup: Haiku, Sonnet, Opus, and Fable" },
+  "es/que-es-claude": { beforeHeading: "La gama Claude: Haiku, Sonnet, Opus y Fable" },
+  "de/was-ist-claude": { beforeHeading: "Die Claude-Modellreihe: Haiku, Sonnet, Opus und Fable" },
+  "fr/comment-fonctionne-claude": { beforeHeading: "Ce qu'est réellement l'IA constitutionnelle" },
+  // Claude Code & Claude SEO guides (7 pages across EN/FR/ES)
+  "en/claude-seo": { beforeHeading: "First, Can Claude Reach Your Pages?" },
+  "en/claude-code-context-window": { beforeHeading: "How to Read the /context Meter" },
+  "en/reduce-claude-code-token-costs": { beforeHeading: "The Levers That Actually Move Your Token Bill" },
+  "en/claude-code-open-source-tools": { beforeHeading: "MCP Servers That Give Claude Code New Senses" },
+  "en/what-is-claude-code": { beforeHeading: "Where You Can Actually Use It" },
+  "fr/quest-ce-que-claude-code": { beforeHeading: "Où peut-on vraiment l'utiliser ?" },
+  "es/que-es-claude-code": { beforeHeading: "Dónde puedes usarlo de verdad" },
 }
 
 /** Optional env kill-switch (`CLAUDE_CONNECTOR_DISABLED_SLUGS=en/grok-vs-claude,...`).

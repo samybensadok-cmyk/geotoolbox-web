@@ -16,9 +16,9 @@ function loadPost(locale, slug) {
   return { slug, locale, donorSlug, content, tags: [] }
 }
 
-// 1. All 12 mapped Claude pages inject cleanly through the real composeArticleBody + planPickerReady path
+// 1. All 44 mapped Claude pages inject cleanly through the real composeArticleBody + planPickerReady path
 const keys = Object.keys(CLAUDE_CONNECTOR_CARDS)
-assert.equal(keys.length, 12, "expected 12 Claude connector card placements")
+assert.equal(keys.length, 44, "expected 44 Claude connector card placements")
 
 for (const key of keys) {
   const [locale, slug] = key.split("/")
@@ -44,12 +44,12 @@ for (const key of keys) {
   }
 }
 
-// 2. Unmapped comparison pages stay untouched (connector does not inject)
+// 2. Unmapped non-Claude comparison pages stay untouched (connector does not inject)
 const unmapped = [
-  ["en", "claude-vs-chatgpt"],
-  ["en", "perplexity-vs-claude"],
-  ["en", "kimi-k3-vs-claude"],
   ["en", "grok-vs-chatgpt"],
+  ["en", "grok-vs-gemini"],
+  ["en", "microsoft-copilot-vs-chatgpt"],
+  ["en", "chinese-ai-models-compared"],
 ]
 for (const [locale, slug] of unmapped) {
   const composed = composeArticleBody(loadPost(locale, slug), planPickerReady)
