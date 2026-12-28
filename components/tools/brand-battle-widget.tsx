@@ -8,6 +8,9 @@ import { siteConfig } from "@/lib/config"
 import type { BrandBattleEngine } from "@/lib/brand-battle-widgets"
 import s from "./brand-battle-widget.module.css"
 
+export type BrandBattleMode = "category" | "versus"
+export type BrandBattleVerdict = "a" | "b" | "tie" | "insufficient" | "unknown"
+
 type CachedCat = { slug: string; display: string }
 
 type BattleSource = { host: string; url: string; title: string }
@@ -15,6 +18,12 @@ type BattleCard = {
   engine: BrandBattleEngine
   status: "ok" | "unavailable"
   match: "mentioned" | "not_mentioned" | "none" | "unavailable"
+  brand_rank?: number | null
+  brand_cited?: boolean | null
+  competitor_match?: "mentioned" | "not_mentioned" | "none" | "unavailable"
+  competitor_rank?: number | null
+  competitor_cited?: boolean | null
+  verdict?: BrandBattleVerdict | null
   brands: string[]
   excerpt: string
   sources: BattleSource[]
@@ -22,12 +31,16 @@ type BattleCard = {
   updated_at: string
 }
 type BattlePayload = {
+  mode?: BrandBattleMode
   category_slug: string
   category_display: string
+  context_display?: string
   market: string
   lang: string
   brand_input: string
   domain_input: string
+  competitor_input?: string
+  competitor_domain_input?: string
   engines: BrandBattleEngine[]
   cards: BattleCard[]
   captured_at: string
@@ -70,6 +83,11 @@ const MARKET_FALLBACK_LABELS: Record<string, string> = {
 
 const DEFAULT_MARKET: Record<string, string> = { en: "US", fr: "FR", es: "ES", de: "DE" }
 
+const VERSUS_EXAMPLES: readonly { a: string; b: string; label: string }[] = [
+  { a: "hubspot.com", b: "salesforce.com", label: "hubspot.com vs salesforce.com" },
+  { a: "ahrefs.com", b: "semrush.com", label: "ahrefs.com vs semrush.com" },
+]
+
 function getMarketOptions(locale: string): { code: string; label: string }[] {
   let dn: Intl.DisplayNames | null = null
   try {
@@ -85,20 +103,57 @@ function getMarketOptions(locale: string): { code: string; label: string }[] {
   })
 }
 
+export function isSafeHttpUrl(raw: unknown, expectedHost?: string): raw is string {
+  if (typeof raw !== "string") return false
+  const s = raw.trim()
+  if (!s || /[\x00-\x20\x7F\\@]/.test(s)) return false
+  try {
+    const u = new URL(s)
+    if (u.protocol !== "http:" && u.protocol !== "https:") return false
+    if (u.username || u.password) return false
+    const actualHost = u.hostname.toLowerCase().replace(/\.$/, "")
+    if (!actualHost || !actualHost.includes(".")) return false
+    if (expectedHost) {
+      const exp = expectedHost.toLowerCase().replace(/\.$/, "")
+      if (actualHost !== exp && actualHost.replace(/^www\./, "") !== exp.replace(/^www\./, "")) {
+        return false
+      }
+    }
+    return true
+  } catch {
+    return false
+  }
+}
+
 type Copy = {
+  modeListLabel: string
+  tabCategory: string
+  tabVersus: string
   presetsLabel: string
   presets: readonly [string, string, string]
+  versusExamplesLabel: string
   catLabel: string
   catPlaceholder: string
+  ctxLabel: string
+  ctxPlaceholder: string
   brandLabel: string
   brandPlaceholder: string
+  compLabelOpt: string
+  compLabelReq: string
+  compPlaceholder: string
   marketLabel: string
-  submit: (e1: string, e2: string) => string
+  submitCategory: (e1: string, e2: string) => string
+  submitVersus: (e1: string, e2: string) => string
   running: (e1: string, e2: string) => string
   presetColdHint: string
   verifyHint: string
   verifyUnavailable: string
   catError: string
+  catErrorWithSiteHint: string
+  invalidBrandError: string
+  invalidCompError: string
+  sameEntitiesError: string
+  versusRequiredError: string
   rateLimitError: string
   dailyLimitError: string
   presetExpiredError: string
@@ -108,6 +163,15 @@ type Copy = {
   badgeMissing: string
   badgeShelf: string
   badgeUnavailable: string
+  verdictFavors: (name: string) => string
+  verdictTie: string
+  verdictInsufficient: string
+  verdictSummary: string
+  youLabel: string
+  compShortLabel: string
+  citedTag: string
+  notCitedTag: string
+  sourcesByLabel: (eng: string) => string
   unavailableCopy: string
   topBrandsLabel: string
   cachedTag: string
@@ -121,19 +185,34 @@ type Copy = {
 
 const COPY: L10n<Copy> = l10n({
   en: {
-    presetsLabel: "Try a preset:",
+    modeListLabel: "Comparison mode",
+    tabCategory: "Category check",
+    tabVersus: "Brand / Site vs Site",
+    presetsLabel: "Instant presets:",
     presets: ["CRM software", "Project management software", "SEO tools"],
+    versusExamplesLabel: "Fill example:",
     catLabel: "Category",
     catPlaceholder: "e.g. CRM software, accounting tools",
-    brandLabel: "Brand or website (optional)",
+    ctxLabel: "Context / category (optional)",
+    ctxPlaceholder: "e.g. small business CRM",
+    brandLabel: "Your brand or site",
     brandPlaceholder: "yourdomain.com or brand name",
+    compLabelOpt: "Competitor (optional)",
+    compLabelReq: "Competitor brand or site",
+    compPlaceholder: "competitor.com or brand name",
     marketLabel: "Market",
-    submit: (e1, e2) => `Compare ${e1} vs ${e2}`,
+    submitCategory: (e1, e2) => `Compare ${e1} vs ${e2}`,
+    submitVersus: (e1, e2) => `Ask ${e1} & ${e2}`,
     running: (e1, e2) => `Asking ${e1} & ${e2}… (~15–45s)`,
     presetColdHint: "Cached snapshot not yet available for this market — enter a category below to compare.",
     verifyHint: "Complete the quick human check below to run a live AI lookup:",
     verifyUnavailable: "Human verification could not load right now. Try a cached preset or reload the page.",
     catError: "Enter a category (3–60 characters, no URLs).",
+    catErrorWithSiteHint: "Enter a category (e.g. CRM software), pick a preset, or switch to Brand / Site vs Site.",
+    invalidBrandError: "Enter a valid brand name or website (no emails or special characters).",
+    invalidCompError: "Enter a valid competitor brand name or website.",
+    sameEntitiesError: "Enter two different brands or websites.",
+    versusRequiredError: "Enter both your brand/site and a competitor to compare head-to-head.",
     rateLimitError: "Too many requests in a short window. Please wait a minute and try again.",
     dailyLimitError: "You reached today's free live lookup limit (3 per 24h). Try a cached preset or create a free account.",
     presetExpiredError: "This preset is refreshing right now. Click Compare to run a live lookup or pick another preset.",
@@ -143,6 +222,15 @@ const COPY: L10n<Copy> = l10n({
     badgeMissing: "Not mentioned",
     badgeShelf: "Brands named",
     badgeUnavailable: "Unavailable",
+    verdictFavors: (name) => `Favors ${name}`,
+    verdictTie: "Split / Tie",
+    verdictInsufficient: "Limited public info",
+    verdictSummary: "Summary",
+    youLabel: "You",
+    compShortLabel: "Competitor",
+    citedTag: "Cited",
+    notCitedTag: "Not cited",
+    sourcesByLabel: (eng) => `Sources cited by ${eng}:`,
     unavailableCopy: "This engine did not return a complete answer right now. Try again shortly.",
     topBrandsLabel: "Top brands named:",
     cachedTag: "Cached",
@@ -151,31 +239,55 @@ const COPY: L10n<Copy> = l10n({
     savingCta: "Saving snapshot…",
     saveNote: "Save this comparison to a free account. No card required.",
     agencyLink: `Pitching a client? Email ${siteConfig.contactEmail}`,
-    footNote: "Compares real public category answers from each engine. Custom categories are sent to external AI providers — do not enter personal or confidential data. Cached categories load instantly; custom live lookups are limited to 3 per 24h.",
+    footNote: "Compares real public answers from each engine. Entered categories, brand names, and website domains are sent to external AI providers and results may be cached for 7 days — do not enter personal or confidential data. Custom live lookups are limited to 3 per 24h.",
   },
   fr: {
-    presetsLabel: "Exemples :",
+    modeListLabel: "Mode de comparaison",
+    tabCategory: "Par catégorie",
+    tabVersus: "Marque / Site vs Site",
+    presetsLabel: "Exemples instantanés :",
     presets: ["Logiciel CRM", "Gestion de projet", "Outils SEO"],
+    versusExamplesLabel: "Pré-remplir :",
     catLabel: "Catégorie",
     catPlaceholder: "ex. logiciel CRM, outil comptable",
-    brandLabel: "Marque ou site web (facultatif)",
+    ctxLabel: "Contexte / catégorie (facultatif)",
+    ctxPlaceholder: "ex. CRM pour PME",
+    brandLabel: "Votre marque ou site",
     brandPlaceholder: "votre-site.fr ou nom de marque",
+    compLabelOpt: "Concurrent (facultatif)",
+    compLabelReq: "Concurrent (marque ou site)",
+    compPlaceholder: "concurrent.fr ou nom de marque",
     marketLabel: "Marché",
-    submit: (e1, e2) => `Comparer ${e1} et ${e2}`,
+    submitCategory: (e1, e2) => `Comparer ${e1} et ${e2}`,
+    submitVersus: (e1, e2) => `Interroger ${e1} et ${e2}`,
     running: (e1, e2) => `Interrogation de ${e1} et ${e2}… (~15–45 s)`,
     presetColdHint: "Exemple pas encore en cache pour ce marché — saisissez une catégorie ci-dessous.",
     verifyHint: "Validez cette vérification rapide pour lancer une requête IA en direct :",
     verifyUnavailable: "La vérification humaine n'a pas pu charger. Essayez un exemple en cache ou rechargez la page.",
     catError: "Indiquez une catégorie (3 à 60 caractères, sans URL).",
+    catErrorWithSiteHint: "Indiquez une catégorie (ex. logiciel CRM), cliquez un exemple ou passez à Marque / Site vs Site.",
+    invalidBrandError: "Indiquez un nom de marque ou un site valide (sans e-mail ni caractère spécial).",
+    invalidCompError: "Indiquez un concurrent valide (marque ou site web).",
+    sameEntitiesError: "Indiquez deux marques ou sites différents.",
+    versusRequiredError: "Indiquez votre marque/site et un concurrent pour lancer le face-à-face.",
     rateLimitError: "Trop de requêtes sur une courte période. Patientez un instant avant de réessayer.",
     dailyLimitError: "Limite de 3 requêtes IA en direct par 24 h atteinte. Essayez une catégorie en cache ou créez un compte gratuit.",
     presetExpiredError: "Cet exemple est en cours d'actualisation. Cliquez sur Comparer pour lancer la requête en direct.",
     saveUnavailableError: "Le lien de sauvegarde est momentanément indisponible. Vous pouvez consulter les résultats ci-dessus ou réessayer sous peu.",
     networkError: "Impossible de joindre le service de comparaison. Réessayez dans un instant.",
-    badgeMentioned: "Marque mentionnée",
-    badgeMissing: "Aucune mention",
+    badgeMentioned: "Mentionné",
+    badgeMissing: "Non mentionné",
     badgeShelf: "Marques citées",
     badgeUnavailable: "Indisponible",
+    verdictFavors: (name) => `Avantage ${name}`,
+    verdictTie: "Égalité / Selon besoin",
+    verdictInsufficient: "Peu d'infos publiques",
+    verdictSummary: "Synthèse",
+    youLabel: "Votre site",
+    compShortLabel: "Concurrent",
+    citedTag: "Cité",
+    notCitedTag: "Non cité",
+    sourcesByLabel: (eng) => `Sources citées par ${eng} :`,
     unavailableCopy: "Ce moteur n'a pas renvoyé de réponse complète pour le moment. Réessayez sous peu.",
     topBrandsLabel: "Marques recommandées :",
     cachedTag: "En cache",
@@ -184,22 +296,37 @@ const COPY: L10n<Copy> = l10n({
     savingCta: "Enregistrement…",
     saveNote: "Enregistrez ce comparatif dans un compte gratuit, sans carte bancaire.",
     agencyLink: `Vous préparez un pitch client ? Écrivez à ${siteConfig.contactEmail}`,
-    footNote: "Compare les réponses publiques des deux IA pour votre catégorie. Les catégories personnalisées sont transmises à des fournisseurs d'IA externes : n'y saisissez aucune donnée personnelle ou confidentielle. Les catégories en cache s'affichent instantanément ; les requêtes en direct sont limitées à 3 par 24 h.",
+    footNote: "Compare les réponses publiques des deux IA. Les catégories, noms de marque et domaines saisis sont transmis à des fournisseurs d'IA externes et les résultats peuvent être mis en cache 7 jours : n'y saisissez aucune donnée personnelle ou confidentielle. Limite de 3 requêtes en direct par 24 h.",
   },
   es: {
-    presetsLabel: "Ejemplos:",
+    modeListLabel: "Modo de comparación",
+    tabCategory: "Por categoría",
+    tabVersus: "Marca / Sitio vs Sitio",
+    presetsLabel: "Ejemplos instantáneos:",
     presets: ["Software CRM", "Gestión de proyectos", "Herramientas SEO"],
+    versusExamplesLabel: "Rellenar ejemplo:",
     catLabel: "Categoría",
     catPlaceholder: "ej. software CRM, contabilidad",
-    brandLabel: "Marca o sitio web (opcional)",
+    ctxLabel: "Contexto / categoría (opcional)",
+    ctxPlaceholder: "ej. CRM para pymes",
+    brandLabel: "Tu marca o sitio web",
     brandPlaceholder: "tu-dominio.com o marca",
+    compLabelOpt: "Competidor (opcional)",
+    compLabelReq: "Competidor (marca o sitio)",
+    compPlaceholder: "competidor.com o marca",
     marketLabel: "Mercado",
-    submit: (e1, e2) => `Comparar ${e1} y ${e2}`,
+    submitCategory: (e1, e2) => `Comparar ${e1} y ${e2}`,
+    submitVersus: (e1, e2) => `Consultar a ${e1} y ${e2}`,
     running: (e1, e2) => `Consultando a ${e1} y ${e2}… (~15–45 s)`,
     presetColdHint: "Este ejemplo aún no está en caché para este mercado; escribe una categoría abajo.",
     verifyHint: "Completa esta verificación rápida para lanzar una consulta en vivo:",
     verifyUnavailable: "No se pudo cargar la verificación humana. Prueba un ejemplo en caché o recarga la página.",
     catError: "Escribe una categoría (3–60 caracteres, sin URL).",
+    catErrorWithSiteHint: "Escribe una categoría (ej. software CRM), elige un ejemplo o cambia a Marca / Sitio vs Sitio.",
+    invalidBrandError: "Escribe una marca o sitio web válido (sin correos ni caracteres especiales).",
+    invalidCompError: "Escribe un competidor válido (marca o sitio web).",
+    sameEntitiesError: "Introduce dos marcas o sitios diferentes.",
+    versusRequiredError: "Escribe tanto tu marca/sitio como un competidor para compararlos cara a cara.",
     rateLimitError: "Demasiadas solicitudes seguidas. Espera un minuto y vuelve a intentarlo.",
     dailyLimitError: "Alcanzaste el límite de 3 consultas en vivo por 24 h. Prueba una categoría en caché o crea una cuenta gratuita.",
     presetExpiredError: "Este ejemplo se está actualizando. Pulsa Comparar para ejecutar una consulta en vivo.",
@@ -209,6 +336,15 @@ const COPY: L10n<Copy> = l10n({
     badgeMissing: "Sin mención",
     badgeShelf: "Marcas mencionadas",
     badgeUnavailable: "No disponible",
+    verdictFavors: (name) => `Favorece a ${name}`,
+    verdictTie: "Empate / Depende",
+    verdictInsufficient: "Poca info pública",
+    verdictSummary: "Resumen",
+    youLabel: "Tu marca",
+    compShortLabel: "Competidor",
+    citedTag: "Citado",
+    notCitedTag: "No citado",
+    sourcesByLabel: (eng) => `Fuentes citadas por ${eng}:`,
     unavailableCopy: "Este motor no devolvió una respuesta completa ahora mismo. Vuelve a intentarlo pronto.",
     topBrandsLabel: "Marcas recomendadas:",
     cachedTag: "En caché",
@@ -217,22 +353,37 @@ const COPY: L10n<Copy> = l10n({
     savingCta: "Guardando…",
     saveNote: "Guarda esta comparación en una cuenta gratuita. No necesitas tarjeta.",
     agencyLink: `¿Presentas una propuesta a un cliente? Escribe a ${siteConfig.contactEmail}`,
-    footNote: "Compara respuestas reales por categoría en cada IA. Las categorías personalizadas se envían a proveedores de IA externos: no introduzcas datos personales ni confidenciales. Las categorías en caché cargan al instante; las consultas en vivo están limitadas a 3 cada 24 h.",
+    footNote: "Compara respuestas públicas de cada IA. Las categorías, marcas y dominios introducidos se envían a proveedores de IA externos y los resultados pueden guardarse en caché 7 días: no introduzcas datos personales ni confidenciales. Consultas en vivo limitadas a 3 cada 24 h.",
   },
   de: {
-    presetsLabel: "Beispiele:",
+    modeListLabel: "Vergleichsmodus",
+    tabCategory: "Nach Kategorie",
+    tabVersus: "Marke / Site vs. Site",
+    presetsLabel: "Sofort-Beispiele:",
     presets: ["CRM-Software", "Projektmanagement-Software", "SEO-Tools"],
+    versusExamplesLabel: "Beispiel füllen:",
     catLabel: "Kategorie",
     catPlaceholder: "z. B. CRM-Software, Buchhaltung",
-    brandLabel: "Marke oder Website (optional)",
+    ctxLabel: "Kontext / Kategorie (optional)",
+    ctxPlaceholder: "z. B. CRM für KMU",
+    brandLabel: "Deine Marke oder Website",
     brandPlaceholder: "deine-domain.de oder Markenname",
+    compLabelOpt: "Wettbewerber (optional)",
+    compLabelReq: "Wettbewerber (Marke oder Site)",
+    compPlaceholder: "wettbewerber.de oder Markenname",
     marketLabel: "Markt",
-    submit: (e1, e2) => `${e1} vs. ${e2} vergleichen`,
+    submitCategory: (e1, e2) => `${e1} vs. ${e2} vergleichen`,
+    submitVersus: (e1, e2) => `${e1} & ${e2} fragen`,
     running: (e1, e2) => `${e1} & ${e2} werden abgefragt … (~15–45 Sek.)`,
     presetColdHint: "Für diesen Markt noch nicht im Cache – gib unten eine Kategorie ein.",
     verifyHint: "Bestätige kurz die Prüfung unten für eine Live-Abfrage:",
     verifyUnavailable: "Die Sicherheitsprüfung konnte gerade nicht geladen werden. Nutze ein gecachtes Beispiel oder lade die Seite neu.",
     catError: "Gib eine Kategorie an (3–60 Zeichen, keine URL).",
+    catErrorWithSiteHint: "Gib eine Kategorie ein (z. B. CRM-Software), wähle ein Beispiel oder wechsle zu Marke / Site vs. Site.",
+    invalidBrandError: "Gib eine gültige Marke oder Website ein (keine E-Mails oder Sonderzeichen).",
+    invalidCompError: "Gib einen gültigen Wettbewerber (Marke oder Website) ein.",
+    sameEntitiesError: "Gib zwei unterschiedliche Marken oder Websites ein.",
+    versusRequiredError: "Gib sowohl deine Marke/Website als auch einen Wettbewerber für den Direktvergleich ein.",
     rateLimitError: "Zu viele Anfragen in kurzer Zeit. Bitte warte einen Moment und versuche es erneut.",
     dailyLimitError: "Du hast das Limit von 3 Live-Abfragen pro 24 Std. erreicht. Nutze eine gecachte Kategorie oder erstelle ein kostenloses Konto.",
     presetExpiredError: "Dieses Beispiel wird gerade aktualisiert. Klicke auf Vergleichen für eine Live-Abfrage.",
@@ -242,6 +393,15 @@ const COPY: L10n<Copy> = l10n({
     badgeMissing: "Nicht genannt",
     badgeShelf: "Genannte Marken",
     badgeUnavailable: "Nicht verfügbar",
+    verdictFavors: (name) => `Vorteil ${name}`,
+    verdictTie: "Unentschieden / Je nach Bedarf",
+    verdictInsufficient: "Wenig öffentliche Infos",
+    verdictSummary: "Fazit",
+    youLabel: "Du",
+    compShortLabel: "Wettbewerber",
+    citedTag: "Zitiert",
+    notCitedTag: "Nicht zitiert",
+    sourcesByLabel: (eng) => `Von ${eng} zitierte Quellen:`,
     unavailableCopy: "Diese KI hat gerade keine vollständige Antwort geliefert. Bitte versuche es in Kürze erneut.",
     topBrandsLabel: "Genannte Marken:",
     cachedTag: "Aus dem Cache",
@@ -250,17 +410,13 @@ const COPY: L10n<Copy> = l10n({
     savingCta: "Wird gespeichert…",
     saveNote: "Speichere den Vergleich in einem kostenlosen Konto. Du brauchst keine Kreditkarte.",
     agencyLink: `Für einen Kunden-Pitch? Schreib an ${siteConfig.contactEmail}`,
-    footNote: "Vergleicht echte öffentliche Kategorie-Antworten beider KIs. Eigene Kategorien werden an externe KI-Anbieter übermittelt – gib keine personenbezogenen oder vertraulichen Daten ein. Gecachte Kategorien laden sofort; eigene Live-Abfragen sind auf 3 pro 24 Std. begrenzt.",
+    footNote: "Vergleicht echte öffentliche Antworten beider KIs. Eingegebene Kategorien, Markennamen und Domains werden an externe KI-Anbieter übermittelt und Ergebnisse können 7 Tage zwischengespeichert werden – gib keine personenbezogenen oder vertraulichen Daten ein. Eigene Live-Abfragen sind auf 3 pro 24 Std. begrenzt.",
   },
 })
 
 let turnstileScriptPromise: Promise<void> | null = null
 const TURNSTILE_LOAD_TIMEOUT_MS = 10000
 
-/**
- * Load Cloudflare Turnstile explicit-render script once with clean failure recovery:
- * removes any stale/failed <script> tag on error or 10s timeout so retries always inject a fresh element.
- */
 export function loadTurnstileScript(): Promise<void> {
   if (typeof window === "undefined") return Promise.resolve()
   if (window.turnstile) return Promise.resolve()
@@ -313,8 +469,10 @@ export function loadTurnstileScript(): Promise<void> {
 }
 
 export function buildBattleRequestBody(params: {
+  mode?: BrandBattleMode
   category: string
   brand: string
+  competitor?: string
   market: string
   locale: string
   engines: [BrandBattleEngine, BrandBattleEngine]
@@ -322,15 +480,18 @@ export function buildBattleRequestBody(params: {
   turnstileToken?: string
   presetOnly?: boolean
 }) {
+  const mode: BrandBattleMode = params.mode === "versus" ? "versus" : "category"
   return {
+    mode,
     category: params.category.trim(),
     brand: params.brand.trim(),
+    competitor: (params.competitor ?? "").trim(),
     market: params.market,
     locale: params.locale,
     engines: params.engines,
     source_slug: params.sourceSlug,
     turnstile_token: params.turnstileToken || "",
-    preset_only: Boolean(params.presetOnly),
+    preset_only: mode === "category" ? Boolean(params.presetOnly) : false,
     want_claim: true,
   }
 }
@@ -339,6 +500,27 @@ const VALID_SAVE_URL_RE = /^\/app\/\?action=brand_battle_claim&bb=[a-f0-9]{64}(?
 
 export function canRenderSaveCta(hasOkCard: boolean, saveUrl: string | null): boolean {
   return Boolean(hasOkCard && saveUrl && VALID_SAVE_URL_RE.test(saveUrl))
+}
+
+export function payloadMatchesRequestedMode(
+  payload: { mode?: BrandBattleMode; competitor_input?: unknown } | null | undefined,
+  requested: BrandBattleMode,
+  hadCompetitor = false
+): boolean {
+  if (!payload) return false
+  const actual: BrandBattleMode = payload.mode === "versus" ? "versus" : "category"
+  if (actual !== requested) return false
+  if (hadCompetitor && typeof payload.competitor_input !== "string") return false
+  return true
+}
+
+type PendingReq = {
+  id: number
+  mode: BrandBattleMode
+  cat: string
+  br: string
+  comp: string
+  mkt: string
 }
 
 export function BrandBattleWidget({
@@ -359,12 +541,20 @@ export function BrandBattleWidget({
   const marketOptions = useMemo(() => getMarketOptions(wl), [wl])
 
   const catId = useId()
+  const ctxId = useId()
   const brandId = useId()
+  const compId = useId()
   const marketId = useId()
   const datalistId = useId()
+  const tabCatId = useId()
+  const tabVsId = useId()
+  const panelId = useId()
 
+  const [mode, setMode] = useState<BrandBattleMode>("category")
   const [category, setCategory] = useState("")
+  const [versusCtx, setVersusCtx] = useState("")
   const [brand, setBrand] = useState("")
+  const [competitor, setCompetitor] = useState("")
   const [market, setMarket] = useState(DEFAULT_MARKET[wl] ?? "US")
   const [cachedCats, setCachedCats] = useState<CachedCat[]>([])
   const [siteKey, setSiteKey] = useState("")
@@ -379,8 +569,10 @@ export function BrandBattleWidget({
 
   const rootRef = useRef<HTMLDivElement>(null)
   const resultsRef = useRef<HTMLDivElement>(null)
+  const tabCatRef = useRef<HTMLButtonElement>(null)
+  const tabVsRef = useRef<HTMLButtonElement>(null)
   const reqIdRef = useRef(0)
-  const pendingReqRef = useRef<{ id: number; cat: string; br: string; mkt: string } | null>(null)
+  const pendingReqRef = useRef<PendingReq | null>(null)
   const tsContainerRef = useRef<HTMLDivElement>(null)
   const tsWidgetIdRef = useRef<string | null>(null)
   const tsGenRef = useRef(0)
@@ -402,6 +594,25 @@ export function BrandBattleWidget({
       }
     }
   }, [])
+
+  const invalidatePending = useCallback(() => {
+    // Increment request generation + reset loading so in-flight responses from prior edits cannot hijack Turnstile or overwrite newer input state
+    reqIdRef.current += 1
+    pendingReqRef.current = null
+    tsGenRef.current += 1
+    setNeedsTs(false)
+    setLoading(false)
+  }, [])
+
+  const switchMode = useCallback((nextMode: BrandBattleMode) => {
+    if (nextMode === mode) return
+    invalidatePending()
+    setMode(nextMode)
+    setError("")
+    setBattle(null)
+    setSaveUrl(null)
+    sentResultViewRef.current = false
+  }, [invalidatePending, mode])
 
   // Trigger init fetch lazily only once widget approaches the viewport (or on user focus)
   useEffect(() => {
@@ -450,6 +661,11 @@ export function BrandBattleWidget({
     (code: unknown): string => {
       switch (code) {
         case "invalid_category": return c.catError
+        case "invalid_brand": return c.invalidBrandError
+        case "invalid_competitor": return c.invalidCompError
+        case "same_entities":
+        case "same_versus_entities": return c.sameEntitiesError
+        case "versus_required": return c.versusRequiredError
         case "rate_limited": return c.rateLimitError
         case "daily_live_limit": return c.dailyLimitError
         case "preset_uncached": return c.presetExpiredError
@@ -457,16 +673,49 @@ export function BrandBattleWidget({
         default: return c.networkError
       }
     },
-    [c.catError, c.dailyLimitError, c.networkError, c.presetExpiredError, c.rateLimitError, c.verifyHint]
+    [
+      c.catError,
+      c.dailyLimitError,
+      c.invalidBrandError,
+      c.invalidCompError,
+      c.networkError,
+      c.presetExpiredError,
+      c.rateLimitError,
+      c.sameEntitiesError,
+      c.verifyHint,
+      c.versusRequiredError,
+    ]
   )
 
   const executeBattle = useCallback(
-    async (catText: string, brText: string, mkt: string, opts?: { tsToken?: string; presetOnly?: boolean; reqId?: number }) => {
+    async (
+      reqMode: BrandBattleMode,
+      catText: string,
+      brText: string,
+      compText: string,
+      mkt: string,
+      opts?: { tsToken?: string; presetOnly?: boolean; reqId?: number }
+    ) => {
       const trimmedCat = catText.trim()
-      if (trimmedCat.length < 3 || trimmedCat.length > 60) {
-        setError(c.catError)
-        return
+      const trimmedBr = brText.trim()
+      const trimmedComp = compText.trim()
+
+      if (reqMode === "category") {
+        if (trimmedCat.length < 3 || trimmedCat.length > 60) {
+          setError(trimmedBr !== "" || trimmedComp !== "" ? c.catErrorWithSiteHint : c.catError)
+          return
+        }
+      } else {
+        if (trimmedBr.length < 2 || trimmedComp.length < 2) {
+          setError(c.versusRequiredError)
+          return
+        }
+        if (trimmedCat !== "" && (trimmedCat.length < 3 || trimmedCat.length > 60)) {
+          setError(c.catError)
+          return
+        }
       }
+
       const reqId = opts?.reqId ?? ++reqIdRef.current
       if (!opts?.tsToken) {
         pendingReqRef.current = null
@@ -480,8 +729,10 @@ export function BrandBattleWidget({
           headers: { "Content-Type": "application/json", Accept: "application/json" },
           body: JSON.stringify(
             buildBattleRequestBody({
+              mode: reqMode,
               category: trimmedCat,
-              brand: brText,
+              brand: trimmedBr,
+              competitor: trimmedComp,
               market: mkt,
               locale: wl,
               engines: [e1, e2],
@@ -495,6 +746,13 @@ export function BrandBattleWidget({
         if (!mountedRef.current || reqId !== reqIdRef.current) return
 
         if (res.status === 403 && data?.needs_verification) {
+          // If a Turnstile token was already sent and the server still demands verification, stop to prevent an auto-retry lockout loop
+          if (opts?.tsToken) {
+            setNeedsTs(false)
+            setError(c.verifyUnavailable)
+            setLoading(false)
+            return
+          }
           const srvKey = typeof data?.turnstile_site_key === "string" ? data.turnstile_site_key : ""
           const effectiveKey = srvKey || siteKey
           if (srvKey && srvKey !== siteKey) setSiteKey(srvKey)
@@ -504,14 +762,14 @@ export function BrandBattleWidget({
             setLoading(false)
             return
           }
-          pendingReqRef.current = { id: reqId, cat: trimmedCat, br: brText.trim(), mkt }
+          pendingReqRef.current = { id: reqId, mode: reqMode, cat: trimmedCat, br: trimmedBr, comp: trimmedComp, mkt }
           setNeedsTs(true)
           setTsNonce((n) => n + 1)
           setLoading(false)
           return
         }
 
-        if (!res.ok || !data?.ok || !data.battle) {
+        if (!res.ok || !data?.ok || !data.battle || !payloadMatchesRequestedMode(data.battle, reqMode, trimmedComp !== "")) {
           setNeedsTs(false)
           setError(mapServerError(data?.error))
           setLoading(false)
@@ -538,10 +796,9 @@ export function BrandBattleWidget({
         setLoading(false)
       }
     },
-    [c.catError, c.networkError, c.verifyUnavailable, e1, e2, mapServerError, siteKey, slug, wl]
+    [c.catError, c.catErrorWithSiteHint, c.networkError, c.verifyUnavailable, c.versusRequiredError, e1, e2, mapServerError, siteKey, slug, wl]
   )
 
-  // Observe actual visibility of usable results before firing the `view` funnel beacon
   const hasOkCard = Boolean(battle && battle.cards.some((card) => card.status === "ok"))
   useEffect(() => {
     if (!battle || !hasOkCard || sentResultViewRef.current) return
@@ -561,7 +818,7 @@ export function BrandBattleWidget({
     return () => io.disconnect()
   }, [battle, hasOkCard, wl, slug])
 
-  // Mount or reset Cloudflare Turnstile on demand with generation guard, cleanup removal, & responsive compact sizing
+  // Mount or reset Cloudflare Turnstile on demand with full frozen request snapshot
   useEffect(() => {
     if (!needsTs || !siteKey || !tsContainerRef.current) {
       tsGenRef.current += 1
@@ -592,7 +849,7 @@ export function BrandBattleWidget({
             const p = pendingReqRef.current
             if (p && p.id === reqIdRef.current) {
               pendingReqRef.current = null
-              void executeBattle(p.cat, p.br, p.mkt, { tsToken: token, reqId: p.id })
+              void executeBattle(p.mode, p.cat, p.br, p.comp, p.mkt, { tsToken: token, reqId: p.id })
             }
           },
           "expired-callback": () => {
@@ -625,14 +882,34 @@ export function BrandBattleWidget({
   function handleSubmit(ev: React.FormEvent) {
     ev.preventDefault()
     setInitReady(true)
-    void executeBattle(category, brand, market)
+    const activeCat = mode === "versus" ? versusCtx : category
+    void executeBattle(mode, activeCat, brand, competitor, market)
   }
 
   function handlePreset(presetText: string) {
     setInitReady(true)
+    invalidatePending()
     setCategory(presetText)
     // Preset chips ALWAYS enforce preset_only: true — never trigger Turnstile or live billing
-    void executeBattle(presetText, brand, market, { presetOnly: true })
+    void executeBattle("category", presetText, brand, competitor, market, { presetOnly: true })
+  }
+
+  function handleVersusExample(a: string, b: string) {
+    setInitReady(true)
+    invalidatePending()
+    setError("")
+    setBrand(a)
+    setCompetitor(b)
+  }
+
+  function handleTabKeyDown(ev: React.KeyboardEvent<HTMLButtonElement>) {
+    if (ev.key === "ArrowRight" || ev.key === "ArrowLeft") {
+      ev.preventDefault()
+      const next: BrandBattleMode = mode === "category" ? "versus" : "category"
+      switchMode(next)
+      if (next === "category") tabCatRef.current?.focus()
+      else tabVsRef.current?.focus()
+    }
   }
 
   const showSaveButton = canRenderSaveCta(hasOkCard, saveUrl)
@@ -651,106 +928,261 @@ export function BrandBattleWidget({
   }
 
   const cachedDisplaySet = new Set(cachedCats.map((x) => x.display.toLowerCase()))
+  const battleMode: BrandBattleMode = battle?.mode === "versus" ? "versus" : "category"
 
   return (
     <div ref={rootRef}>
       <div className={s.body}>
-        <div className={s.presetsRow}>
-          <span className={s.presetsLabel}>{c.presetsLabel}</span>
-          {c.presets.map((p) => {
-            const isInstant = cachedDisplaySet.has(p.toLowerCase())
-            return (
-              <button
-                key={p}
-                type="button"
-                disabled={loading || !isInstant}
-                title={isInstant ? undefined : c.presetColdHint}
-                onClick={() => handlePreset(p)}
-                className={s.presetChip}
-              >
-                {isInstant && <span className={s.instantDot} aria-hidden="true" />}
-                <span>{p}</span>
-              </button>
-            )
-          })}
+        <div role="tablist" aria-label={c.modeListLabel} className={s.modeTabs}>
+          <button
+            ref={tabCatRef}
+            id={tabCatId}
+            type="button"
+            role="tab"
+            aria-selected={mode === "category"}
+            aria-controls={panelId}
+            tabIndex={mode === "category" ? 0 : -1}
+            onClick={() => switchMode("category")}
+            onKeyDown={handleTabKeyDown}
+            className={`${s.modeTab} ${mode === "category" ? s.modeTabActive : ""}`}
+          >
+            {c.tabCategory}
+          </button>
+          <button
+            ref={tabVsRef}
+            id={tabVsId}
+            type="button"
+            role="tab"
+            aria-selected={mode === "versus"}
+            aria-controls={panelId}
+            tabIndex={mode === "versus" ? 0 : -1}
+            onClick={() => switchMode("versus")}
+            onKeyDown={handleTabKeyDown}
+            className={`${s.modeTab} ${mode === "versus" ? s.modeTabActive : ""}`}
+          >
+            {c.tabVersus}
+          </button>
         </div>
 
-        <form onSubmit={handleSubmit} className="space-y-3" noValidate>
-          <div className={s.formGrid}>
-            <div className={s.field}>
-              <label htmlFor={catId} className={s.label}>
-                {c.catLabel}
-              </label>
-              <input
-                id={catId}
-                type="text"
-                list={cachedCats.length > 0 ? datalistId : undefined}
-                maxLength={60}
-                value={category}
-                onFocus={() => setInitReady(true)}
-                onChange={(e) => setCategory(e.target.value)}
-                placeholder={c.catPlaceholder}
-                className={s.input}
-              />
-              {cachedCats.length > 0 && (
-                <datalist id={datalistId}>
-                  {cachedCats.map((item) => (
-                    <option key={item.slug} value={item.display} />
-                  ))}
-                </datalist>
+        <div id={panelId} role="tabpanel" aria-labelledby={mode === "category" ? tabCatId : tabVsId} className={s.tabPanel}>
+          {mode === "category" ? (
+            <div className={s.presetsRow}>
+              <span className={s.presetsLabel}>{c.presetsLabel}</span>
+              {c.presets.map((p) => {
+                const isInstant = cachedDisplaySet.has(p.toLowerCase())
+                return (
+                  <button
+                    key={p}
+                    type="button"
+                    disabled={loading || !isInstant}
+                    title={isInstant ? undefined : c.presetColdHint}
+                    onClick={() => handlePreset(p)}
+                    className={s.presetChip}
+                  >
+                    {isInstant && <span className={s.instantDot} aria-hidden="true" />}
+                    <span>{p}</span>
+                  </button>
+                )
+              })}
+            </div>
+          ) : (
+            <div className={s.presetsRow}>
+              <span className={s.presetsLabel}>{c.versusExamplesLabel}</span>
+              {VERSUS_EXAMPLES.map((ex) => (
+                <button
+                  key={ex.label}
+                  type="button"
+                  disabled={loading}
+                  onClick={() => handleVersusExample(ex.a, ex.b)}
+                  className={s.presetChip}
+                >
+                  <span>{ex.label}</span>
+                </button>
+              ))}
+            </div>
+          )}
+
+          <form onSubmit={handleSubmit} className="space-y-3" noValidate>
+            <div className={s.formGrid}>
+              {mode === "category" ? (
+                <>
+                  <div className={s.field}>
+                    <label htmlFor={catId} className={s.label}>
+                      {c.catLabel}
+                    </label>
+                    <input
+                      id={catId}
+                      type="text"
+                      list={cachedCats.length > 0 ? datalistId : undefined}
+                      maxLength={60}
+                      value={category}
+                      onFocus={() => setInitReady(true)}
+                      onChange={(e) => {
+                        invalidatePending()
+                        setCategory(e.target.value)
+                      }}
+                      placeholder={c.catPlaceholder}
+                      className={s.input}
+                    />
+                    {cachedCats.length > 0 && (
+                      <datalist id={datalistId}>
+                        {cachedCats.map((item) => (
+                          <option key={item.slug} value={item.display} />
+                        ))}
+                      </datalist>
+                    )}
+                  </div>
+
+                  <div className={s.field}>
+                    <label htmlFor={brandId} className={s.label}>
+                      {c.brandLabel}
+                    </label>
+                    <input
+                      id={brandId}
+                      type="text"
+                      maxLength={120}
+                      autoCapitalize="none"
+                      autoCorrect="off"
+                      spellCheck={false}
+                      value={brand}
+                      onFocus={() => setInitReady(true)}
+                      onChange={(e) => {
+                        invalidatePending()
+                        setBrand(e.target.value)
+                      }}
+                      placeholder={c.brandPlaceholder}
+                      className={s.input}
+                    />
+                  </div>
+
+                  <div className={s.field}>
+                    <label htmlFor={compId} className={s.label}>
+                      {c.compLabelOpt}
+                    </label>
+                    <input
+                      id={compId}
+                      type="text"
+                      maxLength={120}
+                      autoCapitalize="none"
+                      autoCorrect="off"
+                      spellCheck={false}
+                      value={competitor}
+                      onFocus={() => setInitReady(true)}
+                      onChange={(e) => {
+                        invalidatePending()
+                        setCompetitor(e.target.value)
+                      }}
+                      placeholder={c.compPlaceholder}
+                      className={s.input}
+                    />
+                  </div>
+                </>
+              ) : (
+                <>
+                  <div className={s.field}>
+                    <label htmlFor={brandId} className={s.label}>
+                      {c.brandLabel}
+                    </label>
+                    <input
+                      id={brandId}
+                      type="text"
+                      maxLength={120}
+                      autoCapitalize="none"
+                      autoCorrect="off"
+                      spellCheck={false}
+                      value={brand}
+                      onFocus={() => setInitReady(true)}
+                      onChange={(e) => {
+                        invalidatePending()
+                        setBrand(e.target.value)
+                      }}
+                      placeholder={c.brandPlaceholder}
+                      className={s.input}
+                    />
+                  </div>
+
+                  <div className={s.field}>
+                    <label htmlFor={compId} className={s.label}>
+                      {c.compLabelReq}
+                    </label>
+                    <input
+                      id={compId}
+                      type="text"
+                      maxLength={120}
+                      autoCapitalize="none"
+                      autoCorrect="off"
+                      spellCheck={false}
+                      value={competitor}
+                      onFocus={() => setInitReady(true)}
+                      onChange={(e) => {
+                        invalidatePending()
+                        setCompetitor(e.target.value)
+                      }}
+                      placeholder={c.compPlaceholder}
+                      className={s.input}
+                    />
+                  </div>
+
+                  <div className={s.field}>
+                    <label htmlFor={ctxId} className={s.label}>
+                      {c.ctxLabel}
+                    </label>
+                    <input
+                      id={ctxId}
+                      type="text"
+                      maxLength={60}
+                      value={versusCtx}
+                      onFocus={() => setInitReady(true)}
+                      onChange={(e) => {
+                        invalidatePending()
+                        setVersusCtx(e.target.value)
+                      }}
+                      placeholder={c.ctxPlaceholder}
+                      className={s.input}
+                    />
+                  </div>
+                </>
               )}
+
+              <div className={s.field}>
+                <label htmlFor={marketId} className={s.label}>
+                  {c.marketLabel}
+                </label>
+                <select
+                  id={marketId}
+                  value={market}
+                  onFocus={() => setInitReady(true)}
+                  onChange={(e) => {
+                    setInitReady(true)
+                    invalidatePending()
+                    setCachedCats([])
+                    setMarket(e.target.value)
+                  }}
+                  className={s.select}
+                >
+                  {marketOptions.map((m) => (
+                    <option key={m.code} value={m.code}>
+                      {m.label}
+                    </option>
+                  ))}
+                </select>
+              </div>
             </div>
 
-            <div className={s.field}>
-              <label htmlFor={brandId} className={s.label}>
-                {c.brandLabel}
-              </label>
-              <input
-                id={brandId}
-                type="text"
-                maxLength={120}
-                autoCapitalize="none"
-                autoCorrect="off"
-                spellCheck={false}
-                value={brand}
-                onFocus={() => setInitReady(true)}
-                onChange={(e) => setBrand(e.target.value)}
-                placeholder={c.brandPlaceholder}
-                className={s.input}
-              />
+            <div className={s.submitRow}>
+              <button type="submit" disabled={loading} className={s.primaryBtn}>
+                <span>
+                  {loading
+                    ? c.running(n1, n2)
+                    : mode === "versus"
+                      ? c.submitVersus(n1, n2)
+                      : c.submitCategory(n1, n2)}
+                </span>
+                {!loading && <span aria-hidden="true">→</span>}
+              </button>
             </div>
-
-            <div className={s.field}>
-              <label htmlFor={marketId} className={s.label}>
-                {c.marketLabel}
-              </label>
-              <select
-                id={marketId}
-                value={market}
-                onFocus={() => setInitReady(true)}
-                onChange={(e) => {
-                  setInitReady(true)
-                  setCachedCats([])
-                  setMarket(e.target.value)
-                }}
-                className={s.select}
-              >
-                {marketOptions.map((m) => (
-                  <option key={m.code} value={m.code}>
-                    {m.label}
-                  </option>
-                ))}
-              </select>
-            </div>
-          </div>
-
-          <div className={s.submitRow}>
-            <button type="submit" disabled={loading} className={s.primaryBtn}>
-              <span>{loading ? c.running(n1, n2) : c.submit(n1, n2)}</span>
-              {!loading && <span aria-hidden="true">→</span>}
-            </button>
-          </div>
-        </form>
+          </form>
+        </div>
 
         <div
           aria-live="polite"
@@ -777,11 +1209,14 @@ export function BrandBattleWidget({
           )}
 
           {battle && (
-            <div ref={resultsRef} className={s.resultsWrap} data-brand-battle-results="true">
+            <div ref={resultsRef} className={s.resultsWrap} data-brand-battle-results="true" data-brand-battle-mode={battleMode}>
               <div className={s.resultsMeta}>
                 <span>
                   <strong>{battle.category_display}</strong>
-                  {battle.brand_input ? ` · ${battle.brand_input}` : ""} · {battle.market}
+                  {battleMode !== "versus" && battle.brand_input ? ` · ${battle.brand_input}` : ""}
+                  {battleMode !== "versus" && battle.competitor_input ? ` vs ${battle.competitor_input}` : ""}
+                  {" · "}
+                  {battle.market}
                 </span>
               </div>
 
@@ -789,22 +1224,51 @@ export function BrandBattleWidget({
                 {battle.cards.map((card) => {
                   const engName = ENGINE_LABELS[card.engine] ?? card.engine
                   const cardDate = card.updated_at ? card.updated_at.slice(0, 10) : battle.captured_at
-                  const badgeClass =
-                    card.status !== "ok"
-                      ? s.badgeUnavailable
-                      : card.match === "mentioned"
-                        ? s.badgeMentioned
-                        : card.match === "not_mentioned"
-                          ? s.badgeMissing
-                          : s.badgeShelf
-                  const badgeLabel =
-                    card.status !== "ok"
-                      ? c.badgeUnavailable
-                      : card.match === "mentioned"
-                        ? c.badgeMentioned
-                        : card.match === "not_mentioned"
-                          ? c.badgeMissing
-                          : c.badgeShelf
+
+                  let badgeClass = s.badgeShelf
+                  let badgeLabel = c.badgeShelf
+                  if (card.status !== "ok") {
+                    badgeClass = s.badgeUnavailable
+                    badgeLabel = c.badgeUnavailable
+                  } else if (battleMode === "versus") {
+                    if (card.verdict === "a") {
+                      badgeClass = s.badgeMentioned
+                      badgeLabel = c.verdictFavors(battle.brand_input || "A")
+                    } else if (card.verdict === "b") {
+                      badgeClass = s.badgeMissing
+                      badgeLabel = c.verdictFavors(battle.competitor_input || "B")
+                    } else if (card.verdict === "tie") {
+                      badgeClass = s.badgeShelf
+                      badgeLabel = c.verdictTie
+                    } else if (card.verdict === "insufficient") {
+                      badgeClass = s.badgeUnavailable
+                      badgeLabel = c.verdictInsufficient
+                    } else {
+                      badgeClass = s.badgeShelf
+                      badgeLabel = c.verdictSummary
+                    }
+                  } else if (card.match === "mentioned") {
+                    badgeClass = s.badgeMentioned
+                    badgeLabel = card.brand_rank ? `${c.badgeMentioned} #${card.brand_rank}` : c.badgeMentioned
+                  } else if (card.match === "not_mentioned") {
+                    if (card.brand_cited === true) {
+                      badgeClass = s.badgeShelf
+                      badgeLabel = c.citedTag
+                    } else {
+                      badgeClass = s.badgeMissing
+                      badgeLabel = c.badgeMissing
+                    }
+                  }
+
+                  const showCatScore =
+                    card.status === "ok" &&
+                    battleMode === "category" &&
+                    Boolean(battle.brand_input || battle.competitor_input)
+                  const showVsCitations =
+                    card.status === "ok" &&
+                    battleMode === "versus" &&
+                    (typeof card.brand_cited === "boolean" || typeof card.competitor_cited === "boolean")
+                  const safeSources = card.sources.filter((src) => isSafeHttpUrl(src.url, src.host)).slice(0, battleMode === "versus" ? 3 : 2)
 
                   return (
                     <div key={card.engine} className={s.engineCard}>
@@ -824,29 +1288,86 @@ export function BrandBattleWidget({
                         <p className={s.excerpt}>{c.unavailableCopy}</p>
                       ) : (
                         <>
+                          {showCatScore && (
+                            <div className={s.scoreStrip}>
+                              {battle.brand_input && (
+                                <span
+                                  className={`${s.scoreItem} ${card.match === "mentioned" ? s.scoreHit : s.scoreMiss}`}
+                                >
+                                  <strong>{c.youLabel}:</strong> {battle.brand_input} —{" "}
+                                  {card.match === "mentioned"
+                                    ? `${c.badgeMentioned}${card.brand_rank ? ` #${card.brand_rank}` : ""}`
+                                    : c.badgeMissing}
+                                  {card.brand_cited === true ? ` · ${c.citedTag}` : ""}
+                                </span>
+                              )}
+                              {battle.competitor_input && (
+                                <span
+                                  className={`${s.scoreItem} ${card.competitor_match === "mentioned" ? s.scoreCompHit : s.scoreNeutral}`}
+                                >
+                                  <strong>{c.compShortLabel}:</strong> {battle.competitor_input} —{" "}
+                                  {card.competitor_match === "mentioned"
+                                    ? `${c.badgeMentioned}${card.competitor_rank ? ` #${card.competitor_rank}` : ""}`
+                                    : c.badgeMissing}
+                                  {card.competitor_cited === true ? ` · ${c.citedTag}` : ""}
+                                </span>
+                              )}
+                            </div>
+                          )}
+
+                          {showVsCitations && (
+                            <div className={s.scoreStrip}>
+                              {typeof card.brand_cited === "boolean" && (
+                                <span className={`${s.scoreItem} ${card.brand_cited ? s.scoreHit : s.scoreNeutral}`}>
+                                  <strong>{battle.brand_input}:</strong> {card.brand_cited ? c.citedTag : c.notCitedTag}
+                                </span>
+                              )}
+                              {typeof card.competitor_cited === "boolean" && (
+                                <span className={`${s.scoreItem} ${card.competitor_cited ? s.scoreCompHit : s.scoreNeutral}`}>
+                                  <strong>{battle.competitor_input}:</strong> {card.competitor_cited ? c.citedTag : c.notCitedTag}
+                                </span>
+                              )}
+                            </div>
+                          )}
+
                           {card.brands.length > 0 && (
                             <ul className={s.brandsList} aria-label={c.topBrandsLabel}>
-                              {card.brands.slice(0, 5).map((b) => (
-                                <li key={b} className={s.brandPill}>
-                                  {b}
-                                </li>
-                              ))}
+                              {card.brands.slice(0, 5).map((b, idx) => {
+                                const rank = idx + 1
+                                const isBrandHit = card.brand_rank === rank
+                                const isCompHit = card.competitor_rank === rank
+                                const pillCls = isBrandHit
+                                  ? `${s.brandPill} ${s.brandPillHit}`
+                                  : isCompHit
+                                    ? `${s.brandPill} ${s.brandPillComp}`
+                                    : s.brandPill
+                                return (
+                                  <li key={`${rank}-${b}`} className={pillCls}>
+                                    {b}
+                                  </li>
+                                )
+                              })}
                             </ul>
                           )}
                           {card.excerpt && <p className={s.excerpt}>{card.excerpt}</p>}
-                          {card.sources.length > 0 && (
-                            <div className={s.sourcesRow}>
-                              {card.sources.slice(0, 2).map((src) => (
-                                <a
-                                  key={src.host}
-                                  href={src.url}
-                                  target="_blank"
-                                  rel="noopener noreferrer nofollow"
-                                  className={s.sourceChip}
-                                >
-                                  {src.host}
-                                </a>
-                              ))}
+                          {safeSources.length > 0 && (
+                            <div className={s.sourcesBlock}>
+                              {battleMode === "versus" && (
+                                <span className={s.sourcesLabel}>{c.sourcesByLabel(engName)}</span>
+                              )}
+                              <div className={s.sourcesRow}>
+                                {safeSources.map((src) => (
+                                  <a
+                                    key={src.host}
+                                    href={src.url}
+                                    target="_blank"
+                                    rel="noopener noreferrer nofollow"
+                                    className={s.sourceChip}
+                                  >
+                                    {src.host}
+                                  </a>
+                                ))}
+                              </div>
                             </div>
                           )}
                         </>

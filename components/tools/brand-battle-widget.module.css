@@ -5,7 +5,7 @@
 .slab {
   contain: inline-size;
   min-width: 0;
-  min-height: 390px;
+  min-height: 460px;
   margin: 2.5rem 8px 2.5rem 0;
   border: 2px solid #0f110f;
   background: #ffffff;
@@ -104,7 +104,7 @@
 
 .skeleton {
   padding: 18px;
-  min-height: 270px;
+  min-height: 340px;
   background: #ffffff;
 }
 .skeletonBar {
@@ -112,6 +112,43 @@
   background: #f3f5f1;
   border: 1px solid #e4e6e3;
   margin-bottom: 12px;
+}
+
+.modeTabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+  border: 1px solid #0f110f;
+  background: #f3f5f1;
+  width: fit-content;
+  max-width: 100%;
+}
+.modeTab {
+  min-height: 40px;
+  padding: 7px 14px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #2f352e;
+  font-family: var(--font-mono), ui-monospace, Menlo, monospace;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.modeTab:hover:not(.modeTabActive) {
+  background: #e9ece6;
+  color: #0f110f;
+}
+.modeTabActive {
+  background: #0f110f;
+  color: #cdff00;
+}
+.tabPanel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 }
 
 .presetsRow {
@@ -161,7 +198,7 @@
 
 .formGrid {
   display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, 0.7fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: end;
   gap: 10px;
 }
@@ -341,8 +378,10 @@
   font-family: var(--font-mono), ui-monospace, Menlo, monospace;
   font-size: 11px;
   font-weight: 600;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
+  max-width: 100%;
+  overflow-wrap: anywhere;
 }
 .badgeMentioned {
   background: #cdff00;
@@ -365,6 +404,42 @@
   border: 1px solid #d2d6cf;
 }
 
+.scoreStrip {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.scoreItem {
+  display: block;
+  padding: 4px 8px;
+  font-size: 12px;
+  line-height: 1.35;
+  border: 1px solid #d2d6cf;
+  background: #ffffff;
+  color: #2f352e;
+  overflow-wrap: anywhere;
+}
+.scoreHit {
+  background: rgba(205, 255, 0, 0.32);
+  border-color: #0f110f;
+  color: #0f110f;
+}
+.scoreMiss {
+  background: #fdf0ee;
+  border-color: #f0b6ae;
+  color: #8f1d14;
+}
+.scoreCompHit {
+  background: #fff7e6;
+  border-color: #c98a1f;
+  color: #5e3d00;
+}
+.scoreNeutral {
+  background: #ffffff;
+  border-color: #d2d6cf;
+  color: #4b5249;
+}
+
 .brandsList {
   display: flex;
   flex-wrap: wrap;
@@ -379,11 +454,35 @@
   font-weight: 500;
   overflow-wrap: anywhere;
 }
+.brandPillHit {
+  background: #cdff00;
+  border-color: #0f110f;
+  font-weight: 650;
+}
+.brandPillComp {
+  background: #fff7e6;
+  border-color: #c98a1f;
+  color: #5e3d00;
+  font-weight: 600;
+}
 .excerpt {
   font-size: 13.5px;
   line-height: 1.5;
   color: #2f352e;
   overflow-wrap: anywhere;
+}
+.sourcesBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.sourcesLabel {
+  font-family: var(--font-mono), ui-monospace, Menlo, monospace;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #555c52;
 }
 .sourcesRow {
   display: flex;
@@ -449,10 +548,20 @@
 
 @media (max-width: 767px) {
   .slab {
-    min-height: 620px;
+    min-height: 700px;
   }
   .skeleton {
-    min-height: 465px;
+    min-height: 545px;
+  }
+  .modeTabs {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .modeTab {
+    padding: 8px 8px;
+    font-size: 10.5px;
+    text-align: center;
   }
   .formGrid {
     grid-template-columns: 1fr;

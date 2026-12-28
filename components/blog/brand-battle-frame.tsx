@@ -37,22 +37,22 @@ const FRAME_COPY: L10n<FrameCopy> = l10n({
   en: {
     kicker: "AI comparison",
     ask: (e1, e2) => `Which brands do ${e1} and ${e2} actually recommend?`,
-    get: "Pick a category (or enter yours and your site) to compare real answers side by side.",
+    get: "Test your site and a competitor in a category — or pit two brands head-to-head across both AIs.",
   },
   fr: {
     kicker: "Comparatif IA",
     ask: (e1, e2) => `Quelles marques ${e1} et ${e2} recommandent-ils vraiment ?`,
-    get: "Choisissez une catégorie (ou indiquez la vôtre et votre site) pour comparer leurs réponses côte à côte.",
+    get: "Testez votre site et un concurrent par catégorie, ou comparez directement deux marques face à face.",
   },
   es: {
     kicker: "Comparación de IA",
     ask: (e1, e2) => `¿Qué marcas recomiendan realmente ${e1} y ${e2}?`,
-    get: "Elige una categoría (o escribe la tuya y tu web) para comparar sus respuestas lado a lado.",
+    get: "Prueba tu sitio y un competidor por categoría, o enfrenta directamente dos marcas en ambas IA.",
   },
   de: {
     kicker: "KI-Vergleich",
     ask: (e1, e2) => `Welche Marken empfehlen ${e1} und ${e2} wirklich?`,
-    get: "Wähle eine Kategorie (oder gib deine eigene samt Website ein), um echte Antworten direkt zu vergleichen.",
+    get: "Prüfe deine Website samt Wettbewerber in einer Kategorie – oder vergleiche zwei Marken direkt gegeneinander.",
   },
 })
 
