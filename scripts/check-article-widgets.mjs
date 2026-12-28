@@ -4,6 +4,7 @@ import { readFileSync, existsSync, readdirSync } from "node:fs"
 import { join } from "node:path"
 import { ARTICLE_WIDGETS, TWIN_WIDGET_HEADINGS, WIDGET_LOCALES, injectArticleWidget } from "../lib/article-widgets.ts"
 import { CLAUDE_CONNECTOR_CARDS, CLAUDE_CONNECTOR_PRICING_KEYS, isClaudeConnectorDisabledByEnv } from "../lib/claude-connector-cards.ts"
+import { BRAND_BATTLE_WIDGETS, isBrandBattleDisabledByEnv } from "../lib/brand-battle-widgets.ts"
 import { composeArticleBody } from "../lib/article-body-compose.ts"
 import { ARTICLE_WIDGET_INTROS } from "../lib/article-widget-intros.ts"
 import { PLAN_PICKER_PAGES, planPickerFresh, planPickerMissingStrings, planPickerReady } from "../lib/plan-picker-data.ts"
@@ -90,6 +91,42 @@ for (const [key, placement] of Object.entries(CLAUDE_CONNECTOR_CARDS)) {
   connectorCount++
 }
 if (connectorDisabled.length) console.warn(`⚠ claude-connector: ${connectorDisabled.length} page(s) disabled via CLAUDE_CONNECTOR_DISABLED_SLUGS: ${connectorDisabled.join(", ")}`)
+// Brand Battle widgets (2026-12-27): validate all 15 placements structurally, assert zero overlap with
+// ArticleWidget or ClaudeConnectorCard, and verify InlineCta suppression.
+let battleCount = 0
+const battleDisabled = []
+for (const [key, placement] of Object.entries(BRAND_BATTLE_WIDGETS)) {
+  const [locale, slug] = key.split("/")
+  const file = locale === "en" ? join(root, "content", "blog", `${slug}.mdx`) : join(root, "content", locale, "blog", `${slug}.mdx`)
+  if (!existsSync(file)) { errors.push(`brand-battle ${key}: ${file} not found`); continue }
+  if (CLAUDE_CONNECTOR_CARDS[key]) { errors.push(`brand-battle ${key}: overlaps CLAUDE_CONNECTOR_CARDS`); continue }
+  const src = readFileSync(file, "utf8")
+  const donorSlug = /^donorSlug:\s*"?([a-z0-9-]+)"?/m.exec(src)?.[1]
+  if (/<[A-Z][A-Za-z]*Widget\b/.test(src)) {
+    errors.push(`brand-battle ${key}: contains a hand-embedded widget that would suppress Brand Battle`)
+    continue
+  }
+  const composed = composeArticleBody(
+    { slug, locale, donorSlug, content: src, tags: [] },
+    planPickerReady,
+    { ignoreEnvKillSwitch: true }
+  )
+  if (composed.widget.injected || composed.connector.injected) {
+    errors.push(`brand-battle ${key}: overlaps another widget or card`)
+    continue
+  }
+  if (!composed.brandBattle.injected) {
+    errors.push(`brand-battle ${key}: widget not injected (missing H2 "${placement.beforeHeading}" outside fences)`)
+    continue
+  }
+  if (composed.inlineCta.injected || /<InlineCta\b/.test(composed.source)) {
+    errors.push(`brand-battle ${key}: InlineCta was not suppressed`)
+    continue
+  }
+  if (isBrandBattleDisabledByEnv(locale, slug)) battleDisabled.push(key)
+  battleCount++
+}
+if (battleDisabled.length) console.warn(`⚠ brand-battle: ${battleDisabled.length} page(s) disabled via BRAND_BATTLE_DISABLED_SLUGS: ${battleDisabled.join(", ")}`)
 // Intro line (2026-12-11): every locale a tool is enabled for has one (else the panel shows no line).
 for (const [tool, locales] of Object.entries(WIDGET_LOCALES)) {
   for (const l of locales) {
@@ -143,4 +180,4 @@ if (errors.length) {
   console.error(`article-widgets: ${errors.length} broken placement(s)\n  ` + errors.join("\n  "))
   process.exit(1)
 }
-console.log(`✓ article-widgets: ${Object.keys(ARTICLE_WIDGETS).length} EN + ${twins} twin placement(s) + ${connectorCount} Claude connector card(s), every post and heading found`)
+console.log(`✓ article-widgets: ${Object.keys(ARTICLE_WIDGETS).length} EN + ${twins} twin placement(s) + ${connectorCount} Claude connector card(s) + ${battleCount} Brand Battle widget(s), every post and heading found`)

@@ -24,6 +24,8 @@ import { composeArticleBody } from "@/lib/article-body-compose"
 import { PLAN_PICKER_PAGES, planPickerReady } from "@/lib/plan-picker-data"
 import { ArticleWidget } from "@/components/blog/article-widget"
 import { ClaudeConnectorCard } from "@/components/blog/claude-connector-card"
+import { BrandBattleFrame } from "@/components/blog/brand-battle-frame"
+import type { BrandBattleEngine } from "@/lib/brand-battle-widgets"
 import { Avatar } from "@/components/ui/avatar"
 import { ReportCta } from "@/components/services/report-cta"
 import { geist } from "@/components/landing/v3/geist"
@@ -423,6 +425,9 @@ export default async function BlogPost({
                     />
                   ),
                   ClaudeConnectorCard: () => <ClaudeConnectorCard locale={locale} slug={slug} />,
+                  BrandBattleWidget: (props: { e1: BrandBattleEngine; e2: BrandBattleEngine }) => (
+                    <BrandBattleFrame e1={props.e1} e2={props.e2} locale={locale} slug={slug} />
+                  ),
                   // Hand-embedded tag in 3 older posts: same slab as injected placements.
                   AiCrawlerCheckerWidget: () => <ArticleWidget tool="ai-crawler-checker" locale={locale} slug={slug} />,
                 }}
