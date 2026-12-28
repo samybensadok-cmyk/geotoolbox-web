@@ -290,17 +290,140 @@
   flex-direction: column;
   gap: 12px;
 }
+.primaryBtn.primaryBtnRunning {
+  opacity: 1;
+  justify-content: flex-start;
+  text-align: left;
+}
+.runSpin {
+  width: 15px;
+  height: 15px;
+  flex: none;
+  border: 2px solid rgba(205, 255, 0, 0.3);
+  border-top-color: #cdff00;
+  border-radius: 50%;
+}
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+/* a quick answer (saved, or the human check is asked first) does not flash the panel */
+.runPanel {
+  padding-top: 14px;
+  border-top: 2px solid #0f110f;
+  animation: runIn 0.2s ease-out 0.5s backwards;
+}
+.runHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+.runTitle {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #0f110f;
+}
+.runClock {
+  flex: none;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 20px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  word-spacing: -0.35em;
+  color: #0f110f;
+}
+.runBar {
+  height: 8px;
+  margin-top: 10px;
+  overflow: hidden;
+  background: #0f110f;
+}
+.runBarMove {
+  display: block;
+  width: 34%;
+  height: 100%;
+  background: #cdff00;
+}
+.runNote {
+  min-height: calc(2.9em + 22px);
+  padding: 10px 0 12px;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: #555c52;
+}
 .loadingSlot {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
-  padding-top: 14px;
-  border-top: 2px solid #0f110f;
 }
 .loadingCard {
-  min-height: 220px;
+  min-height: 176px;
+  padding: 14px;
   border: 1px solid #d2d6cf;
   background: #f7f8f6;
+}
+.runCardHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+.runCardName {
+  font-size: 15px;
+  font-weight: 700;
+  color: #0f110f;
+}
+.runChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 8px;
+  border: 1px solid #0f110f;
+  background: #ffffff;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #0f110f;
+}
+.runChip::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  background: #7fa800;
+}
+.runLine {
+  display: block;
+  height: 12px;
+  margin-top: 12px;
+  background: linear-gradient(90deg, #e3e7df 0%, #e3e7df 38%, #fbfcf9 50%, #e3e7df 62%, #e3e7df 100%) 0 0 / 300% 100%;
+}
+.runLine:nth-child(3) { width: 88%; }
+.runLine:nth-child(4) { width: 94%; }
+.runLine:nth-child(5) { width: 56%; }
+@media (prefers-reduced-motion: no-preference) {
+  .runSpin { animation: runSpin 0.8s linear infinite; }
+  .runBarMove { animation: runBar 1.6s ease-in-out infinite; }
+  .runChip::before { animation: runBlink 1s steps(2, jump-none) infinite; }
+  .loadingCard:nth-child(2) .runChip::before { animation-delay: 0.5s; }
+  .runLine { animation: runSweep 1.8s linear infinite; }
+}
+@keyframes runIn { from { opacity: 0; } }
+@keyframes runSpin { to { transform: rotate(360deg); } }
+@keyframes runBar { from { transform: translateX(-100%); } to { transform: translateX(295%); } }
+@keyframes runBlink { from { opacity: 1; } to { opacity: 0.2; } }
+@keyframes runSweep { from { background-position: 100% 0; } to { background-position: 0 0; } }
+.tsWrap[hidden] {
+  display: none;
 }
 .tsWrap {
   padding: 10px 12px;

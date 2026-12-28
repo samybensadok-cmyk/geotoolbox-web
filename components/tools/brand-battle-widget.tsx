@@ -145,6 +145,9 @@ type Copy = {
   submitCategory: (e1: string, e2: string) => string
   submitVersus: (e1: string, e2: string) => string
   running: (e1: string, e2: string) => string
+  runTitle: (e1: string, e2: string) => string
+  runAsking: string
+  runSteps: readonly [string, string, string]
   presetColdHint: string
   verifyHint: string
   verifyUnavailable: string
@@ -203,7 +206,10 @@ const COPY: L10n<Copy> = l10n({
     marketLabel: "Market",
     submitCategory: (e1, e2) => `Compare ${e1} vs ${e2}`,
     submitVersus: (e1, e2) => `Ask ${e1} & ${e2}`,
-    running: (e1, e2) => `Asking ${e1} & ${e2}… (~15–45s)`,
+    running: (e1, e2) => `Asking ${e1} & ${e2}…`,
+    runTitle: (e1, e2) => `Asking ${e1} and ${e2} live`,
+    runAsking: "Asking",
+    runSteps: ["Your question is with both AIs. This usually takes 10 to 45 seconds.", "They search the web and write their answers. We show both together.", "Still working. This takes a minute at most, so keep this page open."],
     presetColdHint: "Cached snapshot not yet available for this market — enter a category below to compare.",
     verifyHint: "Complete the quick human check below to run a live AI lookup:",
     verifyUnavailable: "Human verification could not load right now. Try a cached preset or reload the page.",
@@ -260,7 +266,10 @@ const COPY: L10n<Copy> = l10n({
     marketLabel: "Marché",
     submitCategory: (e1, e2) => `Comparer ${e1} et ${e2}`,
     submitVersus: (e1, e2) => `Interroger ${e1} et ${e2}`,
-    running: (e1, e2) => `Interrogation de ${e1} et ${e2}… (~15–45 s)`,
+    running: (e1, e2) => `Interrogation de ${e1} et ${e2}…`,
+    runTitle: (e1, e2) => `${e1} et ${e2} interrogés en direct`,
+    runAsking: "En cours",
+    runSteps: ["Votre question est posée aux deux IA. Comptez en général 10 à 45 secondes.", "Elles cherchent sur le web et rédigent leur réponse. Les deux s’affichent ensemble.", "Toujours en cours. Une minute au maximum : gardez cette page ouverte."],
     presetColdHint: "Exemple pas encore en cache pour ce marché — saisissez une catégorie ci-dessous.",
     verifyHint: "Validez cette vérification rapide pour lancer une requête IA en direct :",
     verifyUnavailable: "La vérification humaine n'a pas pu charger. Essayez un exemple en cache ou rechargez la page.",
@@ -317,7 +326,10 @@ const COPY: L10n<Copy> = l10n({
     marketLabel: "Mercado",
     submitCategory: (e1, e2) => `Comparar ${e1} y ${e2}`,
     submitVersus: (e1, e2) => `Consultar a ${e1} y ${e2}`,
-    running: (e1, e2) => `Consultando a ${e1} y ${e2}… (~15–45 s)`,
+    running: (e1, e2) => `Consultando a ${e1} y ${e2}…`,
+    runTitle: (e1, e2) => `Consultando a ${e1} y ${e2} en directo`,
+    runAsking: "En curso",
+    runSteps: ["Tu pregunta está en manos de las dos IA. Suele tardar entre 10 y 45 segundos.", "Buscan en la web y redactan su respuesta. Mostramos las dos a la vez.", "Seguimos en ello. Tarda como máximo un minuto: no cierres esta página."],
     presetColdHint: "Este ejemplo aún no está en caché para este mercado; escribe una categoría abajo.",
     verifyHint: "Completa esta verificación rápida para lanzar una consulta en vivo:",
     verifyUnavailable: "No se pudo cargar la verificación humana. Prueba un ejemplo en caché o recarga la página.",
@@ -374,7 +386,10 @@ const COPY: L10n<Copy> = l10n({
     marketLabel: "Markt",
     submitCategory: (e1, e2) => `${e1} vs. ${e2} vergleichen`,
     submitVersus: (e1, e2) => `${e1} & ${e2} fragen`,
-    running: (e1, e2) => `${e1} & ${e2} werden abgefragt … (~15–45 Sek.)`,
+    running: (e1, e2) => `${e1} & ${e2} werden abgefragt …`,
+    runTitle: (e1, e2) => `${e1} und ${e2} werden live gefragt`,
+    runAsking: "Läuft",
+    runSteps: ["Deine Frage ist bei beiden KIs. Das dauert meist 10 bis 45 Sekunden.", "Sie suchen im Web und schreiben ihre Antwort. Wir zeigen beide zusammen.", "Läuft noch. Es dauert höchstens eine Minute, lass die Seite offen."],
     presetColdHint: "Für diesen Markt noch nicht im Cache – gib unten eine Kategorie ein.",
     verifyHint: "Bestätige kurz die Prüfung unten für eine Live-Abfrage:",
     verifyUnavailable: "Die Sicherheitsprüfung konnte gerade nicht geladen werden. Nutze ein gecachtes Beispiel oder lade die Seite neu.",
@@ -466,6 +481,23 @@ export function loadTurnstileScript(): Promise<void> {
     })
   }
   return turnstileScriptPromise
+}
+
+/** Seconds that really run, so that a wait of up to a minute never looks frozen */
+function useRunSeconds(on: boolean): number {
+  const [sec, setSec] = useState(0)
+  useEffect(() => {
+    if (!on) return
+    const t0 = Date.now()
+    const tick = () => setSec(Math.floor((Date.now() - t0) / 1000))
+    const first = window.setTimeout(tick, 0)
+    const id = window.setInterval(tick, 250)
+    return () => {
+      window.clearTimeout(first)
+      window.clearInterval(id)
+    }
+  }, [on])
+  return on ? sec : 0
 }
 
 export function buildBattleRequestBody(params: {
@@ -560,6 +592,7 @@ export function BrandBattleWidget({
   const [siteKey, setSiteKey] = useState("")
   const [initReady, setInitReady] = useState(false)
   const [loading, setLoading] = useState(false)
+  const [liveRun, setLiveRun] = useState(false)
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState("")
   const [needsTs, setNeedsTs] = useState(false)
@@ -722,6 +755,7 @@ export function BrandBattleWidget({
         bridgeBeacon("start", "brand-battle", { locale: wl, slug })
       }
       setError("")
+      setLiveRun(!opts?.presetOnly)
       setLoading(true)
       try {
         const res = await fetch("/index.php?action=brand_battle", {
@@ -816,7 +850,7 @@ export function BrandBattleWidget({
     )
     io.observe(el)
     return () => io.disconnect()
-  }, [battle, hasOkCard, wl, slug])
+  }, [battle, hasOkCard, loading, wl, slug])
 
   // Mount or reset Cloudflare Turnstile on demand with full frozen request snapshot
   useEffect(() => {
@@ -912,6 +946,8 @@ export function BrandBattleWidget({
     }
   }
 
+  const running = loading && liveRun
+  const runSec = useRunSeconds(running)
   const showSaveButton = canRenderSaveCta(hasOkCard, saveUrl)
 
   function handleSaveClick() {
@@ -1170,7 +1206,8 @@ export function BrandBattleWidget({
             </div>
 
             <div className={s.submitRow}>
-              <button type="submit" disabled={loading} className={s.primaryBtn}>
+              <button type="submit" disabled={loading} className={`${s.primaryBtn} ${running ? s.primaryBtnRunning : ""}`}>
+                {running && <span className={s.runSpin} aria-hidden="true" />}
                 <span>
                   {loading
                     ? c.running(n1, n2)
@@ -1189,7 +1226,7 @@ export function BrandBattleWidget({
           className={loading || needsTs || battle ? s.responseSlotActive : undefined}
         >
           {needsTs && (
-            <div className={s.tsWrap}>
+            <div className={s.tsWrap} hidden={running}>
               <p className={s.tsHint}>{c.verifyHint}</p>
               <div ref={tsContainerRef} className={s.tsHost} />
             </div>
@@ -1201,14 +1238,37 @@ export function BrandBattleWidget({
             </p>
           )}
 
-          {loading && !battle && !needsTs && (
-            <div className={s.loadingSlot} aria-hidden="true">
-              <div className={s.loadingCard} />
-              <div className={s.loadingCard} />
+          {running && (
+            <div className={s.runPanel}>
+              <p className={s.srOnly}>{c.runTitle(n1, n2)}</p>
+              <div aria-hidden="true">
+                <div className={s.runHead}>
+                  <span className={s.runTitle}>{c.runTitle(n1, n2)}</span>
+                  <span className={s.runClock}>{runSec} s</span>
+                </div>
+                <div className={s.runBar}>
+                  <span className={s.runBarMove} />
+                </div>
+                <p className={s.runNote}>{c.runSteps[runSec < 10 ? 0 : runSec < 35 ? 1 : 2]}</p>
+                <div className={s.loadingSlot}>
+                  {[n1, n2].map((n) => (
+                    <div key={n} className={s.loadingCard}>
+                      <div className={s.runCardHead}>
+                        <span className={s.runCardName}>{n}</span>
+                        <span className={s.runChip}>{c.runAsking}</span>
+                      </div>
+                      <span className={s.runLine} />
+                      <span className={s.runLine} />
+                      <span className={s.runLine} />
+                      <span className={s.runLine} />
+                    </div>
+                  ))}
+                </div>
+              </div>
             </div>
           )}
 
-          {battle && (
+          {battle && !running && (
             <div ref={resultsRef} className={s.resultsWrap} data-brand-battle-results="true" data-brand-battle-mode={battleMode}>
               <div className={s.resultsMeta}>
                 <span>

@@ -76,7 +76,17 @@ assert.ok(widgetSrc.includes('saveNote: "Enregistrez ce comparatif dans un compt
 assert.ok(widgetSrc.includes('saveNote: "Guarda esta comparación en una cuenta gratuita. No necesitas tarjeta."'), "ES saveNote finalized")
 assert.ok(widgetSrc.includes('saveNote: "Speichere den Vergleich in einem kostenlosen Konto. Du brauchst keine Kreditkarte."'), "DE saveNote finalized")
 assert.doesNotMatch(widgetSrc, /Conserve cet instantan/i, "FR subjectless fragment removed")
-assert.ok(widgetSrc.includes("15–45s") && widgetSrc.includes("15–45 s") && widgetSrc.includes("15–45 Sek."), "realistic 15-45s wait estimate in all 4 locales")
+assert.ok(
+  widgetSrc.includes("usually takes 10 to 45 seconds") &&
+  widgetSrc.includes("en général 10 à 45 secondes") &&
+  widgetSrc.includes("entre 10 y 45 segundos") &&
+  widgetSrc.includes("meist 10 bis 45 Sekunden"),
+  "realistic wait estimate in all 4 locales"
+)
+// A live lookup takes up to a minute: it must visibly move, also after the human check (operator, 2026-12-28)
+assert.ok(widgetSrc.includes("{runSec} s") && widgetSrc.includes("useRunSeconds(running)"), "running seconds while both AIs are asked")
+assert.ok(widgetSrc.includes("hidden={running}"), "the finished human check is hidden while the lookup runs")
+assert.doesNotMatch(widgetSrc, /loading && !battle && !needsTs/, "the loading state must not depend on the human check")
 assert.ok(
   widgetSrc.includes("external AI providers") &&
   widgetSrc.includes("fournisseurs d'IA externes") &&
