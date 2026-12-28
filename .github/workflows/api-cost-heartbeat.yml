@@ -1,0 +1,19 @@
+# Weekly heartbeat for API Cost Calculator pricing data.
+# Fails (notifying the repository owner) when any model drifts from its article or ages past 45 days.
+name: API cost heartbeat
+on:
+  schedule:
+    - cron: "37 7 * * 1" # Mondays 07:37 UTC
+  workflow_dispatch: {}
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check API cost catalog
+        run: node --experimental-strip-types --no-warnings --import ./scripts/ts-extensionless-resolve.mjs scripts/check-api-cost-data.mjs --heartbeat

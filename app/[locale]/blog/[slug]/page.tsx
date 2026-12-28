@@ -26,6 +26,9 @@ import { ArticleWidget } from "@/components/blog/article-widget"
 import { ClaudeConnectorCard } from "@/components/blog/claude-connector-card"
 import { BrandBattleFrame } from "@/components/blog/brand-battle-frame"
 import type { BrandBattleEngine } from "@/lib/brand-battle-widgets"
+import { ApiCostFrame } from "@/components/blog/api-cost-frame"
+import type { ApiCostPresetId } from "@/lib/api-cost-data"
+import { getRuntimeApiCostStatus } from "@/lib/api-cost-evidence"
 import { Avatar } from "@/components/ui/avatar"
 import { ReportCta } from "@/components/services/report-cta"
 import { geist } from "@/components/landing/v3/geist"
@@ -230,7 +233,12 @@ export default async function BlogPost({
   const faqs = extractFaq(post.content)
   const relatedPosts = getRelatedPosts(slug, 3, locale)
   const relatedFeatures = RELATED_FEATURES[locale] ?? RELATED_FEATURES.en
-  const { source: mdxSource } = composeArticleBody(post, planPickerReady)
+  const composed = composeArticleBody(post, planPickerReady)
+  const mdxSource = composed.source
+  const apiCostAsOf = new Date().toISOString().slice(0, 10)
+  const apiCostStatus = composed.apiCost.injected
+    ? getRuntimeApiCostStatus(apiCostAsOf)
+    : { drifted: [] as string[], unpricedMissing: [] as string[] }
 
   // Cover art (2026-12-13): wide art behind the title on desktop, the card crop under the byline on
   // smaller screens; one <picture>, so a visitor downloads one file. Posts without a cover are unchanged.
@@ -427,6 +435,17 @@ export default async function BlogPost({
                   ClaudeConnectorCard: () => <ClaudeConnectorCard locale={locale} slug={slug} />,
                   BrandBattleWidget: (props: { e1: BrandBattleEngine; e2: BrandBattleEngine }) => (
                     <BrandBattleFrame e1={props.e1} e2={props.e2} locale={locale} slug={slug} />
+                  ),
+                  ApiCostCalculator: (props: { preset: ApiCostPresetId; highlight?: string }) => (
+                    <ApiCostFrame
+                      preset={props.preset}
+                      highlight={props.highlight}
+                      locale={locale}
+                      slug={slug}
+                      asOf={apiCostAsOf}
+                      drifted={apiCostStatus.drifted}
+                      unpricedMissing={apiCostStatus.unpricedMissing}
+                    />
                   ),
                   // Hand-embedded tag in 3 older posts: same slab as injected placements.
                   AiCrawlerCheckerWidget: () => <ArticleWidget tool="ai-crawler-checker" locale={locale} slug={slug} />,

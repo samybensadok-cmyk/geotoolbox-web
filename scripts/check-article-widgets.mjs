@@ -5,6 +5,7 @@ import { join } from "node:path"
 import { ARTICLE_WIDGETS, TWIN_WIDGET_HEADINGS, WIDGET_LOCALES, injectArticleWidget } from "../lib/article-widgets.ts"
 import { CLAUDE_CONNECTOR_CARDS, CLAUDE_CONNECTOR_PRICING_KEYS, isClaudeConnectorDisabledByEnv } from "../lib/claude-connector-cards.ts"
 import { BRAND_BATTLE_WIDGETS, isBrandBattleDisabledByEnv } from "../lib/brand-battle-widgets.ts"
+import { API_COST_PLACEMENTS, isApiCostDisabledByEnv } from "../lib/api-cost-placements.ts"
 import { composeArticleBody } from "../lib/article-body-compose.ts"
 import { ARTICLE_WIDGET_INTROS } from "../lib/article-widget-intros.ts"
 import { PLAN_PICKER_PAGES, planPickerFresh, planPickerMissingStrings, planPickerReady } from "../lib/plan-picker-data.ts"
@@ -127,6 +128,64 @@ for (const [key, placement] of Object.entries(BRAND_BATTLE_WIDGETS)) {
   battleCount++
 }
 if (battleDisabled.length) console.warn(`⚠ brand-battle: ${battleDisabled.length} page(s) disabled via BRAND_BATTLE_DISABLED_SLUGS: ${battleDisabled.join(", ")}`)
+// API Cost Calculator placements (2026-12-28): validate structurally, assert zero overlap with any other
+// widget/card map, forbid Claude slugs, and verify InlineCta suppression.
+let apiCostCount = 0
+const apiCostDisabled = []
+for (const [key, placement] of Object.entries(API_COST_PLACEMENTS)) {
+  const [locale, slug] = key.split("/")
+  if (slug.includes("claude")) {
+    errors.push(`api-cost ${key}: claude pages are reserved for the connector card`)
+    continue
+  }
+  if (
+    CLAUDE_CONNECTOR_CARDS[key] ||
+    BRAND_BATTLE_WIDGETS[key] ||
+    TWIN_WIDGET_HEADINGS[key] ||
+    (locale === "en" && ARTICLE_WIDGETS[slug])
+  ) {
+    errors.push(`api-cost ${key}: overlaps another widget or card map`)
+    continue
+  }
+  const file = locale === "en" ? join(root, "content", "blog", `${slug}.mdx`) : join(root, "content", locale, "blog", `${slug}.mdx`)
+  if (!existsSync(file)) { errors.push(`api-cost ${key}: ${file} not found`); continue }
+  const src = readFileSync(file, "utf8")
+  if (/<([A-Z][A-Za-z]*Widget|ClaudeConnectorCard|ApiCostCalculator)\b/.test(src)) {
+    errors.push(`api-cost ${key}: contains a hand-embedded widget or card`)
+    continue
+  }
+  const donorSlug = /^donorSlug:\s*"?([a-z0-9-]+)"?/m.exec(src)?.[1]
+  const composed = composeArticleBody(
+    { slug, locale, donorSlug, content: src, tags: [] },
+    planPickerReady,
+    { ignoreEnvKillSwitch: true }
+  )
+  const structural = composeArticleBody(
+    { slug, locale, donorSlug, content: src, tags: [] },
+    () => true,
+    { ignoreEnvKillSwitch: true }
+  )
+  if (!composed.apiCost.injected || !structural.apiCost.injected) {
+    errors.push(`api-cost ${key}: calculator not injected (missing H2 "${placement.beforeHeading}" outside fences)`)
+    continue
+  }
+  if (
+    composed.widget.injected ||
+    composed.connector.injected ||
+    composed.brandBattle.injected ||
+    structural.widget.injected ||
+    structural.connector.injected ||
+    structural.brandBattle.injected ||
+    composed.inlineCta.injected ||
+    /<InlineCta\b/.test(composed.source)
+  ) {
+    errors.push(`api-cost ${key}: another widget, card, or InlineCta was present on the page`)
+    continue
+  }
+  if (isApiCostDisabledByEnv(locale, slug)) apiCostDisabled.push(key)
+  apiCostCount++
+}
+if (apiCostDisabled.length) console.warn(`⚠ api-cost: ${apiCostDisabled.length} page(s) disabled via API_COST_CALC_DISABLED_SLUGS: ${apiCostDisabled.join(", ")}`)
 // Intro line (2026-12-11): every locale a tool is enabled for has one (else the panel shows no line).
 for (const [tool, locales] of Object.entries(WIDGET_LOCALES)) {
   for (const l of locales) {
@@ -180,4 +239,4 @@ if (errors.length) {
   console.error(`article-widgets: ${errors.length} broken placement(s)\n  ` + errors.join("\n  "))
   process.exit(1)
 }
-console.log(`✓ article-widgets: ${Object.keys(ARTICLE_WIDGETS).length} EN + ${twins} twin placement(s) + ${connectorCount} Claude connector card(s) + ${battleCount} Brand Battle widget(s), every post and heading found`)
+console.log(`✓ article-widgets: ${Object.keys(ARTICLE_WIDGETS).length} EN + ${twins} twin placement(s) + ${connectorCount} Claude connector card(s) + ${battleCount} Brand Battle widget(s) + ${apiCostCount} API cost calculator(s), every post and heading found`)
