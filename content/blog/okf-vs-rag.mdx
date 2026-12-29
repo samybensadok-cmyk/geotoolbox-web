@@ -1,8 +1,9 @@
 ---
 title: "OKF vs RAG: Does Google's Open Knowledge Format Replace RAG?"
-description: "Google's Open Knowledge Format (OKF) is being called a RAG killer. It isn't. What OKF v0.2 actually does, where it beats RAG, and how the two work together."
+description: "Google's Open Knowledge Format (OKF) is being called a RAG killer. It isn't. What OKF v0.3 actually does, where it beats RAG, and how the two work together."
 date: "2026-07-26"
-updated: "2026-11-09"
+updated: "2026-12-29"
+recheckBy: "2027-03-01"  # 2026-12-29: OKF v0.3 shipped and moved to github.com/open-knowledge-format/open-knowledge-format (GoogleCloudPlatform repo deprecated); check v0.4 or new vendor adoption
 author: "Samy BEN SADOK"
 tags: ["okf-vs-rag", "okf", "open-knowledge-format", "rag", "knowledge-graph", "ai-agents", "geo"]
 draft: false
@@ -10,7 +11,7 @@ draft: false
 
 Search for "OKF vs RAG" and you get two stories. One says Google just killed RAG. The other says the two have nothing to do with each other. Both are wrong.
 
-The Open Knowledge Format (OKF) and retrieval-augmented generation (RAG) solve different problems at different layers. The useful question is not which one wins but where each belongs, including the part many explainers still skip: what changed in OKF v0.2.
+The Open Knowledge Format (OKF) and retrieval-augmented generation (RAG) solve different problems at different layers. The useful question is not which one wins but where each belongs, including what changed in OKF v0.2 and v0.3.
 
 There is a fitting demonstration of why curated knowledge matters. Ask an AI model with no web access what OKF is: in a test we ran, Gemini invented a wrong definition while Claude said it did not know. OKF launched in mid-2026, after both models' training cutoffs, so only a model wired to live retrieval gets it right. Which is, more or less, the whole argument for writing your knowledge down where machines can read it.
 
@@ -25,11 +26,11 @@ There is a fitting demonstration of why curated knowledge matters. Ask an AI mod
 
 The format itself is deliberately boring, which is the point. An OKF bundle is a directory tree of Markdown files, one concept per file, each carrying a small block of YAML frontmatter. A concept can be a metric definition, a database schema, a business rule, an API, a runbook, or a policy. Files link to each other with ordinary Markdown links, so a cross-linked bundle reads as a lightweight knowledge graph an agent can walk, not a pile of disconnected pages.
 
-Per the [OKF specification](https://github.com/GoogleCloudPlatform/open-knowledge-format/blob/main/SPEC.md), the only always-required field is `type`. A concept carrying nothing but `type` is already valid. Recommended fields (`title`, `description`, `resource`, `tags`) add context, and two reserved filenames do the structural work: `index.md` lists a directory for progressive disclosure, and `log.md` records history.
+Per the [OKF v0.3 specification](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md), the only always-required field is `type`. A concept carrying nothing but `type` is already valid. Recommended fields (`title`, `description`, `resource`, `tags`) add context, and two reserved filenames do the structural work: `index.md` lists a directory for progressive disclosure, and `log.md` records history.
 
 The idea is not new. It formalizes the "LLM wiki" pattern [Andrej Karpathy floated in April 2026](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f): a persistent set of Markdown files an agent maintains, compiled once and kept current rather than reconstructed on every query. OKF gives that pattern a shared contract so any agent or vendor can read the same bundle.
 
-Two caveats. OKF is published by Google Cloud under the Apache 2.0 license. It started inside the Knowledge Catalog repository and moved to its own repository in August 2026, and an open pull request from November 2026 announces a further move to a vendor-neutral GitHub organization. And it is early: Google launched with three sample bundles (GA4 e-commerce, Stack Overflow, and Bitcoin datasets) and added a fourth with v0.2, but as of November 2026 the ecosystem around it is still small.
+Two caveats. OKF originated at Google Cloud under the Apache 2.0 license. It started inside the Knowledge Catalog repository, moved to its own Google Cloud repo in August 2026, and relocated to a standalone vendor-neutral GitHub organization (`open-knowledge-format/open-knowledge-format`) alongside v0.3 (`GoogleCloudPlatform/open-knowledge-format` is now deprecated). And it is still early: Google launched with three sample bundles (GA4 e-commerce, Stack Overflow, and Bitcoin datasets) and added a fourth with v0.2, and as of November 2026 the ecosystem remained small.
 
 ## What Is RAG, and Where Does It Break Down?
 
@@ -57,7 +58,7 @@ RAG treats knowledge as a large body of text to be searched at query time. OKF t
 <tr><td><strong>Knowledge type</strong></td><td>Curated known-knowns you can name</td><td>Large, unstructured, "it's in here somewhere"</td></tr>
 <tr><td><strong>How the agent gets it</strong></td><td>Reads a concept file directly</td><td>Retrieves and reranks chunks at query time</td></tr>
 <tr><td><strong>Structure</strong></td><td>Explicit graph via Markdown links</td><td>A bag of chunks, relationships inferred</td></tr>
-<tr><td><strong>Provenance &amp; trust</strong></td><td>Standardized fields (<a href="https://github.com/GoogleCloudPlatform/open-knowledge-format/blob/main/SPEC.md"><code>sources</code>, <code>verified</code></a>)</td><td>Per-implementation metadata, not standardized</td></tr>
+<tr><td><strong>Provenance &amp; trust</strong></td><td>Standardized fields (<a href="https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md"><code>sources</code>, <code>verified</code></a>)</td><td>Per-implementation metadata, not standardized</td></tr>
 <tr><td><strong>Freshness</strong></td><td>Declared with <code>stale_after</code></td><td>Depends on re-indexing the corpus</td></tr>
 <tr><td><strong>Best for</strong></td><td>Stable, high-stakes facts</td><td>Long-tail, exploratory search</td></tr>
 </tbody>
@@ -67,7 +68,7 @@ Read the provenance and freshness rows again. That is where OKF v0.2 standardize
 
 ## The v0.2 Trust Layer: What OKF Standardizes That RAG Doesn't
 
-The version that matters is 0.2, which [Google announced on July 25, 2026](https://cloud.google.com/blog/products/data-analytics/okf-v0-2-adds-trust-signals). As of November 2026 it is still the current public spec; an open pull request announces a v0.3 that has not been published yet. Version 0.2 adds what amounts to a trust layer to the spec, and it is the reason the versus framing keeps missing the point. Many OKF-vs-RAG explainers written at launch still describe v0.1 and skip this entirely.
+The trust layer arrived in version 0.2, which [Google announced on July 25, 2026](https://cloud.google.com/blog/products/data-analytics/okf-v0-2-adds-trust-signals), and **version 0.3 is now the published specification** in the standalone [open-knowledge-format repository](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md). Version 0.3 keeps the four field families, adds three optional capabilities, and introduces two breaking changes over v0.2 (§13.1): paths without a leading `/` resolve from the file's directory rather than the bundle root (consumers may fall back to the bundle root on older bundles per §12.1), and only current verification events set the trust tier. Many launch explainers still describe v0.1 and skip this layer.
 
 RAG can tell you what a passage says. The bare pattern does not standardize who wrote it, whether anyone checked it, or whether it is still true. Individual RAG systems can bolt those on as chunk metadata, but every team invents its own schema. OKF v0.2 writes them into the frontmatter as a shared contract, through the optional field families below.
 
@@ -85,10 +86,10 @@ RAG can tell you what a passage says. The bare pattern does not standardize who 
 
 <figure>
   <BlogImage src="/blog/okf-vs-rag/okf-v02-trust-layer.png" alt="OKF v0.2 trust layer: four optional field families (provenance, trust, lifecycle, attestation) and the three trust tiers the verified field sets: unverified, machine-confirmed, human-reviewed." w="1100" h="660" sizes="(min-width: 768px) 768px, 100vw" className="w-full h-auto rounded-2xl border border-[var(--surface-warm-border)]" />
-  <figcaption className="mt-3 text-center text-sm text-gray-500">What a v0.2 concept can record, and how the verified field turns it into a trust tier.</figcaption>
+  <figcaption className="mt-3 text-center text-sm text-gray-500">What a v0.2/v0.3 concept can record; under v0.3, when generated is present, only verified events at or after generated.at set the tier (earlier ones remain history).</figcaption>
 </figure>
 
-The `verified` field is the centerpiece. It turns a flat file into a claim with a trust tier: unverified, machine-confirmed, or human-reviewed (marked with a `human:` actor). An agent can then treat a human-reviewed metric definition differently from an unverified note. A vector store can carry that in metadata too, but OKF makes it a defined field every reader interprets the same way, instead of a per-pipeline convention. This is also why v0.2 restructured v0.1's flat `timestamp` into `generated: { by, at }`: a fact now records who produced it and when, not just a bare date.
+The `verified` field is the centerpiece. It sets a trust tier: unverified, machine-confirmed, or human-reviewed (marked with a `human:` actor). Under v0.3 (§5.3), when `generated` is present, only verification events at or after `generated.at` count toward the tier; earlier events stay in the file as history. An agent can then treat a human-reviewed metric differently from an unverified note. OKF makes this a shared field instead of a per-pipeline convention, which is also why v0.2 turned v0.1's flat `timestamp` into `generated: { by, at }`.
 
 A concept with the v0.2 fields looks like this:
 
@@ -106,7 +107,7 @@ sources:
 ---
 ```
 
-Since August 2026 the spec defines every timestamp as a full ISO 8601 datetime with an explicit offset, so write `2027-02-01T00:00:00Z`, not `2027-02-01`; date-only values still count as conformant.
+Under v0.3, timestamp keys use the RFC 3339 profile of ISO 8601: full datetimes require an explicit offset (such as `2027-02-01T00:00:00Z`), and date-only values (`2027-02-01`) are explicitly valid again as the start of that day in UTC.
 
 `stale_after` is the quiet one. The bare RAG pattern has no built-in notion of a fact expiring; unless you add time-to-live logic yourself, a stale chunk sits in the index looking exactly as retrievable as a fresh one. OKF lets the knowledge itself declare an expiry date, which pushes staleness from an invisible failure into a field you can query and act on. Combined with the `sources` block, this gives a bundle a kind of [grounding](https://geotoolbox.ai/blog/how-does-ai-search-work) and accountability that a retrieval index does not carry by default.
 
@@ -175,13 +176,13 @@ okf/
     refund-policy.md
 ```
 
-Then host it. A bundle is just files, so the options are ordinary: commit it to a Git repository, ship it as a tarball, or serve it from your site under a path like `/okf/`. Nothing about it requires Vertex AI, a vector database, or a Google account, which is what "vendor-neutral" means in practice, at least by design. Adoption outside Google is still thin. Google's own [Knowledge Catalog ingests OKF bundles](https://cloud.google.com/blog/products/data-analytics/scale-okf-bundles-across-an-organization-with-knowledge-catalog), [LangChain's open-source OpenWiki](https://www.langchain.com/blog/openwiki-0-2-adds-okf-support) has written its wikis in OKF since version 0.2 in July 2026, and AWS has published an [open-source sample](https://github.com/aws-samples/sample-okf-llm-wiki) that turns data into OKF bundles and serves them to agents over MCP. As of November 2026, no other major cloud, model, or data-platform vendor has shipped OKF support in a product.
+Then host it. A bundle is just files, so the options are ordinary: commit it to a Git repository, ship it as a tarball, or serve it from your site under `/okf/`. Nothing requires Vertex AI, a vector database, or a Google account. Known public integrations include Google's [Knowledge Catalog](https://cloud.google.com/blog/products/data-analytics/scale-okf-bundles-across-an-organization-with-knowledge-catalog), [LangChain's OpenWiki](https://www.langchain.com/blog/openwiki-0-2-adds-okf-support) (since v0.2 in July 2026), and an AWS [open-source sample](https://github.com/aws-samples/sample-okf-llm-wiki) serving OKF over MCP; as of our November 2026 review, adoption beyond those examples remained thin.
 
 One caution before you publish. A bundle of metric definitions, business rules, and schemas is internal knowledge. Serve publicly only what you would want public, and keep sensitive concepts behind auth or off the public tree entirely.
 
 The most useful real example comes from GEO practitioner [Suganthan Mohanadasan](https://suganthan.com/blog/open-knowledge-format/), who converted his published writing into a live bundle and built a free generator that turns a site or sitemap into OKF without code. His live bundle runs 81 concepts as of November 2026, of which only 20 carry a `verified` entry and eight are already past their `stale_after` date. That is the trust layer working as intended: the maintenance signal is visible in the file instead of hidden in a stale index (his `stale_after` values still use the older date-only form). Google's sample bundles are another starting point if you would rather adapt than build from scratch.
 
-The one caveat to set expectations: as of November 2026, no major crawler ingests OKF bundles automatically. Publishing one is a bet on where [agent-ready sites](https://geotoolbox.ai/blog/agent-ready-website) are heading, not a switch that lights up traffic today.
+The one caveat to set expectations: as of our November 2026 check, major search crawlers had not announced automatic OKF bundle ingestion. Publishing one is a bet on where [agent-ready sites](https://geotoolbox.ai/blog/agent-ready-website) are heading, not a switch that lights up traffic today.
 
 ## OKF and AI Visibility: Should SEOs Adopt It Yet?
 
@@ -211,12 +212,12 @@ Not in general. It removes the need to re-retrieve stable facts from a vector st
 A formal knowledge graph stores facts as queryable triples and needs specialized tooling. OKF gets a graph shape from Markdown cross-links while staying human-readable and Git-friendly. You trade some query power for far lower maintenance cost.
 
 ### Is OKF an SEO ranking factor?
-There is no evidence it affects rankings. OKF was designed for internal agent knowledge, not search, and no major crawler ingests bundles automatically yet. Publishing one is a bet on agent readability, with no ranking payoff to expect.
+There is no evidence it affects rankings. OKF was designed for internal agent knowledge, not search, and as of our November 2026 check major crawlers had not announced automatic bundle ingestion. Publishing one is a bet on agent readability, not a ranking lever.
 
 ## Sources
 
 - How the Open Knowledge Format can improve data sharing - Google Cloud (official OKF announcement, June 2026, and the three sample bundles) - `cloud.google.com/blog/products/data-analytics/how-the-open-knowledge-format-can-improve-data-sharing`
-- SPEC.md - GoogleCloudPlatform/open-knowledge-format, GitHub (the v0.2 specification: required fields, trust layer, ISO 8601 timestamps; Apache 2.0; moved here from knowledge-catalog/okf in August 2026) - `github.com/GoogleCloudPlatform/open-knowledge-format/blob/main/SPEC.md`
+- SPEC.md - open-knowledge-format/open-knowledge-format, GitHub (the v0.3 specification, checked December 29, 2026: required fields, trust layer, RFC 3339 timestamps, §12.1 fallbacks, §13 changes from v0.2; Apache 2.0; replaces deprecated GoogleCloudPlatform/open-knowledge-format) - `github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md`
 - Open Knowledge format v0.2 tackles agentic trust - Google Cloud (v0.2 announcement, July 25, 2026: provenance, trust, freshness, lifecycle, attestation) - `cloud.google.com/blog/products/data-analytics/okf-v0-2-adds-trust-signals`
 - OpenWiki 0.2 brings OKF to codebase documentation - LangChain (July 16, 2026) - `langchain.com/blog/openwiki-0-2-adds-okf-support`
 - Using OKF with Knowledge Catalog to serve context for agents - Google Cloud (August 27, 2026: Knowledge Catalog ingests OKF bundles) - `cloud.google.com/blog/products/data-analytics/scale-okf-bundles-across-an-organization-with-knowledge-catalog`

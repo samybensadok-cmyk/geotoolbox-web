@@ -66,8 +66,8 @@ export type PlanPickerPage = {
 export const PLAN_PICKER_PAGES: Record<string, PlanPickerPage> = {
   "en/claude-pricing": {
     vendor: "claude",
-    checkedAt: "2026-12-07",
-    source: "Prices checked on claude.com/pricing (its default dollar page) on December 7, 2026.",
+    checkedAt: "2026-12-29",
+    source: "Prices checked on claude.com/pricing (its default dollar page) on December 29, 2026.",
     brandHeading: "Why Claude's Price Matters for Your Brand",
     rungs: [
       { label: "I use Claude now and then, and I don't code with it", plan: "Claude Free", price: "$0/mo", detail: "Full chat, code generation, web search, tight usage limits" },
@@ -82,8 +82,8 @@ export const PLAN_PICKER_PAGES: Record<string, PlanPickerPage> = {
   },
   "fr/prix-claude": {
     vendor: "claude",
-    checkedAt: "2026-12-07",
-    source: "Prix en euros relevés le 11 décembre 2026 sur claude.com/pricing vu depuis la France (TVA de 20 % incluse ; HT = TTC divisé par 1,2). Team et Enterprise : prix en dollars relevés le 7 décembre 2026 (page par défaut, en dollars).",
+    checkedAt: "2026-12-11",
+    source: "Prix en euros relevés le 11 décembre 2026 sur claude.com/pricing vu depuis la France (TVA de 20 % incluse ; HT = TTC divisé par 1,2). Team et Enterprise : prix en dollars relevés le 29 décembre 2026 (page par défaut, en dollars).",
     brandHeading: "Ce que le prix de Claude change pour votre marque",
     rungs: [
       { label: "J'utilise Claude de temps en temps, et je ne code pas avec", plan: "Claude Free", price: "0 €", detail: "Chat complet, génération de code, recherche web, limites d'usage serrées" },
@@ -98,8 +98,8 @@ export const PLAN_PICKER_PAGES: Record<string, PlanPickerPage> = {
   },
   "es/precio-claude": {
     vendor: "claude",
-    checkedAt: "2026-12-07",
-    source: "Euros comprobados el 11 de diciembre de 2026 en claude.com/pricing vista desde España (con el 21 % de IVA incluido; sin IVA = con IVA entre 1,21). Dólares, Team y Enterprise: 7 de diciembre de 2026 (página por defecto en dólares).",
+    checkedAt: "2026-12-11",
+    source: "Euros comprobados el 11 de diciembre de 2026 en claude.com/pricing vista desde España (con el 21 % de IVA incluido; sin IVA = con IVA entre 1,21). Dólares, Team y Enterprise: 29 de diciembre de 2026 (página por defecto en dólares).",
     brandHeading: "Por qué el precio de Claude importa para tu marca",
     rungs: [
       { label: "Uso Claude de vez en cuando y no programo con él", plan: "Claude Free", price: "0 $/mes", price2: "0 €", detail: "Chat completo, generación de código, búsqueda web, límites de uso ajustados" },
@@ -114,8 +114,8 @@ export const PLAN_PICKER_PAGES: Record<string, PlanPickerPage> = {
   },
   "de/claude-kosten": {
     vendor: "claude",
-    checkedAt: "2026-12-07",
-    source: "Euro-Preise am 11. Dezember 2026 auf claude.com/pricing aus Deutschland geprüft (inkl. 19 % MwSt.; netto = brutto geteilt durch 1,19). Dollarpreise, Team und Enterprise: 7. Dezember 2026 (Standardseite in Dollar).",
+    checkedAt: "2026-12-11",
+    source: "Euro-Preise am 11. Dezember 2026 auf claude.com/pricing aus Deutschland geprüft (inkl. 19 % MwSt.; netto = brutto geteilt durch 1,19). Dollarpreise, Team und Enterprise: 29. Dezember 2026 (Standardseite in Dollar).",
     brandHeading: "Warum Claudes Preis für deine Marke wichtig ist",
     rungs: [
       { label: "Ich nutze Claude gelegentlich und programmiere nicht damit", plan: "Claude Free", price: "0 €", price2: "0 $", detail: "Vollständiger Chat, Code-Erstellung, Websuche, enge Nutzungslimits" },
@@ -146,8 +146,8 @@ export const PLAN_PICKER_PAGES: Record<string, PlanPickerPage> = {
   },
   "fr/prix-chatgpt": {
     vendor: "chatgpt",
-    checkedAt: "2026-12-11",
-    source: "Prix relevés le 11 décembre 2026 sur chatgpt.com/pricing vu depuis la France. Nous n'avons pas pu y vérifier les prix en euros de Pro 200, Pro 500 et Business : voir le tableau plus haut.",
+    checkedAt: "2026-12-29",
+    source: "Prix relevés le 29 décembre 2026 sur chatgpt.com/pricing vu depuis la France. Nous n'avons pas pu y vérifier les prix en euros de Pro 200, Pro 500 et Business : voir le tableau plus haut.",
     brandHeading: "Les tarifs de ChatGPT vont-ils encore changer ? Et pourquoi votre visibilité en dépend",
     rungs: [
       { label: "J'utilise ChatGPT de temps en temps", plan: "ChatGPT Free", price: "0 €/mois", detail: "GPT-6 Luna par défaut, messages texte illimités, publicités (UE comprise depuis le 24 août)" },
