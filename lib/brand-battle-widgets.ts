@@ -27,7 +27,7 @@ export const BRAND_BATTLE_WIDGETS: Record<string, BrandBattlePlacement> = {
   "es/copilot-vs-gemini": { engines: ["copilot", "gemini"], beforeHeading: "Qué estás comparando: las versiones de Copilot y de Gemini" },
   // Gemini vs ChatGPT (4 locales)
   "en/gemini-vs-chatgpt": { engines: ["gemini", "chatgpt"], beforeHeading: "Pricing: What You Actually Get Free and Paid" },
-  "fr/gemini-ou-chatgpt": { engines: ["gemini", "chatgpt"], beforeHeading: "Prix : ce que vous obtenez en gratuit et en payant" },
+  "fr/gemini-vs-chatgpt": { engines: ["gemini", "chatgpt"], beforeHeading: "Prix : ce que vous obtenez en gratuit et en payant" },
   "es/gemini-vs-chatgpt": { engines: ["gemini", "chatgpt"], beforeHeading: "Cuánto cuestan en España, México, Argentina y Colombia" },
   "de/gemini-vs-chatgpt": { engines: ["gemini", "chatgpt"], beforeHeading: "Preise: Was du wirklich bekommst, kostenlos und bezahlt" },
   // Best AI Model (4 locales)

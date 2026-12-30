@@ -107,6 +107,8 @@ const nextConfig: NextConfig = {
         ["what-is-kimi-k3", "what-is-kimi-ai"],
         ["es/blog/que-es-kimi-k3", "es/blog/que-es-kimi"],
         ["fr/blog/kimi-k3", "fr/blog/cest-quoi-kimi"],
+        // FR comparison renamed ou -> vs 2026-12-30 (French searchers type "gemini vs chatgpt" far more often).
+        ["fr/blog/gemini-ou-chatgpt", "fr/blog/gemini-vs-chatgpt"],
       ] as const).flatMap(([from, to]) => {
         const src = from.includes("/") ? `/${from}` : `/blog/${from}`
         const dst = to.includes("/") ? `/${to}` : `/blog/${to}`
