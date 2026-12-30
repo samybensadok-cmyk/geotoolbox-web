@@ -9,12 +9,26 @@ import type { NextFetchEvent, NextRequest } from "next/server"
  * another host. A per-instance cap bounds what a spoofed user agent can send.
  * The list mirrors the server-side bot taxonomy minus general search crawlers (Googlebot, bingbot)
  * and link-preview fetchers, which would dominate the volume.
+ * Only pages and documents are reported (HTML pages, .md, .txt, .xml, .json): see isReportablePath.
  */
 const AI_BOT_UA =
   /(ChatGPT-User|OAI-SearchBot|GPTBot|Claude-User|ClaudeBot|anthropic-ai|Perplexity-User|PerplexityBot|MistralAI-User|Google-CloudVertexBot|Applebot|Amazonbot|Bytespider|CCBot|Meta-ExternalAgent)/i
 const INGEST_URL = "https://sg-geo-tool.replit.app/?action=agent_traffic_ingest"
 const HOSTS = new Set(["geotoolbox.ai", "www.geotoolbox.ai"])
 const MAX_PER_MINUTE = 60
+
+// Files that are part of a page, not a page: images, icons, styles, scripts, fonts, media.
+// The image optimizer fetches its source file with the visitor's user agent, so one crawler
+// loading article images would otherwise outnumber every page fetch.
+const ASSET_FILE = /\.(?:png|jpe?g|webp|gif|svg|ico|avif|bmp|css|m?js|map|woff2?|ttf|otf|eot|mp4|webm|mp3)$/i
+// The same kind of file served by a route without a file extension.
+const ASSET_ROUTE = /\/(?:opengraph-image|twitter-image)(?:\/[^/.]+|-[a-z0-9]{4,12})?$|\/(?:thumbnail|apple-icon)$/
+// Proxied app, its API and background calls of the page: not content an AI reads.
+const NOT_CONTENT = /^\/(?:app|api|consent)(?:\/|$)|^\/(?:index\.php|router\.php|assets\.php|campaign-public\.json|cbd-check)$/
+
+export function isReportablePath(pathname: string): boolean {
+  return !ASSET_FILE.test(pathname) && !ASSET_ROUTE.test(pathname) && !NOT_CONTENT.test(pathname)
+}
 
 let windowStart = 0
 let sentInWindow = 0
@@ -29,6 +43,8 @@ export function reportAiBotHit(request: NextRequest, event?: NextFetchEvent): vo
     if (!ua || !AI_BOT_UA.test(ua)) return
     const host = (request.headers.get("host") ?? "").toLowerCase()
     if (!HOSTS.has(host)) return
+    // Before the per-minute counter: a skipped file must not use up a page's place.
+    if (!isReportablePath(request.nextUrl.pathname)) return
 
     const now = Date.now()
     if (now - windowStart > 60_000) {
