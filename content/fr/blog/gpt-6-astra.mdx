@@ -2,8 +2,8 @@
 title: "GPT-6 Astra : prix, benchmarks et le piège du 99,9 %"
 description: "OpenAI a lancé GPT-6 Astra le 3 septembre 2026. Prix vérifiés, qui y a accès aujourd'hui, et pourquoi son score de 99,9 % ne veut pas dire ce qu'on croit."
 date: "2026-09-05"
-updated: "2026-12-22"
-recheckBy: "2026-12-16"   # 18-11 : ajout de GPT-6.2 Astra/Sol (sortis le 17-11 ; 8 $/40 $, 2 $/10 $ ; Work et Codex, pas dans le chat classique), GPT-6 Astra reste listé à 10 $/50 $. Revérifié le 16-11 : tarif promotionnel de GPT-5.6 Sol (4 $/20 $) indiqué par la page tarifs d'OpenAI seulement "jusqu'au 30 novembre 2026" (échéance ; 02-12 : promotion terminée, OpenAI liste 5 $/30 $), cellules de prix d'Astra inchangées, Plus toujours limité à Work et Codex (vérifié sans connexion), AA Intelligence Index désormais en v5.0.1 (Astra Max 57). NON revérifié : accès avec connexion, EU Data Zone de Foundry, texte du règlement IA (échéance du délai transitoire de l'article 50(2) au 2 décembre 2026, à revérifier à cette date) et protection des données, ARC-AGI-3 au-delà de la page arcprize.
+updated: "2026-12-30"
+recheckBy: "2027-01-29"   # 30-12 : relus : page tarifs d'OpenAI (GPT-6 Astra 10 $/50 $, deux prix d'écriture en cache, GPT-6.3 Astra 8 $/40 $), fiches GPT-6 Astra et GPT-6.3 Astra, pages d'aide sur le choix du modèle, Chat et Work, Agentic tools et paliers Pro, notes de version, billet d'ARC Prize, règlement (UE) 2026/1744 pour la date de l'article 50(2). NON revérifié : vitesse et latence du mode rapide, résidence des données dans l'UE, accès via Foundry, Bedrock et GitHub Copilot, réglage par défaut actuel sur Enterprise, scores Artificial Analysis, tarifs Anthropic, chiffres Selectra, parties sécurité et AGI.
 author: "Samy BEN SADOK"
 tags: ["gpt-6", "astra", "openai", "chatgpt", "ai-visibility", "llm", "guide"]
 draft: false
@@ -25,7 +25,7 @@ Si vous ne lisez qu'une section, que ce soit celle sur la classification en cybe
 
 ## Ce qu'il faut retenir
 
-- **GPT-6 Astra a été le modèle frontière d'OpenAI, lancé le 3 septembre 2026** en préversion limitée, puis ouvert aux forfaits ChatGPT payants dès le 4 septembre : Pro, Business et Enterprise en priorité, Plus seulement dans Work et Codex (GPT-6.2 Astra l'a remplacé le 17 novembre).
+- **GPT-6 Astra a été le modèle frontière d'OpenAI, lancé le 3 septembre 2026** en préversion limitée, puis ouvert aux forfaits ChatGPT payants dès le 4 septembre : Pro, Business et Enterprise en priorité, Plus seulement dans Work et Codex (GPT-6.2 Astra l'a remplacé le 17 novembre ; GPT-6.3 Astra est le modèle phare depuis le 11 décembre).
 - **Le score de 99,9 % sur ARC-AGI-3 dépend entièrement du harnais de test utilisé** : à effort de raisonnement égal, le même modèle obtient 62,7 % sur le harnais neutre d'ARC Prize contre 98,6 % sur l'adaptateur du fournisseur à effort max, et 54,8 % contre 99,9 % à effort élevé, soit 36 à 45 points d'écart.
 - **Tarification API : 10 $/million de tokens en entrée, 50 $ en sortie** en contexte court (2 fois l'entrée et environ 1,7 fois la sortie de GPT-5.6 Sol, listé 5 $/30 $ par OpenAI au 2 décembre, après un tarif promotionnel de 4 $/20 $ jusqu'à fin novembre) ; une résidence des données dans l'UE existe, mais sans le mode rapide et avec 10 % de plus, sous contrat commercial.
 - **Astra est le premier modèle qu'OpenAI classe au niveau « Critical » en cybersécurité**, et la CNIL avait déjà, six semaines avant ce lancement, alerté sur ce type de système d'IA agentique dans une note conjointe avec le CIANum.
@@ -33,19 +33,19 @@ Si vous ne lisez qu'une section, que ce soit celle sur la classification en cybe
 
 ## Qu'est-ce que GPT-6 Astra ?
 
-GPT-6 Astra était le [grand modèle de langage](https://geotoolbox.ai/blog/how-does-chatgpt-work) frontière d'OpenAI, sorti le 3 septembre 2026 en tant que modèle frontière au-dessus de la gamme GPT-5.6 (le successeur direct de GPT-5.6 Sol est GPT-6 Sol, pas Astra). Les développeurs y accèdent dans l'API sous le nom `gpt-6-astra`. Le 17 novembre 2026, GPT-6.2 Astra l'a remplacé comme modèle phare, à des prix plus bas ; cette page traite le modèle d'origine.
+GPT-6 Astra était le [grand modèle de langage](https://geotoolbox.ai/blog/how-does-chatgpt-work) frontière d'OpenAI, sorti le 3 septembre 2026 en tant que modèle frontière au-dessus de la gamme GPT-5.6 (le successeur direct de GPT-5.6 Sol est GPT-6 Sol, pas Astra). Les développeurs y accèdent dans l'API sous le nom `gpt-6-astra`. Le 17 novembre 2026, GPT-6.2 Astra l'a remplacé comme modèle phare, à des prix plus bas, puis GPT-6.3 Astra est arrivé le 11 décembre ; cette page traite le modèle d'origine.
 
 La fiche technique publiée par OpenAI donne : une **fenêtre de contexte de 1 050 000 tokens**, avec un plafond d'entrée de 922 000 tokens, un maximum de **128 000 tokens en sortie**, du texte et de l'image en entrée, du texte en sortie, et un effort de raisonnement réglable entre faible, moyen, élevé, très élevé (`xhigh`) et max. La date de coupure des connaissances est le **30 avril 2026**, soit quatre mois avant la sortie du modèle. Retenez cette date, elle revient à la fin de cet article.
 
-Une précision sur la manière de trouver cette page, car elle a mis en échec trois de nos outils d'extraction. `developers.openai.com/api/docs/models/gpt-6-astra` s'affiche comme une page JavaScript vide et ne renvoie rien d'exploitable à une requête classique. Ajoutez `.md` à l'URL et OpenAI sert l'intégralité de la fiche en markdown brut. La documentation le mentionne elle-même, et c'est l'astuce la plus utile pour quiconque cherche à vérifier les chiffres d'OpenAI de première main.
+Une précision sur la manière de trouver cette page, car elle a mis en échec trois de nos outils d'extraction. `developers.openai.com/api/docs/models/gpt-6-astra` s'affiche comme une page JavaScript vide et ne renvoie rien d'exploitable à une requête classique. Ajoutez `.md` à l'URL et OpenAI sert l'intégralité de la fiche en markdown brut.
 
 L'objectif affiché n'est pas d'améliorer la conversation. OpenAI présente Astra comme conçu pour des tâches [agentiques](https://geotoolbox.ai/blog/agentic-ai) de long terme, qui s'étendent sur plusieurs applications : lire un écran, piloter une interface, terminer une tâche à plusieurs étapes sans validation humaine à chaque geste. Les exemples donnés par OpenAI elle-même : remplir une déclaration fiscale, construire des scènes de jeu vidéo, commander de la nourriture, mener une recherche d'emploi.
 
-OpenAI qualifie Astra de « modèle le plus intelligent et le plus aligné au monde ». C'est la formule de l'entreprise, pas un résultat mesuré, et une bonne partie de cet article porte précisément sur l'écart entre les deux.
+Au lancement, OpenAI qualifiait Astra de « modèle le plus intelligent et le plus aligné au monde ». C'est la formule de l'entreprise, pas un résultat mesuré, et une bonne partie de cet article porte précisément sur l'écart entre les deux.
 
 Une précision, parce que nos trois assistants hors ligne s'y sont trompés : il ne s'agit pas du **Project Astra** de Google DeepMind, l'assistant multimodal présenté à Google I/O en 2024. Même mot, entreprise différente, produit différent.
 
-Si le cadre [agentique](https://geotoolbox.ai/blog/agentic-ai) vous est nouveau, disons simplement qu'Astra est un [modèle de raisonnement](https://geotoolbox.ai/blog/how-ai-models-think) avec une bien plus grande autonomie que la [famille GPT-5.6](https://geotoolbox.ai/blog/chatgpt-pricing) qu'il remplace.
+Si le cadre [agentique](https://geotoolbox.ai/blog/agentic-ai) vous est nouveau, disons simplement qu'Astra est un [modèle de raisonnement](https://geotoolbox.ai/blog/how-ai-models-think) avec une bien plus grande autonomie que la [famille GPT-5.6](https://geotoolbox.ai/blog/chatgpt-pricing) précédente.
 
 ## Chronologie du lancement de GPT-6 Astra
 
@@ -75,9 +75,9 @@ VentureBeat et Microsoft, tous deux publiant le 3 septembre, décrivent Astra co
 
 ## Qui peut vraiment utiliser GPT-6 Astra aujourd'hui
 
-C'est la première question du bloc « Autres questions posées » de Google sur ce modèle, et c'est là que la liste annoncée et la liste réellement livrée divergent.
+C'est la première question du bloc « Autres questions posées » de Google sur ce modèle, et c'est là que la liste annoncée et la liste réellement livrée divergeaient au lancement.
 
-**Mise à jour du 14 octobre 2026 :** dans le chat classique, Astra alimente le niveau de réflexion Pro, appelé GPT-6 Pro, sur Pro, Business et Enterprise, tandis que les conversations courantes des forfaits payants sont passées à GPT-6 Sol le 7 octobre. Pro 500, un palier à 500 $ ajouté le 29 septembre, est le seul forfait Pro avec Astra Ultrafast dans Work et Codex. Le tableau ci-dessous reflète le lancement.
+**Mise à jour du 30 décembre 2026 :** dans le chat, GPT-6 Astra est le modèle derrière GPT-6 Pro. Sur ChatGPT Pro, choisissez GPT-6, puis Pro ; avec Default sélectionné, le niveau Pro utilise GPT-6.3 Astra. Les espaces de travail qui ont accès aux modèles Pro peuvent aussi utiliser GPT-6 Pro. Quand Chat et Work sont réunis, Default démarre sur GPT-6.2 Sol au niveau Instant. Pro 500 (510 €, depuis le 29 septembre) est le seul forfait Pro avec Astra Ultrafast, là où il est disponible. Le tableau ci-dessous reflète le lancement.
 
 <table>
   <thead>
@@ -98,24 +98,24 @@ C'est la première question du bloc « Autres questions posées » de Google sur
 
 <figure>
   <img src="/blog/gpt-6-astra/access-status-fr.png" alt="Qui peut utiliser GPT-6 Astra au 5 septembre 2026 : non sur ChatGPT Free et Go, seulement dans Work et Codex sur Plus, disponible y compris dans le chat classique sur Pro/Business/Enterprise, disponible sur l'API OpenAI, et uniquement Pro+/Max/Business/Enterprise sur GitHub Copilot" />
-  <figcaption>La liste annoncée et la liste réellement livrée divergent, surtout sur le forfait Plus.</figcaption>
+  <figcaption>La liste annoncée et la liste réellement livrée divergeaient au lancement, surtout sur le forfait Plus.</figcaption>
 </figure>
 
-La ligne Plus est celle qui piège le plus de monde, et c'était la plainte la plus fréquente dans les discussions de lancement que nous avons lues. Les abonnés Plus ont été informés qu'Astra était arrivé, puis ne l'ont pas trouvé dans leur sélecteur de modèle habituel, parce que sur Plus, c'est aujourd'hui un modèle de ChatGPT Work et Codex, pas du chat classique. Pro, Business et Enterprise l'ont bien dans le chat.
+La ligne Plus était la plainte la plus fréquente dans les discussions de lancement que nous avons lues. Les abonnés Plus ont été informés qu'Astra était arrivé, puis ne l'ont pas trouvé dans leur sélecteur de modèle habituel, parce que sur Plus, c'était alors un modèle de ChatGPT Work et Codex, pas du chat classique.
 
-Dans ChatGPT, vous ne payez pas au tarif API dans un cas comme dans l'autre : Astra consomme votre quota de forfait, et OpenAI indique que particuliers et entreprises peuvent acheter des crédits supplémentaires. Notre [guide des prix de ChatGPT](https://geotoolbox.ai/blog/chatgpt-pricing) détaille ce que coûte chaque forfait et ce que ses quotas signifient concrètement.
+Dans ChatGPT, vous ne payez jamais au tarif API : Astra consomme votre quota de forfait. Sur Pro 100, Pro 200 et Business Premium, vous pouvez y consacrer tout le quota ; sur Plus et Business Standard, l'usage est limité, avec des crédits en option pour d'autres requêtes éligibles. Notre [guide des prix de ChatGPT](https://geotoolbox.ai/blog/chatgpt-pricing) détaille ce que coûte chaque forfait et ce que ses quotas signifient concrètement.
 
 <Callout type="note">
-L'accès aux forfaits a bougé deux fois en 48 heures au lancement. L'article du centre d'aide d'OpenAI (lu sans connexion le 16 novembre 2026) réserve toujours Astra à Work et Codex pour Plus. Vérifiez votre propre sélecteur de modèle.
+L'accès aux forfaits a bougé deux fois en 48 heures au lancement. Selon le centre d'aide d'OpenAI (30 décembre 2026), Plus comprend un usage limité de GPT-6 Astra, mais aucun modèle Pro dans le chat. Chat et Work sont désormais réunis sur Plus, même si certains comptes voient encore des onglets séparés, et d'anciens chats Work avec GPT-6 Astra peuvent passer à GPT-6.3 Astra à la réouverture. Vérifiez votre propre sélecteur de modèle.
 </Callout>
 
 ## Le prix de GPT-6 Astra
 
-Vérifié en direct sur [la page de tarification d'OpenAI](https://developers.openai.com/api/docs/pricing) le 5 septembre 2026, et revérifié le 14 octobre 2026. Tous les montants sont en dollars US par million de tokens, palier de traitement standard.
+Vérifié en direct sur [la page de tarification d'OpenAI](https://developers.openai.com/api/docs/pricing) le 5 septembre 2026, et revérifié le 30 décembre 2026. Tous les montants sont en dollars US par million de tokens, palier de traitement standard.
 
 <table>
   <thead>
-    <tr><th>Bande de contexte</th><th>Entrée</th><th>Entrée en cache</th><th>Écriture en cache</th><th>Sortie</th></tr>
+    <tr><th>Bande de contexte</th><th>Entrée</th><th>Entrée en cache</th><th>Écriture en cache (30 min)</th><th>Sortie</th></tr>
   </thead>
   <tbody>
     <tr><td>Contexte court</td><td>10,00 $</td><td>1,00 $</td><td>12,50 $</td><td>50,00 $</td></tr>
@@ -123,9 +123,9 @@ Vérifié en direct sur [la page de tarification d'OpenAI](https://developers.op
   </tbody>
 </table>
 
-GPT-6.2 Astra, sorti le 17 novembre 2026, coûte 8,00 $ en entrée, 0,40 $ en entrée en cache et 40,00 $ en sortie en contexte court (16,00 $, 0,80 $ et 60,00 $ au-delà de 272 000 tokens en entrée), soit 20 % de moins que GPT-6 Astra en entrée et en sortie. GPT-6 Astra reste listé aux tarifs ci-dessus.
+GPT-6.2 Astra (17 novembre 2026) et GPT-6.3 Astra (11 décembre) coûtent 8,00 $ en entrée, 0,40 $ en entrée en cache et 40,00 $ en sortie en contexte court (16,00 $, 0,80 $ et 60,00 $ au-delà de 272 000 tokens en entrée), soit 20 % de moins que GPT-6 Astra en entrée et en sortie. GPT-6 Astra reste listé aux tarifs ci-dessus.
 
-Le traitement par lots (Batch) est facturé à 50 % de ces tarifs. Le **mode rapide** (Fast mode, anciennement traitement prioritaire) coûte 2 fois le prix, et n'est pas disponible pour Astra avec résidence des données dans l'UE. Le mode **Ultrafast**, ajouté le 29 septembre, coûte 6 fois le tarif standard (60 $ en entrée et 300 $ en sortie par million de tokens en contexte court), en traitement global ou résidence US uniquement : pour Astra, il n'existe pas en résidence UE. Dans ChatGPT, Astra Ultrafast est limité à Pro 500 et aux espaces de travail Enterprise et Edu éligibles une fois qu'un propriétaire l'active ; Pro 200 a Ultrafast sur GPT-6.2 Sol seulement. Sur la vitesse qu'il apporte, les pages d'OpenAI elles-mêmes se contredisent : l'annonce d'Astra dit que le mode rapide atteint jusqu'à 2 fois la vitesse du traitement standard pour Astra spécifiquement, tandis que le guide du mode rapide annonce jusqu'à 2,5 fois pour le palier en général, et ne cite que GPT-5.6 Sol à ce chiffre. OpenAI ne publie aucune garantie de latence pour Astra en mode rapide.
+Pour GPT-6 Astra, le traitement par lots (Batch) coûte la moitié du tarif standard. Le **mode rapide** (Fast mode, anciennement traitement prioritaire) coûte 2 fois le prix, et n'est pas disponible pour Astra avec résidence des données dans l'UE. Le mode **Ultrafast**, ajouté le 29 septembre, coûte dans l'API 6 fois le tarif standard (60 $ en entrée et 300 $ en sortie par million de tokens en contexte court), en traitement global ou résidence US uniquement : pour Astra, il n'existe pas en résidence UE. Dans ChatGPT, Pro 500 le propose là où il est disponible, à 8 fois le tarif standard sur le quota et 6 fois en crédits ; Enterprise et Edu doivent être éligibles et autorisés, et sur Business, cela dépend de votre licence et des réglages. Pro 200 n'a Ultrafast que sur GPT-6.2 Sol Work (GPT-6.2 Sol dans Codex), et GPT-6.3 Astra ne le propose pas. Sur la vitesse qu'il apporte, les pages d'OpenAI elles-mêmes se contredisent : l'annonce d'Astra dit que le mode rapide atteint jusqu'à 2 fois la vitesse du traitement standard pour Astra spécifiquement, tandis que le guide du mode rapide annonce jusqu'à 2,5 fois pour le palier en général, et ne cite que GPT-5.6 Sol à ce chiffre. OpenAI ne publie aucune garantie de latence pour Astra en mode rapide.
 
 OpenAI facture une majoration de 10 % sur les points de traitement régional (résidence des données) pour les modèles sortis à partir du 5 mars 2026. Appliquée aux tarifs d'Astra (10,00 $ et 50,00 $), cela donne 11,00 $ et 55,00 $ sur un point de résidence des données. Microsoft Foundry publie le même écart, ce qui rend cette majoration concrète plutôt que déduite par calcul : le palier Standard Global correspond point pour point à OpenAI en direct (10,00 $ / 1,00 $ / 12,50 $ / 50,00 $ en contexte court, 20,00 $ / 2,00 $ / 25,00 $ / 75,00 $ en long), tandis que le palier Standard Data Zone (US) affiche 10 % de plus partout, sans exception : 11,00 $ / 1,10 $ / 13,75 $ / 55,00 $ et 22,00 $ / 2,20 $ / 27,50 $ / 82,50 $. Foundry facture également le Provisioned Throughput en US Data Zone avec une majoration de 10 % par rapport au palier Global. Ce qui manque à cette liste, et c'est révélateur : aucune zone de données européenne n'y était proposée pour Astra au lancement. Le billet de Microsoft du 22 septembre sur la famille GPT-6 liste toutefois une EU Data Zone Standard pour Astra, à 12 $ / 60 $ (20 % au-dessus de Global) : vérifiez le tableau des régions Foundry pour votre abonnement avant de vous y fier.
 
@@ -143,7 +143,7 @@ Demandez à plusieurs assistants IA s'il existe une version de GPT-6 Astra avec 
 
 ### Ce que cela coûte sur une tâche réelle
 
-Personne, dans la couverture de lancement, ne fait ce calcul : le voici donc. Prenez une tâche agentique avec 50 000 tokens en entrée et 8 000 en sortie, contexte court, palier standard :
+Prenez une tâche agentique avec 50 000 tokens en entrée et 8 000 en sortie, contexte court, palier standard :
 
 - **GPT-6 Astra :** 0,50 $ en entrée + 0,40 $ en sortie = **0,90 $**
 - **GPT-5.6 Sol (5 $ / 30 $, 2 décembre) :** 0,25 $ en entrée + 0,24 $ en sortie = **0,49 $**
@@ -154,15 +154,15 @@ Artificial Analysis a mesuré qu'Astra consomme environ 10 % de tokens de moins 
 
 Selon leur propre mesure au lancement, quand Sol était à 4 $/20 $, le coût par tâche d'Astra était supérieur de 75 % sur l'Intelligence Index à effort maximal, et à peu près au même niveau que Sol sur le Coding Agent Index, pour un score supérieur de deux points. C'est leur mesure, pas un multiple qu'on peut déduire des prix catalogue.
 
-La page de tarification d'OpenAI fixe désormais le contexte court à 272K tokens en entrée, et la fiche du modèle détaille la règle : **au-delà de 272 000 tokens en entrée, la requête entière est facturée à 2 fois le tarif d'entrée et de cache, et 1,5 fois le tarif de sortie**. Cette seule règle reproduit toute la ligne « contexte long », et c'est le chiffre à retenir pour modéliser un budget API. Les écritures en cache sont facturées à 1,25 fois le tarif d'entrée non mis en cache, et Flex, comme Batch, revient à 50 %. Pour une vue d'ensemble sur les [coûts en tokens](https://geotoolbox.ai/blog/ai-token-cost) selon les fournisseurs, et ce que coûte réellement une [fenêtre de contexte](https://geotoolbox.ai/blog/how-does-ai-search-work), ces deux lectures complètent bien celle-ci.
+La page de tarification d'OpenAI fixe désormais la limite du contexte court à 272 000 tokens en entrée, cache compris, et la fiche du modèle détaille la règle : **au-delà de 272 000 tokens en entrée, la requête entière est facturée à 2 fois le tarif d'entrée et de cache, et 1,5 fois le tarif de sortie**. Cette seule règle reproduit toute la ligne « contexte long », et c'est le chiffre à retenir pour modéliser un budget API. Les écritures en cache sont facturées à 1,25 fois le tarif d'entrée non mis en cache pour 30 minutes et à 2,5 fois pour 12 heures (25,00 $ en contexte court, 50,00 $ en contexte long). Flex, comme Batch, revient à 50 %. Pour une vue d'ensemble sur les [coûts en tokens](https://geotoolbox.ai/blog/ai-token-cost) selon les fournisseurs, et ce que coûte réellement une [fenêtre de contexte](https://geotoolbox.ai/blog/how-does-ai-search-work), ces deux lectures complètent bien celle-ci.
 
 ## GPT-6 Sol et GPT-6 Luna rejoignent la famille
 
-Astra est sorti seul le 3 septembre. Trois semaines plus tard, le 22 septembre 2026, OpenAI a ajouté deux nouveaux modèles GPT-6 : **GPT-6 Sol** et **GPT-6 Luna**. Contrairement à Astra, aucun des deux n'est un modèle de pointe. La formulation d'OpenAI est explicite : « GPT-6 Astra continues to be our best model across the board ». Sol et Luna remplacent plutôt [GPT-5.6 Sol et Luna](https://geotoolbox.ai/blog/chatgpt-pricing) comme paliers de travail et rapide au sein de ChatGPT Work et Codex, pour les formules Plus, Pro, Business, Enterprise et Edu ; Free et Go n'y ont GPT-6 Luna que dans l'application de bureau.
+Astra est sorti seul le 3 septembre. Trois semaines plus tard, le 22 septembre 2026, OpenAI a ajouté deux nouveaux modèles GPT-6 : **GPT-6 Sol** et **GPT-6 Luna**. Contrairement à Astra, aucun des deux n'est un modèle de pointe. La formulation d'OpenAI ce jour-là était explicite : « GPT-6 Astra continues to be our best model across the board ». Sol et Luna ont plutôt pris le relais de [GPT-5.6 Sol et Luna](https://geotoolbox.ai/blog/chatgpt-pricing) comme modèle de travail et modèle rapide au sein de ChatGPT Work et Codex, pour les formules Plus, Pro, Business, Enterprise et Edu ; Free et Go n'y ont eu GPT-6 Luna que dans l'application de bureau.
 
-Sur l'API, GPT-6 Sol coûte 2,00 $ en entrée et 10,00 $ en sortie par million de tokens, GPT-6 Luna 0,10 $ et 0,50 $, soit chacun la moitié ou moins du tarif de son équivalent GPT-5.6 (5 $/30 $ pour Sol au 2 décembre, après un tarif promotionnel de 4 $/20 $ jusqu'à fin novembre ; 0,20 $/1,20 $ pour Luna) et une fraction des 10,00 $/50,00 $ d'Astra. Le 7 octobre, ils sont aussi arrivés dans le chat classique : GPT-6 Sol à partir de Plus, et GPT-6 Luna sur Free et Go dès le 8 octobre, selon la note de version et la page tarifs d'OpenAI (son centre d'aide cite encore GPT-5.6 Luna pour Free et Go). Le 29 septembre, OpenAI a ajouté GPT-6.1 Sol, présenté comme proche d'Astra pour un coût moindre : 2,00 $ en entrée, 0,10 $ en cache et 10,00 $ en sortie par million de tokens, dans l'API, Work et Codex. Le 26 octobre, OpenAI a ajouté GPT-6.1 Terra, un modèle rapide et économe : 1,00 $ en entrée, 0,05 $ en cache et 5,00 $ en sortie par million de tokens, dans l'API et dans Work et Codex sur Plus, Pro, Business, Enterprise et Edu, mais pas dans le chat.
+Sur l'API, GPT-6 Sol coûte 2,00 $ en entrée et 10,00 $ en sortie par million de tokens, GPT-6 Luna 0,10 $ et 0,50 $, soit chacun la moitié ou moins du tarif de son équivalent GPT-5.6 (5 $/30 $ pour Sol, 0,20 $/1,20 $ pour Luna) et une fraction des 10,00 $/50,00 $ d'Astra. Le 7 octobre, ils sont aussi arrivés dans le chat classique : GPT-6 Sol à partir de Plus, et GPT-6 Luna sur Free et Go dès le 8 octobre, selon la note de version et la page tarifs d'OpenAI. Le 29 septembre, OpenAI a ajouté GPT-6.1 Sol, présenté comme proche d'Astra pour un coût moindre : 2,00 $ en entrée, 0,10 $ en cache et 10,00 $ en sortie par million de tokens, dans l'API, Work et Codex. Le 26 octobre, OpenAI a ajouté GPT-6.1 Terra, un modèle rapide et économe : 1,00 $ en entrée, 0,05 $ en cache et 5,00 $ en sortie par million de tokens, dans l'API et dans Work et Codex sur Plus, Pro, Business, Enterprise et Edu.
 
-Le 17 novembre 2026 sont sortis GPT-6.2 Astra et GPT-6.2 Sol (`gpt-6.2-astra`, `gpt-6.2-sol`) : Astra à 8 $ en entrée et 40 $ en sortie par million de tokens (20 % de moins que GPT-6 Astra), Sol aux 2 $ et 10 $ de GPT-6.1 Sol. Les deux sont dans l'API et dans ChatGPT Work et Codex pour Plus, Pro, Business, Enterprise et Edu, et l'article d'aide d'OpenAI (mis à jour vers le 1er décembre) indique que GPT-6.2 est en cours de déploiement dans le chat pour Instant et Thinking. GPT-6 Astra et GPT-6.1 Sol deviennent des modèles de génération précédente, toujours listés et facturables.
+Le 17 novembre 2026 sont sortis GPT-6.2 Astra et GPT-6.2 Sol (`gpt-6.2-astra`, `gpt-6.2-sol`) : Astra à 8 $ en entrée et 40 $ en sortie par million de tokens, Sol aux 2 $ et 10 $ de GPT-6.1 Sol. Les deux sont arrivés dans l'API et dans ChatGPT Work et Codex, et une version de GPT-6.2 Sol pensée pour la conversation a commencé à arriver dans l'onglet Chat le 23 novembre. GPT-6.3 Astra est le modèle phare depuis le 11 décembre, et le 14 décembre OpenAI a commencé à réunir Chat et Work. GPT-6 Astra, GPT-6.2 Astra et GPT-6.1 Sol sont désormais des modèles de génération précédente, toujours listés et facturables.
 
 ## Benchmarks : ce qu'OpenAI a publié, ce que les indépendants ont mesuré
 
@@ -214,7 +214,7 @@ Les deux chiffres les plus cités utilisent des efforts de raisonnement différe
 
 L'adaptateur laisse Astra conserver un état opaque entre les appels d'une façon que l'interface neutre ne permet pas, et ARC Prize présente son harnais Standard comme celui qui offre « une comparaison cohérente, comparable d'un fournisseur à l'autre ».
 
-Cette capacité à conserver un état est un vrai résultat d'ingénierie, pas une astuce. Sur les 167 paires de parties résolues avec les deux harnais, ARC Prize indique que les exécutions avec l'adaptateur étaient environ 3,66 fois plus rapides et utilisaient 49 % de tokens en moins. Les deux scores sont à l'état de l'art.
+Cette capacité à conserver un état est un vrai résultat d'ingénierie, pas une astuce. Sur les 167 combinaisons de jeu et de niveau de raisonnement résolues avec les deux harnais, ARC Prize indique que les exécutions avec l'adaptateur étaient environ 3,66 fois plus rapides et utilisaient 49 % de tokens en moins. Selon ARC Prize, les deux scores étaient à l'état de l'art au lancement.
 
 Ce que ce chiffre n'est pas, c'est un score de modèle comparable à un autre. Si vous voyez 99,9 % cité sans que le harnais soit précisé, vous lisez un résultat qui mêle le modèle et son échafaudage, présenté comme un score de modèle seul.
 
@@ -239,7 +239,7 @@ Ce que ce chiffre n'est pas, c'est un score de modèle comparable à un autre. S
 
 Ces deux lignes d'indice se lisent ensemble. Le 3 septembre, le résumé indépendant honnête était « même score que son prédécesseur, à 2,5 fois le prix ».
 
-Le 4 septembre, l'indice a changé (la v4.2 ajoute une évaluation de travail intellectuel agentique et un corpus de raisonnement documentaire de 4 592 pages, retire GPQA Diamond jugé saturé, et double le poids des jeux de tests privés non publiés), et le résumé juste est devenu « un gain de quatre points, deuxième derrière Fable 5.1 ». Quiconque cite encore la lecture « score identique » a un jour de retard. Quiconque cite le gain de quatre points sans préciser quelle version de l'indice l'a produit commet la même erreur, dans l'autre sens.
+Le 4 septembre, l'indice a changé (la v4.2 ajoute une évaluation de travail intellectuel agentique et un corpus de raisonnement documentaire de 4 592 pages, retire GPQA Diamond jugé saturé, et double le poids des jeux de tests privés non publiés), et le résumé juste est devenu « un gain de quatre points, deuxième derrière Fable 5.1 ».
 
 **Mise à jour du 25 septembre 2026 :** Artificial Analysis a republié son Intelligence Index, en version **v4.3.2**. Sur cette échelle, Astra obtenait **53**, à égalité avec Claude Fable 5.1, tandis que **Claude Opus 5.5** menait l'indice général avec **58**. Les chiffres v4.1.1 et v4.2 ci-dessus correspondent chacun à l'échelle de leur jour, pas à celle-ci : Artificial Analysis révise ses évaluations et sa notation d'une version de l'indice à l'autre, donc des scores de versions différentes ne sont jamais directement comparables, seul le classement relatif au sein d'une même version l'est. Au 16 novembre 2026, l'indice en était à la v5.0.1, où GPT-6 Astra (Max) obtenait 57, chiffre non comparable à ceux ci-dessus ; sur la v5.1, relevée le 22 décembre, [Claude Opus 5.6](https://geotoolbox.ai/blog/claude-opus-5-6) mène avec 65.
 
@@ -252,7 +252,7 @@ Astra a aussi reculé de 2 à 3 points sur plusieurs évaluations lors de la sé
 - Taux d'hallucination d'Astra : 4,2 %, puis 2 %, puis retour à 4,2 %
 - Le chiffre de comparaison ExploitBench de GPT-5.6 Sol : 5,5 %, puis 11,5 %. Fortune rapporte qu'OpenAI aurait dit envisager de revenir à 5,5 %, le résultat de 11,5 % reflétant un niveau de raisonnement qui n'est pas commercialement disponible pour Sol
 - Le chiffre FrontierMath Tier 4 de Claude Fable 5.1, dans la colonne de comparaison d'OpenAI : 87,8 %, puis 78 %, puis 83 %
-- Le chiffre phare ARC-AGI-3 d'Astra lui-même : 98,6 % dans le brouillon pré-publication sous embargo, puis 99,99 % dans le billet publié, et 99,9 % sur la page en ligne aujourd'hui. Trois valeurs pour un même benchmark en trois jours
+- Le chiffre phare ARC-AGI-3 d'Astra lui-même : 98,6 % dans le brouillon pré-publication sous embargo, puis 99,99 % dans le billet publié, et 99,9 % sur la page en ligne le 5 septembre. Trois valeurs pour un même benchmark en trois jours
 
 La réponse d'OpenAI, citée par Fortune : « Nous tenons beaucoup à ce que nos évaluations soient exactes. La plupart des évaluations ont un bruit de quelques points de pourcentage [...] nous avons fait des corrections pour que les chiffres reflètent notre meilleure estimation de la performance du modèle disponible. »
 
@@ -262,7 +262,7 @@ Nous avons relu la page en direct le 5 septembre pour voir où les chiffres s'é
 
 Les corrections ont donc joué dans les deux sens, et OpenAI a documenté ses corrections, ce qui est la bonne façon de faire. Reste qu'elles sont arrivées deux jours après la couverture qui citait les chiffres intermédiaires, et c'est là ce qu'il faut retenir.
 
-### Ce qui n'a pas encore été mesuré
+### Ce qui n'était pas encore mesuré au lancement
 
 Au 5 septembre 2026, nous n'avons trouvé aucun résultat vérifié d'Astra sur LMArena, SWE-bench Verified, Aider ou LiveBench. Un praticien, Pawel Huryn, a publié un test pratique sur 105 bugs cachés répartis sur deux dépôts de code réels : Astra 48, Fable 5.1 43, Sol 42, Gemini 3.8 Flash 20. C'est le test d'une seule personne, avec de vrais chiffres, utile comme éclairage et non comme preuve.
 
@@ -276,7 +276,7 @@ Ces deux modèles sont sortis la même semaine et affichent exactement le même 
   </thead>
   <tbody>
     <tr><td>Entrée / sortie par 1 million de tokens</td><td>10 $ / 50 $</td><td>10 $ / 50 $</td><td>Pages de tarification des fournisseurs, vérifiées le 5 sept.</td></tr>
-    <tr><td>Lecture cache / écriture cache</td><td>1,00 $ / 12,50 $</td><td>0,25 $ / 12,50 $</td><td>Pages de tarification des fournisseurs</td></tr>
+    <tr><td>Lecture cache / écriture cache</td><td>1,00 $ / 12,50 $ (30 min)</td><td>0,25 $ / 12,50 $</td><td>Pages de tarification des fournisseurs</td></tr>
     <tr><td>Bande de contexte long</td><td>Oui, 20 $ / 75 $</td><td>Bande unique</td><td>Pages de tarification des fournisseurs</td></tr>
     <tr><td>AA Intelligence Index v4.1.1</td><td>61</td><td>66</td><td>Indépendant</td></tr>
     <tr><td>AA Intelligence Index v4.2</td><td>Deuxième</td><td>En tête de l'indice</td><td>Indépendant</td></tr>
@@ -292,8 +292,6 @@ Même tarif catalogue, profil différent. Astra devance sur le raisonnement docu
 Fable 5.1 menait l'indice d'intelligence générale au lancement (v4.2) ; sur la révision v4.3.2, relevée le 25 septembre, les deux étaient à égalité à 53, Claude Opus 5.5 menant l'indice général avec 58. Fable 5.1 garde une meilleure économie de cache, à un quart du tarif d'entrée en cache d'Astra, ce qui compte beaucoup pour des boucles d'agent qui relisent sans cesse le même contexte.
 
 C'est ici que la réserve s'impose : le chiffre qu'OpenAI publie pour Fable 5.1 a bougé de près de dix points au fil des révisions de son tableau de comparaison. Toute ligne qui compare deux fournisseurs, dans n'importe quel tableau, se lit avec cette réserve en tête. Notre article sur [Claude Fable 5.2](https://geotoolbox.ai/blog/claude-fable-5-2), qui a remplacé 5.1, couvre la gamme Fable et son piège.
-
-Aucun des deux écarts n'est assez large pour justifier une migration sur la seule base des scores de benchmark, deux jours après le lancement.
 
 ## La classification « Critical » en cybersécurité
 
@@ -329,7 +327,7 @@ Un détail à vérifier soi-même, car il montre ce que « verrouillé » veut d
 
 Ce que le cadre européen change réellement pour un lecteur français ne tient pas à Astra en particulier. La CNIL et le CIANum (Conseil de l'IA et du Numérique) ont publié, le **20 juillet 2026**, une note exploratoire conjointe intitulée « IA agentique et données personnelles » (sans viser ni OpenAI ni Astra : elle précède le lancement d'Astra de six semaines). Elle pointe un « risque réel de perte de maîtrise sur ses données personnelles » pour des IA agentiques capables « d'agir sur leur environnement » à partir des « multiples sources auxquelles elles sont connectées » : c'est la description même qu'OpenAI donne de la conception d'Astra, lire un écran, piloter une interface, enchaîner plusieurs étapes. La note confirme que l'IA agentique reste pleinement soumise au RGPD : le cadre existant est le levier, pas un nouveau régime.
 
-Le règlement européen sur l'IA n'impose, lui, rien de nouveau à un lecteur français parce qu'Astra est sorti. Les obligations du chapitre V (articles 51 à 56), qui visent les modèles d'IA à usage général, s'appliquent **depuis le 2 août 2025** et pèsent sur OpenAI, pas sur vous, et le Digital Omnibus (règlement (UE) 2026/1744, JO du 24 juillet 2026) n'en a pas décalé l'application. Ce même règlement a en revanche **repoussé** l'application des règles sur les systèmes à haut risque de l'annexe III au **2 décembre 2027**, et à l'annexe I au **2 août 2028** : les obligations de déployeur de l'article 26 ne vous concerneront donc pas avant fin 2027, et seulement pour un usage à haut risque. La seule règle qui touche réellement un déploiement ordinaire est l'**article 50** : un système conçu pour interagir avec des personnes doit les informer qu'elles parlent à une IA, et les contenus générés doivent être marqués dans un format lisible par machine, avec un délai transitoire jusqu'au **2 décembre 2026** pour les systèmes déjà sur le marché avant le 2 août 2026. Rien de tout cela ne dépend du modèle que vous utilisez.
+Le règlement européen sur l'IA n'impose, lui, rien de nouveau à un lecteur français parce qu'Astra est sorti. Les obligations du chapitre V (articles 51 à 56), qui visent les modèles d'IA à usage général, s'appliquent **depuis le 2 août 2025** et pèsent sur OpenAI, pas sur vous, et le Digital Omnibus (règlement (UE) 2026/1744, JO du 24 juillet 2026) n'en a pas décalé l'application. Ce même règlement a en revanche **repoussé** l'application des règles sur les systèmes à haut risque de l'annexe III au **2 décembre 2027**, et à l'annexe I au **2 août 2028** : les obligations de déployeur de l'article 26 ne vous concerneront donc pas avant fin 2027, et seulement pour un usage à haut risque. La règle qui touche surtout un déploiement ordinaire est l'**article 50** : le fournisseur doit faire en sorte qu'un système conçu pour interagir avec des personnes les informe qu'elles parlent à une IA, et marquer les contenus générés dans un format lisible par machine. Pour ce marquage, les systèmes mis sur le marché avant le 2 août 2026 avaient jusqu'au **2 décembre 2026**. Rien de tout cela ne dépend du modèle que vous utilisez.
 
 Quant à savoir si Astra relève du palier « risque systémique » : l'article 51(2) pose une présomption dès que l'entraînement dépasse 10<sup>25</sup> opérations en virgule flottante. OpenAI décrit Astra comme son plus gros entraînement à ce jour, mais aucune décision de la Commission ne désigne nommément Astra. Le mot juste est « présumé », pas « désigné ».
 
@@ -387,7 +385,7 @@ Interrogés cette fois avec la recherche web activée, les quatre moteurs s'acco
 
 **Le niveau explicatif est mince et concentré.** Sur 3 121 citations relevées à l'échelle mondiale sur ce sujet, seules 756 proviennent de blogs, et cette couche de blogs penche nettement du côté négatif, 468 citations négatives contre 43 positives, le plus gros éditeur isolé étant un site syndiqué basé en Égypte avec 219 citations.
 
-Pendant ce temps, le pic d'attention retombe déjà : l'intérêt de recherche pour « gpt-6 » affichait un indice de 100 le 3 septembre et 17 le 4 septembre (le point du 5 septembre était encore en cours de collecte au moment de notre relevé).
+Le pic d'attention est vite retombé : l'intérêt de recherche pour « gpt-6 » affichait un indice de 100 le 3 septembre et 17 le 4 septembre.
 
 Mis bout à bout, cela donne l'hypothèse de travail sur laquelle nous publions. C'est un pari, pas une mesure. Une fois le pic d'actualité retombé, les pages qui restent pour répondre à la question sont celles qui sont [explorables par les robots](https://geotoolbox.ai/blog/ai-crawlers), clairement datées, et suffisamment précises pour dire quelque chose que les agences n'ont pas dit. Si vous n'êtes pas certain que les assistants IA puissent seulement récupérer vos pages, notre [vérificateur de robots IA](https://geotoolbox.ai/tools/ai-crawler-checker), gratuit, vous le dit en une trentaine de secondes.
 
@@ -399,29 +397,31 @@ Pour la mécanique derrière tout cela, voir [comment fonctionne la recherche Ch
 
 ### Qu'est-ce que GPT-6 Astra ?
 
-Ce fut le modèle frontière d'OpenAI du 3 septembre au 17 novembre 2026, quand GPT-6.2 Astra l'a remplacé. Conçu pour du travail agentique de long terme et l'usage d'un ordinateur, plutôt que pour la conversation, il se place au-dessus de GPT-6.1 Sol, GPT-6.1 Terra, GPT-6 Sol et Luna ; dans l'API, il porte le nom `gpt-6-astra`.
+Ce fut le modèle frontière d'OpenAI du 3 septembre au 17 novembre 2026, quand GPT-6.2 Astra l'a remplacé ; le modèle phare est GPT-6.3 Astra depuis le 11 décembre. GPT-6 Astra a été conçu pour du travail agentique de long terme et l'usage d'un ordinateur, plutôt que pour la conversation ; dans l'API, il porte le nom `gpt-6-astra`.
 
 ### Qui a accès à GPT-6 Astra ?
 
-Au 14 octobre 2026 : Pro, Business et Enterprise y ont accès dans le chat sous le nom GPT-6 Pro, le niveau de réflexion Pro, ainsi que dans Work et Codex.
+Au 30 décembre 2026, il fait tourner GPT-6 Pro dans le chat : sur ChatGPT Pro, choisissez GPT-6, puis Pro ; sur Business et Enterprise, votre espace de travail doit avoir accès aux modèles Pro.
 
-Plus y a accès dans ChatGPT Work et Codex, mais pas dans le chat classique, et Pro 500 ajoute Astra Ultrafast dans Work et Codex. Free et Go n'y ont pas accès. Il est disponible dans l'API OpenAI et en disponibilité générale sur Microsoft Foundry, Amazon Bedrock (depuis le 8 septembre) et GitHub Copilot (Pro+, Max, Business et Enterprise uniquement). Les espaces de travail Enterprise l'ont désactivé par défaut jusqu'à activation par un administrateur.
+Plus comprend un usage limité de GPT-6 Astra, mais aucun modèle Pro dans le chat, et Pro 500 ajoute Astra Ultrafast là où il est disponible. Free et Go n'y ont pas accès. Il est disponible dans l'API OpenAI et en disponibilité générale sur Microsoft Foundry, Amazon Bedrock (depuis le 8 septembre) et GitHub Copilot (Pro+, Max, Business et Enterprise uniquement).
 
 ### Combien coûte GPT-6 Astra ?
 
-10 $ par million de tokens en entrée et 50 $ en sortie, sur le palier standard en contexte court, avec l'entrée en cache à 1,00 $ et l'écriture en cache à 12,50 $. En contexte long, c'est 20 $ et 75 $. GPT-6.2 Astra coûte depuis le 17 novembre 8 $ en entrée et 40 $ en sortie.
+10 $ par million de tokens en entrée et 50 $ en sortie, sur le palier standard en contexte court, avec l'entrée en cache à 1,00 $ et l'écriture en cache de 30 minutes à 12,50 $. En contexte long, c'est 20 $ et 75 $. En contexte court, GPT-6.2 Astra et GPT-6.3 Astra coûtent 8 $ et 40 $.
 
 ## Sources
 
 - GPT-6 Astra: A new generation of intelligence - OpenAI, 3 septembre 2026 - `openai.com/index/gpt-6-astra/`
 - GPT-6 Astra System Card - OpenAI Deployment Safety Hub, 3 septembre 2026 - `deploymentsafety.openai.com/gpt-6-astra`
 - Introducing GPT-6.2 Astra and Sol - OpenAI, 17 novembre 2026 - `openai.com/index/introducing-gpt-6-2-astra-sol/`
-- ChatGPT Work and Codex (GPT-6.2 rollout, Business access) - centre d'aide OpenAI, lu le 18 novembre 2026 - `help.openai.com/en/articles/20001275-chatgpt-work-and-codex`
+- Fiche modèle GPT-6.3 Astra - documentation de l'API OpenAI, lue le 30 décembre 2026 - `developers.openai.com/api/docs/models/gpt-6.3-astra.md`
+- Agentic tools in ChatGPT (usage de GPT-6 Astra par forfait, Ultrafast) - centre d'aide OpenAI, lu le 30 décembre 2026 - `help.openai.com/en/articles/20001275-agentic-tools-in-chatgpt`
+- Bringing Chat and Work together in ChatGPT - centre d'aide OpenAI, lu le 30 décembre 2026 - `help.openai.com/en/articles/20001733-bringing-chat-and-work-together-in-chatgpt`
 - Path to Astra: critical capabilities and frontier safeguards - OpenAI, 1er septembre 2026 - `openai.com/index/path-to-astra/`
 - Daybreak for Frontline Defenders: $1B to protect essential services - OpenAI, 3 septembre 2026 - `openai.com/index/daybreak-for-frontline-defenders/`
-- Pricing - documentation de l'API OpenAI, vérifié le 5 septembre 2026 et revérifié les 14 octobre, 16 et 18 novembre et le 2 décembre 2026 (Ultrafast, modèles cyber Daybreak) - `developers.openai.com/api/docs/pricing`
+- Pricing - documentation de l'API OpenAI, vérifié le 5 septembre 2026 et revérifié les 14 octobre, 16 et 18 novembre et les 2 et 30 décembre 2026 (Ultrafast, modèles cyber Daybreak) - `developers.openai.com/api/docs/pricing`
 - Your data (zones de résidence des données, contrôles requis pour la zone Europe), vérifié le 5 septembre 2026 - `developers.openai.com/api/docs/guides/your-data.md`
-- Fiche modèle GPT-6 Astra (fenêtre de contexte, plafond de sortie, date de coupure, seuil des 272K en contexte long), vérifié le 5 septembre 2026 - `developers.openai.com/api/docs/models/gpt-6-astra.md`
+- Fiche modèle GPT-6 Astra (fenêtre de contexte, plafond de sortie, date de coupure, seuil des 272K en contexte long), vérifiée les 5 septembre et 30 décembre 2026 - `developers.openai.com/api/docs/models/gpt-6-astra.md`
 - OpenAI's GPT-6 Astra on ARC-AGI-3 - ARC Prize, septembre 2026 - `arcprize.org/blog/astra`
 - Benchmarking GPT-6 Astra - Artificial Analysis, 3 septembre 2026 - `artificialanalysis.ai/articles/benchmarking-gpt-6-astra`
 - Announcing Artificial Analysis Intelligence Index v4.2 - Artificial Analysis, 4 septembre 2026 - `artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v4-2`
@@ -434,16 +434,16 @@ Plus y a accès dans ChatGPT Work et Codex, mais pas dans le chat classique, et 
 - GPT-6 Astra: Frontier intelligence for work, now generally available in Microsoft Foundry - Microsoft Azure, 3 septembre 2026 - `azure.microsoft.com/en-us/blog/gpt-6-astra-frontier-intelligence-for-work-now-generally-available-in-microsoft-foundry/`
 - GPT-6 Astra, Sol, and Luna for production AI agents in Microsoft Foundry - Microsoft Azure, 22 septembre 2026 (tarifs EU Data Zone) - `azure.microsoft.com/en-us/blog/gpt-6-astra-sol-and-luna-for-production-agents-in-microsoft-foundry/`
 - OpenAI GPT-6 Astra is now generally available on Amazon Bedrock - AWS, 8 septembre 2026 - `aws.amazon.com/about-aws/whats-new/2026/09/openai-gpt-6-astra-on-amazon-bedrock/`
-- ChatGPT release notes (GPT-6 dans le chat, 7 octobre ; Pro 500 et GPT-6.1 Sol, 29 septembre) - centre d'aide OpenAI, lu les 14 octobre et 18 novembre 2026 - `help.openai.com/en/articles/6825453-chatgpt-release-notes`
-- GPT-6 and other models in ChatGPT - centre d'aide OpenAI, lu le 16 novembre 2026 - `help.openai.com/en/articles/20001354-gpt-6-and-other-models-in-chatgpt`
-- About ChatGPT Pro tiers - centre d'aide OpenAI, lu le 14 octobre 2026 - `help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers`
+- ChatGPT release notes (GPT-6 dans le chat, 7 octobre ; Pro 500 et GPT-6.1 Sol, 29 septembre) - centre d'aide OpenAI, lu les 14 octobre, 18 novembre et 30 décembre 2026 - `help.openai.com/en/articles/6825453-chatgpt-release-notes`
+- Choosing a model in ChatGPT - centre d'aide OpenAI, lu le 30 décembre 2026 - `help.openai.com/en/articles/20001354-choosing-a-model-in-chatgpt`
+- About ChatGPT Pro tiers - centre d'aide OpenAI, lu le 30 décembre 2026 - `help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers`
 - Changelog de l'API (GPT-6.1 Sol et Astra Ultrafast, 29 septembre 2026) - OpenAI, vérifié le 14 octobre 2026 - `developers.openai.com/api/docs/changelog`
 - Models (positionnement de GPT-6.1 Sol, éligibilité Ultrafast) - ChatGPT Learn, vérifié le 14 octobre 2026 - `learn.chatgpt.com/docs/models`
 - Changelog de l'API (GPT-6.1 Terra, 26 octobre 2026) - OpenAI, vérifié le 1er novembre 2026 - `developers.openai.com/changelog`
 - Tarifs (disponibilité de GPT-6.1 Terra) - ChatGPT Learn, vérifié le 1er novembre 2026 - `learn.chatgpt.com/docs/pricing`
 - GPT-6 Astra is generally available in GitHub Copilot - The GitHub Blog, 4 septembre 2026 - `github.blog/changelog/2026-09-04-gpt-6-astra-is-generally-available-in-github-copilot/`
 - Pricing - Anthropic, vérifié le 5 septembre 2026 (tarifs Claude Fable 5.1) - `claude.com/pricing`
-- Comment tester GPT-6 Astra en France dès aujourd'hui - Selectra, 4 septembre 2026 (accès et tarifs en euros côté France ; chiffres non recoupables sur les pages d'OpenAI) - `selectra.info/telecom/actualites/marche/gpt-6-astra-france-comment-y-acceder-tarifs-forfaits`
+- Comment tester GPT-6 Astra en France dès aujourd'hui - Selectra, 4 septembre 2026 (accès et tarifs en euros côté France ; chiffres non recoupés sur les pages d'OpenAI en septembre) - `selectra.info/telecom/actualites/marche/gpt-6-astra-france-comment-y-acceder-tarifs-forfaits`
 - GPT-6 Astra : OpenAI libère une puissance agentique inédite sous haute surveillance cybersécurité - ZDNet France, 4 septembre 2026 - `zdnet.fr/actualites/gpt-6-astra-openai-libere-une-puissance-agentique-inedite-sous-haute-surveillance-cybersecurite-502803.htm`
 - OpenAI lance GPT-6 Astra, son premier modèle capable de pirater seul des systèmes protégés - France 24, 4 septembre 2026 - `france24.com/fr/éco-tech/20260904-intelligence-artificielle-ia-openai-lance-gpt-6-astra-modele-capable-pirater-seul-systemes-proteges`
 - IA agentique et données personnelles - note exploratoire CNIL / CIANum, 20 juillet 2026 - `cnil.fr/fr/ia-agentique-cnil-cianum-note`
