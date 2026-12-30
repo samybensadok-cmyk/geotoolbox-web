@@ -57,7 +57,7 @@ export const ARTICLE_WIDGETS: Record<string, ArticleWidgetPlacement> = {
   "ai-share-of-voice": { tool: "ai-readiness", beforeHeading: "How to Grow Your AI Share of Voice" },
   "ai-visibility-audit": { tool: "ai-crawler-checker", beforeHeading: "Step 2: Check Whether AI Engines Cite You" },
   "ai-visibility-score": { tool: "ai-crawler-checker", beforeHeading: "How to Read and Use Your Score" },
-  "best-aeo-tools": { tool: "ai-readiness", beforeHeading: "The $0 Starting Point" },
+  "best-aeo-tools": { tool: "ai-readiness", beforeHeading: "How to Choose an AEO Tool" },
   "best-ai-mode-rank-tracker": { tool: "ai-readiness", beforeHeading: "The Best AI Mode Rank Trackers Compared" },
   "best-ai-search-engines": { tool: "ai-readiness", beforeHeading: "It's the Retrieval, Not the Model Badge" },
   "best-ai-seo-agencies": { tool: "ai-readiness", beforeHeading: "Frequently Asked Questions" },
