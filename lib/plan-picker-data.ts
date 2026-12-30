@@ -98,8 +98,8 @@ export const PLAN_PICKER_PAGES: Record<string, PlanPickerPage> = {
   },
   "es/precio-claude": {
     vendor: "claude",
-    checkedAt: "2026-12-11",
-    source: "Euros comprobados el 11 de diciembre de 2026 en claude.com/pricing vista desde España (con el 21 % de IVA incluido; sin IVA = con IVA entre 1,21). Dólares, Team y Enterprise: 29 de diciembre de 2026 (página por defecto en dólares).",
+    checkedAt: "2026-12-29",
+    source: "Euros comprobados el 30 de diciembre de 2026 en claude.com/pricing con España como país (con el 21 % de IVA incluido; sin IVA = con IVA entre 1,21). Dólares, Team y Enterprise: 29 de diciembre de 2026 (página por defecto en dólares).",
     brandHeading: "Por qué el precio de Claude importa para tu marca",
     rungs: [
       { label: "Uso Claude de vez en cuando y no programo con él", plan: "Claude Free", price: "0 $/mes", price2: "0 €", detail: "Chat completo, generación de código, búsqueda web, límites de uso ajustados" },
@@ -114,8 +114,8 @@ export const PLAN_PICKER_PAGES: Record<string, PlanPickerPage> = {
   },
   "de/claude-kosten": {
     vendor: "claude",
-    checkedAt: "2026-12-11",
-    source: "Euro-Preise am 11. Dezember 2026 auf claude.com/pricing aus Deutschland geprüft (inkl. 19 % MwSt.; netto = brutto geteilt durch 1,19). Dollarpreise, Team und Enterprise: 29. Dezember 2026 (Standardseite in Dollar).",
+    checkedAt: "2026-12-29",
+    source: "Euro-Preise am 30. Dezember 2026 auf claude.com/pricing mit Deutschland als Land geprüft (inkl. 19 % MwSt.; netto = brutto geteilt durch 1,19). Dollarpreise, Team und Enterprise: 29. Dezember 2026 (Standardseite in Dollar).",
     brandHeading: "Warum Claudes Preis für deine Marke wichtig ist",
     rungs: [
       { label: "Ich nutze Claude gelegentlich und programmiere nicht damit", plan: "Claude Free", price: "0 €", price2: "0 $", detail: "Vollständiger Chat, Code-Erstellung, Websuche, enge Nutzungslimits" },
@@ -130,8 +130,8 @@ export const PLAN_PICKER_PAGES: Record<string, PlanPickerPage> = {
   },
   "en/chatgpt-pricing": {
     vendor: "chatgpt",
-    checkedAt: "2026-12-07",
-    source: "Prices checked on OpenAI's help center: Plus on December 11, 2026; Pro and Business on December 7, 2026. Go's US price was not shown on any page we checked this month.",
+    checkedAt: "2026-12-30",
+    source: "Prices checked on OpenAI's help center on December 30, 2026. Go's US price was not shown on any page we checked this month.",
     brandHeading: "Will ChatGPT Pricing Change? And Why Getting Cited Matters",
     rungs: [
       { label: "I use ChatGPT occasionally", plan: "ChatGPT Free", price: "$0/mo", detail: "GPT-6 Luna by default, uncapped text chats, ads in some markets" },
@@ -162,8 +162,8 @@ export const PLAN_PICKER_PAGES: Record<string, PlanPickerPage> = {
   },
   "es/precio-chatgpt": {
     vendor: "chatgpt",
-    checkedAt: "2026-12-11",
-    source: "Precios comprobados el 11 de diciembre de 2026 en chatgpt.com/pricing, vista desde España. No hemos podido comprobar ahí los precios en euros de Pro 200, Pro 500 y Business: consulta la tabla de más arriba.",
+    checkedAt: "2026-12-30",
+    source: "Precios comprobados el 30 de diciembre de 2026 en chatgpt.com/pricing, vista desde España. No hemos podido comprobar ahí los precios en euros de Pro 200, Pro 500 y Business: consulta la tabla de más arriba.",
     brandHeading: "¿Va a cambiar el precio de ChatGPT? Y por qué te interesa que te citen",
     rungs: [
       { label: "Uso ChatGPT de forma ocasional", plan: "ChatGPT Gratis", price: "0 €/mes", detail: "GPT-6 Luna por defecto, chats de texto sin tope" },
@@ -178,8 +178,8 @@ export const PLAN_PICKER_PAGES: Record<string, PlanPickerPage> = {
   },
   "de/chatgpt-kosten": {
     vendor: "chatgpt",
-    checkedAt: "2026-12-11",
-    source: "Preise wie in diesem Artikel (Apples deutscher App Store). Auf chatgpt.com/pricing, am 11. Dezember 2026 aus Deutschland geprüft: Go 8 €, Plus 23 €, Pro ab 103 €. Pro 200, Pro 500 und Business konnten wir dort nicht prüfen.",
+    checkedAt: "2026-12-30",
+    source: "Preise wie in diesem Artikel (Apples deutscher App Store). Auf chatgpt.com/pricing, am 30. Dezember 2026 aus Deutschland geprüft: Go 8 €, Plus 23 €, Pro ab 103 €. Pro 200, Pro 500 und Business konnten wir dort nicht prüfen.",
     brandHeading: "Ändern sich die ChatGPT-Kosten? Und warum es zählt, zitiert zu werden",
     rungs: [
       { label: "Ich nutze ChatGPT gelegentlich", plan: "ChatGPT Free", price: "0 €", detail: "GPT-6 Luna als Standardmodell, unbegrenzte Textchats, Werbung in mehreren Märkten" },
@@ -246,8 +246,8 @@ export const PLAN_PICKER_PAGES: Record<string, PlanPickerPage> = {
   },
   "en/grok-pricing": {
     vendor: "grok",
-    checkedAt: "2026-12-11",
-    source: "Prices checked on xAI's subscription docs (docs.grok.com) on December 11, 2026.",
+    checkedAt: "2026-12-30",
+    source: "Prices checked on xAI's subscription docs (docs.grok.com) on December 30, 2026.",
     brandHeading: "Why Grok's Price Matters for Your Brand",
     rungs: [
       { label: "I ask Grok a handful of questions a day and don't generate much media", plan: "Grok Free", price: "$0", detail: "Daily, limited Grok access, a starter allowance for Cursor's coding agents, standard X" },
@@ -276,8 +276,8 @@ export const PLAN_PICKER_PAGES: Record<string, PlanPickerPage> = {
   },
   "es/precio-grok": {
     vendor: "grok",
-    checkedAt: "2026-12-11",
-    source: "Precios comprobados el 11 de diciembre de 2026 en la documentación de suscripciones de xAI (docs.grok.com).",
+    checkedAt: "2026-12-30",
+    source: "Precios comprobados el 30 de diciembre de 2026 en la documentación de suscripciones de xAI (docs.grok.com).",
     brandHeading: "Qué tiene que ver el precio de Grok con tu marca",
     rungs: [
       { label: "Le hago a Grok un puñado de preguntas al día y no genero muchas imágenes ni videos", plan: "Grok Free", price: "0 $", detail: "Acceso diario y limitado a Grok, una dotación inicial para los agentes de programación de Cursor y X estándar" },
@@ -291,8 +291,8 @@ export const PLAN_PICKER_PAGES: Record<string, PlanPickerPage> = {
   },
   "de/grok-kosten": {
     vendor: "grok",
-    checkedAt: "2026-12-11",
-    source: "Preise am 11. Dezember 2026 geprüft: Dollar in der Abo-Dokumentation von xAI (docs.grok.com), Euro-Preise der Bezahltarife auf grok.com/plans aus Deutschland aufgerufen (dort ohne Steuern angezeigt).",
+    checkedAt: "2026-12-30",
+    source: "Preise am 30. Dezember 2026 geprüft: Dollar in der Abo-Dokumentation von xAI (docs.grok.com), Euro-Preise der Bezahltarife auf grok.com/plans aus Deutschland aufgerufen (dort ohne Steuern angezeigt).",
     brandHeading: "Warum der Grok-Preis für deine Marke zählt",
     rungs: [
       { label: "Ich stelle Grok ein paar Fragen am Tag und erzeuge kaum Medien", plan: "Grok Free", price: "0 €", price2: "0 $", detail: "Täglicher, begrenzter Grok-Zugang, ein Startkontingent für die Coding-Agenten von Cursor, X in der Standardversion" },
@@ -307,8 +307,8 @@ export const PLAN_PICKER_PAGES: Record<string, PlanPickerPage> = {
   // Wave 4b (2026-12-11): Perplexity, Copilot, Kimi, DeepSeek. Captures: wave4/snap/4b + CAPTURE-LOG.md "Wave 4b".
   "en/perplexity-pricing": {
     vendor: "perplexity",
-    checkedAt: "2026-12-11",
-    source: "Prices checked on December 11, 2026: Pro on Perplexity's US App Store listing (its plans page shows only annual-billing monthly equivalents), Max, Education and Enterprise in Perplexity's help center. Enterprise prices are per seat.",
+    checkedAt: "2026-12-30",
+    source: "Prices checked on December 30, 2026: Pro on Perplexity's US App Store listing (its plans page shows only annual-billing monthly equivalents), Max, Education and Enterprise in Perplexity's help center. Enterprise prices are per seat.",
     brandHeading: "Getting Cited by Perplexity Is the Other Half of the Equation",
     rungs: [
       { label: "I use AI casually: a few lookups now and then", plan: "Perplexity Free", price: "$0", detail: "Perplexity's automatic Best model choice with citations, around three Pro Searches a day" },
@@ -322,8 +322,8 @@ export const PLAN_PICKER_PAGES: Record<string, PlanPickerPage> = {
   },
   "fr/prix-perplexity": {
     vendor: "perplexity",
-    checkedAt: "2026-12-11",
-    source: "Prix en dollars relevés le 11 décembre 2026 : Pro sur la fiche App Store américaine de Perplexity (sa page des formules n'affiche que l'équivalent mensuel avec facturation annuelle), Max, Education et Enterprise dans le centre d'aide de Perplexity. Les prix Enterprise s'entendent par siège. Le montant en euros du tableau n'a pas été revérifié.",
+    checkedAt: "2026-12-30",
+    source: "Prix en dollars relevés le 30 décembre 2026 : Pro sur la fiche App Store américaine de Perplexity (sa page des formules n'affiche que l'équivalent mensuel avec facturation annuelle), Max, Education et Enterprise dans le centre d'aide de Perplexity. Les prix Enterprise s'entendent par siège. Le montant en euros du tableau n'a pas été revérifié.",
     brandHeading: "Être cité par Perplexity, c'est l'autre moitié de l'équation",
     rungs: [
       { label: "J'utilise l'IA de façon occasionnelle : quelques recherches de temps en temps", plan: "Perplexity gratuit", price: "0 $", detail: "Le choix automatique du modèle (Best) avec citations, environ trois recherches Pro par jour" },
@@ -337,8 +337,8 @@ export const PLAN_PICKER_PAGES: Record<string, PlanPickerPage> = {
   },
   "es/precio-perplexity": {
     vendor: "perplexity",
-    checkedAt: "2026-12-11",
-    source: "Precios comprobados el 11 de diciembre de 2026: Pro en la ficha de Perplexity en la App Store de EE. UU. (su página de planes solo muestra el equivalente mensual con pago anual); Max, Education y Enterprise en el centro de ayuda de Perplexity. Los precios Enterprise son por usuario.",
+    checkedAt: "2026-12-30",
+    source: "Precios comprobados el 30 de diciembre de 2026: Pro en la ficha de Perplexity en la App Store de EE. UU. (su página de planes solo muestra el equivalente mensual con pago anual); Max, Education y Enterprise en el centro de ayuda de Perplexity. Los precios Enterprise son por usuario.",
     brandHeading: "Que Perplexity te cite es la otra mitad de la ecuación",
     rungs: [
       { label: "Uso la IA de forma ocasional: alguna consulta de vez en cuando", plan: "Perplexity gratis", price: "0 US$", detail: "La elección automática de modelo (Best) con citas, unas tres búsquedas Pro al día" },
@@ -352,8 +352,8 @@ export const PLAN_PICKER_PAGES: Record<string, PlanPickerPage> = {
   },
   "de/perplexity-kosten": {
     vendor: "perplexity",
-    checkedAt: "2026-12-11",
-    source: "Preise am 11. Dezember 2026 geprüft: Pro im US-App-Store-Eintrag von Perplexity (die Tarifseite zeigt nur den Monatswert bei jährlicher Zahlung), Max, Education und Enterprise im Hilfe-Center von Perplexity. Alle Preise in US-Dollar.",
+    checkedAt: "2026-12-30",
+    source: "Preise am 30. Dezember 2026 geprüft: Pro im US-App-Store-Eintrag von Perplexity (die Tarifseite zeigt nur den Monatswert bei jährlicher Zahlung), Max, Education und Enterprise im Hilfe-Center von Perplexity. Alle Preise in US-Dollar.",
     brandHeading: "Von Perplexity zitiert werden: die andere Hälfte der Rechnung",
     rungs: [
       { label: "Ich nutze Perplexity nur gelegentlich", plan: "Perplexity Free", price: "0 $", detail: "Praktisch unbegrenzte Basis-Suchen mit Quellenangaben, 3 Pro-Suchen pro Tag" },
@@ -367,8 +367,8 @@ export const PLAN_PICKER_PAGES: Record<string, PlanPickerPage> = {
   },
   "en/copilot-pricing": {
     vendor: "copilot",
-    checkedAt: "2026-12-11",
-    source: "Prices checked on Microsoft's US Copilot pricing pages (microsoft.com/en-us) on December 11, 2026. Business and Enterprise prices are per user per month with annual billing, and both also need a Microsoft 365 license for Copilot in the Office apps.",
+    checkedAt: "2026-12-30",
+    source: "Prices checked on Microsoft's US Copilot pricing pages (microsoft.com/en-us) on December 30, 2026. Business and Enterprise prices are per user per month with annual billing, and both also need a Microsoft 365 license for Copilot in the Office apps.",
     brandHeading: "Why Copilot's Price Matters for Your Brand",
     rungs: [
       { label: "I mostly ask Copilot general questions and want web answers", plan: "Free Copilot", price: "$0", anchor: "<strong>Free Copilot</strong></td><td>Anyone" },
@@ -381,8 +381,8 @@ export const PLAN_PICKER_PAGES: Record<string, PlanPickerPage> = {
   },
   "fr/prix-copilot": {
     vendor: "copilot",
-    checkedAt: "2026-12-11",
-    source: "Prix relevés le 11 décembre 2026 sur les pages tarifaires Copilot de Microsoft France (microsoft.com/fr-fr) : grand public TTC, professionnels HT. Les prix Business et Enterprise s'entendent par utilisateur et par mois avec paiement annuel, et ces deux formules exigent aussi une licence Microsoft 365 pour Copilot dans les applications Office.",
+    checkedAt: "2026-12-30",
+    source: "Prix relevés le 30 décembre 2026 sur les pages tarifaires Copilot de Microsoft France (microsoft.com/fr-fr) : grand public TTC, professionnels HT. Les prix Business et Enterprise s'entendent par utilisateur et par mois avec paiement annuel, et ces deux formules exigent aussi une licence Microsoft 365 pour Copilot dans les applications Office.",
     brandHeading: "Ce que le prix de Copilot change pour votre marque",
     rungs: [
       { label: "Je pose surtout des questions générales à Copilot et je veux des réponses issues du Web", plan: "Copilot gratuit", price: "0 €", anchor: "<strong>Copilot gratuit</strong></td><td>Tout le monde" },
@@ -394,8 +394,8 @@ export const PLAN_PICKER_PAGES: Record<string, PlanPickerPage> = {
   },
   "es/precio-copilot": {
     vendor: "copilot",
-    checkedAt: "2026-12-11",
-    source: "Precios comprobados el 11 de diciembre de 2026 en las páginas de precios de Copilot de Microsoft España (microsoft.com/es-es); los de empresa, sin IVA. Los precios de México de la tabla no se han vuelto a comprobar. Los precios de empresa son por usuario y mes con pago anual, y esos planes también necesitan una licencia de Microsoft 365 para usar Copilot en las aplicaciones de Office.",
+    checkedAt: "2026-12-30",
+    source: "Precios comprobados el 30 de diciembre de 2026 en las páginas de precios de Copilot de Microsoft España (microsoft.com/es-es); los de empresa, sin IVA. Los precios de México de la tabla no se han vuelto a comprobar. Los precios de empresa son por usuario y mes con pago anual, y esos planes también necesitan una licencia de Microsoft 365 para usar Copilot en las aplicaciones de Office.",
     brandHeading: "Por qué el precio de Copilot importa para tu marca",
     rungs: [
       { label: "Sobre todo le hago preguntas generales a Copilot y quiero respuestas de la web", plan: "Copilot gratis", price: "0 €", anchor: "<strong>Copilot gratis</strong></td><td>Cualquiera" },
@@ -408,8 +408,8 @@ export const PLAN_PICKER_PAGES: Record<string, PlanPickerPage> = {
   },
   "de/copilot-kosten": {
     vendor: "copilot",
-    checkedAt: "2026-12-11",
-    source: "Preise am 11. Dezember 2026 auf Microsofts deutschen Copilot-Preisseiten (microsoft.com/de-de) geprüft; Unternehmenstarife zzgl. MwSt. Business und Enterprise kosten pro Nutzer und Monat bei jährlicher Zahlung und brauchen für Copilot in den Office-Apps zusätzlich eine Microsoft-365-Lizenz.",
+    checkedAt: "2026-12-30",
+    source: "Preise am 30. Dezember 2026 auf Microsofts deutschen Copilot-Preisseiten (microsoft.com/de-de) geprüft; Unternehmenstarife zzgl. MwSt. Business und Enterprise kosten pro Nutzer und Monat bei jährlicher Zahlung und brauchen für Copilot in den Office-Apps zusätzlich eine Microsoft-365-Lizenz.",
     brandHeading: "Warum der Copilot-Preis für deine Marke wichtig ist",
     rungs: [
       { label: "Ich stelle Copilot vor allem allgemeine Fragen und will Antworten aus dem Web", plan: "Copilot (kostenlos)", price: "0 €", anchor: "<strong>Copilot (kostenlos)</strong></td><td>Alle" },
@@ -422,8 +422,8 @@ export const PLAN_PICKER_PAGES: Record<string, PlanPickerPage> = {
   },
   "en/kimi-pricing": {
     vendor: "kimi",
-    checkedAt: "2026-12-11",
-    source: "Prices checked on December 11, 2026 in Kimi's membership pricing help page and its US App Store listing. A membership does not include API tokens.",
+    checkedAt: "2026-12-30",
+    source: "Prices checked on December 30, 2026 in Kimi's membership pricing help page. A membership does not include API tokens.",
     brandHeading: "What This Has to Do with Your Own AI Visibility",
     rungs: [
       { label: "I mostly chat and run light tasks, and the free allowance covers me", plan: "Kimi Free", price: "$0", detail: "Chat and light testing" },
@@ -435,8 +435,8 @@ export const PLAN_PICKER_PAGES: Record<string, PlanPickerPage> = {
   },
   "fr/prix-kimi": {
     vendor: "kimi",
-    checkedAt: "2026-12-11",
-    source: "Prix en dollars relevés le 11 décembre 2026 dans l'aide de Kimi (tarifs des abonnements) et sur sa fiche App Store américaine. Un abonnement n'inclut pas de tokens d'API.",
+    checkedAt: "2026-12-30",
+    source: "Prix en dollars relevés le 30 décembre 2026 dans l'aide de Kimi (tarifs des abonnements). Un abonnement n'inclut pas de tokens d'API.",
     brandHeading: "Ce que cela dit de votre propre visibilité IA",
     rungs: [
       { label: "Je discute surtout avec le modèle et lance des tâches légères, et l'allocation gratuite me suffit", plan: "Kimi Free", price: "0 $", detail: "Discussion et tests légers" },
@@ -448,8 +448,8 @@ export const PLAN_PICKER_PAGES: Record<string, PlanPickerPage> = {
   },
   "de/kimi-kosten": {
     vendor: "kimi",
-    checkedAt: "2026-12-11",
-    source: "Dollarpreise am 11. Dezember 2026 auf Kimis Hilfeseite zu den Abo-Preisen und im US-App-Store-Eintrag geprüft. Ein Abo enthält keine API-Token.",
+    checkedAt: "2026-12-30",
+    source: "Dollarpreise am 30. Dezember 2026 auf Kimis Hilfeseite zu den Abo-Preisen geprüft. Ein Abo enthält keine API-Token.",
     brandHeading: "Was das mit deiner KI-Sichtbarkeit zu tun hat",
     rungs: [
       { label: "Ich chatte hauptsächlich, erledige leichte Aufgaben, und das Gratis-Kontingent reicht", plan: "Kimi Free", price: "0 $", detail: "Chat und leichtes Ausprobieren" },
@@ -461,8 +461,8 @@ export const PLAN_PICKER_PAGES: Record<string, PlanPickerPage> = {
   },
   "en/deepseek-pricing": {
     vendor: "deepseek",
-    checkedAt: "2026-12-11",
-    source: "Checked on December 11, 2026: API prices in DeepSeek's pricing docs (per 1M input / output tokens, cache miss), the app on DeepSeek's US App Store listing.",
+    checkedAt: "2026-12-30",
+    source: "Checked on December 30, 2026: API prices in DeepSeek's pricing docs (per 1M input / output tokens, cache miss), the app on DeepSeek's US App Store listing.",
     brandHeading: "Why DeepSeek's Price Matters for Your Brand",
     rungs: [
       { label: "I want to chat with DeepSeek, run research or draft text", plan: "DeepSeek app", price: "Free, per DeepSeek's App Store listing", detail: "Anyone chatting with DeepSeek directly" },
@@ -473,8 +473,8 @@ export const PLAN_PICKER_PAGES: Record<string, PlanPickerPage> = {
   },
   "fr/prix-deepseek": {
     vendor: "deepseek",
-    checkedAt: "2026-12-11",
-    source: "Vérifié le 11 décembre 2026 : prix de l'API dans la documentation tarifaire de DeepSeek (par million de tokens en entrée / en sortie, cache miss), l'app sur sa fiche App Store américaine.",
+    checkedAt: "2026-12-30",
+    source: "Vérifié le 30 décembre 2026 : prix de l'API dans la documentation tarifaire de DeepSeek (par million de tokens en entrée / en sortie, cache miss), l'app sur sa fiche App Store américaine.",
     brandHeading: "Ce que le prix de DeepSeek change pour votre marque",
     rungs: [
       { label: "Je veux discuter avec DeepSeek, faire de la recherche ou rédiger un texte", plan: "App DeepSeek", price: "Gratuite, d'après la fiche App Store", detail: "Toute personne qui discute directement avec DeepSeek" },
@@ -485,8 +485,8 @@ export const PLAN_PICKER_PAGES: Record<string, PlanPickerPage> = {
   },
   "es/precio-deepseek": {
     vendor: "deepseek",
-    checkedAt: "2026-12-11",
-    source: "Comprobado el 11 de diciembre de 2026: precios de la API en la documentación de precios de DeepSeek (por millón de tokens de entrada / salida, fallo de caché); la app, en su ficha de la App Store de EE. UU.",
+    checkedAt: "2026-12-30",
+    source: "Comprobado el 30 de diciembre de 2026: precios de la API en la documentación de precios de DeepSeek (por millón de tokens de entrada / salida, fallo de caché); la app, en su ficha de la App Store de EE. UU.",
     brandHeading: "Por qué el precio de DeepSeek importa para tu marca",
     rungs: [
       { label: "Quiero chatear con DeepSeek, investigar o redactar", plan: "App de DeepSeek", price: "Gratis, según su ficha de la App Store", detail: "Quien quiere chatear con DeepSeek" },
@@ -497,8 +497,8 @@ export const PLAN_PICKER_PAGES: Record<string, PlanPickerPage> = {
   },
   "de/deepseek-kosten": {
     vendor: "deepseek",
-    checkedAt: "2026-12-11",
-    source: "Am 11. Dezember 2026 geprüft: API-Preise in DeepSeeks Preisdokumentation (pro Million Token Eingabe / Ausgabe, Cache-Miss), die App im deutschen App Store, die Anmeldepflicht auf chat.deepseek.com.",
+    checkedAt: "2026-12-30",
+    source: "Am 30. Dezember 2026 geprüft: API-Preise in DeepSeeks Preisdokumentation (pro Million Token Eingabe / Ausgabe, Cache-Miss), die App im deutschen App Store, die Anmeldepflicht auf chat.deepseek.com.",
     brandHeading: "Was DeepSeeks Preis mit deiner Marke zu tun hat",
     rungs: [
       { label: "Ich will mit DeepSeek chatten, recherchieren oder Texte entwerfen", plan: "DeepSeek-App und Web-Chat", price: "Kostenlos laut deutschem App-Store-Eintrag, Konto erforderlich", detail: "Alle, die direkt mit DeepSeek chatten" },
