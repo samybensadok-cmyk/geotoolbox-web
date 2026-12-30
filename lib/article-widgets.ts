@@ -60,7 +60,7 @@ export const ARTICLE_WIDGETS: Record<string, ArticleWidgetPlacement> = {
   "best-aeo-tools": { tool: "ai-readiness", beforeHeading: "The $0 Starting Point" },
   "best-ai-mode-rank-tracker": { tool: "ai-readiness", beforeHeading: "The Best AI Mode Rank Trackers Compared" },
   "best-ai-search-engines": { tool: "ai-readiness", beforeHeading: "It's the Retrieval, Not the Model Badge" },
-  "best-ai-seo-agencies": { tool: "ai-readiness", beforeHeading: "Proving It Actually Drove Pipeline" },
+  "best-ai-seo-agencies": { tool: "ai-readiness", beforeHeading: "Frequently Asked Questions" },
   "best-ai-seo-tools": { tool: "ai-readiness", beforeHeading: "Where the AI Visibility Trackers Are" },
   "best-ai-visibility-tools": { tool: "ai-readiness", beforeHeading: "Which Tools Track Which Engines (Coverage Matrix)" },
   "best-bing-rank-tracker": { tool: "ai-readiness", beforeHeading: "Best Bing Rank Trackers in 2026" },
