@@ -12,10 +12,10 @@ import type { NextFetchEvent, NextRequest } from "next/server"
  * Only pages and documents are reported (HTML pages, .md, .txt, .xml, .json): see isReportablePath.
  */
 const AI_BOT_UA =
-  /(ChatGPT-User|OAI-SearchBot|GPTBot|Claude-User|ClaudeBot|anthropic-ai|Perplexity-User|PerplexityBot|MistralAI-User|Google-CloudVertexBot|Applebot|Amazonbot|Bytespider|CCBot|Meta-ExternalAgent)/i
+  /(ChatGPT-User|OAI-SearchBot|GPTBot|Claude-User|Claude-SearchBot|ClaudeBot|anthropic-ai|Perplexity-User|PerplexityBot|MistralAI-User|Google-CloudVertexBot|Google-GeminiNotebook|Google-NotebookLM|Google-Agent|Applebot|Amazonbot|Bytespider|CCBot|Meta-ExternalAgent|Meta-WebIndexer|Meta-ExternalFetcher|DuckAssistBot|ExaUser|ExaSearchBot|LinkupBot|Linkup-User|ShapBot|Shap-User|YouBot|AzureAI-SearchBot)/i
 const INGEST_URL = "https://sg-geo-tool.replit.app/?action=agent_traffic_ingest"
 const HOSTS = new Set(["geotoolbox.ai", "www.geotoolbox.ai"])
-const MAX_PER_MINUTE = 60
+const MAX_PER_MINUTE = 120
 
 // Files that are part of a page, not a page: images, icons, styles, scripts, fonts, media.
 // The image optimizer fetches its source file with the visitor's user agent, so one crawler
