@@ -292,6 +292,21 @@ export const API_MODELS: readonly ApiModel[] = [
   },
 
   {
+    id: "grok-5",
+    name: "Grok 5 Beta",
+    vendor: "xAI",
+    vendorUrl: XAI,
+    checkedAt: "2026-12-31",
+    limits: { maxCombined: 576_000 },
+    prices: one(2, 0.2, 6),
+    long: { kind: "tier", at: 256_000, inclusive: true, rates: { in: 4, cached: 0.4, out: 12 } },
+    batch: null,
+    evidence: [
+      ev("grok-5", "<strong>List price</strong>, prompt under 256K", "$2.00", "$0.20", "$6.00"),
+      ev("grok-5", "<strong>List price</strong>, prompt of 256K or more", "$4.00", "$0.40", "$12.00"),
+    ],
+  },
+  {
     id: "grok-4-7",
     name: "Grok 4.7",
     vendor: "xAI",
@@ -475,14 +490,12 @@ export const API_MODELS: readonly ApiModel[] = [
 ]
 
 /** Announced models without published API pricing. Shown as unpriced, never ranked or estimated. */
-export const UNPRICED_MODELS = [
-  {
-    id: "grok-5",
-    name: "Grok 5",
-    siblingName: "Grok 4.7",
-    evidence: ev("grok-5", "xAI has not announced Grok 5 pricing"),
-  },
-] as const
+export const UNPRICED_MODELS: readonly {
+  id: string
+  name: string
+  siblingName: string
+  evidence: Evidence
+}[] = []
 
 export type WorkloadId = "support" | "rag" | "coding" | "batch"
 export type Workload = {
@@ -529,10 +542,9 @@ export const API_COST_PRESETS: Record<ApiCostPresetId, ApiCostPreset> = {
     workload: "support",
   },
   grok: {
-    models: ["grok-4-7", "grok-4-3", "gpt-6-2-sol", "claude-sonnet-5-6", "gemini-helium", "deepseek-v4-1-flash", A],
+    models: ["grok-5", "grok-4-7", "gpt-6-2-sol", "claude-sonnet-5-6", "gemini-helium", "deepseek-v4-1-flash", A],
     baseline: A,
     workload: "support",
-    unpriced: "grok-5",
   },
   qwen: {
     models: ["qwen4-max", "deepseek-v4-pro", "glm-5-4", "kimi-k3-1-pro", "gpt-6-2-sol", "claude-opus-5-6", A],

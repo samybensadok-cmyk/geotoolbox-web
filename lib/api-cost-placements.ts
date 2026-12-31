@@ -30,12 +30,12 @@ export const API_COST_PLACEMENTS: Record<string, ApiCostPlacement> = {
   },
   "en/grok-5": {
     preset: "grok",
-    highlight: "grok-4-7",
+    highlight: "grok-5",
     beforeHeading: "Grok 5 Pricing and Access: Will It Be Free?",
   },
   "fr/grok-5": {
     preset: "grok",
-    highlight: "grok-4-7",
+    highlight: "grok-5",
     beforeHeading: "Prix et accès à Grok 5 : sera-t-il gratuit ?",
   },
   "en/qwen-4": {

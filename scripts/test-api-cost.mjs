@@ -29,11 +29,11 @@ const approx = (actual, expected, tol = 0.005, label = "") => {
 }
 
 // 1. Catalog & evidence integrity
-const report = validateApiCostCatalog(root, "2026-12-28")
+const report = validateApiCostCatalog(root, "2026-12-31")
 assert.equal(report.errors.length, 0, `Catalog errors: ${report.errors.join("; ")}`)
 assert.equal(report.drifted.length, 0, `Drifted models: ${report.drifted.join(", ")}`)
 assert.equal(report.unpricedMissing.length, 0, `Unpriced missing: ${report.unpricedMissing.join(", ")}`)
-assert.equal(API_MODELS.some((m) => m.id === "grok-5"), false, "grok-5 must never be in priced API_MODELS")
+assert.equal(API_MODELS.some((m) => m.id === "grok-5"), true, "grok-5 has official API prices since 2026-12-31")
 
 // 2. Evidence token boundary checks
 assert.equal(lineHasEvidenceToken("costs $1 per 1M", "$1"), true)
