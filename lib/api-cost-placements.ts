@@ -83,6 +83,11 @@ export const API_COST_PLACEMENTS: Record<string, ApiCostPlacement> = {
     highlight: "grok-4-7",
     beforeHeading: "Pricing and Plans",
   },
+  "de/grok-vs-claude": {
+    preset: "grok-vs-claude",
+    highlight: "grok-4-7",
+    beforeHeading: "Was Grok und Claude in Deutschland kosten",
+  },
   "en/qwen-4": {
     preset: "qwen",
     highlight: "qwen4-max",
