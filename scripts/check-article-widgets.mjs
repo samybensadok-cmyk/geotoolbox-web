@@ -129,15 +129,12 @@ for (const [key, placement] of Object.entries(BRAND_BATTLE_WIDGETS)) {
 }
 if (battleDisabled.length) console.warn(`⚠ brand-battle: ${battleDisabled.length} page(s) disabled via BRAND_BATTLE_DISABLED_SLUGS: ${battleDisabled.join(", ")}`)
 // API Cost Calculator placements (2026-12-28): validate structurally, assert zero overlap with any other
-// widget/card map, forbid Claude slugs, and verify InlineCta suppression.
+// widget/card map (a Claude page carries the connector card OR the calculator, never both), and verify
+// InlineCta suppression.
 let apiCostCount = 0
 const apiCostDisabled = []
 for (const [key, placement] of Object.entries(API_COST_PLACEMENTS)) {
   const [locale, slug] = key.split("/")
-  if (slug.includes("claude")) {
-    errors.push(`api-cost ${key}: claude pages are reserved for the connector card`)
-    continue
-  }
   if (
     CLAUDE_CONNECTOR_CARDS[key] ||
     BRAND_BATTLE_WIDGETS[key] ||

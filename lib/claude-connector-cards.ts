@@ -18,8 +18,7 @@ export const CLAUDE_CONNECTOR_PRICING_KEYS = new Set<string>([
 ])
 
 export const CLAUDE_CONNECTOR_CARDS: Record<string, ClaudeConnectorPlacement> = {
-  // Claude comparison pages (16 pages across EN/FR/ES/DE)
-  "en/grok-vs-claude": { beforeHeading: "Writing and Tone" },
+  // Claude comparison pages (15 pages across EN/FR/ES/DE; en/grok-vs-claude carries the API cost calculator since 2027-01-01)
   "en/claude-vs-gemini": { beforeHeading: "Claude vs Gemini for Writing, Coding, and Research" },
   "fr/claude-ou-gemini": { beforeHeading: "Claude ou Gemini pour la rédaction, le code et la recherche" },
   "es/claude-vs-gemini": { beforeHeading: "Claude o Gemini para redactar, programar e investigar" },
@@ -68,7 +67,7 @@ export const CLAUDE_CONNECTOR_CARDS: Record<string, ClaudeConnectorPlacement> = 
   "es/que-es-claude-code": { beforeHeading: "Dónde puedes usarlo de verdad" },
 }
 
-/** Optional env kill-switch (`CLAUDE_CONNECTOR_DISABLED_SLUGS=en/grok-vs-claude,...`).
+/** Optional env kill-switch (`CLAUDE_CONNECTOR_DISABLED_SLUGS=en/claude-vs-gemini,...`).
  *  Evaluated at render time, so on ISR/static blog routes changes take effect on rebuild or revalidation. */
 export function isClaudeConnectorDisabledByEnv(locale: string, slug: string): boolean {
   const raw = typeof process !== "undefined" ? process.env.CLAUDE_CONNECTOR_DISABLED_SLUGS ?? "" : ""

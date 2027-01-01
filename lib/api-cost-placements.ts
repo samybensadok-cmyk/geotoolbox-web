@@ -48,6 +48,31 @@ export const API_COST_PLACEMENTS: Record<string, ApiCostPlacement> = {
     highlight: "grok-4-7",
     beforeHeading: "Pricing and Plans",
   },
+  "fr/grok-ou-gemini": {
+    preset: "grok-vs-gemini",
+    highlight: "grok-4-7",
+    beforeHeading: "Tarifs et formules",
+  },
+  "es/grok-vs-gemini": {
+    preset: "grok-vs-gemini",
+    highlight: "grok-4-7",
+    beforeHeading: "Precios y planes",
+  },
+  "fr/grok-ou-chatgpt": {
+    preset: "grok-vs-chatgpt",
+    highlight: "grok-4-7",
+    beforeHeading: "Tarifs et forfaits",
+  },
+  "de/grok-vs-chatgpt": {
+    preset: "grok-vs-chatgpt",
+    highlight: "grok-4-7",
+    beforeHeading: "Preise und Tarife",
+  },
+  "en/grok-vs-claude": {
+    preset: "grok-vs-claude",
+    highlight: "grok-4-7",
+    beforeHeading: "Pricing and Plans",
+  },
   "en/qwen-4": {
     preset: "qwen",
     highlight: "qwen4-max",

@@ -16,9 +16,9 @@ function loadPost(locale, slug) {
   return { slug, locale, donorSlug, content, tags: [] }
 }
 
-// 1. All 44 mapped Claude pages inject cleanly through the real composeArticleBody + planPickerReady path
+// 1. All 43 mapped Claude pages inject cleanly through the real composeArticleBody + planPickerReady path
 const keys = Object.keys(CLAUDE_CONNECTOR_CARDS)
-assert.equal(keys.length, 44, "expected 44 Claude connector card placements")
+assert.equal(keys.length, 43, "expected 43 Claude connector card placements")
 
 for (const key of keys) {
   const [locale, slug] = key.split("/")
@@ -48,6 +48,7 @@ for (const key of keys) {
 const unmapped = [
   ["en", "grok-vs-chatgpt"],
   ["en", "grok-vs-gemini"],
+  ["en", "grok-vs-claude"],
   ["en", "microsoft-copilot-vs-chatgpt"],
   ["en", "chinese-ai-models-compared"],
 ]
@@ -58,18 +59,18 @@ for (const [locale, slug] of unmapped) {
 
 // 3. Hand-embedded widget suppresses connector card cleanly
 {
-  const post = loadPost("en", "grok-vs-claude")
+  const post = loadPost("en", "claude-vs-gemini")
   post.content = `${post.content}\n\n<AiCrawlerCheckerWidget />\n`
   const composed = composeArticleBody(post, planPickerReady)
   assert.equal(composed.connector.injected, false, "hand-embedded widget must suppress connector card")
 }
 
 // 4. Env kill-switch disables runtime rendering while structural validation (ignoreEnvKillSwitch) still passes
-process.env.CLAUDE_CONNECTOR_DISABLED_SLUGS = "en/grok-vs-claude,fr/prix-claude"
+process.env.CLAUDE_CONNECTOR_DISABLED_SLUGS = "en/claude-vs-gemini,fr/prix-claude"
 try {
-  assert.equal(composeArticleBody(loadPost("en", "grok-vs-claude"), planPickerReady).connector.injected, false)
+  assert.equal(composeArticleBody(loadPost("en", "claude-vs-gemini"), planPickerReady).connector.injected, false)
   assert.equal(composeArticleBody(loadPost("fr", "prix-claude"), planPickerReady).connector.injected, false)
-  assert.equal(composeArticleBody(loadPost("en", "grok-vs-claude"), planPickerReady, { ignoreEnvKillSwitch: true }).connector.injected, true)
+  assert.equal(composeArticleBody(loadPost("en", "claude-vs-gemini"), planPickerReady, { ignoreEnvKillSwitch: true }).connector.injected, true)
   assert.equal(composeArticleBody(loadPost("en", "claude-pricing"), planPickerReady).connector.injected, true)
 } finally {
   delete process.env.CLAUDE_CONNECTOR_DISABLED_SLUGS

@@ -525,6 +525,7 @@ export type ApiCostPresetId =
   | "general"
   | "grok-vs-gemini"
   | "grok-vs-chatgpt"
+  | "grok-vs-claude"
 
 export type ApiCostPreset = {
   models: readonly string[]
@@ -596,5 +597,10 @@ export const API_COST_PRESETS: Record<ApiCostPresetId, ApiCostPreset> = {
     baseline: "gpt-6-2-sol",
     workload: "coding",
     directBridgeHook: true,
+  },
+  "grok-vs-claude": {
+    models: ["grok-4-7", "grok-5", "claude-sonnet-5-6", "claude-opus-5-6", "claude-fable-5-2"],
+    baseline: "claude-opus-5-6",
+    workload: "coding",
   },
 }
