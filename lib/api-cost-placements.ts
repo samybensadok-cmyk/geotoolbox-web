@@ -43,6 +43,11 @@ export const API_COST_PLACEMENTS: Record<string, ApiCostPlacement> = {
     highlight: "grok-5",
     beforeHeading: "Was kostet Grok 5?",
   },
+  "es/grok-5": {
+    preset: "grok",
+    highlight: "grok-5",
+    beforeHeading: "¿Cuánto cuesta Grok 5?",
+  },
   "en/grok-vs-gemini": {
     preset: "grok-vs-gemini",
     highlight: "grok-4-7",
