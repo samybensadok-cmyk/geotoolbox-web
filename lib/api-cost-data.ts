@@ -523,6 +523,8 @@ export type ApiCostPresetId =
   | "deepseek"
   | "kimi"
   | "general"
+  | "grok-vs-gemini"
+  | "grok-vs-chatgpt"
 
 export type ApiCostPreset = {
   models: readonly string[]
@@ -582,5 +584,17 @@ export const API_COST_PRESETS: Record<ApiCostPresetId, ApiCostPreset> = {
     models: ["gpt-6-luna", "claude-haiku-5-5", "deepseek-v4-1-flash", "mistral-large-4", "gpt-6-2-sol", "claude-sonnet-5-6", A],
     baseline: A,
     workload: "support",
+  },
+  "grok-vs-gemini": {
+    models: ["grok-4-7", "grok-5", "gemini-helium", "gemini-4-neon", "gemini-4-carbon"],
+    baseline: "gemini-4-neon",
+    workload: "coding",
+    directBridgeHook: true,
+  },
+  "grok-vs-chatgpt": {
+    models: ["grok-4-7", "grok-5", "gpt-6-luna", "gpt-6-2-sol", A],
+    baseline: "gpt-6-2-sol",
+    workload: "coding",
+    directBridgeHook: true,
   },
 }

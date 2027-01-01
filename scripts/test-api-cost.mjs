@@ -162,9 +162,9 @@ assert.equal(cleanApiCostHost("127.0.0.1"), "")
 assert.equal(cleanApiCostHost("localhost"), "")
 assert.equal(cleanApiCostHost("javascript:alert(1)"), "")
 
-// 13. All 21 placements via real getPostBySlug() + composeArticleBody()
+// 13. All 23 placements via real getPostBySlug() + composeArticleBody()
 const keys = Object.keys(API_COST_PLACEMENTS)
-assert.equal(keys.length, 21, `Expected 21 placements, got ${keys.length}`)
+assert.equal(keys.length, 23, `Expected 23 placements, got ${keys.length}`)
 for (const key of keys) {
   const [locale, slug] = key.split("/")
   assert.equal(slug.includes("claude"), false, `${key} must not target a Claude slug`)
@@ -217,4 +217,4 @@ for (const [name, src] of [["api-cost-frame.tsx", frameSrc], ["api-cost-calculat
   assert.equal(/\byou save\b/i.test(src), false, `${name} must not claim "you save"`)
 }
 
-console.log(`✓ api-cost tests: ${API_MODELS.length} models + 21 placements + boundaries + strict parsers + kill-switch + source hygiene passed`)
+console.log(`✓ api-cost tests: ${API_MODELS.length} models + 23 placements + boundaries + strict parsers + kill-switch + source hygiene passed`)
