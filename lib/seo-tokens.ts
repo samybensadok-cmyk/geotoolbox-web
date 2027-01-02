@@ -14,7 +14,7 @@
  * Tokens (use in `title:` / `description:` frontmatter):
  *   $MONTH_YEAR          → "August 2026" · "août 2026" · "agosto de 2026"
  *   $MONTH               → "August"      · "août"      · "agosto"
- *   $YEAR                → "2026"
+ *   $YEAR                → "2026"        (never moves back, see yearTokenDate)
  *   $UPDATED_MONTH_YEAR  → ALWAYS the `updated:` month. Never the clock.
  *
  * Use `$UPDATED_MONTH_YEAR` for any phrase that asserts a specific verification
@@ -52,12 +52,13 @@ const INTL_TAG: Record<string, string> = { en: "en-US", fr: "fr-FR", es: "es-ES"
 function toUtcDate(value: string | Date | undefined): Date | undefined {
   if (!value) return undefined
   if (value instanceof Date) {
-    return Number.isNaN(value.getTime()) ? undefined : value
+    if (Number.isNaN(value.getTime())) return undefined
+    return new Date(Date.UTC(value.getUTCFullYear(), value.getUTCMonth(), value.getUTCDate())) // whole UTC days only
   }
   const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(value).trim())
   if (!m) return undefined
   const d = new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3])))
-  return Number.isNaN(d.getTime()) ? undefined : d
+  return d.getUTCMonth() === Number(m[2]) - 1 && d.getUTCDate() === Number(m[3]) ? d : undefined // no 2026-12-32
 }
 
 function addDays(d: Date, days: number): Date {
@@ -111,6 +112,27 @@ export function effectiveTokenDate(
   return toUtcDate(signals.updated) ?? toUtcDate(signals.date) ?? now
 }
 
+/**
+ * The date a standalone $YEAR renders. Same clock as above while the post is
+ * current, but once the window lapses it stops at the LAST day it was current
+ * instead of returning to `updated:`. A post updated in December 2026 and current
+ * into January has already said "2027"; pinning to `updated:` would take the
+ * title back to 2026 a few weeks later. A post whose window closed in 2026 still
+ * says 2026 until someone rechecks it.
+ */
+export function yearTokenDate(
+  signals: PostDateSignals,
+  now: Date,
+  graceDays: number = DEFAULT_GRACE_DAYS
+): Date {
+  if (isWithinFreshnessWindow(signals, now, graceDays)) return now
+  const updated = toUtcDate(signals.updated) ?? toUtcDate(signals.date)
+  const recheckBy = toUtcDate(signals.recheckBy)
+  const lastFreshDay = recheckBy ?? (updated ? addDays(updated, graceDays) : now)
+  const last = updated && updated > lastFreshDay ? updated : lastFreshDay
+  return last > now ? now : last // a mistyped future `updated:` must not run ahead of the clock
+}
+
 function capitalizeFirst(s: string): string {
   return s ? s.charAt(0).toLocaleUpperCase() + s.slice(1) : s
 }
@@ -135,6 +157,7 @@ export function resolveDateTokens(
   const when = effectiveTokenDate(signals, now, graceDays)
   // Never clock-following: the month a human last actually touched the post.
   const updatedWhen = toUtcDate(signals.updated) ?? toUtcDate(signals.date) ?? when
+  const yearWhen = yearTokenDate(signals, now, graceDays)
   const tag = INTL_TAG[locale] ?? locale
   const fmt = (opts: Intl.DateTimeFormatOptions, d: Date = when) =>
     new Intl.DateTimeFormat(tag, { ...opts, timeZone: "UTC" }).format(d)
@@ -153,7 +176,8 @@ export function resolveDateTokens(
         out = fmt({ month: "long" })
         break
       default:
-        out = fmt({ year: "numeric" })
+        // "$MONTH $YEAR" is one date written as two tokens, so there the year follows the month.
+        out = fmt({ year: "numeric" }, /\$MONTH\s+(?:de\s+)?$/.test(text.slice(0, offset)) ? when : yearWhen)
     }
     // Locales that lowercase month names (fr, es) still want a capital when the
     // token opens the title.

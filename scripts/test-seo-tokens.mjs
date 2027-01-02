@@ -86,6 +86,38 @@ eq(resolveDateTokens("$UPDATED_MONTH_YEAR : le point", "fr", jul, SEP02),
 eq(resolveDateTokens("Guide $MONTH_YEAR, verified $UPDATED_MONTH_YEAR", "en", jul, new Date(Date.UTC(2026, 8, 1))),
    "Guide September 2026, verified July 2026", "the two tokens coexist and differ")
 
+// ------------------------------------- $YEAR never goes back to an older year
+const JAN2 = new Date(Date.UTC(2027, 0, 2))
+const JAN3 = new Date(Date.UTC(2027, 0, 3))
+const nov3 = { updated: "2026-11-03" } // grace ends 2027-01-02
+eq(resolveDateTokens("Guide ($YEAR)", "en", nov3, new Date(Date.UTC(2026, 11, 31))), "Guide (2026)", "$YEAR on New Year's Eve")
+eq(resolveDateTokens("Guide ($YEAR)", "en", nov3, JAN2), "Guide (2027)", "$YEAR, last fresh day")
+eq(resolveDateTokens("Guide ($YEAR)", "en", nov3, JAN3), "Guide (2027)", "$YEAR keeps 2027 the day after the window closes")
+eq(resolveDateTokens("Guide ($YEAR)", "en", nov3, new Date(Date.UTC(2028, 5, 1))), "Guide (2027)", "$YEAR of an abandoned post stops at its last fresh year")
+eq(resolveDateTokens("X $YEAR", "en", { updated: "2026-12-29", recheckBy: "2026-12-14" }, JAN3), "X 2026", "recheckBy lapsed in 2026 -> still 2026")
+eq(resolveDateTokens("X $YEAR", "en", { updated: "2026-12-30", recheckBy: "2027-01-01" }, JAN3), "X 2027", "recheckBy lapsed in 2027 -> 2027")
+eq(resolveDateTokens("X $YEAR", "en", { updated: "2027-01-05", recheckBy: "2026-12-14" }, new Date(Date.UTC(2027, 0, 6))), "X 2027", "updated after a lapsed recheckBy -> year of updated")
+eq(resolveDateTokens("X $YEAR", "en", { date: "2026-01-05" }, JAN3), "X 2026", "only `date`, long lapsed -> 2026")
+eq(resolveDateTokens("X $MONTH $YEAR", "en", nov3, JAN3), "X November 2026", "$MONTH $YEAR stays one date")
+eq(resolveDateTokens("X $MONTH_YEAR", "en", nov3, JAN3), "X November 2026", "$MONTH_YEAR rule unchanged")
+eq(resolveDateTokens("Guía $MONTH de $YEAR", "es", nov3, JAN3), "Guía noviembre de 2026", "es $MONTH de $YEAR stays one date")
+eq(resolveDateTokens("Guide $YEAR (checked in $MONTH)", "en", nov3, JAN3), "Guide 2027 (checked in November)", "a separate $MONTH does not pull $YEAR back")
+eq(resolveDateTokens("X $YEAR", "en", { updated: "2028-01-05", recheckBy: "2026-12-14" }, JAN3), "X 2027", "future `updated` never runs ahead of the clock")
+eq(resolveDateTokens("X $YEAR", "en", { updated: "2026-10-01", recheckBy: new Date("2026-12-31T05:00:00Z") }, new Date("2027-01-01T02:00:00Z")), "X 2026", "a deadline with a time of day ends with its UTC day")
+eq(resolveDateTokens("X $YEAR", "en", { updated: "2026-10-01", recheckBy: "2026-12-32" }, JAN3), "X 2026", "an impossible recheckBy is ignored, not rolled into 2027")
+{ // never decreases, day by day over three years
+  let ok = true
+  for (const s of [nov3, { updated: "2026-12-29", recheckBy: "2026-12-14" }, { updated: "2026-12-30", recheckBy: "2027-01-01" }, { date: "2026-06-01" }]) {
+    let prev = 0
+    for (let d = Date.UTC(2026, 11, 30); d < Date.UTC(2029, 11, 30); d += 86_400_000) {
+      const y = Number(resolveDateTokens("$YEAR", "en", s, new Date(d)))
+      if (y < prev) ok = false
+      prev = y
+    }
+  }
+  eq(ok, true, "$YEAR never decreases")
+}
+
 // ------------------------------------------------------------------ no-ops
 eq(resolveDateTokens("Plain title, no tokens", "en", fresh, AUG10),
    "Plain title, no tokens", "untouched when no token present")
