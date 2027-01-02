@@ -17,7 +17,7 @@ The specs are the easy part. The harder question is the one developers are actua
 
 Google announced three models, not two. The third is **Gemini 3.5 Flash Cyber**, a security-tuned system for finding and patching vulnerabilities inside Google's CodeMender, limited to governments and trusted partners, so most developers can ignore it for now. The two you can actually call are 3.6 Flash and 3.5 Flash-Lite, live in the Gemini API, AI Studio, and Android Studio, with rollouts into the Gemini app and Google Search.
 
-The naming trips people up, and for good reason. Flash jumped to **3.6** while Flash-Lite stayed on the **3.5** generation. There is no 3.6 Flash-Lite. Google framed the release as expanding its Gemini 3.5 line, with Flash getting a point-bump to 3.6 as the direct successor to the 3.5 Flash it shipped in May. The flagship most people were waiting for, Gemini 3.5 Pro, is still testing with partners (the Pro model you can use today is still labeled 3.1 Pro Preview), and DeepMind has confirmed it already started pre-training [Gemini 4](https://9to5google.com/2026/07/21/gemini-3-6-flash-launch/). In other words, this is a mid-cycle refresh of the cheap tier, not the Pro release. If you are new to the lineup, our [Google Gemini overview](https://geotoolbox.ai/blog/what-is-gemini) maps how the models fit together.
+The naming trips people up, and for good reason. Flash jumped to **3.6** while Flash-Lite stayed on the **3.5** generation. There is no 3.6 Flash-Lite. Google framed the release as expanding its Gemini 3.5 line, with Flash getting a point-bump to 3.6 as the direct successor to the 3.5 Flash it shipped in May. The flagship most people were waiting for, Gemini 3.5 Pro, was still testing with partners and had not shipped as of January 2027 (the Pro model of the Gemini 3 line is still labeled 3.1 Pro Preview), and DeepMind confirmed at the time that it had already started pre-training [Gemini 4](https://9to5google.com/2026/07/21/gemini-3-6-flash-launch/), whose first models have since shipped. In other words, this was a mid-cycle refresh of the cheap tier, not the Pro release. If you are new to the lineup, our [Google Gemini overview](https://geotoolbox.ai/blog/what-is-gemini) maps how the models fit together.
 
 ## Gemini 3.6 Flash: What Changed
 
@@ -54,7 +54,7 @@ Set against the rest of the low-cost lineup, at Google's official Standard-tier 
     <tr><td>Gemini 3.5 Flash</td><td>$1.50 (former)</td><td>$9.00 (former)</td><td>Deprecated Oct 8, 2026; API requests now route to 3.6 Flash</td></tr>
     <tr><td>Gemini 2.5 Flash</td><td>$0.30</td><td>$2.50</td><td>Deprecated; routes to 3.5 Flash-Lite Dec 1, 2026</td></tr>
     <tr><td>Gemini 2.5 Flash-Lite</td><td>$0.10</td><td>$0.40</td><td>Cheapest list price, but open only to projects that already used it</td></tr>
-    <tr><td>Gemini 3.1 Pro Preview</td><td>$2.00</td><td>$12.00</td><td>Pro tier (doubles above 200k context)</td></tr>
+    <tr><td>Gemini 3.1 Pro Preview</td><td>$2.00</td><td>$12.00</td><td>Above 200K input tokens, $4 input and $18 output per million</td></tr>
   </tbody>
 </table>
 
@@ -64,9 +64,9 @@ The gap between those two Lite tiers is real money. Running one million short cl
 
 *3.6 and 3.8 Flash both cost $1.50 / $7.50 since January 1, 2027; the introductory $0.75 / $3.75 ran through December 31, 2026. 3.7 Flash shared that introductory rate before Google deprecated it. Right now 3.6 and 3.8 Flash cost the same per token; the difference between them is capability, not price.
 
-One trap worth flagging: some resellers list their own rates. A third-party platform quoting Flash-Lite at $0.25 input and $1.50 output is not quoting Google, whose official rate is $0.30 and $2.50. Price against the [official Gemini API rates](https://ai.google.dev/gemini-api/docs/pricing), and check our [Gemini API pricing breakdown](https://geotoolbox.ai/blog/gemini-api-pricing) for the free tier and the meters that inflate a real bill.
+Check the model generation before comparing quotes. Google's official text rates are $0.25 input and $1.50 output for 3.1 Flash-Lite, and $0.30 input and $2.50 output for 3.5 Flash-Lite, per million tokens. Resellers may also set their own rates. Price against the [official Gemini API rates](https://ai.google.dev/gemini-api/docs/pricing), and check our [Gemini API pricing breakdown](https://geotoolbox.ai/blog/gemini-api-pricing) for the free tier and the meters that inflate a real bill.
 
-The token-efficiency angle changes the real math on 3.6 Flash. Its output rate is already well below 3.5 Flash's $9.00, and it emits about 17% fewer output tokens on top of that, so the cost of finishing a given task falls on two fronts, not just the sticker rate. On output-heavy, high-volume work, that is where the savings actually show up.
+The token-efficiency angle changes the real math on 3.6 Flash. Its output rate is already below 3.5 Flash's $9.00, and it emits about 17% fewer output tokens on top of that, so the cost of finishing a given task falls on two fronts, not just the sticker rate. On output-heavy, high-volume work, that is where the savings actually show up.
 
 ## The Honest Capability Read
 
@@ -103,7 +103,7 @@ The mechanical steps:
 
 1. Update the model string to `gemini-3.6-flash`, `gemini-3.5-flash-lite`, or `gemini-3.8-flash` if you're moving straight to the newer Flash model.
 2. Remove `temperature`, `top_p`, and `top_k`. These sampling parameters are [deprecated and ignored](https://dev.to/googleai/gemini-36-flash-35-flash-lite-developer-guide-268i) on Gemini 3.x, and future versions will reject them with an HTTP 400.
-3. Replace `thinking_budget` with the `thinking_level` string enum (`minimal`, `medium`, or `high`). Set Flash-Lite to `minimal` for high-volume extraction, higher for tool-calling subagents.
+3. Replace `thinking_budget` with the `thinking_level` string enum. For 3.8 Flash, use low, medium or high. The other two models support low plus three more values (`minimal`, `medium`, or `high`). Set Flash-Lite to `minimal` for high-volume extraction, higher for tool-calling subagents.
 4. Drop `candidate_count`, which is unsupported, and stop sending prefilled model turns, which now return a 400.
 
 Do not swap prod on faith. Run both models against 20 to 50 representative tasks and compare accuracy, latency, output length, and total cost before you commit. Watch specifically for the weaker frontend and UI generation some early testers flagged, and re-tune prompts where you see it. Google deprecated 3.5 Flash on October 8, 2026: the `gemini-3.5-flash` ID can no longer be selected in AI Studio and its API requests already route to 3.6 Flash. Google now limits the 2.5 models to projects that already used them, and on November 2, 2026 it deprecated 2.5 Pro and 2.5 Flash: from December 1, their requests route to 3.8 Flash and 3.5 Flash-Lite, billed at those models' rates (2.5 Flash-Lite is not deprecated).

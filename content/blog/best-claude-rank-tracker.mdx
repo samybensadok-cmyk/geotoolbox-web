@@ -65,7 +65,7 @@ Probably, not certainly. A search that returned nothing worth citing would look 
 
 **Of 1,359 search-enabled Claude runs in our tracker, 51 came back with no citation at all: 3.8%.** That count covers only the runs that went through the live search path, so the fallback runs described later are excluded from it. That is our best available upper bound on how often Claude declines to search a commercial comparison question, measured on our own prompt set on 3 September 2026.
 
-Treat it as a ceiling for commercial comparison questions and a floor for anything else. Our prompts are exactly the kind that make Claude search, so a prompt set full of stable-knowledge questions would push the number far higher. But it is a real number from real runs, and it is more than any tool on this page will tell you.
+Treat it as an upper bound for the commercial comparison prompts we tested. Questions about stable facts may produce more answers without a search, but we did not measure that rate here. But it is a real number from real runs, and it is more than any tool on this page will tell you.
 
 <figure className="not-prose my-8">
   <BlogImage src="/blog/best-claude-rank-tracker/claude-searched-or-not.png" alt="Decision diagram: a Claude zero splits into two causes, Claude searched and did not pick you, or Claude never searched, each with a different fix." w="1300" h="783" sizes="(min-width: 768px) 768px, 100vw" className="w-full h-auto rounded-2xl border border-[var(--surface-warm-border)]" />
@@ -84,7 +84,7 @@ Charting those two on one line produces a trend that means nothing. A practition
 
 So ask any vendor two questions. Do you query Claude with the web search tool on? And is that recorded on every measurement, or assumed?
 
-And be clear about the limit, because it applies to us too. No tool on this page can tell you, on a given run, whether Claude chose to use the search tool. What a good tool can tell you is whether the tool was switched on, and whether that run returned any citations. Those two together are the closest thing to an answer anyone currently sells.
+And be clear about the limit, because it applies to us too. Anthropic's direct API reports web search requests for individual runs. Ask whether the tracker records that information. On our DataForSEO path we record whether search was enabled and whether citations came back, which gives us an indirect measure.
 
 ## Which Claude Are You Measuring?
 
@@ -133,7 +133,7 @@ The column that matters most is not price. It is which plan actually includes Cl
 <tr><td><strong>Rankscale</strong></td><td>Wide engine coverage</td><td>All plans, ungated</td><td><strong>$99/mo</strong> (Pro)</td><td>Claude Sonnet 5.5 costs 3 credits per answer (4 with web search), Haiku 5.5 1 (3 with web search), against 0.25 for the ChatGPT app. Pro's 1,200 credits buy about 400 Sonnet answers a month, 300 with web search. Price is region-served.</td></tr>
 <tr><td><strong>Otterly.AI</strong></td><td>Cheap entry, if you read the footnote</td><td>Every plan (any of 12 engines, paid in credits)</td><td><strong>$29/mo</strong> (Lite)</td><td>Claude is one of the 12 engines every plan can track, but each Claude answer costs 3 credits against 1 for most engines. Lite includes 2,000 credits a month, shown as 16 prompts on 4 engines, and cannot buy extra ones; one prompt tracked daily uses 31 credits on a one-credit engine and 93 on Claude (checked January 2, 2027).</td></tr>
 <tr><td><strong>Geoptie</strong> (paid)</td><td>Daily tracking at a low price</td><td>All plans, but Claude uses one of 4 engine slots</td><td><strong>$41/mo</strong> billed annually, <strong>$49</strong> monthly</td><td>Every tier caps at any 4 of 10 AI engines, so Claude costs you a slot.</td></tr>
-<tr><td><strong>Ahrefs Brand Radar</strong></td><td>Teams already inside Ahrefs</td><td>Custom prompts only</td><td><strong>$50/mo</strong> custom-prompt pack</td><td>Each Claude check consumes eight checks. Ahrefs says this is down to cost. The free AI Visibility Checker does not cover Claude at all.</td></tr>
+<tr><td><strong>Ahrefs Brand Radar</strong></td><td>Teams already inside Ahrefs</td><td>Custom prompts only</td><td>Included from Lite within the plan's custom checks, or <strong>$50/mo</strong> for a standalone pack of 2,500 checks</td><td>Each Claude check consumes eight checks. Ahrefs says this is down to cost. The free AI Visibility Checker does not cover Claude at all.</td></tr>
 <tr><td><strong>Visby</strong></td><td>A simple three-engine view</td><td>All plans</td><td><strong>$79/mo</strong></td><td>Only three engine slots on every tier, Enterprise included. Adding Claude means dropping one of ChatGPT, Gemini or AI Overviews.</td></tr>
 <tr><td><strong>LLMrefs</strong></td><td>Flat pricing with no engine games</td><td>The only plan</td><td><strong>$79/mo</strong></td><td>The cleanest pricing here: one price, no gating, no multiplier. Weekly cadence.</td></tr>
 <tr><td><strong>Sellm</strong></td><td>Keyword-shaped AI tracking</td><td>Unconfirmed (its free Claude tool was paused on November 16, 2026)</td><td><strong>$89/mo</strong></td><td>At least three free offers on the site (free tools, a Free tier of 5 prompts a week, and a 3-day Essential trial) that are easy to confuse. Check which one you signed up for, and confirm paid Claude coverage before you buy.</td></tr>
@@ -200,7 +200,7 @@ We built one of these, so here is how we answer the first, fourth and fifth of t
 
 We query Claude through DataForSEO's Claude endpoint with the web search tool enabled, not through Anthropic's API directly. On that path citations arrive as structured data, which is what makes the 3.8% figure above computable at all. Every Claude measurement on that live search path records which model answered and what citations came back.
 
-What we cannot do, and nor can anyone else, is tell you whether Claude chose to use the search tool on a given run. What we record is that we switched it on, and what we publish is the proxy: a search-enabled run that returns no citation at all probably did not search, and on our own data that is 3.8% of runs.
+What we cannot tell you from the data we record on this path is whether Claude chose to use the search tool on a given run. What we record is that we switched it on, and what we publish is the proxy: a search-enabled run that returns no citation at all probably did not search, and on our own data that is 3.8% of runs.
 
 Two more things, neither of which you can audit from outside, which is the position every vendor on this page puts you in. About one Claude measurement in twenty falls back to a secondary provider when the primary call fails, and that fallback path runs without the search tool, so those rows are recall rather than live retrieval. And our Claude rows span more than one Claude model build, which is the same segmentation problem this article tells you to ask vendors about.
 
@@ -228,7 +228,7 @@ Most buying guides list features. These are the questions that separate tools th
 2. Which market do you sample from, and can I change it? Claude localises search results, so a global average can hide a weak home market.
 3. How many runs per prompt per period, and is the run count visible to me? Without it, a visibility score cannot be interpreted.
 4. Do you stamp the Claude model version on each measurement, so I can segment the chart when Anthropic ships a new model? Of the nineteen, Ahrefs and Rankscale name a Claude version publicly; Peec lists four Claude lines without a version number.
-5. Does a measurement record whether the answer came back with citations, so I can tell a run where Claude searched from one where it did not? Enabling the search tool and Claude choosing to use it are different things, and citations are the only visible proxy for the second.
+5. Does each measurement record actual web search requests, or only whether search was enabled and citations came back? Anthropic's direct API reports search requests. When a provider exposes only citations, an uncited answer leaves the question open.
 6. Do you separate mentions from citations, or fold both into one score?
 7. Do you show me the third-party domains Claude cited, not just whether my own site appeared? A large share of what AI answers cite is not your own site, so a tool that only reports your own domain hides most of the work.
 8. What is your minimum detectable change? Practitioners report AI citations moving 40 to 60% month to month for the same queries, so a tool that cannot say what counts as signal is selling you noise.
@@ -253,7 +253,7 @@ For a first look, use Geoptie's free check or the free Mangools tier and spend n
 
 Rankscale's cheap Essentials plan is gone, so its Claude tracking now starts at $99 a month. Otterly's $29 Lite plan is the cheaper start: its 2,000 credits cover about 12 daily prompts on Claude plus two one-credit engines. Mangools sits above it at $34.90 a month billed annually, with a free 5-prompt weekly plan. LPagery, our earlier pick at $19, now starts at $49 a month and its pricing page does not name Claude (checked November 16, 2026).
 
-For daily Claude tracking with a dashboard, Otterly's $29 Lite is the cheapest here, and Geoptie at $49 tracks 15 prompts daily with no Claude multiplier. For flat, ungated pricing with no engine games, LLMrefs at $79. For developers, apiserpent. For enterprise reporting where Claude is one line in a bigger deck, Profound, Peec, Scrunch or Writesonic, and expect to talk to sales. AthenaHQ sits between the self-serve tools and the enterprise tier if you want credit-based agency work, at $245.
+For daily Claude tracking with a dashboard, Otterly's $29 Lite is the cheapest here, and Geoptie at $49 tracks 15 prompts daily with no Claude multiplier. For flat, ungated pricing with no engine games, LLMrefs at $79. For developers, apiserpent. For enterprise reporting where Claude is one line in a bigger deck, Profound, Peec, Scrunch or Writesonic, and expect to talk to sales. AthenaHQ sits between the self-serve tools and the enterprise tier if you want credit-based agency work, at $245 a month billed annually or $295 billed monthly.
 
 Choose us when you want the cross-engine view on one prompt set, with the search-tool setting and the model recorded on every live-path measurement, and you are past the point where the free check answers your question.
 
