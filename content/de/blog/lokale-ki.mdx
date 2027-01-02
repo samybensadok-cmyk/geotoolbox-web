@@ -1,8 +1,9 @@
 ---
 title: "Lokale KI: So läuft ein LLM auf deinem eigenen Rechner"
-description: "Lokale KI einrichten: welche Hardware du brauchst, Ollama oder LM Studio, welche Modelle 2026 passen, Coding, Stromkosten in Deutschland und die DSGVO."
+description: "Lokale KI einrichten: welche Hardware du brauchst, Ollama oder LM Studio, welche Modelle $YEAR passen, Coding, Stromkosten in Deutschland und die DSGVO."
 date: "2026-12-08"
-updated: "2026-12-28"
+updated: "2027-01-02"
+recheckBy: "2027-02-02"
 author: "Samy BEN SADOK"
 tags: ["local-llm", "run-llm-locally", "ollama", "open-source-llm", "llm"]
 draft: false
@@ -12,7 +13,7 @@ donorCommit: "8be4250d"
 noindex: false
 ---
 
-Lokale KI auf dem eigenen Rechner hieß früher: ein Wochenende Code kompilieren und GPU-Foren lesen. 2026 reichen dafür ein Befehl und rund eine Viertelstunde, und ein großes Sprachmodell (LLM) läuft auf dem Rechner, den du schon hast.
+Lokale KI auf dem eigenen Rechner hieß früher: ein Wochenende Code kompilieren und GPU-Foren lesen. Heute reichen dafür ein Befehl und rund eine Viertelstunde, und ein großes Sprachmodell (LLM) läuft auf dem Rechner, den du schon hast.
 
 Dieser Leitfaden behandelt die Stellen, an denen es wirklich hakt: ob deine Hardware reicht, welches Tool du installierst und was die kryptischen Dateinamen der Modelle bedeuten. Danach geht es darum, wie du ein lokales Modell in deinen Code-Editor einbindest, was es in Deutschland kostet, was die DSGVO dazu sagt und ob sich der Aufwand lohnt.
 
@@ -22,7 +23,7 @@ Der Leitfaden richtet sich an Entwickler und Marketer, die ein eigenes, privates
 
 - **Lokale KI heißt: Ein Sprachmodell mit offenen Gewichten läuft komplett auf deinem eigenen Rechner**, ohne dass Prompts an einen Cloud-Anbieter gehen; mit Ollama dauert der Einstieg rund 15 Minuten.
 - Der Speicher entscheidet: 8 GB reichen für Modelle mit 7B bis 8B, 16 GB für bis zu 20B, und ab 24 GB VRAM laufen Modelle bis 32B wie Qwen3.8 27B (18 GB) oder Gemma 4 31B (20 GB).
-- Stand Dezember 2026 decken Gemma 4, Qwen und gpt-oss Consumer-Hardware bis 24 GB gut ab, und die Modellkarten der empfohlenen Modelle nennen Apache 2.0 als Lizenz; die übliche Wahl ist die Quantisierung Q4_K_M.
+- Stand Januar 2027 decken Gemma 4, Qwen und gpt-oss Consumer-Hardware bis 24 GB gut ab, und die Modellkarten der empfohlenen Modelle nennen Apache 2.0 als Lizenz; die übliche Wahl ist die Quantisierung Q4_K_M.
 - Bei 37,3 ct/kWh (BDEW-Schnitt 2026 für Neukundentarife, Stand Oktober 2026) kostet eine Stunde unter Last mit 250 Watt rund 9,3 Cent Strom; eine RTX 5060 Ti mit 16 GB gab es am 8. Dezember 2026 bei idealo ab 839,95 €.
 - Lokal heißt nicht DSGVO-frei: Für die Inferenz brauchst du zwar keinen Auftragsverarbeitungsvertrag mit einem Cloud-Anbieter. Wer das Modell im Unternehmen ausschließlich für eigene Zwecke auf eigener Hardware betreibt und damit personenbezogene Daten verarbeitet, bleibt laut DSK aber in der Regel alleiniger Verantwortlicher.
 
@@ -128,7 +129,7 @@ Und welches Modell? Das ist eine eigene Entscheidung, und weil sich das Angebot 
 
 ## Welche lokalen KI-Modelle sich jetzt lohnen
 
-Stand Dezember 2026 decken drei Familien Consumer-Hardware bis 24 GB gut ab: Googles Gemma 4, Alibabas Qwen und OpenAIs gpt-oss. Die Modellkarten aller drei nennen Apache 2.0 als Lizenz. Die Tabelle zeigt die Downloadgrößen laut Ollama. Passt eine Datei nur gerade so in deinen Speicher, wird es eng, denn der Kontext braucht zusätzlich Platz.
+Stand Januar 2027 decken drei Familien Consumer-Hardware bis 24 GB gut ab: Googles Gemma 4, Alibabas Qwen und OpenAIs gpt-oss. Die Modellkarten aller drei nennen Apache 2.0 als Lizenz. Die Tabelle zeigt die Downloadgrößen laut Ollama. Passt eine Datei nur gerade so in deinen Speicher, wird es eng, denn der Kontext braucht zusätzlich Platz.
 
 <table>
 <thead>
@@ -149,7 +150,7 @@ Drei Punkte solltest du außerdem im Blick behalten:
 
 - **Gemma 4 26B A4B** aktiviert pro Token nur 3,8 von 25,2 Milliarden Parametern und erzeugt Text deshalb schneller, als seine Größe vermuten lässt; die 16 bis 19 GB müssen trotzdem vollständig in den Speicher passen.
 - **Mistral und DeepSeek** sind nicht mehr die naheliegende erste Wahl: Ihre neuesten großen Modelle (Mistral Large 4 und Mistral 5 Flash, DeepSeek V4.1 Flash) gehören auf Server, nicht auf den Schreibtisch.
-- **Meta:** Das neueste offene Modell für den Schreibtisch ist Muse Glimmer 1.5 30B (Dezember 2026, Apache 2.0), kein Llama. Meta bietet 4-Bit-Versionen für Hardware mit 24 und 32 GB an; Ollama führte am 28. Dezember nur die erste Version mit 18 GB.
+- **Meta:** Das neueste offene Modell für den Schreibtisch ist Muse Glimmer 1.5 30B (Dezember 2026, Apache 2.0), kein Llama. Meta bietet 4-Bit-Versionen für Hardware mit 24 und 32 GB an; am 2. Januar 2027 war der Standard-Download bei Ollama 19 GB groß.
 
 Neu seit November: Inkling 2 Mini von Thinking Machines (20. November 2026, Apache 2.0) ist bei Ollama 19 bis 20 GB groß, der Hersteller empfiehlt aber mindestens 32 GB Speicher. Qwen4-35B-A3B von Alibaba (Anfang Dezember 2026, Apache 2.0) ist bei Ollama ein 37-GB-Download und liegt damit nach Downloadgröße über der 24-GB-Stufe.
 
@@ -236,7 +237,7 @@ Für Datenschutz, Offline-Zugriff, Massen- oder Routinearbeit und zum Lernen: ja
 
 Die Kostenrechnung geht auf, aber nur unter bestimmten Bedingungen. Hast du schon eine leistungsfähige GPU oder einen Mac mit viel Speicher, kostet dich lokale Inferenz praktisch nur Strom, und bei intensiver Nutzung oder großen Mengen unterbietet sie eine API-Abrechnung pro Token schnell.
 
-In Deutschland lag der durchschnittliche Strompreis für Haushalte 2026 laut [BDEW-Strompreisanalyse](https://www.bdew.de/media/documents/BDEW_Strompreisanalyse_102026_1.pdf) (Stand Oktober 2026) bisher bei 37,3 ct/kWh, gerechnet mit Neukundentarifen. Ein Rechner, der unter Last 250 Watt zieht, kostet dich damit rund 9,3 Cent pro Stunde.
+In Deutschland lag der durchschnittliche Strompreis für Haushalte im Jahr 2026 laut [BDEW-Strompreisanalyse](https://www.bdew.de/media/documents/BDEW_Strompreisanalyse_102026_1.pdf) (Datenstand Oktober 2026) bisher bei 37,3 ct/kWh, gerechnet mit Neukundentarifen. Ein Rechner, der unter Last 250 Watt zieht, kostet dich damit rund 9,3 Cent pro Stunde.
 
 Musst du die Hardware erst kaufen, sieht die Rechnung anders aus. Eine RTX 5060 Ti mit 16 GB, etwa die Palit GeForce RTX 5060 Ti Infinity 3, gab es am 8. Dezember 2026 bei <a href="https://www.idealo.de/preisvergleich/ProductCategory/16073.html?q=RTX+5060+Ti+16GB&qd=RTX+5060+Ti+16GB&sortKey=minPrice" rel="nofollow noopener noreferrer" target="_blank">idealo</a> ab 839,95 €.
 
@@ -288,7 +289,7 @@ Hast du einmal gesehen, wie ein Modell Text liest und zusammenfasst, stellt sich
 
 - Ollama Quickstart und Dokumentation - Ollama, 2026 - `docs.ollama.com/quickstart`
 - Running local models with Claude Code - Ollama, 2026 - `docs.ollama.com/integrations/claude-code`
-- Ollama-Modellbibliothek: Tag-Seiten von gemma4, qwen3.8, qwen3.6, gpt-oss, muse-glimmer, qwen4, inkling-2-mini (Downloadgrößen) - Ollama, Stand 8. Dezember 2026 (erneut geprüft am 28. Dezember) - `ollama.com/library`
+- Ollama-Modellbibliothek: Tag-Seiten von gemma4, qwen3.8, qwen3.6, gpt-oss, muse-glimmer, qwen4, inkling-2-mini (Downloadgrößen) - Ollama, Stand 8. Dezember 2026 (erneut geprüft am 28. Dezember; muse-glimmer-1.5 am 2. Januar 2027) - `ollama.com/library`
 - Hugging Face Model Hub - Hugging Face - `huggingface.co`
 - LM Studio - Element Labs - `lmstudio.ai`
 - Continue-Repository (nicht mehr gepflegt, von Cursor übernommen) - GitHub, Continue - `github.com/continuedev/continue`, `continue.dev`

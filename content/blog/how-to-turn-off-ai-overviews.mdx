@@ -1,8 +1,8 @@
 ---
-title: "How to Turn Off AI Overviews: What Actually Works in 2026"
-description: "No official setting turns off Google AI Overviews. What works in 2026: the Web filter, udm=14, extensions, mobile fixes, and the real opt-out for site owners."
+title: "How to Turn Off AI Overviews: What Actually Works in $YEAR"
+description: "No official setting turns off Google AI Overviews. What works in $YEAR: the Web filter, udm=14, extensions, mobile fixes, and the real opt-out for site owners."
 date: "2026-07-23"
-updated: "2026-11-08"
+updated: "2027-01-02"
 author: "Samy BEN SADOK"
 tags: ["ai-overviews", "google-search", "udm-14", "guide"]
 draft: false
@@ -10,7 +10,7 @@ draft: false
 
 If you're searching for how to turn off AI Overviews, here's the part most guides bury: there is no off switch, and there never has been. What exists instead is a set of workarounds with very different lifespans, from Google's own Web filter to extensions that only paper over the box.
 
-Some of those workarounds hold up in 2026, several broke since the advice you read last year, and one genuine opt-out now exists if you run a website. The difference between them comes down to what each one actually does under the hood. If you first want the mechanics of the feature itself, we cover [what AI Overviews are](https://geotoolbox.ai/blog/what-are-google-ai-overviews) and how Google builds them separately.
+Some of those workarounds hold up in 2027, several broke since the advice you read last year, and one genuine opt-out now exists if you run a website. The difference between them comes down to what each one actually does under the hood. If you first want the mechanics of the feature itself, we cover [what AI Overviews are](https://geotoolbox.ai/blog/what-are-google-ai-overviews) and how Google builds them separately.
 
 ## Can You Turn Off AI Overviews Completely?
 
@@ -61,7 +61,7 @@ From now on, every address-bar search goes through the Web filter. Type the quer
 
 Edge has the same flow under Settings > Privacy, search, and services > Search and connected services > Address bar and search. Brave mirrors Chrome's settings almost exactly. In Firefox, add a custom search engine with `https://www.google.com/search?udm=14&q=%s` under Settings > Search. Safari on Mac allows no custom search engines at all; use a udm14.com bookmark, a Safari extension such as "udm14 for Safari" (listed on the Mac App Store; we have not tested it, so check its permissions), or the query tricks below.
 
-Two caveats. First, this filters your results; the AI Overviews feature itself stays enabled on Google's side, and searches started on google.com directly (rather than the address bar) still show overviews. Second, Google has never documented udm=14 as a stable public interface. It has worked continuously since May 2024 and still worked on google.fr on October 16, 2026 and on google.de on October 17, 2026, but it works because Google lets it: clicking the Web tab now writes `udm=web` into the URL instead, so nothing guarantees the old value stays accepted.
+Two caveats. First, this filters your results; the AI Overviews feature itself stays enabled on Google's side, and searches started on google.com directly (rather than the address bar) still show overviews. Second, Google has never documented udm=14 as a stable public interface. It has worked continuously since May 2024 and still worked in France on January 2, 2027, but it works because Google lets it: clicking the Web tab now writes `udm=web` into the URL instead, so nothing guarantees the old value stays accepted.
 
 ## Extensions Hide AI Overviews (but Don't Stop Them)
 
@@ -149,7 +149,7 @@ For years the only controls were blunt. Now there are five levers people reach f
 <tr><td><code>nosnippet</code> robots tag</td><td>Blocks your text from AI Overviews</td><td>Also kills your normal search snippets - the description under your blue link</td></tr>
 <tr><td><code>data-nosnippet</code> attribute</td><td>Excludes marked page sections only</td><td>Surgical, but you must wrap the right HTML</td></tr>
 <tr><td><code>max-snippet:[n]</code></td><td>Caps how much text Google may quote; low values reduce AI use but don't guarantee exclusion (<code>max-snippet:0</code> equals <code>nosnippet</code>)</td><td>Shortens regular snippets too</td></tr>
-<tr><td>Blocking <code>Google-Extended</code> in robots.txt</td><td>Stops your content being used to train Gemini models and to ground Gemini Apps and Vertex AI answers</td><td><strong>Does not keep you out of AI Overviews</strong> (it does not affect Search inclusion or AI Overview grounding). A common misconfiguration in the wild</td></tr>
+<tr><td>Blocking <code>Google-Extended</code> in robots.txt</td><td>Limits use of your content to train Gemini and Search AI models, and to ground Gemini Apps and Vertex AI answers</td><td><strong>Does not keep you out of AI Overviews</strong> (it does not affect Search inclusion or AI Overview grounding). A common misconfiguration in the wild</td></tr>
 </tbody>
 </table>
 
@@ -176,7 +176,7 @@ If you're on the site-owner side of this, the trade-off is starker: the one clea
 
 No. Google's help documentation classifies AI Overviews as a core Search feature with no user setting to disable it. The closest thing to permanent is a custom default search engine with the udm=14 parameter, which routes every address-bar search to Google's AI-free Web filter.
 
-### Does udm=14 still work in 2026?
+### Does udm=14 still work in 2027?
 
 Yes. It has worked continuously since May 2024 because it's the URL form of Google's own Web filter, not an exploit. Bear in mind it strips shopping results, knowledge panels, and most local packs along with the AI, and Google has never promised the parameter is permanent.
 
