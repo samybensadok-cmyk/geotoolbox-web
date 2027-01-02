@@ -273,7 +273,7 @@ export const API_MODELS: readonly ApiModel[] = [
     long: unstated,
     batch: 0.5,
     evidence: [
-      ev("gemini-api-pricing", "<strong>Gemini 3.8 Flash</strong>", "$0.75", "$3.75", "$1.50", "$7.50", "from Jan 1, 2027"),
+      ev("gemini-api-pricing", "<strong>Gemini 3.8 Flash</strong>", "$1.50", "$7.50", "$0.75", "$3.75", "from Jan 1, 2027"),
       ev("gemini-4-hydrogen", "cached input ($0.075)", "$0.15"),
       G_BATCH,
     ],

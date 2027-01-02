@@ -114,12 +114,12 @@ export const PLAN_PICKER_PAGES: Record<string, PlanPickerPage> = {
   },
   "de/claude-kosten": {
     vendor: "claude",
-    checkedAt: "2026-12-29",
-    source: "Euro-Preise am 30. Dezember 2026 auf claude.com/pricing mit Deutschland als Land geprüft (inkl. 19 % MwSt.; netto = brutto geteilt durch 1,19). Dollarpreise, Team und Enterprise: 29. Dezember 2026 (Standardseite in Dollar).",
+    checkedAt: "2027-01-02",
+    source: "Euro-Preise (Pro, Max, Ultra) am 2. Januar 2027 auf claude.com/pricing mit Deutschland als Land geprüft (inkl. 19 % MwSt.; netto = brutto geteilt durch 1,19). Dollarpreise, Team und Enterprise: 29. Dezember 2026 (Standardseite in Dollar).",
     brandHeading: "Warum Claudes Preis für deine Marke wichtig ist",
     rungs: [
       { label: "Ich nutze Claude gelegentlich und programmiere nicht damit", plan: "Claude Free", price: "0 €", price2: "0 $", detail: "Vollständiger Chat, Code-Erstellung, Websuche, enge Nutzungslimits" },
-      { label: "Ich nutze Claude an den meisten Tagen für echte Arbeit", plan: "Claude Pro", price: "18 €/Monat (21,42 €); jährlich 15 €/Monat, also 180 € im Voraus (214,20 €)", price2: "20 $/Monat (17 $/Monat jährlich)", detail: "~5x Free-Nutzung, plus Claude Code und Übergabe-Aufgaben" },
+      { label: "Ich nutze Claude an den meisten Tagen für echte Arbeit", plan: "Claude Pro", price: "18 €/Monat (21,42 €); jährlich 15 €/Monat, also 180 € im Voraus (214,20 €)", price2: "20 $/Monat (17 $/Monat jährlich)", detail: "Mind. 5x Free-Nutzung je 5-Stunden-Sitzung, plus Claude Code und Übergabe-Aufgaben" },
       { label: "Mein Pro-Kontingent ist regelmäßig aufgebraucht", plan: "Claude Max", price: "90 €/Monat (107,10 €)", price2: "100 $/Monat", detail: "5x Pro-Nutzung alle 5 Stunden und jede Woche, priorisierter Zugang, 100 $/Monat API-Guthaben" },
       { label: "Auch Max reicht nicht: tägliches intensives Coden, Agenten-Läufe, oder das Fünf-Stunden-Limit bremst mich ständig aus", plan: "Claude Ultra", price: "180 €/Monat (214,20 €)", price2: "200 $/Monat", detail: "10x Pro-Nutzung jede Woche, kein 5-Stunden-Limit für verifizierte Konten, 200 $/Monat API-Guthaben" },
       { label: "Mehr als eine Person braucht geteilte Abrechnung, Admin-Kontrollen oder den Ausschluss vom Training", plan: "Claude Team", price: "25 $/Platz (jährlich 20 $)", price2Label: "Premium-Plätze (pro Monat), für alle, die Claude am intensivsten nutzen:", price2: "125 $/Platz (jährlich 100 $)", anchor2: "Team Premium", detail: "Alle Funktionen inkl. Claude Code, 1,25x Pro-Nutzung" },
@@ -130,12 +130,12 @@ export const PLAN_PICKER_PAGES: Record<string, PlanPickerPage> = {
   },
   "en/chatgpt-pricing": {
     vendor: "chatgpt",
-    checkedAt: "2026-12-30",
-    source: "Prices checked on OpenAI's help center on December 30, 2026. Go's US price was not shown on any page we checked this month.",
+    checkedAt: "2027-01-02",
+    source: "Prices checked on January 2, 2027: OpenAI's help center and Apple's US App Store (Go).",
     brandHeading: "Will ChatGPT Pricing Change? And Why Getting Cited Matters",
     rungs: [
       { label: "I use ChatGPT occasionally", plan: "ChatGPT Free", price: "$0/mo", detail: "GPT-6 Luna by default, uncapped text chats, ads in some markets" },
-      { label: "I'm a heavy but casual user in a price-sensitive market", plan: "ChatGPT Go", note: "For most people, Go is the trap Plus quietly solves.", detail: "Same default model as Free, higher file and image limits, more memory, still ad-supported, without Plus's expanded tools" },
+      { label: "I'm a heavy but casual user in a price-sensitive market", plan: "ChatGPT Go", price: "$8/mo", note: "For most people, Go is the trap Plus quietly solves.", detail: "Same default model as Free, higher file and image limits, more memory, still ad-supported, without Plus's expanded tools" },
       { label: "I use ChatGPT for real work most days", plan: "ChatGPT Plus", price: "$20/mo", detail: "Full tool suite, Deep Research, ad-free" },
       { label: "I hit the Plus limits daily", plan: "ChatGPT Pro 100", price: "$100/mo", detail: "Pro reasoning on GPT-6.3 Astra, the entry Pro allowance" },
       { label: "I exhaust even Pro 100: heavy building or research", plan: "ChatGPT Pro 200", price: "$200/mo", detail: "More usage than Pro 100, Ultrafast on GPT-6.2 Sol Work" },
